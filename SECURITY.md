@@ -9,6 +9,15 @@ are separate version lines. A frozen tag is a reproducibility reference, not a p
 its runtime remains production-supported or has received every later fix. The historical
 Stage 1/2 architecture below describes those components rather than all VCA research tools.
 
+**Phase 20 authorization continuity.** The [December study](docs/research/continuity-phase-20/RESULTS.md#what-the-gate-did)
+trusts the host, local storage and simulated receivers. Models propose actions through
+[adapters](tools/assurance-continuity/README.md#adding-a-model). The host checks current
+authority and reserves capacity in one transaction. Release and delivery are separate.
+A later cancellation cannot recall a released action. An unknown acknowledgement keeps
+the slot charged until reconciliation. Keep host capabilities and scratch databases private.
+The offline verifier checks a pinned local experiment. It cannot authenticate the private
+live captures, qualify an external receiver or certify provider fallback.
+
 The additive [OpenAI reviewer workflow](docs/openai/EVALUATION.md) is a local synthetic
 experiment. Its [scoped security review](docs/openai/SECURITY_REVIEW.md) records confirmed
 historical authorization and live-gateway quota defects. They remain open in the frozen

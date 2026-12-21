@@ -1,5 +1,40 @@
 ## Change Log
 
+## 2026-12-21 | Phase 20 evidence tag
+
+The [Phase 20 index](docs/research/continuity-phase-20/README.md) and [citation](CITATION.cff)
+identify `phase-20-evidence-v1.0`. The tag covers the implementation, tests, offline pack,
+model results and briefs. Earlier evidence tags are unchanged.
+
+## 2026-12-21 | Phase 20 briefs and model results
+
+The [December study index](docs/research/continuity-phase-20/README.md) links the general, Claude
+and OpenAI briefs in Markdown and PDF. The [results by model](docs/research/continuity-phase-20/MODELS.md)
+show both screen versions and six paired destinations. The README and reviewer guide
+now distinguish the offline replay from the two private live studies and the earlier
+November release.
+
+## 2026-12-20 | Phase 20 Claude follow-up
+
+Added a bounded Claude Messages transport, matched model and worker transitions and
+offline reconstruction of the saved authorization decisions. The [Claude study](docs/research/continuity-phase-20/CLAUDE_RESULTS.md)
+records 14 tested IDs, the interrupted pilot, a compatibility correction for older
+response metadata and the completed 384-case paired comparison.
+
+## 2026-12-20 | Phase 20 local authorization tests
+
+Added a [continuity harness](tools/assurance-continuity/) with transactional admission,
+separate simulated receivers, Claude, OpenAI and JSON adapters and a key-free replay.
+The [execution record](docs/research/continuity-phase-20/RESULTS.md) covers the original
+offline study and a separately authorized live OpenAI extension. Earlier evidence is unchanged.
+
+## 2026-12-20 | Phase 20 authorization continuity plan
+
+Raouf requested a [plan](docs/research/CONTINUITY_PHASE_20.md) for testing permission
+changes across model handoffs. Codex prepared the implementation sequence, Claude and
+OpenAI adapter contracts, test protocol and proposed case matrix. No runtime behaviour,
+provider integration or published evidence changed.
+
 ## [phase-19-evidence-release-pointers-2026-11-25] — 2026-11-25 — The README links the evidence release; a citation file is added
 
 **Raouf:**

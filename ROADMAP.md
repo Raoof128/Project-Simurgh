@@ -1,13 +1,37 @@
 # Research roadmap
 
-**Status reviewed: 21 October 2026; the Phase 19 rows were brought up to date on 23 November 2026.** The active track is host-controlled agent authorization
+**Updated 21 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
+
+## Phase 20 authorization research · local results 20 December 2026
+
+The [study](docs/research/continuity-phase-20/BRIEF.md) asks whether an agent can finish approved work
+after part of a task is cancelled. In [scripted tests](docs/research/continuity-phase-20/RESULTS.md#offline-controls),
+checking permission and reserving a slot together raised exact completion from 144/192 to
+192/192. In the [live comparisons](docs/research/continuity-phase-20/MODELS.md#paired-comparisons)
+all 576 host-assigned model changes and 576 same-model controls finished exactly. These
+two-slot assignments did not exercise the one-slot failure. See the [plan](docs/research/CONTINUITY_PHASE_20.md)
+for the original targets and the [corrections](docs/RECORD_OF_CORRECTIONS.md#phase-20-screening-and-missing-records)
+for what changed.
+
+### Phase 20 work still open
+
+1. Have an outside operator [replay the pack](README.md#replay-phase-20-offline) and record
+   the source, environment, exits and first disagreement. Confirm Linux behavior before
+   relying on CI. The November receipts cover Phase 19 only.
+2. Freeze new tasks before capture. Test cancellation timing with an independently controlled
+   receiver and one remaining slot. Record authorised work lost, withdrawn proposals and
+   actual receipts separately.
+3. To study automatic fallback, retain evidence that the provider changed the route and
+   which model continued. Keep unknown routes separate from host-assigned switches.
+   Real context compaction and production infrastructure still require their own tests.
 
 ## Completed and inspectable
 
 | Work                              | Evidence                                                                                                                                                                                                                          | Important limit                                                                                                                      |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Phase 20 authorization continuity | [Offline and OpenAI](docs/research/continuity-phase-20/RESULTS.md), [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and [model table](docs/research/continuity-phase-20/MODELS.md)                                  | Local simulation of receivers. Private live records and no outside replay.                                                           |
 | Two-model lifecycle comparison    | [Phase 17 results](docs/research/transfer-phase-17/RESULTS.md): 288 branches; Llama restricted effects 17/24 → 0/24 while active completion remains 23/24                                                                         | Internally authored known families; Luna already has a zero-effect baseline                                                          |
 | Corrected live Responses workflow | [Role correction](docs/research/provider-role-phase-17b/RESULTS.md): 2/3 authorized completions, 5/5 restricted declines                                                                                                          | One active refusal remains; the original eight declines are retained                                                                 |
 | Paced local reliability           | [Phase 17 validation](docs/research/transfer-phase-17/RESULTS.md): 120 fixtures, 1,200 snapshots                                                                                                                                  | Fixed policy time and isolated services; not a production load test                                                                  |

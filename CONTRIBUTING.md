@@ -22,14 +22,16 @@ Before changing a stage-owned gate or frozen surface, read the standing invarian
 
 ## Reproducible environments
 
-| Task                                    | Environment                                                                                                                                                           | Entry point                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Current credential-free evidence replay | Full Git history, Python 3.12, hash-locked SDK/workflow dependencies, **Linux x86_64** (the worker's seccomp filter); run `tools/replay-preflight/preflight.py` first | [README replay](README.md#replay-the-evidence)                            |
-| Python tool suites (`tools/*/tests`)    | Linux x86_64 with the packages each workflow installs; most suites error on macOS or ARM (seccomp, `/proc`, pinned Redis), which is environmental, not a regression   | [Workflows](.github/workflows/)                                           |
-| Dashboard and JSON CLI                  | Node 24 or 26; isolated package lock for UI build                                                                                                                     | [Explorer guide](tools/simurgh-explorer/README.md)                        |
-| Historical offline Node instrument      | Root `npm ci`; Node 22+ for this focused instrument                                                                                                                   | [Instrument guide](tools/openai-readiness/README.md)                      |
-| Full base/E2E reproduction              | Node 26 plus the recorded Python, Lean, Rust, Xvfb and Docker prerequisites                                                                                           | [Full smoke report](docs/research/smoke-validation-2026-10-19/RESULTS.md) |
-| Native platform checks                  | Real macOS/Swift or Windows/.NET host as specified by the workflow                                                                                                    | [Native CI workflow](.github/workflows/provider-transfer-native.yml)      |
+| Task                                  | Environment                                                                                                                                                           | Entry point                                                                                    |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Phase 20 offline replay and tests     | Python 3.12 standard library, SQLite, fresh temporary directories. Tested locally on macOS arm64.                                                                     | [Phase 20 commands](docs/research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result) |
+| Phase 19 pack verification            | Python 3.12 with lane-specific prerequisites. See the Linux operator record.                                                                                          | [November handoff](docs/research/provenance-phase-19f/HANDOFF.md)                              |
+| Phase 17 credential-free replay       | Full Git history, Python 3.12, hash-locked SDK/workflow dependencies, **Linux x86_64** (the worker's seccomp filter); run `tools/replay-preflight/preflight.py` first | [README replay](README.md#replay-the-evidence)                                                 |
+| Earlier Linux-dependent Python suites | Linux x86_64 with the packages each workflow installs; most suites error on macOS or ARM (seccomp, `/proc`, pinned Redis), which is environmental, not a regression   | [Workflows](.github/workflows/)                                                                |
+| Dashboard and JSON CLI                | Node 24 or 26; isolated package lock for UI build                                                                                                                     | [Explorer guide](tools/simurgh-explorer/README.md)                                             |
+| Historical offline Node instrument    | Root `npm ci`; Node 22+ for this focused instrument                                                                                                                   | [Instrument guide](tools/openai-readiness/README.md)                                           |
+| Full base/E2E reproduction            | Node 26 plus the recorded Python, Lean, Rust, Xvfb and Docker prerequisites                                                                                           | [Full smoke report](docs/research/smoke-validation-2026-10-19/RESULTS.md)                      |
+| Native platform checks                | Real macOS/Swift or Windows/.NET host as specified by the workflow                                                                                                    | [Native CI workflow](.github/workflows/provider-transfer-native.yml)                           |
 
 Run from the repository root unless a component guide says otherwise. Use `npm ci` and
 committed lockfiles; upgrading a dependency is a separate change with its own validation.
@@ -37,6 +39,12 @@ Use fresh output directories. Some historical reproduction commands regenerate e
 run broad suites in a disposable full-history checkout and inspect the resulting diff.
 
 ## Checks appropriate to the change
+
+For Phase 20, run the [offline verifier](README.md#replay-phase-20-offline) and
+`python3.12 -B -m unittest discover -s tools/assurance-continuity/tests -v` from the root.
+The [input manifest](docs/research/continuity-phase-20/offline-v1/inputs.json) pins the original source.
+For a new model, follow the [adapter guide](tools/assurance-continuity/README.md#adding-a-model)
+and keep any new capture separate from the original study.
 
 For the original offline Node instrument:
 

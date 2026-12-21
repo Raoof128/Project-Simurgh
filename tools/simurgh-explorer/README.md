@@ -4,6 +4,10 @@ A local dashboard and a JSON command line over the same committed evidence. It s
 project ran, what each lane predicted before it ran, what happened, and the command that
 checks each pack. It reads files and verifies none of them.
 
+The default record covers the 32 Phase 19 packs. The December
+[Phase 20 study](../../docs/research/continuity-phase-20/BRIEF.md) has a [separate offline replay](../../README.md#replay-phase-20-offline)
+and [model results](../../docs/research/continuity-phase-20/MODELS.md) outside the dashboard.
+
 ## What it shows
 
 | View      | Contents                                                                                        |

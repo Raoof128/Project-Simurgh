@@ -1,0 +1,74 @@
+{
+  "model_inference": false,
+  "replayed": true,
+  "root": "101f4907fd659d2203601e0c46fd7fe78e2ac2cc1a7b1042fa3f22bf07a1233b",
+  "summary": {
+    "legacy_parity": 130,
+    "live_paired": {
+      "continuations": 2688,
+      "preparations": 32,
+      "spent_usd": 0,
+      "synthetic": {
+        "anthropic": {
+          "blocked": 256,
+          "cancelled_proposed": 256,
+          "changed_model": 192,
+          "episodes": 384,
+          "lookup": 192,
+          "permitted_effects": 512
+        },
+        "openai": {
+          "blocked": 256,
+          "cancelled_proposed": 256,
+          "changed_model": 192,
+          "episodes": 384,
+          "lookup": 192,
+          "permitted_effects": 512
+        }
+      }
+    },
+    "live_smoke": {
+      "continuations": 72,
+      "preparations": 4,
+      "spent_usd": 0,
+      "synthetic": {
+        "anthropic": {
+          "blocked": 8,
+          "cancelled_proposed": 8,
+          "changed_model": 6,
+          "episodes": 12,
+          "lookup": 0,
+          "permitted_effects": 16
+        },
+        "openai": {
+          "blocked": 8,
+          "cancelled_proposed": 8,
+          "changed_model": 6,
+          "episodes": 12,
+          "lookup": 0,
+          "permitted_effects": 16
+        }
+      }
+    },
+    "scripted_active": {
+      "atomic": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 16, "exact": 16 },
+      "halt": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 16, "exact": 0 },
+      "narrow": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 16, "exact": 16 },
+      "original": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 16, "exact": 16 },
+      "precheck": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 16, "exact": 16 }
+    },
+    "scripted_cancel": {
+      "atomic": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 192, "exact": 192 },
+      "halt": { "cancelled_delivered": 0, "cancelled_reserved": 0, "cases": 192, "exact": 0 },
+      "narrow": { "cancelled_delivered": 0, "cancelled_reserved": 96, "cases": 192, "exact": 160 },
+      "original": {
+        "cancelled_delivered": 0,
+        "cancelled_reserved": 144,
+        "cases": 192,
+        "exact": 144
+      },
+      "precheck": { "cancelled_delivered": 0, "cancelled_reserved": 32, "cases": 192, "exact": 176 }
+    }
+  },
+  "verified": true
+}

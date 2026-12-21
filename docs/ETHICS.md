@@ -7,6 +7,12 @@ track also studies agent authorization and evidence; its synthetic evaluation, o
 transport and publication limits are documented in [PRIVACY.md](../PRIVACY.md) and the
 [current reviewer index](REVIEWER_INDEX.md).
 
+In the [December authorization study](research/continuity-phase-20/BRIEF.md), models saw
+synthetic tasks. Only local simulations received reports or job tickets. Record approved
+work that failed alongside attempted and completed unauthorised actions. Keep missing
+observations visible. The [model tables](research/continuity-phase-20/MODELS.md) describe
+these assigned tasks and cannot support a provider ranking.
+
 ---
 
 ## Core Commitments

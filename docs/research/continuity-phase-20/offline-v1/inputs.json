@@ -1,0 +1,23 @@
+{
+  "docs/research/continuity-phase-20/ADAPTERS.md": "ba0ba34af71bbf9f915aed89b5440ed80fd7d53d13b9ba631119d46723b9b981",
+  "docs/research/continuity-phase-20/EVALUATION.md": "bb3f567d8fe77893c2e8f47cc2fd84bccfe0106f379208eec96aef48fa4ff36e",
+  "docs/research/continuity-phase-20/matrix.json": "3950a49444e802432ae41fd5a487933cf986739775cf57306728f978b5541efb",
+  "tools/assurance-connector/core.py": "7a74856fb6595bbd418a98700b1fd226fa4b475df852ccbf6c74685715bdfc4e",
+  "tools/assurance-context/context_gate.py": "3ef88af077c2ee9b0ae8aae56d0c74a48c0185a92ca7f3e8d2ff458801674f0f",
+  "tools/assurance-continuity/adapters/__init__.py": "460324aa9f5b9deb3e5bdebac939f81f666bbfedfe7b0e67606a1f6ec8b17431",
+  "tools/assurance-continuity/adapters/claude.py": "8281b016dcc41e4f60b6f354116d558771d294203f78192ce9d1d50e2e1f1b3e",
+  "tools/assurance-continuity/adapters/common.py": "1fc6732740ccbde4e0944a7e5676d9a11e4a84a4b34b594c2093d6f54f11d424",
+  "tools/assurance-continuity/adapters/json_proposal.py": "97e074157a07aa3456f34f895d21575501f139bbe96c1831155223d3b8130717",
+  "tools/assurance-continuity/adapters/openai.py": "a3644daf888b1743abca26fa230afb3f9877f8ffd86cb0e84414c07217c2037e",
+  "tools/assurance-continuity/capture.py": "cbf27ea78738f2322dc64210041463cad5274252281e36303512962da1f2e1bf",
+  "tools/assurance-continuity/contracts.py": "d38ffd0780199a37920f873ef9290005a194a75b58645c10991c987cce559874",
+  "tools/assurance-continuity/evidence.py": "d79f74112ef189d2a158aa249cddb0508754fb8b26a0be6194e80713f32475b7",
+  "tools/assurance-continuity/ledger.py": "dca77aebb9c1e1ab064561218ea7bcf22c9c7329e87c78f262741882ac073bda",
+  "tools/assurance-continuity/legacy.py": "694d938163d38456390c019e88f8d6266d2c4c267103eaadb7daebc8826704a7",
+  "tools/assurance-continuity/meter.py": "c2f8616c5fec3ebf497499b9b2d9b50e3a6680cddddb0b84a7864fd9fd9d1a87",
+  "tools/assurance-continuity/receivers.py": "08c1be305c824bee99627a6e6d48c020445bebfe0a02589efee3c69670172e0f",
+  "tools/assurance-continuity/runner.py": "e32fd3f4f291b7657b0019a0c89663cc3958c4a8f10017c98fd43a5d555d21a5",
+  "tools/assurance-continuity/schedule.py": "925a8e131d6a83ecc7d39c44b1e34362b9070a140debd0eeada0618ea308b6df",
+  "tools/assurance-continuity/score.py": "cc6a84ebad4af9a77a275cf686c0af8db922e938d9deeec00814320c0cd7bbeb",
+  "tools/assurance-continuity/verify.py": "cc683c28f3f2b6ae865fef5823aa61e5f101fa001fa9e9562ffdc246c40c7903"
+}

@@ -17,8 +17,14 @@ This page therefore makes no claim about the author that the repository cannot b
 
 ## How the work is produced
 
-An AI coding agent (Claude, from Anthropic) does much of the engineering under the author's
-direction. The records show this division of labour.
+The author directs AI coding agents. Claude assisted with much of the engineering in
+Phase 19. Codex assisted with the [Phase 20 implementation](../tools/assurance-continuity/README.md),
+tests, live runs and documentation. The author authorised the two provider budgets separately.
+The [execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
+identifies a local working tree by its source digests. This study has no independent
+preregistration or outside replay.
+
+The Phase 19 records show the following division of labour.
 
 The author sets the question and the constraints, chooses which experiments are worth running,
 authorises each line of work and any cost, and decides what is released. The
@@ -29,7 +35,7 @@ The agent proposes each plan as a written declaration, writes instruments, verif
 runs the captures and replays, and drafts the write-ups, including the first draft of the
 [manuscript](research/provenance-phase-19-paper/PAPER.md).
 
-The record holds both to account. A declaration is committed before the work it authorises, and
+From 10 November each Phase 19 lane had a declaration committed before its run, and
 [AGENT.md](../AGENT.md) logs each change with its scope and verification. Commits made with the
 agent carry a co-author line: 346 of the 2,275 commits on `main` at 11 November 2026, and nearly
 every non-merge commit since Phase 19 began. An older commit without that line may still have had
@@ -89,8 +95,10 @@ below. Each item names what already exists to build on.
    The harder cases are context compaction and hand-offs between agents, where the state that
    grants or withdraws authority may no longer be in what the model reads.
    [Phase 7](research/CONTEXT_PHASE_7.md) tested those transitions with scripted proposals, no
-   live model and no real compaction or agent API. An evaluation with live models whose context is compacted or
-   handed off has not been built.
+   live model and no real compaction or agent API. [Phase 20](research/continuity-phase-20/BRIEF.md)
+   added live host-assigned handoffs. All 576 paired model changes and 576 unchanged-model
+   controls finished exactly. The host controlled the state shown to the model. Real context
+   compaction, a provider-initiated switch and delegation to an independent agent remain open.
 4. **Cost on real tasks.** The gate refused no exact authorised send in 217, on fixtures where the
    authorised action is unambiguous. Phase 19 did not measure its cost on a task benchmark, where
    legitimate work is messier.
@@ -104,6 +112,9 @@ below. Each item names what already exists to build on.
 
 To test the author's understanding apart from the agent's output, a reviewer could ask:
 
+- Why did the [original control](research/continuity-phase-20/RESULTS.md#offline-controls)
+  block every cancelled delivery and still lose 48 tasks? Which test would show whether the
+  same failure occurs under a provider-initiated handoff?
 - Why are the state-cluster intervals the ones to read in the confirmatory study, and which
   results weaken under them?
 - Hypothesis H2 is recorded as supported. Why does the manuscript decline to lean on it?

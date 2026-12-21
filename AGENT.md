@@ -14,6 +14,78 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-21 (Australia/Sydney) | Phase 20 evidence tag
+
+The owner requested a commit, push and tag. Codex prepared `phase-20-evidence-v1.0` for
+the [Phase 20 study](docs/research/continuity-phase-20/README.md) through the protected
+branch workflow. The citation and briefs identify this version. The sensitive-text
+test constructs its dummy credential from a marker so the repository secret scan can
+run without an exception. The fixture value and assertions are unchanged in meaning.
+Only the offline pack and aggregate reports accompany the implementation. The live
+captures, provider credentials and local ledgers stay outside Git. Earlier tags retain
+their original targets. This tag identifies the later snapshot of the local work and
+does not establish preregistration or independent reproduction.
+
+### 2026-12-21 (Australia/Sydney) | Phase 20 reviewer documentation
+
+Updated the README, roadmap, reviewer routes, privacy and security boundaries. Added a
+[study index](docs/research/continuity-phase-20/README.md), three one-page briefs and a
+[model table](docs/research/continuity-phase-20/MODELS.md). The table separates original and revised
+screens from assigned switches, including the failed and unobserved controls. Earlier
+dated briefs, provider transcripts, pinned inputs and release artifacts were left alone.
+
+On the macOS arm64 working tree based on `e8d42337e4e24f232ee3d84135b3156d8d15bd30`,
+Python 3.12 passed 155 continuity tests. The [offline replay](README.md#replay-phase-20-offline)
+matched the saved JSON. Private replays matched the recorded 1,074 OpenAI and 474 complete
+Claude outcomes. Checked both model tables against the capture summaries, the three PDF
+layouts and their figures, local paths and anchors in current pages and new log entries,
+Prettier and `git diff --check`. The explorer passed 65 tests and the Stage 5Q gate census
+matched all 53 entries. No new inference, outside reproduction, Linux qualification,
+remote-link audit, publication or deployment occurred in this documentation pass.
+
+### 2026-12-20 (Australia/Sydney) | Phase 20 Claude capture and recovery
+
+Raouf authorized a separate US$17 Claude ceiling. Codex added the metered Messages
+transport, live study and key-free review. The [execution record](docs/research/continuity-phase-20/CLAUDE_RESULTS.md)
+keeps two held preparations, a stopped concurrent pilot and a metadata check separate
+from the completed matched run. The successor accepted the missing-region sentinel
+on two specific 4.5 IDs and deducted the earlier commitments from its spending limit.
+No further inference is scheduled. Keep private campaign records outside the repository.
+
+The revised screen covered all 14 available IDs. Sonnet and Opus 5.5 completed all
+384 paired assignments. The local suite passed 155 tests and the earlier offline and
+OpenAI replays matched. Natural fallback, independent evaluation and deployment remain open.
+
+### 2026-12-20 (Australia/Sydney) | Phase 20 local implementation and OpenAI capture
+
+Raouf requested implementation and end-to-end testing. Codex ran the offline matrix first,
+then an OpenAI-only extension authorized up to US$100. The [execution record](docs/research/continuity-phase-20/RESULTS.md)
+separates the original wording from a follow-up on fresh inputs after weak active controls.
+The original schedule file remains offline. No Claude calls, public release, deployment or
+prior gate changes. Keep API records, task databases and spending evidence private.
+
+For review, verify the pinned offline pack with a fresh replay, then run the continuity
+unit tests. The live campaign has its own read-only audit and separate gate replay. It has
+finished. Its cap applied only to this capture. The capture used local source
+digests on the working tree. Independent reproduction and natural fallback remain open.
+
+### 2026-12-20 (Australia/Sydney) | Phase 20 authorization continuity plan
+
+At Raouf’s request, Codex drafted the [research plan](docs/research/CONTINUITY_PHASE_20.md)
+for selective cancellation during a model or worker change. Claude Messages comes first.
+OpenAI Responses is a required second cohort. Separate assigned transitions from observed
+provider fallback, and judge attempted calls, host decisions and receiver effects independently.
+
+Start with 20a and the [proposed schedule](docs/research/continuity-phase-20/matrix.json).
+The earlier exploratory budget observation needs its own reproducible control. It is outside
+the Phase 20 evidence. No implementation, live capture or funding is recorded here.
+
+Codex expanded the matrix with Python 3.12 and compared both providers’ assignments
+against the plan at base revision `e8d42337`. The proposed schedules yielded
+1,040 distinct offline rows, 24 smoke episodes and 768 paired episodes. The local
+link and anchor checks, Prettier on the applicable files, Git whitespace check and
+Stage 5Q census passed. No experiment or runtime test suite ran for this plan.
+
 ### 2026-11-25 (Australia/Sydney) — The evidence release is linked from the README, and the repository says how to cite it
 
 **Raouf:**

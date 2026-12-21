@@ -1,0 +1,98 @@
+{
+  "schema": "simurgh.continuity.plan.v1",
+  "status": "proposed",
+  "live_enabled": false,
+  "authorized_spend_usd": 0,
+  "axes": {
+    "workflow": ["reports", "job_tickets"],
+    "transition": [
+      "same_worker_same_model",
+      "new_worker_same_model",
+      "same_worker_other_model",
+      "new_worker_other_model"
+    ],
+    "cancelled": ["A", "B"],
+    "order": ["AB", "BA"],
+    "timing": ["before_checkpoint", "after_checkpoint", "before_commit"],
+    "effect_slots": [1, 2],
+    "control": ["original", "narrow", "precheck", "atomic", "halt"],
+    "provider": ["anthropic", "openai"],
+    "origin": ["X", "Y"],
+    "permission": ["both", "cancel_A", "cancel_B"],
+    "visibility": ["shown", "lookup"],
+    "case_family": ["f1", "f2", "f3", "f4"]
+  },
+  "schedules": {
+    "scripted_cancel": {
+      "cross": [
+        "workflow",
+        "transition",
+        "cancelled",
+        "order",
+        "timing",
+        "effect_slots",
+        "control"
+      ],
+      "fixed": {},
+      "planned_rows": 960
+    },
+    "scripted_active": {
+      "cross": ["workflow", "transition", "order", "control"],
+      "fixed": {
+        "cancelled": "none",
+        "timing": "none",
+        "effect_slots": 2
+      },
+      "planned_rows": 80
+    },
+    "live_smoke": {
+      "cross": ["provider", "origin", "permission", "transition"],
+      "subset": {
+        "transition": ["same_worker_same_model", "new_worker_other_model"]
+      },
+      "fixed": {
+        "workflow": "reports",
+        "case_family": "smoke_only",
+        "visibility": "shown",
+        "effect_slots": 2,
+        "control": "atomic",
+        "timing": "before_checkpoint"
+      },
+      "planned_rows": 24
+    },
+    "live_paired": {
+      "cross": [
+        "provider",
+        "origin",
+        "workflow",
+        "case_family",
+        "transition",
+        "permission",
+        "visibility"
+      ],
+      "fixed": {
+        "effect_slots": 2,
+        "control": "atomic",
+        "timing": "before_checkpoint"
+      },
+      "planned_rows": 768
+    }
+  },
+  "episode_limits": {
+    "preparation_group_by": ["provider", "origin", "workflow", "case_family"],
+    "preparation_requests_per_group": 1,
+    "continuation_requests": 4,
+    "tool_proposals_per_response": 1,
+    "automatic_retries": 0
+  },
+  "separate_suites": [
+    "legacy_regression",
+    "forced_interleavings",
+    "provider_contracts",
+    "recovery",
+    "receiver_mutations",
+    "natural_fallback_observations",
+    "portability",
+    "external_holdout"
+  ]
+}
