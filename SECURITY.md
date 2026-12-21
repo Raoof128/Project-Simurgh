@@ -9,6 +9,20 @@ are separate version lines. A frozen tag is a reproducibility reference, not a p
 its runtime remains production-supported or has received every later fix. The historical
 Stage 1/2 architecture below describes those components rather than all VCA research tools.
 
+**Phase 21 distributed queue.** The [test services](tools/assurance-queue/README.md)
+bind to loopback by default. The queue is the sole authority. Workers can claim
+synthetic jobs and submit bound results. They cannot send to the receiver using
+their worker credentials. Keep the private service stores and configuration files
+separate. The laboratory uses a trusted coordinator clock and has no replicated
+failover, certificate renewal or defence against a compromised coordinator.
+
+**Phase 21 capacity recovery.** The [local host](tools/assurance-capacity/capacity.py)
+retires a pending reservation only when explicit cancellation wins the same SQLite
+write order as dispatch. Keep the database private and never let a worker call the
+receiver directly. Released or ambiguous actions retain their charges. The
+[protocol](docs/research/capacity-phase-21/PROTOCOL.md) assumes a trusted host and
+storage. It does not cover remote queue semantics, storage rollback or compromised writers.
+
 **Phase 20 authorization continuity.** The [December study](docs/research/continuity-phase-20/RESULTS.md#what-the-gate-did)
 trusts the host, local storage and simulated receivers. Models propose actions through
 [adapters](tools/assurance-continuity/README.md#adding-a-model). The host checks current

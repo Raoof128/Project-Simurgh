@@ -1,0 +1,63 @@
+name: Authorization continuity and capacity
+
+on:
+  push:
+    paths:
+      - ".github/workflows/assurance-capacity.yml"
+      - "tools/assurance-connector/core.py"
+      - "tools/assurance-context/context_gate.py"
+      - "tools/assurance-continuity/**"
+      - "tools/assurance-capacity/**"
+      - "tools/assurance-queue/**"
+      - "docs/research/continuity-phase-20/**"
+      - "docs/research/capacity-phase-21/**"
+      - "docs/research/queue-phase-21/**"
+  pull_request:
+    paths:
+      - ".github/workflows/assurance-capacity.yml"
+      - "tools/assurance-connector/core.py"
+      - "tools/assurance-context/context_gate.py"
+      - "tools/assurance-continuity/**"
+      - "tools/assurance-capacity/**"
+      - "tools/assurance-queue/**"
+      - "docs/research/continuity-phase-20/**"
+      - "docs/research/capacity-phase-21/**"
+      - "docs/research/queue-phase-21/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Test and replay Phase 20
+        working-directory: tools/assurance-continuity
+        shell: bash
+        run: |
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          python -B -m verify ../../docs/research/continuity-phase-20/offline-v1/evidence.json.gz \
+            --expected-root 101f4907fd659d2203601e0c46fd7fe78e2ac2cc1a7b1042fa3f22bf07a1233b --replay
+      - name: Test and replay Phase 21
+        working-directory: tools/assurance-capacity
+        shell: bash
+        run: |
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          python -B -m replay verify ../../docs/research/capacity-phase-21/offline-v1/evidence.json.gz \
+            --expected-root 6d00b8d8cddd3d6bfe1b9059755b8b4a0de11d17e9975f769a6996577a1c05b8
+      - name: Exercise the Phase 21 distributed queue
+        working-directory: tools/assurance-queue
+        shell: bash
+        run: |
+          openssl version
+          python -B -m unittest discover -s tests -p 'test_*.py' -v
+          python -B -m compare ../../docs/research/queue-phase-21/v1/evidence.json.gz \
+            --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff

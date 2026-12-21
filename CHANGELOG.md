@@ -1,5 +1,19 @@
 ## Change Log
 
+## 2026-12-21 | Phase 21 distributed workers and asynchronous queue
+
+At Raouf's request, Codex added [worker leases, cancellation and receipt lookup](tools/assurance-queue/README.md)
+with a separate [end-to-end comparison](docs/research/queue-phase-21/README.md).
+The earlier capacity study and Phase 20 evidence are unchanged.
+
+## 2026-12-21 | Phase 21 local capacity recovery
+
+Added a [scripted comparison](docs/research/capacity-phase-21/README.md) of cancellation
+after reservation, including worker restarts, lost acknowledgements and a separate
+receiver. The new policy retires only still-pending reservations on explicit cancellation.
+Added a [review command](docs/research/capacity-phase-21/HANDOFF.md) and scoped CI
+for the two offline studies. Raouf requested the work and Codex implemented it.
+
 ## 2026-12-21 | Phase 20 evidence tag
 
 The [Phase 20 index](docs/research/continuity-phase-20/README.md) and [citation](CITATION.cff)

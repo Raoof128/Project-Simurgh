@@ -14,6 +14,27 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-21 (Australia/Sydney) | Phase 21 distributed workers
+
+Raouf requested distributed workers, asynchronous delivery and end-to-end testing.
+Codex added a [durable queue and receiver](tools/assurance-queue/README.md),
+scoped TLS clients and a separate [30-task study](docs/research/queue-phase-21/README.md).
+The macOS and Linux guest results agreed. Two separate handoffs between guest
+and host each delivered one approved action. The combined workflow passed 203
+tests locally. One deliberately offline delivery stayed unknown. No claims of
+independent operation, multi-machine reliability or hosted CI.
+
+### 2026-12-21 (Australia/Sydney) | Phase 21 local capacity recovery
+
+Raouf requested Phase 21. Codex built a separate SQLite host, paired comparison,
+process and evidence checks, [operator guide](docs/research/capacity-phase-21/HANDOFF.md)
+and [workflow](.github/workflows/assurance-capacity.yml). The original Phase 20
+policy remains the baseline. A 32-case exploratory check preceded the protocol.
+The [new study](docs/research/capacity-phase-21/README.md) recovered eight approved
+deliveries when cancellation won before release. The other 104 pairs had identical
+receipts. See [execution](docs/research/capacity-phase-21/EXECUTION.md) for local
+replays, packaging corrections and platform limits. No live calls or publication.
+
 ### 2026-12-21 (Australia/Sydney) | Phase 20 evidence tag
 
 The owner requested a commit, push and tag. Codex prepared `phase-20-evidence-v1.0` for

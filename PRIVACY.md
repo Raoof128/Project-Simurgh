@@ -4,6 +4,19 @@
 closeout of 2026-05-19. It applies to that telemetry pipeline, not every research tool in this
 repository.
 
+## Phase 21 evaluation data
+
+The [distributed queue](docs/research/queue-phase-21/README.md) records synthetic
+payloads, task and worker labels, event times and receiver observations. Private
+configuration files include credentials. Never share service directories, worker
+credentials, task databases or lease values.
+
+The [capacity comparison](docs/research/capacity-phase-21/README.md) uses synthetic
+reports and tickets. It makes no provider calls. Its evidence records the fixture
+bodies, host events and receiver observations. Turn handles stay in temporary task
+stores. The [operator receipt](docs/research/capacity-phase-21/HANDOFF.md) includes
+platform versions and aggregate results. Keep raw error logs and temporary stores local.
+
 ## Phase 20 evaluation data
 
 The [December study](docs/research/continuity-phase-20/BRIEF.md) used synthetic reports and job tickets.

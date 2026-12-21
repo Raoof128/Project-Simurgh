@@ -1,0 +1,11 @@
+{
+  "docs/research/capacity-phase-21/PROTOCOL.md": "58793fb7b1f0acd5c5cdaa8f25c06d6116f48663ec0447744eb784d76b3f33b8",
+  "tools/assurance-capacity/capacity.py": "61ea782f4d3e00994223915d5de6fe9f2f77ab05261708b58865c9c3311162cf",
+  "tools/assurance-capacity/predecessor.py": "e1b4ef4c91264bb4c2ca838cd98d2ed7cba9cb2f9849005d230c4a2d287c5b69",
+  "tools/assurance-capacity/replay.py": "a6972bbf0e53d219c0a7fba6940770e4c3a3d2665e7f19ac05123d8f68a1c1bc",
+  "tools/assurance-capacity/scoring.py": "2704d37cb3c52f0e6dd05d8fc932899781d991c49bd289e0a653699208995113",
+  "tools/assurance-capacity/study.py": "df380d8e7967039722e2fd61a33d0c0d82dc70d32daf883a488f0c182d0c3649",
+  "tools/assurance-continuity/contracts.py": "d38ffd0780199a37920f873ef9290005a194a75b58645c10991c987cce559874",
+  "tools/assurance-continuity/ledger.py": "dca77aebb9c1e1ab064561218ea7bcf22c9c7329e87c78f262741882ac073bda",
+  "tools/assurance-continuity/receivers.py": "08c1be305c824bee99627a6e6d48c020445bebfe0a02589efee3c69670172e0f"
+}

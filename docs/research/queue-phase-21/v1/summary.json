@@ -1,0 +1,27 @@
+{
+  "environment": {
+    "machine": "arm64",
+    "python": "3.12.4",
+    "sqlite": "3.45.3",
+    "system": "Darwin",
+    "tls": "OpenSSL 3.0.13 30 Jan 2024"
+  },
+  "schema": "simurgh.queue.v1",
+  "sources": {
+    "docs/research/queue-phase-21/PROTOCOL.md": "6e450fcc90cbd8fd48478eda88e8528ff825bd5b998600c041615e696c3e0711",
+    "tools/assurance-continuity/contracts.py": "d38ffd0780199a37920f873ef9290005a194a75b58645c10991c987cce559874",
+    "tools/assurance-queue/cluster.py": "2e3ec6024ea5d6a906d611d35621b1a6bae221e07f848af24507b590b5222325",
+    "tools/assurance-queue/compare.py": "4e4739fa05d679c8edacab11f02ad068ffe7d56f0347b226e1e48179c805d583",
+    "tools/assurance-queue/e2e.py": "6c995bc8d357de1f671ba46f13f4af9bb87821ea018512c5db5d0d2cd6a1fbec",
+    "tools/assurance-queue/fleet.py": "358348f896870dbf990eb9e23172c84738a44ba3ac1582c018c363f5df7f68fd",
+    "tools/assurance-queue/network.py": "1d4aca40b242d77c6f56bea2520843ec3f6c3834e039a51a2ae469b8c2d66641",
+    "tools/assurance-queue/stores.py": "a75777d3d19e1cb55a7f861ac5ee9da0486ac1626fa3384ff20323f6be56b92d"
+  },
+  "summary": {
+    "arrivals": 43,
+    "cancellation_survivors": 8,
+    "elapsed_ms": 4985,
+    "tasks": 30,
+    "unknown": 1
+  }
+}

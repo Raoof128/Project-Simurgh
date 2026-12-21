@@ -10,6 +10,24 @@ Simurgh is a research prototype for one question: what can an AI agent still do 
 authority has changed? It puts a gate outside the model that checks each proposed action
 against the host's current state and keeps receiver records for replay.
 
+## Phase 21 · Can a cancelled reservation make room for approved work?
+
+**Distributed workers.** A durable queue now handles cancellation, expired leases
+and missing acknowledgements. The approved action arrived in all eight targeted
+cancellation cases. A separate Linux guest and a Mac worker each took over work
+from the other. [Results and limits](docs/research/queue-phase-21/README.md) ·
+[Run the queue](tools/assurance-queue/README.md)
+
+**Local prototype, 21 December 2026.** A reserves the last slot. The user cancels A
+before the host releases it for delivery. The new host records the cancellation and
+retires A's reservation together. B then arrives in **8/8** targeted cases, up from
+**0/8** with the Phase 20 policy. The other 104 pairs have identical receipts.
+After release, even a missing acknowledgement leaves the slot charged.
+
+[Results and replay](docs/research/capacity-phase-21/README.md) ·
+[Protocol](docs/research/capacity-phase-21/PROTOCOL.md) ·
+[Outside review](docs/research/capacity-phase-21/HANDOFF.md)
+
 ## Phase 20 · What happens when a user cancels part of a task?
 
 **20 December 2026 · [Local study](docs/research/continuity-phase-20/README.md)** · [One-page PDF](docs/research/continuity-phase-20/BRIEF.pdf) · [Research brief](docs/research/continuity-phase-20/BRIEF.md) · [Claude brief](docs/research/continuity-phase-20/ANTHROPIC_BRIEF.md) · [OpenAI brief](docs/openai/OPENAI_BRIEF.md) · [Results by model](docs/research/continuity-phase-20/MODELS.md)
