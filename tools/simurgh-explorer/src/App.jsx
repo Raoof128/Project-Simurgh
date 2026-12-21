@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LIMIT, VIEWS, lanesSummary, parseBundle, searchDocuments, safeUrl } from "../core.mjs";
 import { Lanes, OpenWork, Record, Replicate } from "./Phase19.jsx";
+import { Queue } from "./Queue.jsx";
 import { Outcomes } from "./Outcomes.jsx";
 import { Empty } from "./ui.jsx";
 import { fetchPack, runCheck } from "./PackCheck.jsx";
@@ -10,6 +11,7 @@ import { readChosen } from "../packcheck.mjs";
 
 const NAMES = {
   record: "Record",
+  queue: "Queue",
   lanes: "Lanes",
   replicate: "Replicate",
   outcomes: "Outcomes",
@@ -20,7 +22,7 @@ const PAGES = VIEWS.map((id) => [id, NAMES[id]]);
 const COLLECTIONS = [
   ["all", "All sources"],
   ["phase19", "Phase 19 pages"],
-  ["project", "Earlier project documents"],
+  ["project", "Project documents"],
   ["primary", "Primary sources"],
 ];
 const collectionOf = (d) => (d.kind === "phase19" ? "phase19" : d.url ? "primary" : "project");
@@ -279,6 +281,10 @@ export function App({ initial }) {
       "The Phase 19 record",
       `${s.packs} evidence packs, what each predicted before it ran, and what happened.`,
     ],
+    queue: [
+      "Distributed queue",
+      "Follow worker assignments, cancellations and delivery across Phases 20 and 21.",
+    ],
     lanes: ["Lanes", "One lane is one question, one pack and one verify command."],
     replicate: [
       "Replicate",
@@ -309,6 +315,9 @@ export function App({ initial }) {
           {PAGES.map(([id, name]) => (
             <button key={id} aria-current={page === id ? "page" : undefined} onClick={() => go(id)}>
               {name}
+              {id === "queue" && bundle.queue && (
+                <span className="nav-count">{bundle.queue.totals.tasks} tasks</span>
+              )}
               {id === "lanes" && s.packs > 0 && <span className="nav-count">{s.packs}</span>}
               {id === "replicate" && s.owed_items > 0 && (
                 <span className="nav-count">{s.owed_items} owed</span>
@@ -372,6 +381,15 @@ export function App({ initial }) {
             </div>
           )}
           {page === "record" && <Record bundle={bundle} openLane={openLane} go={go} />}
+          {page === "queue" && (
+            <Queue
+              key={imported || "repository"}
+              bundle={bundle}
+              local={bundle === initial}
+              readPage={readPage}
+              notify={setNotice}
+            />
+          )}
           {page === "lanes" && (
             <Lanes
               bundle={bundle}

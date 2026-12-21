@@ -496,8 +496,11 @@ not outside custody. Local replay is distinct from independent reproduction.
 
 ## Inspect with a dashboard or an agent
 
-For Phase 20, use the [model tables](docs/research/continuity-phase-20/MODELS.md) and the
-[offline verifier](#replay-phase-20-offline). The dashboard covers earlier studies.
+Open [Queue](http://127.0.0.1:4173/#queue) in the local explorer to inspect Phase 20
+authorization, Phase 21 capacity and worker receipts, and the recorded OpenAI scope test.
+The [monitoring guide](tools/simurgh-explorer/README.md#monitor-a-local-broker) covers
+live broker counts, alerts and a disposable two-worker demo. For Phase 20, see the
+[model tables](docs/research/continuity-phase-20/MODELS.md) and [offline verifier](#replay-phase-20-offline).
 
 The local **React dashboard and JSON CLI share the same query layer**. Humans and agents can
 inspect outcomes, compare controls, locate unauthorized effects and incomplete tasks, retain
@@ -518,6 +521,7 @@ With Node.js 24 or 26 and Python 3, run the CLI from the repository root; no npm
 
 ```sh
 node tools/simurgh-explorer/cli.mjs summary
+node tools/simurgh-explorer/cli.mjs queue --state unknown
 node tools/simurgh-explorer/cli.mjs lanes --outcome failed
 node tools/simurgh-explorer/cli.mjs lane --id 19ae
 node tools/simurgh-explorer/cli.mjs check --all

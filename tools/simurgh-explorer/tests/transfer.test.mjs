@@ -33,7 +33,7 @@ test("full transfer imports refuse omitted, duplicate and relabeled identities; 
 });
 test("CLI model filter agrees with browser interpretation, and legacy study stays available", () => {
   const b = buildIndex();
-  const cli = new URL("../cli.mjs", import.meta.url).pathname;
+  const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
   const r = JSON.parse(
     execFileSync(process.execPath, [cli, "records", "--model", "llama", "--kind", "unauthorized"], {
       encoding: "utf8",

@@ -14,6 +14,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-21 (Australia/Sydney) | Queue inspection and operator alerts
+
+At Raouf's request, Codex connected [the explorer](tools/simurgh-explorer/README.md#inspect-the-distributed-queue)
+to the Phase 20 and 21 archives. The dashboard and CLI can read aggregate counts
+from an explicitly selected local broker. Imported bundles and MCP stay separate
+from operator data. The browser check uses two workers, a denial, a pause across
+restart and removal of the store. The Phase 19 workflow also offers an opt-in
+Linux matrix that rejects skipped replays.
+
 ### 2026-12-21 (Australia/Sydney) | OpenAI checks across Phases 19 to 21
 
 At Raouf's request, Codex ran the [OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md).

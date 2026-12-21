@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-21 | Inspect distributed workers and local broker alerts
+
+At Raouf's request, Codex added [Queue](tools/simurgh-explorer/README.md#inspect-the-distributed-queue)
+to the dashboard, JSON CLI and read-only agent tools. The dashboard and CLI also
+support local broker monitoring. A disposable TLS demo exercises the operator alerts.
+
 ## 2026-12-21 | Check model requests against the deployment limit
 
 At Raouf's request, Codex added [aggregate OpenAI results](docs/research/queue-phase-21/safety-case/OPENAI.md)

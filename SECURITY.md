@@ -165,7 +165,9 @@ retrieved/user content into that role would cross the intended trust boundary.
 
 The explorer is a loopback, read-only evidence viewer, not an authorization service or a
 multi-user hosted dashboard. Imports remain unverified; opening a source link does not
-verify its evidence. Its static index is an older study snapshot. See its
+verify its evidence. Its index includes the recorded Phase 20 and 21 studies. The
+optional local broker reader accepts its fixed database path only at server startup.
+The loopback port has no user authentication. Keep it on a trusted single-user host. See its
 [guide](tools/simurgh-explorer/README.md) for import/export and detailed-data limits.
 
 The [completed local Phase 8 review](docs/research/PHASE_8_REVIEW_2026-10-19.md) is scoped

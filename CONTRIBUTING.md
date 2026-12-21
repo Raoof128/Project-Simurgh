@@ -48,6 +48,13 @@ For distributed workers, also run the [queue suite and replay](tools/assurance-q
 The suite includes a [separate host policy comparison](docs/research/queue-phase-21/safety-case/README.md)
 that exercises the restricted broker over TLS.
 
+For the [explorer](tools/simurgh-explorer/README.md), run `npm --prefix tools/simurgh-explorer test`
+and `npm --prefix tools/simurgh-explorer run test:e2e`. The live local check requires Chrome,
+Python 3.12 and OpenSSL. Check the skip count. To request the additional 13 Linux archive
+tests, manually dispatch `assurance-provenance.yml` with `extended_replay=true`.
+Each matrix job requires one executed test. The separate Phase 19q check uses the
+[pinned dataset and published key](docs/research/provenance-phase-19q/README.md).
+
 For Phase 20, run the [offline verifier](README.md#replay-phase-20-offline) and
 `python3.12 -B -m unittest discover -s tools/assurance-continuity/tests -v` from the root.
 The [input manifest](docs/research/continuity-phase-20/offline-v1/inputs.json) pins the original source.

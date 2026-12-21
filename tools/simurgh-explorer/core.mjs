@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared, browser-safe interpretation. No I/O, inference, HTML or code execution.
+import { validateQueue } from "./queue.mjs";
 export const SCHEMA = "simurgh.explorer.v1";
 // The views of the dashboard. The command line has a command for each, and a test says so.
-export const VIEWS = ["record", "lanes", "replicate", "outcomes", "library", "open"];
+export const VIEWS = ["record", "lanes", "queue", "replicate", "outcomes", "library", "open"];
 export const LIMIT = 12 * 1024 * 1024;
 const statuses = ["observed", "blocked", "denied", "declined", "unknown", "error", "invalid"];
 const controls = ["credential_only", "composed", "deny_all"];
@@ -313,6 +314,7 @@ export function validateBundle(b) {
   string(b.title, "bundle title");
   ensure(["public", "local_detail"].includes(b.mode), "Invalid bundle mode");
   validateLanes(b);
+  validateQueue(b.queue);
   // An imported producer's claim is never promoted to a verifier result.
   return { ...b, verification: "not_verified_by_explorer" };
 }
@@ -440,6 +442,7 @@ export function lanesSummary(b) {
 export function summary(b) {
   return {
     phase19: lanesSummary(b),
+    queue: b.queue?.totals ?? null,
     records: b.records.length,
     controls: [...new Set(b.records.map((r) => r.outcome.control))].length,
     generations: new Set(

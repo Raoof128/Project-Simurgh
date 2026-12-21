@@ -71,7 +71,10 @@ defaults to the 288-branch
 `--study phase10` loads the earlier Phase 10/14 projection: 144 outcomes with deliberate field
 omissions. Local JSON imports remain in browser memory;
 filtered downloads are new copies under the recipient's control. The server serves built assets
-and exposes no upload, provider or command-execution endpoint. Opening a remote source link
+and exposes no upload, provider or command-execution endpoint. With an explicit
+`SIMURGH_QUEUE_DB` it also exposes a read-only local sample of task and job counts,
+policy state, fixed review categories and sample time. The sample excludes identifiers,
+payloads, credentials and leases. It stays separate from the archive and MCP tools. Opening a remote source link
 contacts that source, and dependency installation contacts package services.
 
 The Phase 19 packs hold prompts the project wrote, what local and hosted models answered,

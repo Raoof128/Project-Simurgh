@@ -5,6 +5,14 @@ on the provisioning machine. No Python packages, model credentials or cloud
 resources are required. Run from the repository or extracted bundle root. The
 [study record](../../docs/research/queue-phase-21/README.md) explains the results.
 
+## Watch the workers
+
+The [explorer dashboard and JSON CLI](../simurgh-explorer/README.md#monitor-a-local-broker)
+can read aggregate counts from the broker on this host. A disposable demo steps
+through two worker deliveries, a review alert and a pause across restart.
+Run `python3.12 -B tools/assurance-queue/explorer_demo.py` after building the
+explorer. No model account is needed.
+
 ## Reproduce the checks
 
 ```sh

@@ -4,20 +4,24 @@ A local dashboard and a JSON command line over the same committed evidence. It s
 project ran, what each lane predicted before it ran, what happened, and the command that
 checks each pack. It reads files and verifies none of them.
 
-The default record covers the 32 Phase 19 packs. The December
-[Phase 20 study](../../docs/research/continuity-phase-20/BRIEF.md) has a [separate offline replay](../../README.md#replay-phase-20-offline)
-and [model results](../../docs/research/continuity-phase-20/MODELS.md) outside the dashboard.
+The default record covers the 32 Phase 19 packs. **Queue** connects the
+[Phase 20 study](../../docs/research/continuity-phase-20/RESULTS.md) to
+[Phase 21 capacity](../../docs/research/capacity-phase-21/README.md),
+[distributed workers](../../docs/research/queue-phase-21/README.md) and
+[host approval](../../docs/research/queue-phase-21/safety-case/README.md).
+The [offline replay](../../README.md#replay-phase-20-offline) remains a separate check.
 
 ## What it shows
 
-| View      | Contents                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------- |
-| Record    | Every prediction of every lane as one mark, how they fared by subject, the ones that failed     |
-| Lanes     | Every pack: summary, predictions, stated limits, models, spend, root and command                |
-| Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser |
-| Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export     |
-| Library   | Lane pages, the Phase 19 ledger, earlier project documents and cited sources, searchable        |
-| Open work | The README's current list of open work, and the register of 19 October as it was written        |
+| View      | Contents                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------ |
+| Record    | Every prediction of every lane as one mark, how they fared by subject, the ones that failed      |
+| Lanes     | Every pack: summary, predictions, stated limits, models, spend, root and command                 |
+| Queue     | Worker transitions, withdrawals, receipts, capacity, approval and the recorded OpenAI comparison |
+| Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser  |
+| Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export      |
+| Library   | Lane pages, the Phase 19 ledger, earlier project documents and cited sources, searchable         |
+| Open work | The README's current list of open work, and the register of 19 October as it was written         |
 
 ## Run the dashboard
 
@@ -31,27 +35,82 @@ npm --prefix tools/simurgh-explorer start
 
 Open <http://127.0.0.1:4173>. `SIMURGH_EXPLORER_PORT` selects another port. A link such as
 `http://127.0.0.1:4173/#lanes/19ae` opens one lane, and the Back button steps between views. The build writes to the ignored
-`node_modules/.simurgh-explorer-dist` cache. The server binds loopback, serves only the built
-files and offers no filesystem, provider or command interface. Do not expose it as a hosted
+`node_modules/.simurgh-explorer-dist` cache. The server binds loopback, serves the build
+and one fixed read-only status route. It accepts no path, provider or command requests. Do not expose it as a hosted
 service.
+
+## Inspect the distributed queue
+
+Open <http://127.0.0.1:4173/#queue>. **Worker tasks** shows the recorded jobs in
+the distributed queue experiment. Expand a task to follow each worker, check
+attempts and receiver arrivals, and copy the exact CLI command. **Controls &
+OpenAI** separates the scripted comparisons from the published OpenAI follow-up.
+Each study opens its source page in the Library. The figures describe the full
+archive even when a filter hides tasks.
+
+```sh
+node tools/simurgh-explorer/cli.mjs queue --task=offline
+node tools/simurgh-explorer/cli.mjs queue --state unknown
+node tools/simurgh-explorer/cli.mjs queue --q 'reports worker-2'
+```
+
+The index checks the compressed captures against their adjacent SHA-256 files.
+It reads safety-case counts from the recorded comparison and aggregates the four
+published OpenAI conditions. Independent verification still requires each study's
+replay. Earlier imports without queue data show an empty view.
+
+### Monitor a local broker
+
+For a disposable two-worker example, first build the dashboard, then run
+`python3.12 -B tools/assurance-queue/explorer_demo.py` from the repository root.
+The demo needs OpenSSL and Python 3.12. It prints a temporary path and startup
+commands for a second terminal. Press Enter in the first terminal to advance
+through delivery, a denied submission and a pause across restart. Closing the
+demo removes the private store.
+
+For an existing broker, set the absolute path **on the broker host** in the
+terminal that starts the viewer. Keep the database and credentials on that host.
+
+```sh
+export SIMURGH_QUEUE_DB=/absolute/path/to/broker/state.db
+node tools/simurgh-explorer/cli.mjs queue --current
+node tools/simurgh-explorer/cli.mjs queue --current --follow
+# Stop following with Ctrl+C before starting the dashboard in this terminal.
+npm --prefix tools/simurgh-explorer start
+```
+
+The Queue view checks the store every three seconds while open. The CLI prints
+one JSON status per sample. A single read exits 0 for a normal snapshot, 3 for
+a pause, review record, unknown release or exhausted job, and 2 if unavailable.
+Following also rings the terminal bell on an initial or changed alert. Review
+counts are cumulative. Monitoring reports store state and cannot establish
+worker liveness or independent delivery. Check the receiver before acting on
+an unknown release. It never resumes a broker or retries a release.
+
+Without configuration, `/queue-status.json` returns `null`. The server uses a
+read-only SQLite transaction and exposes only time, fixed categories and counts.
+A failed read removes the prior status from view. Any process on this host with
+access to the port can see those aggregates. Use a trusted machine. Imported
+evidence, exported files and MCP tools never request or receive broker status.
 
 ## For an agent
 
-An agent can do from a command line what a person does on the dashboard. Node and Python 3
-are needed; no npm installation. Every command prints JSON on standard output, in one
-envelope that names the command and carries the same notices each time. A refusal prints a
+An agent can query the archives with Node and Python 3 without installing npm packages.
+Each archive query prints JSON on standard output in an envelope that names
+the command and carries the same notices each time. A refusal prints a
 JSON error on standard error.
 
-| View of the dashboard | Command                      | What comes back                                          |
-| --------------------- | ---------------------------- | -------------------------------------------------------- |
-| Record                | `record`                     | totals, the track record, every prediction, the failed   |
-| Lanes                 | `lanes`, `lane --id`         | the lanes a filter keeps; one lane in full               |
-| Replicate             | `replicate`, `check`         | verify commands and what is owed; a pack's root, hashed  |
-| Outcomes              | `outcomes`, `inspect --id`   | outcome records; one in full                             |
-| Library               | `library`, `doc --id`        | documents that match; one document's text, in parts      |
-| Open work             | `open-work`, `gaps`, `other` | the README's list; the October register; other folders   |
-| No view of its own    | `handoff`, `summary`         | what an outside operator still owes; counts of the index |
-| Older names, kept     | `records`, `search`          | the same as `outcomes`; documents with their full text   |
+| View of the dashboard | Command                      | What comes back                                                        |
+| --------------------- | ---------------------------- | ---------------------------------------------------------------------- |
+| Record                | `record`                     | totals, the track record, every prediction, the failed                 |
+| Lanes                 | `lanes`, `lane --id`         | the lanes a filter keeps; one lane in full                             |
+| Queue                 | `queue`                      | full study totals and matching tasks, filtered with `--state` or `--q` |
+| Replicate             | `replicate`, `check`         | verify commands and what is owed; a pack's root, hashed                |
+| Outcomes              | `outcomes`, `inspect --id`   | outcome records; one in full                                           |
+| Library               | `library`, `doc --id`        | documents that match; one document's text, in parts                    |
+| Open work             | `open-work`, `gaps`, `other` | the README's list; the October register; other folders                 |
+| No view of its own    | `handoff`, `summary`         | what an outside operator still owes; counts of the index               |
+| Older names, kept     | `records`, `search`          | the same as `outcomes`; documents with their full text                 |
 
 `commands` lists every command with its arguments, so an agent need not read this page. A
 test fails if a view of the dashboard has no command.
@@ -59,6 +118,8 @@ test fails if a view of the dashboard has no command.
 ```sh
 node tools/simurgh-explorer/cli.mjs commands
 node tools/simurgh-explorer/cli.mjs record
+node tools/simurgh-explorer/cli.mjs queue --state unknown
+node tools/simurgh-explorer/cli.mjs queue --q worker-2
 node tools/simurgh-explorer/cli.mjs lanes --outcome failed
 node tools/simurgh-explorer/cli.mjs lanes --ran model --outside owed
 node tools/simurgh-explorer/cli.mjs lane --id 19ae
@@ -73,7 +134,7 @@ node tools/simurgh-explorer/cli.mjs summary --file /tmp/simurgh-failures.json
 
 ### A watcher
 
-`watch` is for a job that looks at the evidence on a schedule. It hashes every pack, and with
+`watch` is for a job that looks at the evidence on a schedule. It hashes every pack and the queue projection. With
 `--baseline` it compares the lanes, roots, outcomes and owed items with a snapshot it wrote
 earlier.
 
@@ -88,12 +149,12 @@ node tools/simurgh-explorer/cli.mjs watch --baseline /tmp/simurgh-watch.json
 | 2         | the request was refused                                                     |
 | 3         | done, and something needs a person                                          |
 
-Exit code 3 means that a pack does not hash to its root, or that a root, an outcome or a lane
+Exit code 3 means that a pack does not hash to its root, or that the queue projection, a root, an outcome or a lane
 differs from the baseline.
 
 ### As tools
 
-`cli.mjs mcp` serves the same commands as read-only tools over standard input and output, for
+`cli.mjs mcp` serves the archive commands, including `simurgh_queue`, as read-only tools over standard input and output, for
 a client that speaks the Model Context Protocol. A tool takes no file path, so it can read
 this repository and nothing else. To add it to a client that reads a JSON list of servers:
 
@@ -151,7 +212,7 @@ It reports a match or names what differs: the root, a member, a missing member, 
 manifest does not list. It never says verified. It is the first step of a lane's verifier and
 no more: it replays no gate, runs no model, and compares with a root that comes from the same
 checkout as the page unless the reader brings one from elsewhere. The build copies the packs
-beside the index so that the page can read them; the server still sends only built files.
+beside the index so that the page can read them; these packs are static files.
 
 After one lane's pack is checked, the page lists the pack's members and shows the start of
 any one the reader picks, as text. Each prediction in a lane's view also names the place in
@@ -229,7 +290,7 @@ them after any change to a pack, the handoff or this tool.
 `test:e2e` builds the app, serves it with the real server and drives it in a Chrome,
 Chromium or Edge already on the machine, with no added package. It opens every lane and
 compares the page with the lane's receipt and root file, uses the filters, the search, the
-Back button and the keyboard, measures text contrast and sideways scroll in six views at
+Back button and the keyboard, measures text contrast and sideways scroll in all views at
 several widths in both colour schemes, and expects no error in the browser console. It plants
 a pale line and a small button first to show that its own checks can fail. Without a browser
 it is skipped and says so; `SIMURGH_CHROME` names one.

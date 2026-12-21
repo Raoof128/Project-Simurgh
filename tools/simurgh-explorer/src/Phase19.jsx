@@ -299,6 +299,9 @@ export function Record({ bundle, openLane, go }) {
             </li>
           </ul>
           <div className="row-actions">
+            {bundle.queue && (
+              <button onClick={() => go("queue")}>Explore the Phase 21 queue</button>
+            )}
             <button onClick={() => go("replicate")}>See the verify commands</button>
             <button onClick={() => go("open")}>See the open work</button>
           </div>

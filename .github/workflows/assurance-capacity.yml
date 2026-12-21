@@ -9,6 +9,7 @@ on:
       - "tools/assurance-continuity/**"
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
+      - "tools/simurgh-explorer/**"
       - "docs/research/continuity-phase-20/**"
       - "docs/research/capacity-phase-21/**"
       - "docs/research/queue-phase-21/**"
@@ -20,6 +21,7 @@ on:
       - "tools/assurance-continuity/**"
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
+      - "tools/simurgh-explorer/**"
       - "docs/research/continuity-phase-20/**"
       - "docs/research/capacity-phase-21/**"
       - "docs/research/queue-phase-21/**"
@@ -61,3 +63,31 @@ jobs:
           python -B -m unittest discover -s tests -p 'test_*.py' -v
           python -B -m compare ../../docs/research/queue-phase-21/v1/evidence.json.gz \
             --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff
+
+  # active_phase: Phase 20 and 21 evidence inspection
+  # protected_surface: dashboard, CLI, stdio tools and the local queue reader
+  # next_phase_behaviour: run only on the paths above or manual dispatch
+  # maintenance_behaviour: update the shared queries and both clients together
+  # sunset_or_migration_condition: replace when the explorer is retired
+  # anti_vacuity_condition: require Chrome, the queue lab and a nonempty task inventory
+  explorer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 26
+      - name: Check dashboard, CLI and two TLS workers
+        working-directory: tools/simurgh-explorer
+        run: |
+          python3.12 --version
+          google-chrome --version
+          npm ci --no-audit --no-fund
+          npm test
+          npm run test:e2e
