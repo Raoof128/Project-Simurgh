@@ -85,9 +85,15 @@ jobs:
           node-version: 26
       - name: Check dashboard, CLI and two TLS workers
         working-directory: tools/simurgh-explorer
+        shell: bash
         run: |
           python3.12 --version
           google-chrome --version
           npm ci --no-audit --no-fund
-          npm test
-          npm run test:e2e
+          npm run build
+          shopt -s nullglob
+          unit=(tests/*.mjs)
+          browser=(tests/e2e/*.mjs)
+          (( ${#unit[@]} > 0 && ${#browser[@]} > 0 ))
+          node --test --test-concurrency=1 --test-reporter=tap "${unit[@]}" "${browser[@]}" | tee "$RUNNER_TEMP/explorer.tap"
+          grep -Eq '^# skipped 0$' "$RUNNER_TEMP/explorer.tap"
