@@ -14,6 +14,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-21 (Australia/Sydney) | Phase 21 end-to-end checks
+
+Raouf requested a push and full verification. Codex confirmed the Phase 21 workflow
+on GitHub and repeated the worker handoffs. The first macOS end-to-end run passed
+579 of 580 tests. The Stage 4K launcher selected Homebrew's Node 26 even when the
+test requested Node 22. Following the [maintenance declaration](docs/research/queue-phase-21/E2E.md),
+Codex removed the PATH override. All 19 focused tests passed with their original
+assertions. Captured evidence and the verifier are unchanged.
+
 ### 2026-12-21 (Australia/Sydney) | Phase 21 distributed workers
 
 Raouf requested distributed workers, asynchronous delivery and end-to-end testing.

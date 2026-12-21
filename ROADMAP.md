@@ -17,8 +17,8 @@ and release. Local macOS and Linux runs agreed on 30 tasks. The cross-system tes
 used a guest on the same machine.
 
 1. Run the [operator check](docs/research/capacity-phase-21/HANDOFF.md) under
-   outside custody. Confirm the [workflow](.github/workflows/assurance-capacity.yml)
-   on a hosted runner. Report discrepancies before expanding the study.
+   outside custody. The [project-run Linux checks](docs/research/queue-phase-21/E2E.md)
+   passed. Report discrepancies before expanding the study.
 2. Agree on new tasks and an independently controlled queue. Distinguish acceptance
    by the queue, dispatch and receipt. Measure delayed delivery, lost acknowledgements,
    capacity held, recovery time and the cost of checking current authority.

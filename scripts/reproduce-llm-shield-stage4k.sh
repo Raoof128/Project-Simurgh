@@ -3,7 +3,7 @@
 # stage4CodeForRawCode — never a bare exit 1.
 set -euo pipefail
 export TZ=UTC LC_ALL=C LANG=C SOURCE_DATE_EPOCH=0 PYTHONHASHSEED=0
-export PATH="/opt/homebrew/bin:$PATH"
+# The version guard must check the Node executable selected by the caller.
 
 RAW=0
 FIX="tests/fixtures/llmShield/stage4k"

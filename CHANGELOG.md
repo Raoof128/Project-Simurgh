@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-21 | Respect the selected Node runtime in the Stage 4K launcher
+
+During Raouf's requested [end-to-end checks](docs/research/queue-phase-21/E2E.md),
+Codex removed an override that caused an unsupported Node version to pass the
+launcher check on macOS. The original guard now rejects Node 22 and 24 with exit 2.
+
 ## 2026-12-21 | Phase 21 distributed workers and asynchronous queue
 
 At Raouf's request, Codex added [worker leases, cancellation and receipt lookup](tools/assurance-queue/README.md)

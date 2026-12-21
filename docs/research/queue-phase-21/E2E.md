@@ -31,3 +31,21 @@ A shell trace with Node 22 first on PATH reproduced the failure.
 
 Record the observed results here and in the project logs. No other launcher, gate,
 test or evidence change is in scope for this finding.
+
+## Focused verification
+
+After removing the PATH override, the original launcher returned exit 2 with
+Node 22.16.0 and 24.21.0. Node 26.15.1 completed the reproduction with exit 0.
+All 19 tests in the following two files passed with zero skips. Keep both Node
+26 and an older executable available, with Node 26 first on PATH.
+
+```sh
+node --test --test-concurrency=1 tests/unit/reproduceMismatch.test.js \
+  tests/e2e/llmShield/stage4kAllFunctions.test.js
+```
+
+For the full checks, follow the [repository setup](../../../CONTRIBUTING.md#reproducible-environments)
+in a disposable checkout. Run [the queue tests and replay](../../../tools/assurance-queue/README.md#reproduce-the-checks)
+alongside the [capacity review](../capacity-phase-21/HANDOFF.md). The repository
+[quality workflow](../../../.github/workflows/stage-1-checks.yml) runs
+`scripts/check.sh` and then `scripts/check-e2e.sh` on Linux.

@@ -16,7 +16,8 @@ against the host's current state and keeps receiver records for replay.
 and missing acknowledgements. The approved action arrived in all eight targeted
 cancellation cases. A separate Linux guest and a Mac worker each took over work
 from the other. [Results and limits](docs/research/queue-phase-21/README.md) ·
-[Run the queue](tools/assurance-queue/README.md)
+[Run the queue](tools/assurance-queue/README.md) ·
+[End-to-end checks](docs/research/queue-phase-21/E2E.md)
 
 **Local prototype, 21 December 2026.** A reserves the last slot. The user cancels A
 before the host releases it for delivery. The new host records the cancellation and

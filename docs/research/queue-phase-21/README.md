@@ -66,7 +66,9 @@ no such network controls.
 
 - macOS arm64, Python 3.12.4 and SQLite 3.45.3 passed 20 queue tests and the
   comparison. The combined local workflow also passed the earlier 155 and 28
-  tests and both earlier replays. Hosted CI has not run.
+  tests and both earlier replays.
+- The [hosted Linux run](E2E.md) on the Phase 21 commit passed the same 203 tests
+  and matched the outcomes of all three replays.
 - An Alpine Linux ARM64 guest with Python 3.12.14, SQLite 3.53.1 and loopback only
   passed the same 20 tests and matched the macOS capture in a 13.076-second run.
 - A separate guest exercise used a restricted TCP forward to the Mac coordinator.
@@ -75,7 +77,7 @@ no such network controls.
   cancellation order and one exact arrival in each direction. Both resumed claims
   were rejected. These records are separate from the 30-task comparison.
 
-All runs used the same physical Mac and project-controlled synthetic endpoints.
+The guest and host shared a physical Mac. All runs used synthetic endpoints.
 The two worker systems share a single authority and trusted coordinator clock.
 Independent operation, replicated coordination, clock rollback, physical power
 loss, a real external queue and live provider fallback remain untested. The earlier
