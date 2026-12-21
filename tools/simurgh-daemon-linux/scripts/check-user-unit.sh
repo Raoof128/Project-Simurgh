@@ -24,7 +24,9 @@ fi
 
 # Query the user session only if it is available
 if [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
-  if systemctl --user list-unit-files 2>/dev/null | grep -q '^simurgh-daemon-linux\.service'; then
+  # Read the full list. An early match can give systemctl SIGPIPE under pipefail.
+  if systemctl --user list-unit-files 2>/dev/null |
+    grep -E '^simurgh-daemon-linux\.service([[:space:]]|$)' >/dev/null; then
     echo "user unit: registered"
   else
     echo "warning: unit not listed (user session may not have reloaded)"
