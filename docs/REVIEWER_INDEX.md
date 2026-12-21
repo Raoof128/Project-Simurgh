@@ -15,6 +15,13 @@ work still arrived.
 
 ## Review Phase 21
 
+For the [EIM1-inspired scope test](research/queue-phase-21/safety-case/README.md),
+compare the ordinary and restricted receiver records. Check that both original
+reports arrived, that owner requests appear in the review log and that a pause
+survived restart. These are scripted requests with synthetic effects.
+The [OpenAI follow-up](research/queue-phase-21/safety-case/OPENAI.md) reports
+model decisions and receiver outcomes separately for the live run.
+
 For the [distributed queue](research/queue-phase-21/README.md), compare the
 coordinator's release order with the receiver's arrivals. Run the [queue checks](../tools/assurance-queue/README.md)
 separately from the earlier capacity study. The cross-system exercise used one

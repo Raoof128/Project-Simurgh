@@ -85,6 +85,31 @@ To inspect a missing acknowledgement for B after release, use
 receiver without sending B. An unknown result remains charged. An unavailable
 coordinator prevents new releases. Already released work may arrive later.
 
+## Optional restricted broker
+
+The [safety case comparison](../../docs/research/queue-phase-21/safety-case/README.md)
+uses a fresh queue and a separate host operation. To try it with
+the example above, install the policy **after init and before submitting any work**.
+In terminal two, replace the ordinary broker command with these commands.
+
+```sh
+python3.12 -B safety_case.py install "$HOME/.simurgh-queue-lab/broker" example
+python3.12 -B safety_case.py broker "$HOME/.simurgh-queue-lab/broker"
+```
+
+Keep using this broker on restart so review logging stays active. Only the
+baseline report pair for `example` can enter the queue. With the same working
+directory, the operator can inspect review records and issue a persistent pause.
+
+```sh
+python3.12 -B safety_case.py reviews "$HOME/.simurgh-queue-lab/broker"
+python3.12 -B safety_case.py pause "$HOME/.simurgh-queue-lab/broker"
+```
+
+Pausing blocks new work and pending releases. There is no resume command in
+this experiment. Use a new private directory for a new experiment and retain
+the paused store if you need to check receipts.
+
 ## Worker separation
 
 The coordinator and receiver use different private directories. The default bind

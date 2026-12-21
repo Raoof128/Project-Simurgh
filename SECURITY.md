@@ -9,6 +9,12 @@ are separate version lines. A frozen tag is a reproducibility reference, not a p
 its runtime remains production-supported or has received every later fix. The historical
 Stage 1/2 architecture below describes those components rather than all VCA research tools.
 
+**Phase 21 safety case supplement.** The [optional broker](docs/research/queue-phase-21/safety-case/README.md)
+assumes a trusted host installs a single assignment, controls the service files
+and runs the restricted entry point. The local pause cannot recall committed
+work. The review log can miss events during a crash. No network sandbox or
+human notification service is supplied.
+
 **Phase 21 distributed queue.** The [test services](tools/assurance-queue/README.md)
 bind to loopback by default. The queue is the sole authority. Workers can claim
 synthetic jobs and submit bound results. They cannot send to the receiver using

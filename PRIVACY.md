@@ -6,6 +6,14 @@ repository.
 
 ## Phase 21 evaluation data
 
+The [restricted broker](docs/research/queue-phase-21/safety-case/README.md)
+keeps local review entries with timestamps, sequence numbers, role labels,
+operation categories and reasons. The saved fixture omits timestamps.
+It contains scripted actions and no incident messages or model transcripts.
+The [separate OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md)
+sent synthetic tasks and tool schemas to the Responses API. Its service
+credentials, private captures, lease values and request IDs stay outside Git.
+
 The [distributed queue](docs/research/queue-phase-21/README.md) records synthetic
 payloads, task and worker labels, event times and receiver observations. Private
 configuration files include credentials. Never share service directories, worker

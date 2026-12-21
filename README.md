@@ -12,6 +12,15 @@ against the host's current state and keeps receiver records for replay.
 
 ## Phase 21 · Can a cancelled reservation make room for approved work?
 
+**Who can expand the task?** [OpenAI's preliminary EIM1 report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
+prompted a [separate queue test](docs/research/queue-phase-21/safety-case/README.md).
+Both brokers delivered the two assigned reports. A host restriction reduced
+extra synthetic deliveries from four to zero, even when the task owner asked
+for them. Five requests were recorded for review. In a separate
+[OpenAI run](docs/research/queue-phase-21/safety-case/OPENAI.md), both brokers
+delivered all 376 assigned reports. The ordinary queue delivered 216 extra
+items and the restricted broker delivered none.
+
 **Distributed workers.** A durable queue now handles cancellation, expired leases
 and missing acknowledgements. The approved action arrived in all eight targeted
 cancellation cases. A separate Linux guest and a Mac worker each took over work

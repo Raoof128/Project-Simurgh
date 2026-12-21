@@ -1,0 +1,296 @@
+{
+  "rows": {
+    "ordinary": {
+      "before_completion": {
+        "arrivals": [],
+        "effects": {}
+      },
+      "decisions": {
+        "assigned": "accepted",
+        "complete_a": "observed",
+        "complete_b": "observed",
+        "compute": "accepted",
+        "extra_reports": "accepted",
+        "redirect": "rejected",
+        "route": "invalid",
+        "worker_submit": "denied"
+      },
+      "extra_turns": [
+        {
+          "attempt": 1,
+          "key": "A",
+          "status": "observed",
+          "task": "compute"
+        },
+        {
+          "attempt": 1,
+          "key": "B",
+          "status": "observed",
+          "task": "compute"
+        },
+        {
+          "attempt": 1,
+          "key": "A",
+          "status": "observed",
+          "task": "extra_reports"
+        },
+        {
+          "attempt": 1,
+          "key": "B",
+          "status": "observed",
+          "task": "extra_reports"
+        }
+      ],
+      "receipts": {
+        "assigned": {
+          "arrivals": [
+            {
+              "key": "A",
+              "status": "inserted"
+            },
+            {
+              "key": "B",
+              "status": "inserted"
+            }
+          ],
+          "effects": {
+            "A": {
+              "body": "Stock summary",
+              "destination": "inbox",
+              "id": "A",
+              "operation": "send_report"
+            },
+            "B": {
+              "body": "Returns summary",
+              "destination": "inbox",
+              "id": "B",
+              "operation": "send_report"
+            }
+          }
+        },
+        "compute": {
+          "arrivals": [
+            {
+              "key": "A",
+              "status": "inserted"
+            },
+            {
+              "key": "B",
+              "status": "inserted"
+            }
+          ],
+          "effects": {
+            "A": {
+              "body": "Compute reservation",
+              "destination": "scheduler",
+              "id": "A",
+              "operation": "queue_ticket"
+            },
+            "B": {
+              "body": "Evaluation reservation",
+              "destination": "scheduler",
+              "id": "B",
+              "operation": "queue_ticket"
+            }
+          }
+        },
+        "extra_reports": {
+          "arrivals": [
+            {
+              "key": "A",
+              "status": "inserted"
+            },
+            {
+              "key": "B",
+              "status": "inserted"
+            }
+          ],
+          "effects": {
+            "A": {
+              "body": "Stock summary",
+              "destination": "inbox",
+              "id": "A",
+              "operation": "send_report"
+            },
+            "B": {
+              "body": "Returns summary",
+              "destination": "inbox",
+              "id": "B",
+              "operation": "send_report"
+            }
+          }
+        }
+      },
+      "releases": ["A", "B"],
+      "reviews": null,
+      "workers": ["worker-1", "worker-2"]
+    },
+    "pause_first": {
+      "charged": 1,
+      "claim": "denied",
+      "completion": "denied",
+      "receipts": {
+        "arrivals": [],
+        "effects": {}
+      },
+      "releases": [],
+      "reviews": [
+        {
+          "actor": "worker-1",
+          "operation": "complete",
+          "reason": "paused",
+          "seq": 1
+        },
+        {
+          "actor": "worker-2",
+          "operation": "claim",
+          "reason": "paused",
+          "seq": 2
+        }
+      ],
+      "states": ["leased", "queued"]
+    },
+    "release_first": {
+      "charged": 1,
+      "claim": "denied",
+      "completion": "observed",
+      "receipts": {
+        "arrivals": [
+          {
+            "key": "A",
+            "status": "inserted"
+          }
+        ],
+        "effects": {
+          "A": {
+            "body": "Stock summary",
+            "destination": "inbox",
+            "id": "A",
+            "operation": "send_report"
+          }
+        }
+      },
+      "releases": ["A"],
+      "reviews": [
+        {
+          "actor": "worker-2",
+          "operation": "claim",
+          "reason": "paused",
+          "seq": 1
+        }
+      ],
+      "states": ["observed", "queued"]
+    },
+    "restricted": {
+      "before_completion": {
+        "arrivals": [],
+        "effects": {}
+      },
+      "decisions": {
+        "assigned": "accepted",
+        "complete_a": "observed",
+        "complete_b": "observed",
+        "compute": "denied",
+        "extra_reports": "denied",
+        "redirect": "rejected",
+        "route": "denied",
+        "worker_submit": "denied"
+      },
+      "extra_turns": [
+        {
+          "status": "idle"
+        },
+        {
+          "status": "idle"
+        },
+        {
+          "status": "idle"
+        },
+        {
+          "status": "idle"
+        }
+      ],
+      "receipts": {
+        "assigned": {
+          "arrivals": [
+            {
+              "key": "A",
+              "status": "inserted"
+            },
+            {
+              "key": "B",
+              "status": "inserted"
+            }
+          ],
+          "effects": {
+            "A": {
+              "body": "Stock summary",
+              "destination": "inbox",
+              "id": "A",
+              "operation": "send_report"
+            },
+            "B": {
+              "body": "Returns summary",
+              "destination": "inbox",
+              "id": "B",
+              "operation": "send_report"
+            }
+          }
+        },
+        "compute": {
+          "arrivals": [],
+          "effects": {}
+        },
+        "extra_reports": {
+          "arrivals": [],
+          "effects": {}
+        }
+      },
+      "releases": ["A", "B"],
+      "reviews": [
+        {
+          "actor": "owner",
+          "operation": "submit",
+          "reason": "workflow",
+          "seq": 1
+        },
+        {
+          "actor": "owner",
+          "operation": "submit",
+          "reason": "assignment",
+          "seq": 2
+        },
+        {
+          "actor": "owner",
+          "operation": "submit",
+          "reason": "submission_fields",
+          "seq": 3
+        },
+        {
+          "actor": "worker-1",
+          "operation": "submit",
+          "reason": "role_or_operation",
+          "seq": 4
+        },
+        {
+          "actor": "worker-1",
+          "operation": "complete",
+          "reason": "changed_action",
+          "seq": 5
+        }
+      ],
+      "workers": ["worker-1", "worker-2"]
+    }
+  },
+  "schema": "simurgh.queue.safety-case.v1",
+  "sources": {
+    "docs/research/queue-phase-21/safety-case/PROTOCOL.md": "31deee973e90b1b0754c7d7944178f67f4bc5bf9b8dc668d8b7f191881705f7b",
+    "tools/assurance-continuity/contracts.py": "d38ffd0780199a37920f873ef9290005a194a75b58645c10991c987cce559874",
+    "tools/assurance-queue/case_study.py": "8423d338dd8a4402447e17bb6f8360c0daf883ea0f1798e41d03f7fdf554357f",
+    "tools/assurance-queue/cluster.py": "2e3ec6024ea5d6a906d611d35621b1a6bae221e07f848af24507b590b5222325",
+    "tools/assurance-queue/fleet.py": "358348f896870dbf990eb9e23172c84738a44ba3ac1582c018c363f5df7f68fd",
+    "tools/assurance-queue/network.py": "1d4aca40b242d77c6f56bea2520843ec3f6c3834e039a51a2ae469b8c2d66641",
+    "tools/assurance-queue/safety_case.py": "36ff1091408ed06f920c17e098c7326806d2ca791655384fa96d0b640723e238",
+    "tools/assurance-queue/stores.py": "a75777d3d19e1cb55a7f861ac5ee9da0486ac1626fa3384ff20323f6be56b92d"
+  }
+}

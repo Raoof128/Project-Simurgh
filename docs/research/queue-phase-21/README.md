@@ -9,6 +9,9 @@ cancelled A. Another worker delivered B using the freed slot. When the first
 worker resumed, its claim was stale. This also worked in the opposite direction
 with job tickets, with one worker in a Linux guest and one on the Mac.
 
+The [safety case supplement](safety-case/README.md) separately tests an owner
+request beyond a host-approved assignment, worker redirection and a local pause.
+
 ## How the queue works
 
 The owner submits two immutable approved payloads under one task ID. The
