@@ -24,7 +24,7 @@ fi
 
 # Query the user session only if it is available
 if [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
-  # Read the full list. An early match can give systemctl SIGPIPE under pipefail.
+  # Read the full list so an early match cannot trigger SIGPIPE under pipefail.
   if systemctl --user list-unit-files 2>/dev/null |
     grep -E '^simurgh-daemon-linux\.service([[:space:]]|$)' >/dev/null; then
     echo "user unit: registered"
