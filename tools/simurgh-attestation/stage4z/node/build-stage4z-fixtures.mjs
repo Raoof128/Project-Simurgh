@@ -105,10 +105,10 @@ const PROMPTS = [{ prompt_id: "p0", n_tokens: 2 }];
 const LAYERS = [5, 8];
 const THETA = 0.5;
 
-function build() {
+function build(outputDir = EVID) {
   const fixtures = [];
   const emit = (id, set, bundle, expected_public, expected_audit) => {
-    writeFileSync(join(EVID, `${id}.bundle.json`), canonicalJson(bundle) + "\n");
+    writeFileSync(join(outputDir, `${id}.bundle.json`), canonicalJson(bundle) + "\n");
     fixtures.push({ id, set, expected_public, expected_audit });
   };
 
@@ -325,7 +325,7 @@ function build() {
     );
   }
 
-  writeFileSync(join(EVID, "index.json"), canonicalJson({ fixtures }) + "\n");
+  writeFileSync(join(outputDir, "index.json"), canonicalJson({ fixtures }) + "\n");
   return fixtures.length;
 }
 

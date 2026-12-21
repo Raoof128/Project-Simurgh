@@ -3,7 +3,8 @@
 // code at both tiers; the withheld set skips audit; the corpus rebuilds byte-for-byte.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { evaluateVwa } from "../../../../tools/simurgh-attestation/stage4z/core/vwaCore.mjs";
@@ -39,20 +40,16 @@ for (const fx of index.fixtures) {
   });
 }
 
-test("corpus is byte-stable: rebuild in place matches the committed evidence", () => {
-  // snapshot committed bytes
-  const before = {};
-  for (const fx of index.fixtures) before[fx.id] = readFileSync(join(EVID, `${fx.id}.bundle.json`));
-  const beforeIndex = readFileSync(join(EVID, "index.json"));
-  build(); // regenerate
-  for (const fx of index.fixtures)
-    assert.deepEqual(
-      readFileSync(join(EVID, `${fx.id}.bundle.json`)),
-      before[fx.id],
-      `${fx.id} stable`
-    );
-  assert.deepEqual(readFileSync(join(EVID, "index.json")), beforeIndex, "index stable");
-  // sanity: evidence is canonicalJson (sorted keys, no drift)
-  const sample = JSON.parse(before[index.fixtures[0].id].toString());
-  assert.equal(canonicalJson(sample), before[index.fixtures[0].id].toString().trimEnd());
+test("corpus is byte-stable: isolated rebuild matches the committed evidence", (t) => {
+  // Other test processes read the committed bundles concurrently. Never truncate their inputs.
+  const output = mkdtempSync(join(tmpdir(), "simurgh-4z-"));
+  t.after(() => rmSync(output, { recursive: true, force: true }));
+  assert.equal(build(output), index.fixtures.length);
+  const files = ["index.json", ...index.fixtures.map(({ id }) => id + ".bundle.json")];
+  assert.deepEqual(readdirSync(output).sort(), files.sort());
+  for (const name of files) {
+    assert.deepEqual(readFileSync(join(output, name)), readFileSync(join(EVID, name)), name);
+  }
+  const sample = readFileSync(join(output, index.fixtures[0].id + ".bundle.json"), "utf8");
+  assert.equal(canonicalJson(JSON.parse(sample)), sample.trimEnd());
 });
