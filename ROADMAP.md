@@ -4,6 +4,28 @@
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
+## Phase 21 capacity recovery · 21 December 2026
+
+The [offline comparison](docs/research/capacity-phase-21/README.md) covers the
+interval between reservation and release on one trusted host. Both policies use
+the same simulated receivers. The new rule recovered eight deliveries. Another
+eight remained impossible because release preceded cancellation with one slot.
+
+The [distributed experiment](docs/research/queue-phase-21/README.md) adds a durable
+queue, leased workers and a separate receiver. A single coordinator orders withdrawal
+and release. Local macOS and Linux runs agreed on 30 tasks. The cross-system test
+used a guest on the same machine.
+
+1. Run the [operator check](docs/research/capacity-phase-21/HANDOFF.md) under
+   outside custody. The [project-run Linux checks](docs/research/queue-phase-21/E2E.md)
+   passed. Report discrepancies before expanding the study.
+2. Agree on new tasks and an independently controlled queue. Distinguish acceptance
+   by the queue, dispatch and receipt. Measure delayed delivery, lost acknowledgements,
+   capacity held, recovery time and the cost of checking current authority.
+3. Test on separate physical hosts, including coordinator outages and network
+   partitions. Keep the coordinator as the only release authority. A provider fallback study
+   still needs observable routing, a new plan and its own budget.
+
 ## Phase 20 authorization research · local results 20 December 2026
 
 The [study](docs/research/continuity-phase-20/BRIEF.md) asks whether an agent can finish approved work
@@ -18,8 +40,8 @@ for what changed.
 ### Phase 20 work still open
 
 1. Have an outside operator [replay the pack](README.md#replay-phase-20-offline) and record
-   the source, environment, exits and first disagreement. Confirm Linux behavior before
-   relying on CI. The November receipts cover Phase 19 only.
+   the source, environment, exits and first disagreement. Local Linux results are
+   recorded with Phase 21. The November receipts cover Phase 19 only.
 2. Freeze new tasks before capture. Test cancellation timing with an independently controlled
    receiver and one remaining slot. Record authorised work lost, withdrawn proposals and
    actual receipts separately.

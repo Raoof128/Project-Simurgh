@@ -4,9 +4,11 @@
 // server. It reads the repository and writes one thing, the snapshot file that
 // `watch --write-baseline` is given. It runs nothing from the evidence and opens no network
 // connection.
+import { createHash } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { buildIndex, readBytes, ROOT } from "./index.mjs";
+import { queueTasks, STATES } from "./queue.mjs";
 import { checkPack, verdict } from "./packcheck.mjs";
 import {
   LIMIT,
@@ -28,6 +30,12 @@ export const NOTICE =
 export const EXIT = { ok: 0, refused: 2, attention: 3 };
 
 const ARGS = {
+  task: { type: "string", description: "Exact queue task ID" },
+  state: {
+    type: "string",
+    enum: ["all", ...STATES],
+    description: "Job state in the recorded queue scenarios",
+  },
   id: { type: "string", description: "A lane, record or document id, as another command lists it" },
   q: { type: "string", description: "Words that must all appear" },
   ran: {
@@ -134,6 +142,9 @@ export async function snapshot(b, ctx) {
   }
   return {
     schema: WATCH_SCHEMA,
+    queue_sha256: b.queue
+      ? createHash("sha256").update(JSON.stringify(b.queue)).digest("hex")
+      : null,
     lanes,
     owed: b.handoff?.owed ?? [],
     open_work: b.open_work.map((w) => w.title),
@@ -147,6 +158,7 @@ const SERIOUS = new Set([
   "root_changed",
   "outcome_changed",
   "lane_removed",
+  "queue_changed",
 ]);
 export function compare(before, now) {
   const changes = [];
@@ -173,6 +185,8 @@ export function compare(before, now) {
       push("outside_changed", { lane: id, from: was.outside, to: lane.outside });
   }
   if (before) {
+    if (before.queue_sha256 && before.queue_sha256 !== now.queue_sha256)
+      push("queue_changed", { from: before.queue_sha256, to: now.queue_sha256 ?? null });
     for (const id of Object.keys(before.lanes ?? {}))
       if (!now.lanes[id]) push("lane_removed", { lane: id });
     for (const [key, kind] of [
@@ -240,6 +254,19 @@ export const COMMANDS = [
     summary: "The Lanes view: every lane, or the lanes a filter keeps",
     args: ["q", "ran", "outcome", "outside"],
     run: (b, o) => queryLanes(b, { q: o.q, ran: o.ran, outcome: o.outcome, outside: o.outside }),
+  },
+  {
+    name: "queue",
+    view: "queue",
+    summary:
+      "Recorded Phase 20 continuity, Phase 21 capacity, scope checks and queue tasks. Totals cover the full archive.",
+    args: ["q", "state", "task"],
+    run: (b, o) => {
+      if (!b.queue) throw new Error("No queue evidence in this bundle");
+      if (o.task !== undefined && !b.queue.tasks.some((r) => r.task === o.task))
+        throw new Error("Queue task not found");
+      return { ...b.queue, tasks: queueTasks(b.queue, o) };
+    },
   },
   {
     name: "lane",

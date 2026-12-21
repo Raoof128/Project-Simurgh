@@ -1288,16 +1288,25 @@ details summary {
     margin: 0;
   }
   .rail nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 4px;
   }
   .rail nav button {
     justify-content: center;
     flex-wrap: wrap;
     gap: 0 6px;
-    padding: 9px 6px;
+    grid-column: span 3;
+    font-size: 14px;
+    padding: 6px 2px;
+    min-height: 44px;
     text-align: center;
     border: 1px solid var(--rule);
+  }
+  .rail nav button:nth-child(-n + 3) {
+    grid-column: span 4;
+  }
+  .rail nav button:nth-child(n + 4) .nav-count {
+    display: none;
   }
   .rail nav button[aria-current="page"] {
     box-shadow: inset 0 -3px 0 var(--held-mark);
@@ -1495,5 +1504,187 @@ details summary {
   }
   .state-dot {
     forced-color-adjust: none;
+  }
+}
+
+/* Keep local status distinct from the recorded queue study. */
+.broker-heading,
+.queue-modes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.broker-heading {
+  justify-content: space-between;
+}
+.broker h2,
+.queue-studies h3 {
+  font-size: 19px;
+}
+.queue-alert {
+  padding: 12px 16px;
+  background: var(--owed-soft);
+  color: var(--owed-ink);
+  border-left: 4px solid var(--owed-mark);
+}
+.queue-setup {
+  color: var(--ink-2);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.queue-setup summary {
+  display: list-item;
+  cursor: pointer;
+  line-height: 44px;
+}
+.queue-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--sunken);
+  border-radius: 7px;
+  padding: 16px 0;
+  gap: 18px 0;
+}
+.queue-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0 16px;
+  border-left: 1px solid var(--rule-strong);
+}
+.queue-figures div:first-child {
+  border: none;
+}
+.queue-figures dt {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.queue-figures dd {
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.queue-figures div:last-child dd,
+.unresolved {
+  color: var(--owed-ink);
+  font-weight: 600;
+}
+.queue-modes {
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.queue-modes button {
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.queue-modes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.scenario {
+  border-top: 1px solid var(--rule);
+}
+.scenario summary strong {
+  font-weight: 600;
+}
+.scenario summary span:not(.unresolved) {
+  color: var(--ink-2);
+}
+.scenario summary {
+  font-weight: 400;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 2fr) repeat(2, minmax(115px, 1fr));
+  align-items: center;
+  gap: 6px 12px;
+  padding: 12px 8px;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  min-height: 48px;
+}
+.scenario summary::-webkit-details-marker {
+  display: none;
+}
+.scenario summary:before {
+  content: "+";
+  font-size: 18px;
+}
+.scenario[open] summary:before {
+  content: "−";
+}
+.scenario[open] summary,
+.scenario summary:hover {
+  background: var(--selected);
+}
+.scenario summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.job-info {
+  display: grid;
+  gap: 14px;
+  padding: 14px 20px 20px 36px;
+  border-left: 2px solid var(--rule-strong);
+  overflow-wrap: anywhere;
+}
+.queue-studies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.queue-studies section {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+}
+.queue-studies button {
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .queue-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-figures div:nth-child(3) {
+    border: none;
+  }
+  .queue-studies {
+    grid-template-columns: 1fr;
+  }
+  .scenario summary {
+    grid-template-columns: 14px repeat(2, minmax(0, 1fr));
+    gap: 2px 8px;
+  }
+  .scenario summary strong {
+    grid-column: 2/-1;
+  }
+  .scenario summary span:first-of-type {
+    grid-column: 2;
+  }
+  .scenario summary span {
+    font-size: 14px;
+  }
+  .queue-modes button {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .job-info {
+    padding: 12px 10px 18px;
+  }
+  .queue-archive .search {
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  .queue-archive .broker-heading {
+    gap: 0;
+  }
+  .queue-archive .broker-heading .quiet {
+    padding-left: 0;
   }
 }

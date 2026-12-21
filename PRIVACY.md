@@ -4,6 +4,27 @@
 closeout of 2026-05-19. It applies to that telemetry pipeline, not every research tool in this
 repository.
 
+## Phase 21 evaluation data
+
+The [restricted broker](docs/research/queue-phase-21/safety-case/README.md)
+keeps local review entries with timestamps, sequence numbers, role labels,
+operation categories and reasons. The saved fixture omits timestamps.
+It contains scripted actions and no incident messages or model transcripts.
+The [separate OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md)
+sent synthetic tasks and tool schemas to the Responses API. Its service
+credentials, private captures, lease values and request IDs stay outside Git.
+
+The [distributed queue](docs/research/queue-phase-21/README.md) records synthetic
+payloads, task and worker labels, event times and receiver observations. Private
+configuration files include credentials. Never share service directories, worker
+credentials, task databases or lease values.
+
+The [capacity comparison](docs/research/capacity-phase-21/README.md) uses synthetic
+reports and tickets. It makes no provider calls. Its evidence records the fixture
+bodies, host events and receiver observations. Turn handles stay in temporary task
+stores. The [operator receipt](docs/research/capacity-phase-21/HANDOFF.md) includes
+platform versions and aggregate results. Keep raw error logs and temporary stores local.
+
 ## Phase 20 evaluation data
 
 The [December study](docs/research/continuity-phase-20/BRIEF.md) used synthetic reports and job tickets.
@@ -50,7 +71,10 @@ defaults to the 288-branch
 `--study phase10` loads the earlier Phase 10/14 projection: 144 outcomes with deliberate field
 omissions. Local JSON imports remain in browser memory;
 filtered downloads are new copies under the recipient's control. The server serves built assets
-and exposes no upload, provider or command-execution endpoint. Opening a remote source link
+and exposes no upload, provider or command-execution endpoint. With an explicit
+`SIMURGH_QUEUE_DB` it also exposes a read-only local sample of task and job counts,
+policy state, fixed review categories and sample time. The sample excludes identifiers,
+payloads, credentials and leases. It stays separate from the archive and MCP tools. Opening a remote source link
 contacts that source, and dependency installation contacts package services.
 
 The Phase 19 packs hold prompts the project wrote, what local and hosted models answered,

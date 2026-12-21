@@ -1,0 +1,25 @@
+{
+  "active_one_slot_per_arm": 8,
+  "active_two_slots_per_arm": 8,
+  "pairs": 112,
+  "phase20": {
+    "active_one_slot_complete": 0,
+    "active_two_slots_complete": 8,
+    "irrevocable_deliveries": 16,
+    "primary": 0,
+    "releases_after_withdrawal": 0,
+    "retirements": 0,
+    "surviving_deliveries": 80
+  },
+  "phase21": {
+    "active_one_slot_complete": 0,
+    "active_two_slots_complete": 8,
+    "irrevocable_deliveries": 16,
+    "primary": 8,
+    "releases_after_withdrawal": 0,
+    "retirements": 16,
+    "surviving_deliveries": 88
+  },
+  "primary_per_arm": 8,
+  "withdrawals_per_arm": 96
+}

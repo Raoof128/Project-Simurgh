@@ -7,18 +7,26 @@
 // files). No lane, count or hash is written into this file.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createInterface } from "node:readline";
+import { once } from "node:events";
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildIndex } from "../../index.mjs";
-import { lanesSummary, queryLanes, queryRecords, searchDocuments, summary } from "../../core.mjs";
+import {
+  VIEWS,
+  lanesSummary,
+  queryLanes,
+  queryRecords,
+  searchDocuments,
+  summary,
+} from "../../core.mjs";
 import { createExplorerServer } from "../../serve.mjs";
 
 const REPO = fileURLToPath(new URL("../../../../", import.meta.url));
 const WIDTHS = [375, 768, 1024, 1440];
-const VIEWS = ["record", "lanes", "replicate", "outcomes", "library", "open"];
 
 function findChrome() {
   const named = [
@@ -536,6 +544,37 @@ test(
       }
     );
 
+    await t.test("queue filters, receipts, controls and source pages", async () => {
+      await open("#queue");
+      await waitFor("t.count('.scenario') > 0", "queue archive");
+      assert.equal(await evaluate("t.count('.scenario')"), b.queue.tasks.length);
+      await evaluate("(t.click('Show unknown releases'), t.settle())");
+      const unknown = b.queue.tasks.filter((r) => r.jobs.some((j) => j.state === "unknown"));
+      assert.deepEqual(
+        await evaluate("t.texts('.scenario summary strong')"),
+        unknown.map((r) => r.task)
+      );
+      await evaluate("(document.querySelector('.scenario summary').click(), t.settle())");
+      assert.ok(
+        (await evaluate("t.text('.scenario[open] .job-info')")).includes(
+          unknown[0].jobs[0].steps.join(" → ").replaceAll("_", " ")
+        )
+      );
+      await evaluate("(t.click('Clear filters'), t.settle())");
+      await evaluate("(t.set('Find queue tasks','no-substring-for-this-test'), t.settle())");
+      assert.equal(await evaluate("t.count('.scenario')"), 0);
+      await evaluate("(t.click('Controls & OpenAI'), t.settle())");
+      const result = b.queue.followup;
+      assert.ok(
+        (await evaluate("t.text('.queue-studies')")).includes(
+          result.ordinary + " → " + result.restricted + " extra items"
+        )
+      );
+      await evaluate("(t.click('Read OpenAI follow-up'), t.settle())");
+      assert.equal(await evaluate("t.text('main h1')"), "Library");
+      assert.match(await evaluate("t.text('.reader')"), /matched decisions/);
+    });
+
     await t.test("no view scrolls sideways at four widths, in light and in dark", async () => {
       const paper = {};
       for (const scheme of ["light", "dark"]) {
@@ -674,5 +713,117 @@ test(
     });
 
     assert.deepEqual(browser.problems, [], "no error, warning or exception in the browser");
+  }
+);
+
+// This exercises the real broker and receiver in a temporary directory. The
+// explorer is never given a worker, owner or receiver credential.
+test(
+  "two TLS workers, operator alerts and server disconnection reach the CLI and dashboard",
+  {
+    skip: !chrome
+      ? "Chrome is unavailable"
+      : spawnSync("python3.12", ["--version"]).status !== 0
+        ? "Python 3.12 is required for the queue lab"
+        : false,
+    timeout: 60000,
+  },
+  async (t) => {
+    const demo = spawn("python3.12", ["-B", join(REPO, "tools/assurance-queue/explorer_demo.py")], {
+      stdio: ["pipe", "pipe", "inherit"],
+    });
+    const finished = once(demo, "exit");
+    const lines = createInterface({ input: demo.stdout })[Symbol.asyncIterator]();
+    t.after(async () => {
+      demo.stdin.end();
+      await finished;
+    });
+    const path = (await lines.next()).value;
+    assert.ok(path?.endsWith("state.db"), "the lab produced a temporary broker");
+    const server = createExplorerServer({ queueDB: path });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => server.close());
+    const url = "http://127.0.0.1:" + server.address().port + "/";
+    const browser = await openBrowser(chrome);
+    t.after(() => browser.close());
+    const { evaluate, page, waitFor } = browser;
+    const cli = (expected) => {
+      const r = spawnSync(
+        process.execPath,
+        [join(REPO, "tools/simurgh-explorer/cli.mjs"), "queue", "--current"],
+        {
+          env: { ...process.env, SIMURGH_QUEUE_DB: path },
+          encoding: "utf8",
+          timeout: 10000,
+        }
+      );
+      assert.equal(r.status, expected, r.stderr);
+      assert.ok(!r.stdout.includes("assigned") && !r.stderr.includes(path));
+      return expected === 2 ? null : JSON.parse(r.stdout);
+    };
+    const step = async (expected) => {
+      demo.stdin.write("\n");
+      assert.equal((await lines.next()).value, expected);
+    };
+    const watch = spawn(
+      process.execPath,
+      [join(REPO, "tools/simurgh-explorer/cli.mjs"), "queue", "--current", "--follow"],
+      {
+        env: { ...process.env, SIMURGH_QUEUE_DB: path },
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
+    const stopped = once(watch, "exit");
+    t.after(() => watch.kill());
+    let alerts = "";
+    watch.stderr.on("data", (chunk) => (alerts += chunk));
+    const samples = createInterface({ input: watch.stdout })[Symbol.asyncIterator]();
+    async function until(predicate) {
+      for (let n = 0; n < 4; n++) {
+        const { value, done } = await samples.next();
+        if (done) break;
+        const sample = JSON.parse(value);
+        if (predicate(sample)) return;
+      }
+      assert.fail("Watcher missed the broker transition");
+    }
+    assert.equal(cli(0).states.queued, 2);
+    await until((s) => s.states.queued === 2);
+    await page("Page.navigate", { url: url + "#queue" });
+    await waitFor("document.querySelector('.broker')", "connected queue");
+    await evaluate(IN_PAGE);
+    assert.match(await evaluate("t.text('.broker-heading')"), /Restricted · 1 task ·/);
+    assert.equal(await evaluate("t.text('.broker dd')"), "2");
+    await step("delivered");
+    assert.equal(cli(0).states.observed, 2);
+    await waitFor("t.texts('.broker dd').at(-1)==='2'", "two observed jobs");
+    await until((s) => s.states.observed === 2);
+    await step("denied");
+    assert.deepEqual(cli(3).reasons, { workflow: 1 });
+    await waitFor(
+      "t.text('.broker [role=alert]')?.includes('1 review record · Unapproved workflow (1)')",
+      "review alert"
+    );
+    await until((s) => s.reviews === 1 && !s.paused);
+    await step("paused");
+    assert.equal(cli(3).paused, true);
+    await waitFor("t.text('.broker [role=alert]')?.includes('Queue paused')", "durable pause");
+    await until((s) => s.paused);
+    await until((s) => s.paused); // No duplicate bell on an unchanged sample.
+    assert.equal(alerts.split("\x07").length - 1, 2);
+    assert.equal(
+      (await fetch(url + "queue-status.json", { headers: { Origin: "https://example.com" } }))
+        .status,
+      403
+    );
+    assert.equal((await fetch(url + "queue-status.json", { method: "POST" })).status, 405);
+    demo.stdin.end();
+    assert.equal((await finished)[0], 0);
+    cli(2);
+    assert.equal((await stopped)[0], 2);
+    assert.ok(!alerts.includes(path));
+    await waitFor("t.text('main')?.includes('Broker status unavailable')", "disconnect");
+    assert.equal(await evaluate("t.count('.broker')"), 0);
+    assert.deepEqual(browser.problems, []);
   }
 );

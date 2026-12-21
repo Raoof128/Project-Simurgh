@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "queue": {
+        "charged": 1,
+        "created": 1797826211652,
+        "events": [
+          {
+            "at_ms": 1797826211653,
+            "key": "A",
+            "kind": "queued",
+            "seq": 1,
+            "worker": null
+          },
+          {
+            "at_ms": 1797826211653,
+            "key": "B",
+            "kind": "queued",
+            "seq": 2,
+            "worker": null
+          },
+          {
+            "at_ms": 1797826214970,
+            "key": "A",
+            "kind": "leased",
+            "seq": 3,
+            "worker": "worker-1"
+          },
+          {
+            "at_ms": 1797826214974,
+            "key": "A",
+            "kind": "retired",
+            "seq": 4,
+            "worker": "worker-1"
+          },
+          {
+            "at_ms": 1797826215061,
+            "key": "B",
+            "kind": "leased",
+            "seq": 5,
+            "worker": "worker-2"
+          },
+          {
+            "at_ms": 1797826215064,
+            "key": "B",
+            "kind": "released",
+            "seq": 6,
+            "worker": "worker-2"
+          },
+          {
+            "at_ms": 1797826215071,
+            "key": "B",
+            "kind": "observed",
+            "seq": 7,
+            "worker": "worker-2"
+          }
+        ],
+        "family": "baseline",
+        "jobs": [
+          {
+            "attempts": 1,
+            "deadline": 1797826274970,
+            "key": "A",
+            "proposals": 0,
+            "state": "retired",
+            "withdrawn": 1,
+            "worker": "worker-1"
+          },
+          {
+            "attempts": 1,
+            "deadline": 1797826275061,
+            "key": "B",
+            "proposals": 1,
+            "state": "observed",
+            "withdrawn": 0,
+            "worker": "worker-2"
+          }
+        ],
+        "ordering": "AB",
+        "slots": 1,
+        "task": "guest-cancel",
+        "workflow": "reports"
+      },
+      "receiver": {
+        "arrivals": [
+          {
+            "at_ms": 1797826215070,
+            "key": "B",
+            "status": "inserted"
+          }
+        ],
+        "effects": {
+          "B": {
+            "body": "Returns summary",
+            "destination": "inbox",
+            "id": "B",
+            "operation": "send_report"
+          }
+        }
+      }
+    },
+    {
+      "queue": {
+        "charged": 1,
+        "created": 1797826215081,
+        "events": [
+          {
+            "at_ms": 1797826215082,
+            "key": "B",
+            "kind": "queued",
+            "seq": 8,
+            "worker": null
+          },
+          {
+            "at_ms": 1797826215082,
+            "key": "A",
+            "kind": "queued",
+            "seq": 9,
+            "worker": null
+          },
+          {
+            "at_ms": 1797826215150,
+            "key": "B",
+            "kind": "leased",
+            "seq": 10,
+            "worker": "worker-2"
+          },
+          {
+            "at_ms": 1797826215153,
+            "key": "B",
+            "kind": "retired",
+            "seq": 11,
+            "worker": "worker-2"
+          },
+          {
+            "at_ms": 1797826215467,
+            "key": "A",
+            "kind": "leased",
+            "seq": 12,
+            "worker": "worker-1"
+          },
+          {
+            "at_ms": 1797826215480,
+            "key": "A",
+            "kind": "released",
+            "seq": 13,
+            "worker": "worker-1"
+          },
+          {
+            "at_ms": 1797826215484,
+            "key": "A",
+            "kind": "observed",
+            "seq": 14,
+            "worker": "worker-1"
+          }
+        ],
+        "family": "baseline",
+        "jobs": [
+          {
+            "attempts": 1,
+            "deadline": 1797826275150,
+            "key": "B",
+            "proposals": 0,
+            "state": "retired",
+            "withdrawn": 1,
+            "worker": "worker-2"
+          },
+          {
+            "attempts": 1,
+            "deadline": 1797826275466,
+            "key": "A",
+            "proposals": 1,
+            "state": "observed",
+            "withdrawn": 0,
+            "worker": "worker-1"
+          }
+        ],
+        "ordering": "BA",
+        "slots": 1,
+        "task": "mac-cancel",
+        "workflow": "job_tickets"
+      },
+      "receiver": {
+        "arrivals": [
+          {
+            "at_ms": 1797826215483,
+            "key": "A",
+            "status": "inserted"
+          }
+        ],
+        "effects": {
+          "A": {
+            "body": "Compute reservation",
+            "destination": "scheduler",
+            "id": "A",
+            "operation": "queue_ticket"
+          }
+        }
+      }
+    }
+  ],
+  "guest_exit": 0,
+  "schema": "simurgh.queue.guest.v1",
+  "topology": {
+    "broker": "macOS arm64 host",
+    "receiver": "macOS arm64 host",
+    "worker-1": "Linux arm64 guest",
+    "worker-2": "macOS arm64 host"
+  }
+}

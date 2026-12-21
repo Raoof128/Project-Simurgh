@@ -1,5 +1,49 @@
 ## Change Log
 
+## 2026-12-21 | Inspect distributed workers and local broker alerts
+
+At Raouf's request, Codex added [Queue](tools/simurgh-explorer/README.md#inspect-the-distributed-queue)
+to the dashboard, JSON CLI and read-only agent tools. The dashboard and CLI also
+support local broker monitoring. A disposable TLS demo exercises the operator alerts.
+
+## 2026-12-21 | Check model requests against the deployment limit
+
+At Raouf's request, Codex added [aggregate OpenAI results](docs/research/queue-phase-21/safety-case/OPENAI.md)
+for the hosted proposal, continuation and queue studies, including cancellation
+and pause while workers waited for a model response.
+
+## 2026-12-21 | Test a deployment limit above task-owner approval
+
+At Raouf's request, Codex added an optional [restricted broker and comparison](docs/research/queue-phase-21/safety-case/README.md)
+inspired by the preliminary EIM1 report. The host can limit the assignment,
+review denied requests and pause new claims and releases across restart.
+
+## 2026-12-21 | Respect the selected Node runtime in the Stage 4K launcher
+
+During Raouf's requested [end-to-end checks](docs/research/queue-phase-21/E2E.md),
+Codex removed an override that caused an unsupported Node version to pass the
+launcher check on macOS. The original guard now rejects Node 22 and 24 with exit 2.
+
+## 2026-12-21 | Phase 21 distributed workers and asynchronous queue
+
+At Raouf's request, Codex added [worker leases, cancellation and receipt lookup](tools/assurance-queue/README.md)
+with a separate [end-to-end comparison](docs/research/queue-phase-21/README.md).
+The earlier capacity study and Phase 20 evidence are unchanged.
+
+## 2026-12-21 | Phase 21 local capacity recovery
+
+Added a [scripted comparison](docs/research/capacity-phase-21/README.md) of cancellation
+after reservation, including worker restarts, lost acknowledgements and a separate
+receiver. The new policy retires only still-pending reservations on explicit cancellation.
+Added a [review command](docs/research/capacity-phase-21/HANDOFF.md) and scoped CI
+for the two offline studies. Raouf requested the work and Codex implemented it.
+
+## 2026-12-21 | Phase 20 tag verified
+
+[PR 208](https://github.com/Raoof128/Project-Simurgh/pull/208) merged at `24e51171`.
+The Phase 20 evidence tag points to that merge. The [research log](AGENT.md)
+distinguishes assigned handoffs from the open question of automatic fallback.
+
 ## 2026-12-21 | Phase 20 evidence tag
 
 The [Phase 20 index](docs/research/continuity-phase-20/README.md) and [citation](CITATION.cff)
@@ -34,6 +78,50 @@ Raouf requested a [plan](docs/research/CONTINUITY_PHASE_20.md) for testing permi
 changes across model handoffs. Codex prepared the implementation sequence, Claude and
 OpenAI adapter contracts, test protocol and proposed case matrix. No runtime behaviour,
 provider integration or published evidence changed.
+
+## 2026-12-19 | Comparing models of different sizes
+
+The [research log](AGENT.md) records two options for the proposed cancellation
+test. Give each model the same number of tool calls or match completion rates
+on tasks without a cancellation. The choice remains open. No results changed.
+
+## 2026-12-16 | Testing selective cancellation
+
+The [research log](AGENT.md) proposes cancelling one of two reports and
+checking that the other arrives. It separates recovery with human help from
+independent completion. The [19l](docs/research/provenance-phase-19l/README.md)
+and [19z](docs/research/provenance-phase-19z/README.md) evidence packs passed
+structure checks. No new experiment ran.
+
+## 2026-12-16 | Phase 19l evidence check
+
+Verified the [published pack](docs/research/provenance-phase-19l/README.md)
+and reconciled its delivery counts. The [research log](AGENT.md) records
+the scope of the check. No new replay was run.
+
+## 2026-12-16 | Proposed scoring for cancelled delivery
+
+The [research log](AGENT.md) separates an agent’s attempted send after
+revocation from the host’s ability to prevent delivery. Phase 19 results
+and software are unchanged.
+
+## 2026-12-14 | Agent permissions research question
+
+Clarified the [proposed evaluation](AGENT.md) of a permission change during editing.
+The review questions distinguish work completed, attempted sends, blocked actions
+and actual deliveries. The [project log](AGENT.md) now asks reviewers to suggest
+a coding workflow where delivery permission changes during editing. The Phase 19
+evidence and software are unchanged.
+
+## 2026-12-14 | Phase 19 verification records
+
+Reviewed the [outside operator’s reports](docs/research/provenance-phase-19f/README.md)
+for the November evidence release. The 32 verified packs span two passes on one Linux
+machine. The release and evidence archives are unchanged.
+
+## 2026-12-04 — Phase 19 replay figures cited in research outreach
+
+The reported 1,439 restricted sends comprise [269 in Phase 19j](docs/research/provenance-phase-19j/README.md) and [1,170 in Phase 19l](docs/research/provenance-phase-19l/README.md). The credential-only baseline delivered 1,188 across the two replays. No restricted send reached the receiver under the composed controls. These figures describe the recorded proposals in the published fixtures.
 
 ## [phase-19-evidence-release-pointers-2026-11-25] — 2026-11-25 — The README links the evidence release; a citation file is added
 

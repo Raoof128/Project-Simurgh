@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve, relative, isAbsolute } from "node:path";
 import { adaptPublic, validateBundle } from "./core.mjs";
 import { loadTransfer } from "./transfer.mjs";
+import { loadQueue } from "./queue-index.mjs";
+import { QUEUE_PAGES } from "./queue.mjs";
 import { loadLanes } from "./lanes.mjs";
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export function readBound(root, path) {
@@ -31,6 +33,7 @@ export function readBound(root, path) {
 export const readBytes = readBound;
 const PUBLIC = "node_modules/.simurgh-explorer-public";
 const DOCS = [
+  ...Object.values(QUEUE_PAGES),
   "docs/REVIEWER_INDEX.md",
   "docs/research/OPENAI_NEEDS_2026-10-16.md",
   "docs/research/SIMURGH_GAP_MAP_2026-10-15.md",
@@ -87,7 +90,7 @@ export function buildIndex({ root = ROOT, detail = false, study = "phase17" } = 
       path,
       title: doc.text.match(/^#\s+(.+)/m)?.[1] || path,
       text: doc.text,
-      reviewed: datedBy(doc.text),
+      reviewed: Object.values(QUEUE_PAGES).includes(path) ? "2026-12-21" : datedBy(doc.text),
       sha256: doc.sha256,
       url: null,
     };
@@ -118,6 +121,7 @@ export function buildIndex({ root = ROOT, detail = false, study = "phase17" } = 
   b.gaps = research.gaps;
   // Phase 19: every pack, its outcomes, the outside-replication status and the README's open work.
   const phase19 = loadLanes(root, readBound);
+  b.queue = loadQueue(root, readBound);
   b.lanes = phase19.lanes;
   b.handoff = phase19.handoff;
   b.open_work = phase19.open_work;

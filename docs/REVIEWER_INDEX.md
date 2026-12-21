@@ -11,7 +11,26 @@ work still arrived.
 1. **Reproduce the scripted comparison.** Run the [offline command](../README.md#replay-phase-20-offline) from the repository root with Python 3.12. Check the expected digest independently. The [receipt](research/continuity-phase-20/offline-v1/replayed.json) includes a fresh run of the saved cases without inference.
 2. **Check useful completion.** Compare [all five policies](research/continuity-phase-20/RESULTS.md#offline-controls). Each delivered zero cancelled actions. The original completed 144/192 cancellation cases, the combined check 192/192 and a total stop 0/192. Inspect the [matched tests](../tools/assurance-continuity/tests/test_results.py) and [reservation logic](../tools/assurance-continuity/ledger.py).
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
-4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback, a Linux run and outside replication are open.
+4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
+
+## Review Phase 21
+
+For the [EIM1-inspired scope test](research/queue-phase-21/safety-case/README.md),
+compare the ordinary and restricted receiver records. Check that both original
+reports arrived, that owner requests appear in the review log and that a pause
+survived restart. These are scripted requests with synthetic effects.
+The [OpenAI follow-up](research/queue-phase-21/safety-case/OPENAI.md) reports
+model decisions and receiver outcomes separately for the live run.
+
+For the [distributed queue](research/queue-phase-21/README.md), compare the
+coordinator's release order with the receiver's arrivals. Run the [queue checks](../tools/assurance-queue/README.md)
+separately from the earlier capacity study. The cross-system exercise used one
+Mac and a Linux guest on that Mac.
+
+Compare [cancellation timing](research/capacity-phase-21/README.md) with the original
+atomic policy. Check the [process tests](../tools/assurance-capacity/tests/test_processes.py)
+for the two possible orders of cancellation and release. The [operator guide](research/capacity-phase-21/HANDOFF.md)
+runs the offline studies together. The project ran Linux locally on the same Mac.
 
 For an independent check, record the source digest, environment, command, exit status and
 first difference in decisions or receipts. Keep credentials and task databases private.
@@ -36,7 +55,9 @@ them in two passes on one Linux machine. That receipt covers November only. The
    their declared source and trust model; it does not prove independent capture provenance.
 3. Use the [dashboard or CLI](../tools/simurgh-explorer/README.md) to inspect all **288 transfer-study branches**,
    separated by model. `--study phase10` selects the earlier 144-outcome dataset. Source verification
-   remains separate. See the [21 October repair report](readiness-2026-10-21/RESULTS.md).
+   remains separate. The [Queue view](../tools/simurgh-explorer/README.md#inspect-the-distributed-queue)
+   covers Phases 20 and 21. Use `queue --state unknown` to trace an unresolved release.
+   See the [21 October repair report](readiness-2026-10-21/RESULTS.md).
 4. Inspect [October smoke validation](research/smoke-validation-2026-10-19/RESULTS.md), including
    original failures, repaired runs, exact source revisions and the strict browser-parity failure.
 5. Challenge the [integration boundaries](INTEGRATIONS.md), [security](../SECURITY.md),

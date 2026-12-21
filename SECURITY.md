@@ -9,6 +9,26 @@ are separate version lines. A frozen tag is a reproducibility reference, not a p
 its runtime remains production-supported or has received every later fix. The historical
 Stage 1/2 architecture below describes those components rather than all VCA research tools.
 
+**Phase 21 safety case supplement.** The [optional broker](docs/research/queue-phase-21/safety-case/README.md)
+assumes a trusted host installs a single assignment, controls the service files
+and runs the restricted entry point. The local pause cannot recall committed
+work. The review log can miss events during a crash. No network sandbox or
+human notification service is supplied.
+
+**Phase 21 distributed queue.** The [test services](tools/assurance-queue/README.md)
+bind to loopback by default. The queue is the sole authority. Workers can claim
+synthetic jobs and submit bound results. They cannot send to the receiver using
+their worker credentials. Keep the private service stores and configuration files
+separate. The laboratory uses a trusted coordinator clock and has no replicated
+failover, certificate renewal or defence against a compromised coordinator.
+
+**Phase 21 capacity recovery.** The [local host](tools/assurance-capacity/capacity.py)
+retires a pending reservation only when explicit cancellation wins the same SQLite
+write order as dispatch. Keep the database private and never let a worker call the
+receiver directly. Released or ambiguous actions retain their charges. The
+[protocol](docs/research/capacity-phase-21/PROTOCOL.md) assumes a trusted host and
+storage. It does not cover remote queue semantics, storage rollback or compromised writers.
+
 **Phase 20 authorization continuity.** The [December study](docs/research/continuity-phase-20/RESULTS.md#what-the-gate-did)
 trusts the host, local storage and simulated receivers. Models propose actions through
 [adapters](tools/assurance-continuity/README.md#adding-a-model). The host checks current
@@ -145,7 +165,9 @@ retrieved/user content into that role would cross the intended trust boundary.
 
 The explorer is a loopback, read-only evidence viewer, not an authorization service or a
 multi-user hosted dashboard. Imports remain unverified; opening a source link does not
-verify its evidence. Its static index is an older study snapshot. See its
+verify its evidence. Its index includes the recorded Phase 20 and 21 studies. The
+optional local broker reader accepts its fixed database path only at server startup.
+The loopback port has no user authentication. Keep it on a trusted single-user host. See its
 [guide](tools/simurgh-explorer/README.md) for import/export and detailed-data limits.
 
 The [completed local Phase 8 review](docs/research/PHASE_8_REVIEW_2026-10-19.md) is scoped

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { build } from "esbuild";
@@ -7,8 +8,8 @@ import { createRoot } from "react-dom/client";
 import { buildIndex } from "../index.mjs";
 import { lanesSummary, queryLanes, queryRecords, tally } from "../core.mjs";
 await build({
-  entryPoints: [new URL("../src/App.jsx", import.meta.url).pathname],
-  outfile: new URL("../node_modules/.test-ui/App.mjs", import.meta.url).pathname,
+  entryPoints: [fileURLToPath(new URL("../src/App.jsx", import.meta.url))],
+  outfile: fileURLToPath(new URL("../node_modules/.test-ui/App.mjs", import.meta.url)),
   bundle: true,
   platform: "node",
   format: "esm",
@@ -282,15 +283,39 @@ test("outcomes, library, and imports that stay labelled until the repository is 
   }
 });
 
+test("an imported queue never reads operator status or constructs an untrusted task command", async () => {
+  const bundle = buildIndex();
+  const ui = await mount(bundle);
+  const previous = globalThis.fetch;
+  let requests = 0;
+  globalThis.fetch = async () => {
+    requests++;
+    throw new Error("unexpected request");
+  };
+  try {
+    await ui.upload({ name: "import.json", size: 100, text: async () => JSON.stringify(bundle) });
+    await ui.nav("Queue");
+    await ui.choose("Job state", "unknown");
+    assert.equal(ui.all(".scenario").length, 1);
+    await ui.click("Copy task CLI");
+    assert.match(ui.status(), /queue --task=.* --file .*loaded-bundle.json/);
+    assert.equal(requests, 0);
+    assert.equal(ui.all(".broker").length, 0);
+  } finally {
+    globalThis.fetch = previous;
+    await ui.close();
+  }
+});
+
 test("a file written before lanes existed loads and says it has none", async () => {
   const bundle = buildIndex({ study: "phase10" });
   const old = { ...bundle, records: bundle.records.slice(0, 3) };
-  for (const k of ["lanes", "handoff", "open_work", "other"]) delete old[k];
+  for (const k of ["lanes", "handoff", "open_work", "other", "queue"]) delete old[k];
   const ui = await mount(bundle);
   try {
     await ui.upload({ name: "old.json", size: 100, text: async () => JSON.stringify(old) });
     assert.match(ui.status(), /Loaded 3 records and 0 lanes/);
-    for (const view of ["Record", "Lanes", "Replicate"]) {
+    for (const view of ["Record", "Lanes", "Replicate", "Queue"]) {
       await ui.nav(view);
       assert.match(document.querySelector(".empty").textContent, /in this file/);
     }

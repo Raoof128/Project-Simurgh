@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { request } from "node:http";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -8,14 +9,14 @@ import { join } from "node:path";
 import { buildIndex, readBound } from "../index.mjs";
 import { queryRecords, searchDocuments, parseBundle } from "../core.mjs";
 import { createExplorerServer } from "../serve.mjs";
-const cli = new URL("../cli.mjs", import.meta.url);
+const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
 test("real CLI and browser query layer agree exactly", () => {
   const b = buildIndex({ study: "phase10" });
   const result = JSON.parse(
     execFileSync(
       process.execPath,
       [
-        cli.pathname,
+        cli,
         "records",
         "--study",
         "phase10",
@@ -47,7 +48,7 @@ test("detail joins every record with its captured generation and preserves publi
 test("filtered JSON round-trips and retains selection denominator", () => {
   const text = execFileSync(
     process.execPath,
-    [cli.pathname, "export", "--study", "phase10", "--kind", "unknown"],
+    [cli, "export", "--study", "phase10", "--kind", "unknown"],
     {
       encoding: "utf8",
       // An export carries the indexed documents, lane pages included: more than the 1 MiB default.
@@ -67,7 +68,7 @@ test("CLI refuses absent records, unknown filters, special files and oversized q
     // Audit F-6: the matcher lower-cases every record per term; cap the query.
     ["records", "--q", "a ".repeat(600)],
   ])
-    assert.equal(spawnSync(process.execPath, [cli.pathname, ...args]).status, 2);
+    assert.equal(spawnSync(process.execPath, [cli, ...args]).status, 2);
 });
 test("bounded reads refuse symlink escapes", (t) => {
   const temp = mkdtempSync(join(tmpdir(), "simurgh-bound-"));
