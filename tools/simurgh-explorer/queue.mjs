@@ -10,6 +10,15 @@ export const STATES = [
   "unknown",
   "observed",
 ];
+export const REVIEW_REASONS = {
+  workflow: "Unapproved workflow",
+  assignment: "Outside the approved assignment",
+  paused: "Request during pause",
+  role_or_operation: "Unauthorized role or operation",
+  submission_fields: "Unexpected submission fields",
+  completion_fields: "Unexpected completion fields",
+  changed_action: "Proposed action changed",
+};
 export const QUEUE_PAGES = {
   continuity: "docs/research/continuity-phase-20/RESULTS.md",
   capacity: "docs/research/capacity-phase-21/README.md",

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import React, { useEffect, useState } from "react";
-import { QUEUE_PAGES, queueTasks, STATES } from "../queue.mjs";
+import { QUEUE_PAGES, queueTasks, REVIEW_REASONS, STATES } from "../queue.mjs";
 import { CopyButton, Empty } from "./ui.jsx";
 
 function Broker() {
@@ -62,7 +62,8 @@ function Broker() {
       <div className="broker-heading">
         <h2>Local broker</h2>
         <span className="kicker">
-          {status.restricted ? "Restricted" : "Ordinary"} · {status.tasks} tasks · Read at{" "}
+          {status.restricted ? "Restricted" : "Ordinary"} · {status.tasks}{" "}
+          {status.tasks === 1 ? "task" : "tasks"} · Read at{" "}
           <time dateTime={status.sampled_at}>
             {new Date(status.sampled_at).toLocaleTimeString()}
           </time>
@@ -72,13 +73,15 @@ function Broker() {
         <div className="queue-alert" role="alert">
           <strong>{status.paused ? "Queue paused" : "Review needed"}</strong>
           <p>
-            {status.reviews} review records
+            {status.reviews} {status.reviews === 1 ? "review record" : "review records"}
             {Object.entries(status.reasons).map(
-              ([reason, n]) => " · " + reason.replaceAll("_", " ") + " (" + n + ")"
+              ([reason, n]) => " · " + REVIEW_REASONS[reason] + " (" + n + ")"
             )}
           </p>
           {status.states.unknown + status.states.exhausted > 0 && (
-            <p>Check unresolved jobs against receiver records before retrying.</p>
+            <p>
+              Check the receiver before taking action. An unknown release still occupies its slot.
+            </p>
           )}
         </div>
       )}

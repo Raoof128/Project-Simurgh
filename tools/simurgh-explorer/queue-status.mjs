@@ -2,17 +2,8 @@
 import { lstatSync } from "node:fs";
 import { createRequire } from "node:module";
 import { isAbsolute } from "node:path";
-import { STATES } from "./queue.mjs";
+import { REVIEW_REASONS, STATES } from "./queue.mjs";
 
-const REASONS = [
-  "workflow",
-  "assignment",
-  "paused",
-  "role_or_operation",
-  "submission_fields",
-  "completion_fields",
-  "changed_action",
-];
 const require = createRequire(import.meta.url);
 
 // Never accept a database path from a URL, imported bundle or agent. All
@@ -59,7 +50,8 @@ export function readStatus(path) {
         for (const { reason, n } of db
           .prepare("SELECT reason,count(*) AS n FROM case_reviews GROUP BY reason")
           .all()) {
-          if (!REASONS.includes(reason)) throw new Error();
+          if (typeof reason !== "string" || !Object.hasOwn(REVIEW_REASONS, reason))
+            throw new Error();
           reasons[reason] = n;
           reviews += n;
         }

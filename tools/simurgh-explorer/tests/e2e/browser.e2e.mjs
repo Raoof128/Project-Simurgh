@@ -792,6 +792,7 @@ test(
     await page("Page.navigate", { url: url + "#queue" });
     await waitFor("document.querySelector('.broker')", "connected queue");
     await evaluate(IN_PAGE);
+    assert.match(await evaluate("t.text('.broker-heading')"), /Restricted · 1 task ·/);
     assert.equal(await evaluate("t.text('.broker dd')"), "2");
     await step("delivered");
     assert.equal(cli(0).states.observed, 2);
@@ -799,7 +800,10 @@ test(
     await until((s) => s.states.observed === 2);
     await step("denied");
     assert.deepEqual(cli(3).reasons, { workflow: 1 });
-    await waitFor("t.text('.broker [role=alert]')?.includes('workflow (1)')", "review alert");
+    await waitFor(
+      "t.text('.broker [role=alert]')?.includes('1 review record · Unapproved workflow (1)')",
+      "review alert"
+    );
     await until((s) => s.reviews === 1 && !s.paused);
     await step("paused");
     assert.equal(cli(3).paused, true);
