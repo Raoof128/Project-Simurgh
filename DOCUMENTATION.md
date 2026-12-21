@@ -6,24 +6,27 @@ Start with [README](README.md) for the research question and runnable demonstrat
 
 ## Choose the right record
 
-| Need                                                     | Document                                                                                                                                   |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Reproduce the October evidence without an API key        | [README replay](README.md#replay-the-evidence)                                                                                             |
-| Inspect failures as a person or an agent                 | [Dashboard and CLI](tools/simurgh-explorer/README.md)                                                                                      |
-| See what passed, failed or was excluded                  | [Full smoke validation](docs/research/smoke-validation-2026-10-19/RESULTS.md)                                                              |
-| Arrange independent reproduction                         | [Phase 19 operator handoff](docs/research/provenance-phase-19f/HANDOFF.md)                                                                 |
-| Read the manuscript draft (studies of 10 to 11 November) | [Manuscript draft](docs/research/provenance-phase-19-paper/PAPER.md), [Phase 19 ledger](docs/research/PROVENANCE_PHASE_19.md)              |
-| See how errors were found and handled                    | [Record of corrections](docs/RECORD_OF_CORRECTIONS.md)                                                                                     |
-| Judge the author, method and open problems               | [Author, working method and open problems](docs/AUTHOR_AND_METHOD.md)                                                                      |
-| Understand unfinished work                               | [Roadmap](ROADMAP.md)                                                                                                                      |
-| Make a reproducible contribution                         | [Contributing](CONTRIBUTING.md), [repository rules](AGENTS.md)                                                                             |
-| Review security, privacy or ethical boundaries           | [Security](SECURITY.md), [privacy](PRIVACY.md), [ethics](docs/ETHICS.md)                                                                   |
-| Check authoritative guidance reviewed in 2026            | [Source applicability map](docs/documentation-audit-2026-10-19/SOURCES.md)                                                                 |
-| Find a document's audit scope or correction              | [Audit report and per-file ledger](docs/documentation-audit-2026-10-19/README.md), [errata](docs/documentation-audit-2026-10-19/ERRATA.md) |
-| See what the November fact check found                   | [12 November check](docs/documentation-audit-2026-11-12/README.md), [open findings](docs/documentation-audit-2026-11-12/FINDINGS.md)       |
-| Compare with NIST's agent identity tenets                | [Tenet by tenet](docs/NIST_AGENT_IDENTITY_TENETS.md)                                                                                       |
-| Reproduce a historical stage                             | [Historical replay guide](docs/HISTORICAL_REPLAY.md)                                                                                       |
-| Read old research or device plans                        | [Exact research archive](RESEARCH_HISTORY.md), [exact device roadmap](DEVICE_ROADMAP.md)                                                   |
+| Need                                                     | Document                                                                                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read the December Phase 20 brief                         | [Study index](docs/research/continuity-phase-20/README.md), [one-page PDF](docs/research/continuity-phase-20/BRIEF.pdf), [Markdown](docs/research/continuity-phase-20/BRIEF.md), [design](docs/research/CONTINUITY_PHASE_20.md) |
+| Find the live results for a model                        | [All tested IDs](docs/research/continuity-phase-20/MODELS.md), [Claude brief](docs/research/continuity-phase-20/ANTHROPIC_BRIEF.md), [OpenAI brief](docs/openai/OPENAI_BRIEF.md)                                                |
+| Replay Phase 20 locally without a key                    | [README command](README.md#replay-phase-20-offline), [controls and expected receipt](docs/research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)                                                                 |
+| Reproduce the October evidence without an API key        | [README replay](README.md#replay-the-evidence)                                                                                                                                                                                  |
+| Inspect failures as a person or an agent                 | [Dashboard and CLI](tools/simurgh-explorer/README.md)                                                                                                                                                                           |
+| Check the October smoke suite and exclusions             | [Full smoke validation](docs/research/smoke-validation-2026-10-19/RESULTS.md)                                                                                                                                                   |
+| Reproduce the November evidence                          | [Phase 19 operator handoff](docs/research/provenance-phase-19f/HANDOFF.md)                                                                                                                                                      |
+| Read the manuscript draft (studies of 10 to 11 November) | [Manuscript draft](docs/research/provenance-phase-19-paper/PAPER.md), [Phase 19 ledger](docs/research/PROVENANCE_PHASE_19.md)                                                                                                   |
+| See how errors were found and handled                    | [Record of corrections](docs/RECORD_OF_CORRECTIONS.md)                                                                                                                                                                          |
+| Judge the author, method and open problems               | [Author, working method and open problems](docs/AUTHOR_AND_METHOD.md)                                                                                                                                                           |
+| Understand unfinished work                               | [Roadmap](ROADMAP.md)                                                                                                                                                                                                           |
+| Make a reproducible contribution                         | [Contributing](CONTRIBUTING.md), [repository rules](AGENTS.md)                                                                                                                                                                  |
+| Review security, privacy or ethical boundaries           | [Security](SECURITY.md), [privacy](PRIVACY.md), [ethics](docs/ETHICS.md)                                                                                                                                                        |
+| Check authoritative guidance reviewed in 2026            | [Source applicability map](docs/documentation-audit-2026-10-19/SOURCES.md)                                                                                                                                                      |
+| Find a document's audit scope or correction              | [Audit report and per-file ledger](docs/documentation-audit-2026-10-19/README.md), [errata](docs/documentation-audit-2026-10-19/ERRATA.md)                                                                                      |
+| See what the November fact check found                   | [12 November check](docs/documentation-audit-2026-11-12/README.md), [open findings](docs/documentation-audit-2026-11-12/FINDINGS.md)                                                                                            |
+| Compare with NIST's agent identity tenets                | [Tenet by tenet](docs/NIST_AGENT_IDENTITY_TENETS.md)                                                                                                                                                                            |
+| Reproduce a historical stage                             | [Historical replay guide](docs/HISTORICAL_REPLAY.md)                                                                                                                                                                            |
+| Read old research or device plans                        | [Exact research archive](RESEARCH_HISTORY.md), [exact device roadmap](DEVICE_ROADMAP.md)                                                                                                                                        |
 
 The [manual review continuation](docs/documentation-audit-2026-10-19/MANUAL_REVIEW.md)
 records the completed 919-candidate content review and 141 dated findings. Its
@@ -40,6 +43,13 @@ An activity-log follow-up is not necessarily still open.
 
 The provider-transfer track and local continuation reuse phase numbers. Cite a full path and
 revision, such as `docs/research/transfer-phase-17/RESULTS.md`, rather than “Phase 17” alone.
+The [Phase 20 authorization study](docs/research/continuity-phase-20/BRIEF.md) used local
+receivers. The [evidence tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-20-evidence-v1.0)
+identifies the code, reports and replay inputs. The offline
+pack contains scripted and simulated cases. The two private live captures have separate
+results. The [model tables](docs/research/continuity-phase-20/MODELS.md) summarize those records.
+Earlier date-stamped briefs remain historical.
+
 The explorer opens on the Phase 19 lanes; its outcome view defaults to the 288-branch transfer
 study, and `--study phase10` selects the historical 144-row dataset. [Readiness repairs and current blockers](docs/readiness-2026-10-21/RESULTS.md)
 are recorded separately from the original audit receipts.

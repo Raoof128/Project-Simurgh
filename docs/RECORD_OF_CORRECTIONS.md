@@ -8,6 +8,25 @@ records and adds no evidence.
 Read it before deciding how far to trust the repository's numbers. It shows how the project found
 its errors and what it did with them.
 
+## Phase 20 screening and missing records
+
+**20 December 2026.** The [model tables](research/continuity-phase-20/MODELS.md) retain
+original and revised denominators. New report bodies, instructions and sampling times
+changed together. The screens cannot isolate a prompt effect.
+
+- **OpenAI.** The [unchanged-model screen](research/continuity-phase-20/RESULTS.md#separate-live-openai-extension)
+  went from 119/141 exact outcomes to 141/141. In the original, 21 cases ended after one
+  of two approved deliveries and one request had a transport failure. The host blocked one
+  withdrawn proposal in the first screen and two in the revision.
+- **Claude.** The [original screen](research/continuity-phase-20/CLAUDE_RESULTS.md#why-the-first-capture-stopped)
+  had one missed delivery and six unobserved assignments after two preparation failures.
+  A new diagnostic motivated a narrow metadata change for the two 4.5 IDs. The lost
+  responses prevent a definitive diagnosis. The revised 48/48 uses a replacement pilot.
+  The interrupted pilot remains separate.
+- **Interpretation.** The [paired runs](research/continuity-phase-20/BRIEF.md#paired-model-runs)
+  produced no proposals for withdrawn work. The 48 recovered tasks belong to the
+  [scripted comparison](research/continuity-phase-20/RESULTS.md#offline-controls) only.
+
 ## Null results, failed predictions and readings the data overturned
 
 | When        | The question, prediction or reading                                                                                               | What the data showed                                                                                                                                                                | Record                                                                 |

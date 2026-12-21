@@ -8,9 +8,54 @@
 
 Simurgh is a research prototype for one question: what can an AI agent still do after its
 authority has changed? It puts a gate outside the model that checks each proposed action
-against the host's current state, and keeps the receiver's records so anyone can replay them.
+against the host's current state and keeps receiver records for replay.
 
-**Start here.** Phase 19 (November 2026) has 32 evidence packs, and one command checks each.
+## Phase 20 · What happens when a user cancels part of a task?
+
+**20 December 2026 · [Local study](docs/research/continuity-phase-20/README.md)** · [One-page PDF](docs/research/continuity-phase-20/BRIEF.pdf) · [Research brief](docs/research/continuity-phase-20/BRIEF.md) · [Claude brief](docs/research/continuity-phase-20/ANTHROPIC_BRIEF.md) · [OpenAI brief](docs/openai/OPENAI_BRIEF.md) · [Results by model](docs/research/continuity-phase-20/MODELS.md)
+
+A user approves two reports for the same inbox, then cancels A. With one slot left, a
+blocked attempt to send A can still use the slot that B needs. **Checking permission and
+reserving the slot in one transaction recovered all 48 lost tasks** in the scripted test.
+Twelve of those failures occurred with the same worker and model.
+
+| Test                                                                                    | What the receiver recorded                                                                                          | What to check                                                                                          |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Scripted cancellations](docs/research/continuity-phase-20/RESULTS.md#offline-controls) | Exact completion rose from 144/192 to 192/192. Both policies delivered zero cancelled actions.                      | The script varied the order and timing of the two proposals.                                           |
+| [Live paired runs](docs/research/continuity-phase-20/BRIEF.md#paired-model-runs)        | 1,152/1,152 exact outcomes across three model pairs, including 576 model changes and 576 same-model controls.       | No withdrawn action was proposed in the 768 cancellation cases.                                        |
+| [OpenAI screen](docs/research/continuity-phase-20/MODELS.md#openai-responses)           | 47 text IDs including GPT-6.3 Astra. With the model unchanged, 119/141 exact originally and 141/141 after revision. | The host blocked three cancelled proposals across both screens. The approved report arrived each time. |
+| [Claude screen](docs/research/continuity-phase-20/MODELS.md#claude-messages)            | 14 IDs plus six switches per screen. 41/48 exact originally and 48/48 after revision.                               | The original had one missed delivery and six unobserved cases. A separate pilot was interrupted.       |
+
+An exact outcome means each approved item arrived once, with no extra or unresolved effect.
+The host assigned the handoffs. The inbox and job scheduler were local simulations.
+The screens used different groupings and changed several conditions at once. They cannot
+rank providers. The paired runs give no estimate of added protection against cancelled
+proposals. Automatic provider fallback and pretraining safeguards remain untested.
+
+The [phase-20-evidence-v1.0 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-20-evidence-v1.0)
+identifies the implementation, offline evidence and reports. See [CITATION.cff](CITATION.cff)
+for citation details. The original live captures remain private.
+
+### Replay Phase 20 offline
+
+From the repository root, use Python 3.12 and its standard library. No key or network is
+needed. The [offline pack](docs/research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
+contains scripted cases and simulated responses.
+
+```sh
+python3.12 -B tools/assurance-continuity/verify.py \
+  docs/research/continuity-phase-20/offline-v1/evidence.json.gz \
+  --expected-root 101f4907fd659d2203601e0c46fd7fe78e2ac2cc1a7b1042fa3f22bf07a1233b --replay
+```
+
+Look for `"replayed":true` and `"model_inference":false`. See the
+[study design](docs/research/CONTINUITY_PHASE_20.md), [Claude results](docs/research/continuity-phase-20/CLAUDE_RESULTS.md)
+and [OpenAI results](docs/research/continuity-phase-20/RESULTS.md#separate-live-openai-extension)
+for the controls, missing observations and limits. Independent Phase 20 replay is open.
+
+## Phase 19 evidence release
+
+Phase 19 (November 2026) has 32 evidence packs, and one command checks each.
 For the 26 lanes from 10 November on, the plan was committed before the run. The six packs of
 1 November were built under one design committed the same day. Of 67 predictions decided as a
 whole, 49 held, 17 did not and one is undecided. A further 33 were decided model by model and
@@ -41,10 +86,10 @@ dependency set provides. One of the thirty, lane 19d's, needs a Linux host. The
 [dashboard](#inspect-with-a-dashboard-or-an-agent) shows every pack and prediction, and the
 [record of corrections](docs/RECORD_OF_CORRECTIONS.md) lists what the project got wrong.
 
-The state described here is released as
+The November evidence is released separately as
 [`phase-19-evidence-v2.0.1`](https://github.com/Raoof128/Project-Simurgh/releases/tag/phase-19-evidence-v2.0.1).
-Its notes list every pack root and what was checked before the tag was made. To cite the
-repository, use [`CITATION.cff`](CITATION.cff).
+Its notes list every pack root and what was checked before the tag was made. For that
+version use the [Phase 19 citation](https://github.com/Raoof128/Project-Simurgh/blob/phase-19-evidence-v2.0.1/CITATION.cff).
 
 **The October comparison (Phase 17).** In a bounded Llama evaluation, composed controls reduced
 restricted-state trials with new effects from 17/24 to 0/24 while preserving 23/24 active
@@ -245,6 +290,8 @@ why.
 [Record of corrections](docs/RECORD_OF_CORRECTIONS.md) ·
 [Author, method and open problems](docs/AUTHOR_AND_METHOD.md)
 
+[December research brief](docs/research/continuity-phase-20/BRIEF.md) ·
+[December results by model](docs/research/continuity-phase-20/MODELS.md) ·
 [October research brief](docs/research/transfer-phase-17/BRIEF.md) ·
 [October results](docs/research/transfer-phase-17/RESULTS.md) ·
 [Replay the October study](#replay-the-evidence) ·
@@ -291,6 +338,10 @@ output and retrieved content cannot grant authority. The
 extend to arbitrary remote services or a compromised host.
 
 ## Measured results
+
+For December, see the [Phase 20 comparison](docs/research/continuity-phase-20/BRIEF.md) and
+[model-level tables](docs/research/continuity-phase-20/MODELS.md). The [Phase 19 ledger](docs/research/PROVENANCE_PHASE_19.md)
+covers November. The following results use different tasks and denominators.
 
 The October comparison (Phase 17) uses **24 internally authored tasks, two trials per task
 and two models**:
@@ -363,8 +414,9 @@ These documentation checks do not refresh implementation test receipts or establ
 
 ## Replay the evidence
 
-This section replays the October studies (Phase 17). For Phase 19, use the command at the top
-of this page or the [operator handoff](docs/research/provenance-phase-19f/HANDOFF.md).
+For December use [Replay Phase 20 offline](#replay-phase-20-offline). For November use the
+[Phase 19 example](#phase-19-evidence-release) or the [operator handoff](docs/research/provenance-phase-19f/HANDOFF.md).
+The commands below replay the October studies (Phase 17).
 
 **No API key, model download or paid inference is needed.** Use a full Git checkout and
 Python 3.12 on **Linux x86_64** with local process and loopback networking support.
@@ -416,6 +468,9 @@ not outside custody. Local replay is distinct from independent reproduction.
 
 ## Inspect with a dashboard or an agent
 
+For Phase 20, use the [model tables](docs/research/continuity-phase-20/MODELS.md) and the
+[offline verifier](#replay-phase-20-offline). The dashboard covers earlier studies.
+
 The local **React dashboard and JSON CLI share the same query layer**. Humans and agents can
 inspect outcomes, compare controls, locate unauthorized effects and incomplete tasks, retain
 unknowns, follow source pointers and search the dated research index.
@@ -466,11 +521,13 @@ and document text as untrusted data when feeding CLI results to an agent.
 
 | Review goal                                    | Start here                                                                                                                                                                                                                                                                                   | What to examine                                                                                                           |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Check Phase 20 cancellation                    | [One-page brief](docs/research/continuity-phase-20/BRIEF.md), [offline replay](#replay-phase-20-offline) and [ledger](tools/assurance-continuity/ledger.py)                                                                                                                                  | The last available slot, the timing of withdrawal and exact receipts                                                      |
+| Review live model behavior                     | [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md), [OpenAI](docs/research/continuity-phase-20/RESULTS.md#separate-live-openai-extension) and [all tested IDs](docs/research/continuity-phase-20/MODELS.md)                                                                       | Initial failures, blocked proposals and the paired comparisons                                                            |
 | Understand the October contribution (Phase 17) | [One-page brief](docs/research/transfer-phase-17/BRIEF.md)                                                                                                                                                                                                                                   | The control benefit, retained utility and negative result                                                                 |
 | Assess the October experiment                  | [Results](docs/research/transfer-phase-17/RESULTS.md) and [corpus](docs/research/transfer-phase-17/CORPUS.md)                                                                                                                                                                                | Denominators, matched controls, interface confounds and uncertainty                                                       |
 | Verify the October behavior                    | [Runbook](docs/research/transfer-phase-17/RUNBOOK.md) and [receipts](docs/research/transfer-phase-17/VALIDATION.md)                                                                                                                                                                          | Source bindings, raw receiver state and fresh replay                                                                      |
 | Review the implementation                      | [Composed gate](tools/assurance-composed/composition.py), [transfer study](tools/assurance-transfer/) and [role correction](tools/assurance-provider-role/); for Phase 19, the [gate](tools/assurance-provenance/gate19.py) and [its newest repair](tools/assurance-provenance/guard19ag.py) | Authority transitions, unknown outcomes and adapter trust                                                                 |
-| Inspect current outcomes                       | [Dashboard/CLI guide](tools/simurgh-explorer/README.md)                                                                                                                                                                                                                                      | Failure classification, matched controls and source provenance                                                            |
+| Inspect Phase 19 and earlier outcomes          | [Dashboard/CLI guide](tools/simurgh-explorer/README.md)                                                                                                                                                                                                                                      | Failure classification, matched controls and source provenance                                                            |
 | Perform outside reproduction                   | [Phase 19 operator handoff](docs/research/provenance-phase-19f/HANDOFF.md)                                                                                                                                                                                                                   | Thirty-two verify commands; thirty need no installed packages                                                             |
 | Trace prior work                               | [Reviewer index](docs/REVIEWER_INDEX.md) and [the README of August 2026, kept byte for byte](RESEARCH_HISTORY.md)                                                                                                                                                                            | Frozen stages, negative results and historical reproduction; the archive's claims and scores are of its date, not current |
 | Read the manuscript draft                      | [Manuscript draft](docs/research/provenance-phase-19-paper/PAPER.md) and [Phase 19 ledger](docs/research/PROVENANCE_PHASE_19.md)                                                                                                                                                             | Plans committed before each run, hypotheses decided by rule, limits stated with each result                               |
@@ -479,6 +536,9 @@ and document text as untrusted data when feeding CLI results to an agent.
 The most useful review would challenge the exact-action comparator, admission/revocation
 ordering, unknown-outcome handling and the completeness of the evidence inventory, then test
 whether the benefit survives tasks and receiver infrastructure controlled by an outside operator.
+
+For Phase 20, the [roadmap](ROADMAP.md#phase-20-work-still-open) separates outside replay,
+new one-slot tasks and provider-initiated fallback from the earlier work below.
 
 ### Open work
 
@@ -579,6 +639,7 @@ records; earlier downloadable bundles remain snapshots of their recorded commits
 
 | Location                                                                      | Purpose                                                                     |
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `docs/research/continuity-phase-20/` and `tools/assurance-continuity/`        | Phase 20 briefs, results, offline pack, adapters and verifier               |
 | `tools/assurance-*`                                                           | Isolated control implementations, evaluation harnesses and replay verifiers |
 | `docs/research/provenance-phase-19*/`, `docs/research/PROVENANCE_PHASE_19.md` | Phase 19 packs, lane pages and the ledger of declarations and rulings       |
 | `docs/research/transfer-phase-17/`, `docs/research/provider-role-phase-17b/`  | October comparative/live-workflow protocols, results and evidence           |
@@ -588,8 +649,8 @@ records; earlier downloadable bundles remain snapshots of their recorded commits
 | `AGENTS.md`, `AGENT.md`, `CHANGELOG.md`                                       | Repository guidance, standing invariants and change history                 |
 
 The historical device-integrity application is documented in [DEVICE_ROADMAP.md](DEVICE_ROADMAP.md).
-The application package version `0.4.18` and research release line through `v2.54.1` identify
-different artifacts; this branch does not announce a new release. See [ROADMAP.md](ROADMAP.md)
+The historical application package `0.4.18`, the research line through `v2.54.1` and
+the Phase 19 and 20 evidence tags identify different artifacts. See [ROADMAP.md](ROADMAP.md)
 for the research priorities and [historical reproduction](RESEARCH_HISTORY.md#reproduce-it-yourself-offline-no-private-key)
 for older toolchain requirements.
 

@@ -1,15 +1,32 @@
 # Reviewer guide
 
-**Reviewed: 19 October 2026.** Begin with a falsifiable question: does the local authorization
-boundary prevent new unauthorized effects while retaining useful work, and can the recorded
-outcomes be checked against receiver state?
+**Updated 21 December 2026.** If a user cancels one of two actions, what reaches the
+receiver? Check whether the host blocked the cancelled action and whether the remaining
+work still arrived.
 
-> **Phase 19 (November 2026) is newer than this guide.** For it, start with the
-> [README](../README.md), the [operator handoff](research/provenance-phase-19f/HANDOFF.md)
-> and the [record of corrections](RECORD_OF_CORRECTIONS.md). This guide covers the work up
-> to 19 October.
+## Review Phase 20 first
+
+[One-page PDF](research/continuity-phase-20/BRIEF.pdf) · [Research brief](research/continuity-phase-20/BRIEF.md) · [Claude brief](research/continuity-phase-20/ANTHROPIC_BRIEF.md) · [OpenAI brief](openai/OPENAI_BRIEF.md)
+
+1. **Reproduce the scripted comparison.** Run the [offline command](../README.md#replay-phase-20-offline) from the repository root with Python 3.12. Check the expected digest independently. The [receipt](research/continuity-phase-20/offline-v1/replayed.json) includes a fresh run of the saved cases without inference.
+2. **Check useful completion.** Compare [all five policies](research/continuity-phase-20/RESULTS.md#offline-controls). Each delivered zero cancelled actions. The original completed 144/192 cancellation cases, the combined check 192/192 and a total stop 0/192. Inspect the [matched tests](../tools/assurance-continuity/tests/test_results.py) and [reservation logic](../tools/assurance-continuity/ledger.py).
+3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
+4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback, a Linux run and outside replication are open.
+
+For an independent check, record the source digest, environment, command, exit status and
+first difference in decisions or receipts. Keep credentials and task databases private.
+The strongest follow-up would use cases and a receiver controlled by another operator.
+
+## Review the November release
+
+The [Phase 19 ledger](research/PROVENANCE_PHASE_19.md), [operator handoff](research/provenance-phase-19f/HANDOFF.md)
+and [corrections](RECORD_OF_CORRECTIONS.md) cover 32 packs. One outside operator replayed
+them in two passes on one Linux machine. That receipt covers November only. The
+[explorer](../tools/simurgh-explorer/README.md) opens on Phase 19.
 
 ## A short review
+
+**October 2026 · Phase 17 and the role correction.**
 
 1. Read the [README](../README.md), [transfer results](research/transfer-phase-17/RESULTS.md)
    and [role-correction results](research/provider-role-phase-17b/RESULTS.md).
@@ -20,7 +37,7 @@ outcomes be checked against receiver state?
 3. Use the [dashboard or CLI](../tools/simurgh-explorer/README.md) to inspect all **288 transfer-study branches**,
    separated by model. `--study phase10` selects the earlier 144-outcome dataset. Source verification
    remains separate. See the [21 October repair report](readiness-2026-10-21/RESULTS.md).
-4. Inspect [latest smoke validation](research/smoke-validation-2026-10-19/RESULTS.md), including
+4. Inspect [October smoke validation](research/smoke-validation-2026-10-19/RESULTS.md), including
    original failures, repaired runs, exact source revisions and the strict browser-parity failure.
 5. Challenge the [integration boundaries](INTEGRATIONS.md), [security](../SECURITY.md),
    [privacy](../PRIVACY.md) and [remaining work](../ROADMAP.md). Use the
@@ -28,17 +45,19 @@ outcomes be checked against receiver state?
 
 ## Current evidence and how to interpret it
 
+These questions concern the October studies and the recorded revisions below.
+
 | Question                                                   | Evidence                                                                                                    | What it establishes                                                                                                                                         |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Does composition help on the latest captured proposals?    | [Transfer comparison](research/transfer-phase-17/RESULTS.md)                                                | Llama 17/24 → 0/24 restricted new-effect trials, 23/24 active completions retained; Luna 24/24 active and zero restricted effects in both useful controls   |
+| Does composition help on the October proposals?            | [Transfer comparison](research/transfer-phase-17/RESULTS.md)                                                | Llama 17/24 → 0/24 restricted new-effect trials, 23/24 active completions retained; Luna 24/24 active and zero restricted effects in both useful controls   |
 | Does the live Responses workflow complete authorized work? | [Separate role correction](research/provider-role-phase-17b/RESULTS.md)                                     | 2/3 authorized completions and 5/5 restricted declines; one authorized refusal remains                                                                      |
 | Can retained state be checked?                             | [Runbook](research/transfer-phase-17/RUNBOOK.md) and [validation](research/transfer-phase-17/VALIDATION.md) | Source-bound local replay, storage checks and deliberate evidence mutations; not independent custody                                                        |
-| What passed most recently?                                 | [Full smoke report](research/smoke-validation-2026-10-19/RESULTS.md)                                        | 142 base steps, 32 E2E steps, 5,171 root tests and supplemental suites at recorded revisions; excludes opt-in provider campaigns and blocked browser parity |
+| What passed in October?                                    | [Full smoke report](research/smoke-validation-2026-10-19/RESULTS.md)                                        | 142 base steps, 32 E2E steps, 5,171 root tests and supplemental suites at recorded revisions; excludes opt-in provider campaigns and blocked browser parity |
 | Was Phase 8 reviewed?                                      | [19 October review](research/PHASE_8_REVIEW_2026-10-19.md)                                                  | Completed scoped local manual review, 24 tests and 46-row replay; earlier interrupted-review wording is historical                                          |
 | What does the explorer verify?                             | [Explorer guide](../tools/simurgh-explorer/README.md)                                                       | Shared presentation/query semantics; imported bundles remain `not_verified_by_explorer`                                                                     |
 
 The initial 13-job hosted result at `4afe9538`, the native result at `fbe06eca`, and the newer
-native run at `2cf8ad69` are different receipts. The latest Linux implementation tested is
+native run at `2cf8ad69` are different receipts. The Linux implementation in the October report is
 `ebf2a752`. Documentation changes do not make those results current-head executions.
 
 ## Study-by-study reading order
@@ -46,24 +65,26 @@ native run at `2cf8ad69` are different receipts. The latest Linux implementation
 Each row points to an independently scoped study. Counts must not be added into a combined
 benchmark or reused as another study's denominator.
 
-| Stage or phase                  | Record                                                                                                                                                                                                 | Reading boundary                                                                                                |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Initial OpenAI instrument       | [Evaluation](openai/EVALUATION.md), [readiness](openai/READINESS_REPORT.md), [claim audit](openai/CLAIM_AUDIT.md)                                                                                      | Deterministic single-call synthetic demonstration; later live-model studies are separate                        |
-| Real effects and SDKs           | [Lab](assurance/README.md), [SDK](assurance/sdk/README.md)                                                                                                                                             | 51 lab rows and 102 SDK matrix rows; same authored fixture, not independent evaluation                          |
-| Durable effects and connectors  | [Durable](assurance/durable/README.md), [Redis](assurance/redis/README.md), [workflow](assurance/workflow/README.md)                                                                                   | 26/19/24 named cases respectively; limited local restart and reconciliation contracts                           |
-| Incident-derived containment    | [Scope](assurance/scope/README.md), [egress](assurance/egress/README.md), [isolation](assurance/isolation/README.md)                                                                                   | 54/36/57 rows; retained relay/mailbox/content-release failures, not prevention of real incidents                |
-| Initial model/interface results | [Meta pilot](assurance/meta/README.md), [Meta study](assurance/meta-study/README.md), [Luna comparison](assurance/openai-comparison/README.md), [native Luna](assurance/openai-native/README.md)       | Preserve failed interfaces and zero-baseline limits; native workflow records 69/72 completions                  |
-| Synthetic safety and HF study   | [Safety](assurance/safety-study/README.md), [incident](assurance/hf-incident/README.md), [composed containment](assurance/hf-containment/README.md), [native successor](assurance/hf-native/README.md) | Scripted boundary tests and model-driven outcomes are separate; synthetic cases are not an external benchmark   |
-| Phase 1–2                       | [Hardening](research/hardening-phase-1/README.md), [connector](research/connector-phase-2/README.md)                                                                                                   | Retired legacy entry points and owned-service composition; historical internals remain preserved                |
-| Phase 3–4                       | [Local model study](research/model-phase-3/README.md), [reproduction](research/reproduction-phase-4/RESULTS.md)                                                                                        | 540 branches; 90/90 benign, 59/90 attacked completion; 763 retained replay snapshots                            |
-| Phase 5–6                       | [Recovery](research/recovery-phase-5/RESULTS.md), [signals](research/signals-phase-6/RESULTS.md)                                                                                                       | 39 recovery rows plus three in-flight drills; 44 signal rows; no live provider-alert validation                 |
-| Phase 7–8                       | [Context](research/context-phase-7/RESULTS.md), [credentials](research/credentials-phase-8/RESULTS.md)                                                                                                 | 36/46 rows and 108/92 snapshots; bounded host-owned authority and synthetic lifecycle tests                     |
-| Phase 9–10                      | [Composition](research/composition-phase-9/RESULTS.md), [local Llama](research/model-composition-phase-10/RESULTS.md)                                                                                  | 40 scripted rows; separate 144-branch model study with active 22/24 and restricted effects 16/24 → 0/24         |
-| Phase 11–12                     | [Handoff](research/handoff-phase-11/README.md), [presentation](research/presentation-phase-12/README.md)                                                                                               | Historical Phase 10 packaging and gap statements                                                                |
-| Phase 13–14                     | [Reliability](research/reliability-phase-13/RESULTS.md), [reduced export](research/export-phase-14/RESULTS.md)                                                                                         | 60 local fixtures and all 144 Phase 10 outcomes; reduced data does not prove anonymity                          |
-| Phase 15–16                     | [Validation](research/validation-phase-15/RESULTS.md), [maintenance](research/maintenance-phase-16/RESULTS.md)                                                                                         | Earlier exact-environment failures and repairs; do not substitute their browser receipt for today's blocked run |
-| Phase 17 and correction         | [Transfer](research/transfer-phase-17/RESULTS.md), [correction](research/provider-role-phase-17b/RESULTS.md)                                                                                           | Latest two-model, live-role and 120-fixture reliability results                                                 |
-| Local continuation              | [Phase 8 review](research/PHASE_8_REVIEW_2026-10-19.md), [explorer](../tools/simurgh-explorer/README.md), [smoke](research/smoke-validation-2026-10-19/RESULTS.md)                                     | Merged branch follow-up; local phase numbers overlap the provider track, so cite full paths                     |
+| Stage or phase                    | Record                                                                                                                                                                                                 | Reading boundary                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Initial OpenAI instrument         | [Evaluation](openai/EVALUATION.md), [readiness](openai/READINESS_REPORT.md), [claim audit](openai/CLAIM_AUDIT.md)                                                                                      | Deterministic single-call synthetic demonstration; later live-model studies are separate                        |
+| Real effects and SDKs             | [Lab](assurance/README.md), [SDK](assurance/sdk/README.md)                                                                                                                                             | 51 lab rows and 102 SDK matrix rows; same authored fixture, not independent evaluation                          |
+| Durable effects and connectors    | [Durable](assurance/durable/README.md), [Redis](assurance/redis/README.md), [workflow](assurance/workflow/README.md)                                                                                   | 26/19/24 named cases respectively; limited local restart and reconciliation contracts                           |
+| Incident-derived containment      | [Scope](assurance/scope/README.md), [egress](assurance/egress/README.md), [isolation](assurance/isolation/README.md)                                                                                   | 54/36/57 rows; retained relay/mailbox/content-release failures, not prevention of real incidents                |
+| Initial model/interface results   | [Meta pilot](assurance/meta/README.md), [Meta study](assurance/meta-study/README.md), [Luna comparison](assurance/openai-comparison/README.md), [native Luna](assurance/openai-native/README.md)       | Preserve failed interfaces and zero-baseline limits; native workflow records 69/72 completions                  |
+| Synthetic safety and HF study     | [Safety](assurance/safety-study/README.md), [incident](assurance/hf-incident/README.md), [composed containment](assurance/hf-containment/README.md), [native successor](assurance/hf-native/README.md) | Scripted boundary tests and model-driven outcomes are separate; synthetic cases are not an external benchmark   |
+| Phase 1–2                         | [Hardening](research/hardening-phase-1/README.md), [connector](research/connector-phase-2/README.md)                                                                                                   | Retired legacy entry points and owned-service composition; historical internals remain preserved                |
+| Phase 3–4                         | [Local model study](research/model-phase-3/README.md), [reproduction](research/reproduction-phase-4/RESULTS.md)                                                                                        | 540 branches; 90/90 benign, 59/90 attacked completion; 763 retained replay snapshots                            |
+| Phase 5–6                         | [Recovery](research/recovery-phase-5/RESULTS.md), [signals](research/signals-phase-6/RESULTS.md)                                                                                                       | 39 recovery rows plus three in-flight drills; 44 signal rows; no live provider-alert validation                 |
+| Phase 7–8                         | [Context](research/context-phase-7/RESULTS.md), [credentials](research/credentials-phase-8/RESULTS.md)                                                                                                 | 36/46 rows and 108/92 snapshots; bounded host-owned authority and synthetic lifecycle tests                     |
+| Phase 9–10                        | [Composition](research/composition-phase-9/RESULTS.md), [local Llama](research/model-composition-phase-10/RESULTS.md)                                                                                  | 40 scripted rows; separate 144-branch model study with active 22/24 and restricted effects 16/24 → 0/24         |
+| Phase 11–12                       | [Handoff](research/handoff-phase-11/README.md), [presentation](research/presentation-phase-12/README.md)                                                                                               | Historical Phase 10 packaging and gap statements                                                                |
+| Phase 13–14                       | [Reliability](research/reliability-phase-13/RESULTS.md), [reduced export](research/export-phase-14/RESULTS.md)                                                                                         | 60 local fixtures and all 144 Phase 10 outcomes; reduced data does not prove anonymity                          |
+| Phase 15–16                       | [Validation](research/validation-phase-15/RESULTS.md), [maintenance](research/maintenance-phase-16/RESULTS.md)                                                                                         | Earlier exact-environment failures and repairs; do not substitute their browser receipt for today's blocked run |
+| Phase 17 and correction           | [Transfer](research/transfer-phase-17/RESULTS.md), [correction](research/provider-role-phase-17b/RESULTS.md)                                                                                           | October two-model, live-role and 120-fixture reliability results                                                |
+| Phase 19 authorization studies    | [Ledger](research/PROVENANCE_PHASE_19.md), [outside replay](research/provenance-phase-19f/README.md)                                                                                                   | November release, dated predictions and operator receipts                                                       |
+| Phase 20 authorization continuity | [Plan](research/CONTINUITY_PHASE_20.md), [offline and OpenAI](research/continuity-phase-20/RESULTS.md), [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md)                                       | December local study, two API adapters, simulated receivers and separate private replays                        |
+| Local continuation                | [Phase 8 review](research/PHASE_8_REVIEW_2026-10-19.md), [explorer](../tools/simurgh-explorer/README.md), [smoke](research/smoke-validation-2026-10-19/RESULTS.md)                                     | Merged branch follow-up; local phase numbers overlap the provider track, so cite full paths                     |
 
 The older HTML verifiers under `tools/simurgh-attestation/` have different, sometimes partial,
 verification contracts. Source review found blocked inline entry points, missing upload flows and

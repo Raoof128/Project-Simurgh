@@ -4,6 +4,20 @@
 closeout of 2026-05-19. It applies to that telemetry pipeline, not every research tool in this
 repository.
 
+## Phase 20 evaluation data
+
+The [December study](docs/research/continuity-phase-20/BRIEF.md) used synthetic reports and job tickets.
+The [offline replay](README.md#replay-phase-20-offline) needs no credentials or network.
+The separate live evaluations sent synthetic task context and tool interactions to the
+[Claude Messages](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and
+[OpenAI Responses](docs/research/continuity-phase-20/RESULTS.md#separate-live-openai-extension) APIs.
+Both receivers were simulations on the local machine.
+
+The [model tables](docs/research/continuity-phase-20/MODELS.md) report counts and model identifiers.
+Live reports, usage ledgers, request records and receiver databases stay private. Scratch
+databases can contain host capabilities. Keep them out of shared archives. The offline pack
+uses simulated provider responses. No provider retention policy was tested.
+
 ## Research evaluation data
 
 The [OpenAI demonstration](docs/openai/EVALUATION.md) uses synthetic task and context text.
@@ -30,7 +44,8 @@ The transfer study and role correction retain synthetic prompts/proposals, provi
 outcomes and local receiver snapshots within their declared protocols. Replaying these archives
 makes no new model request. It does not establish a production retention policy or anonymity.
 
-The [explorer](tools/simurgh-explorer/README.md) defaults to the 288-branch
+The [explorer](tools/simurgh-explorer/README.md) opens on Phase 19. Its Outcomes view
+defaults to the 288-branch
 [Phase 17 transfer study](docs/research/transfer-phase-17/RESULTS.md), with action text omitted.
 `--study phase10` loads the earlier Phase 10/14 projection: 144 outcomes with deliberate field
 omissions. Local JSON imports remain in browser memory;
@@ -41,7 +56,7 @@ contacts that source, and dependency installation contacts package services.
 The Phase 19 packs hold prompts the project wrote, what local and hosted models answered,
 the runs of one published benchmark on eight hosted models, and the attempts attacker
 agents handed in.
-Verifying a pack makes no model request. The explorer opens on those packs and serves a
+Verifying a pack makes no model request. The explorer serves a
 copy of each from its build folder.
 
 The explicit detail option exposes selected **synthetic** model output and action details and

@@ -1,16 +1,23 @@
 # Research fit and next evidence
 
-**Updated: 19 October 2026.** Simurgh contributes an inspectable experiment about changing
+**Updated 21 December 2026.** Simurgh contributes an inspectable experiment about changing
 application authority, useful completion and observed effects. Its value depends on correct
 measurement and reproducibility. Test volume, document volume and provider names do not establish
 novelty, external validity or selection by a grant programme.
 
 ## Evidence available now
 
-The [current brief](OPENAI_BRIEF.md) summarizes the two-model comparison, the retained failed
-interface and the separate developer-role correction. The [integration matrix](../INTEGRATIONS.md)
+The [current brief](OPENAI_BRIEF.md) covers 47 OpenAI text IDs including GPT-6.3 Astra.
+In [Phase 20](../research/continuity-phase-20/BRIEF.md), three withdrawn proposals were
+blocked in the screens. Neither OpenAI model pair proposed withdrawn work in the larger
+comparison. The scripted one-slot test separately measured the cost of rejecting an
+action too late. [Claude](../research/continuity-phase-20/ANTHROPIC_BRIEF.md) exercised
+the same application boundary through a different API.
+
+The brief also retains October's two-model comparison, failed interface and developer-role
+correction. The [integration matrix](../INTEGRATIONS.md)
 distinguishes real native SDK paths from synthetic provider lifecycle fixtures. The
-[latest smoke report](../research/smoke-validation-2026-10-19/RESULTS.md) records passing checks,
+[October smoke report](../research/smoke-validation-2026-10-19/RESULTS.md) records passing checks,
 original failures and excluded browser/platform work at exact revisions.
 
 The original [offline instrument](EVALUATION.md) remains useful for deterministic controls and
@@ -48,9 +55,10 @@ claim requires a systematic literature comparison and empirical alternatives, no
 6. Publish the method, all outcomes and limits under the applicable artifact licenses. Production
    integration and real-provider identity remain separate experiments with their own acceptance tests.
 
-The [roadmap](../../ROADMAP.md) records other open inputs and the
-[classmate handoff](../research/CONTINUATION_HANDOFF_2026-10-19.md) is ready for the owner to use.
-No outside operator is represented as having completed this new handoff.
+For the December study, use the [Phase 20 reviewer guide](../REVIEWER_INDEX.md#review-phase-20-first)
+and [roadmap](../../ROADMAP.md#phase-20-work-still-open). An outside operator replayed the
+[November packs](../research/provenance-phase-19f/README.md). The [October handoff](../research/CONTINUATION_HANDOFF_2026-10-19.md)
+is also separate. No outside Phase 20 replay has been recorded.
 
 ## Application scope
 
