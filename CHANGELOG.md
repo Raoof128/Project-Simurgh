@@ -1,5 +1,13 @@
 ## Change Log
 
+## 2026-12-23 | Phase 21 evidence tag
+
+**Raouf:** [CITATION.cff](CITATION.cff) and the README name `phase-21-evidence-v1.0`, the tag to be
+made on the commit that merges this change. It covers the capacity, distributed queue and
+restricted broker studies along with the unchanged Phase 20 pack. The
+[review guide](docs/research/capacity-phase-21/HANDOFF.md) now includes the distributed queue
+checks, which `operator_check.py` does not run. Earlier tags are unchanged.
+
 ## 2026-12-21 | Inspect distributed workers and local broker alerts
 
 At Raouf's request, Codex added [Queue](tools/simurgh-explorer/README.md#inspect-the-distributed-queue)

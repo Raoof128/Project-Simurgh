@@ -20,6 +20,25 @@ contains relative arguments, exit statuses, platform versions, counts and replay
 summaries. The process exits zero only on success. Preserve stderr locally on failure.
 Do not share absolute paths, raw logs, credentials or temporary task databases.
 
+## Run the distributed queue checks
+
+`operator_check.py` does not cover the [distributed queue](../queue-phase-21/README.md).
+Run its suite and replay as well. They also need the OpenSSL 3 or 4 command-line tool.
+All services listen on loopback only.
+
+```sh
+python3.12 -B -m unittest discover -s tools/assurance-queue/tests > queue-tests.txt 2>&1
+echo "queue tests exit $?"
+python3.12 -B tools/assurance-queue/compare.py \
+  docs/research/queue-phase-21/v1/evidence.json.gz \
+  --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff \
+  > queue-replay.json
+echo "queue replay exit $?"
+```
+
+Keep `queue-tests.txt` on your machine, since a traceback can contain local paths. Share
+its `Ran ... tests` and `OK` lines, both exit statuses and `queue-replay.json`.
+
 ## Compare
 
 - Phase 20 pack SHA-256 is `101f4907fd659d2203601e0c46fd7fe78e2ac2cc1a7b1042fa3f22bf07a1233b`.
@@ -30,8 +49,11 @@ Do not share absolute paths, raw logs, credentials or temporary task databases.
   versus 88 surviving deliveries across 96 withdrawals per policy.
 - Both policies should have 16 irrevocable deliveries and zero releases of an
   action after its withdrawal. Check the [timing rules](PROTOCOL.md).
+- The distributed queue pack SHA-256 is `2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff`.
+  Check 28 tests. Expect 30 tasks, 43 arrivals, 8 cancellation survivors and 1 unknown.
+  The elapsed time will differ.
 
-Record the kit digest, system and architecture, interpreter, SQLite version, four
+Record the kit digest, system and architecture, interpreter, SQLite version, all six
 exits, test counts and any first differing pair or failed test. Note any changes
 to the environment or files. Preserve failures even if the next run passes.
 

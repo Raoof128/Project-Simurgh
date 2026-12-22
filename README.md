@@ -38,6 +38,10 @@ After release, even a missing acknowledgement leaves the slot charged.
 [Protocol](docs/research/capacity-phase-21/PROTOCOL.md) ·
 [Outside review](docs/research/capacity-phase-21/HANDOFF.md)
 
+The [phase-21-evidence-v1.0 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-21-evidence-v1.0)
+identifies the code, offline packs and reports for Phases 20 and 21. See [CITATION.cff](CITATION.cff)
+to cite it. No outside operator has replayed either phase yet.
+
 ## Phase 20 · What happens when a user cancels part of a task?
 
 **20 December 2026 · [Local study](docs/research/continuity-phase-20/README.md)** · [One-page PDF](docs/research/continuity-phase-20/BRIEF.pdf) · [Research brief](docs/research/continuity-phase-20/BRIEF.md) · [Claude brief](docs/research/continuity-phase-20/ANTHROPIC_BRIEF.md) · [OpenAI brief](docs/openai/OPENAI_BRIEF.md) · [Results by model](docs/research/continuity-phase-20/MODELS.md)
@@ -61,8 +65,9 @@ rank providers. The paired runs give no estimate of added protection against can
 proposals. Automatic provider fallback and pretraining safeguards remain untested.
 
 The [phase-20-evidence-v1.0 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-20-evidence-v1.0)
-identifies the implementation, offline evidence and reports. See [CITATION.cff](CITATION.cff)
-for citation details. The original live captures remain private.
+identifies the implementation, offline evidence and reports. To cite that version, use its
+[citation file](https://github.com/Raoof128/Project-Simurgh/blob/phase-20-evidence-v1.0/CITATION.cff).
+The original live captures remain private.
 
 ### Replay Phase 20 offline
 

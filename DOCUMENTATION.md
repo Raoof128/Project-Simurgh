@@ -48,6 +48,9 @@ receivers. The [evidence tag](https://github.com/Raoof128/Project-Simurgh/tree/p
 identifies the code, reports and replay inputs. The offline
 pack contains scripted and simulated cases. The two private live captures have separate
 results. The [model tables](docs/research/continuity-phase-20/MODELS.md) summarize those records.
+The [Phase 21 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-21-evidence-v1.0) adds the
+[capacity](docs/research/capacity-phase-21/README.md) and [queue](docs/research/queue-phase-21/README.md)
+studies. The Phase 20 pack is the same file in both tags.
 Earlier date-stamped briefs remain historical.
 
 The explorer opens on the Phase 19 lanes; its outcome view defaults to the 288-branch transfer
