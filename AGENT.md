@@ -14,6 +14,23 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | Phase 21 evidence tag and the queue checks in the review guide
+
+**Raouf:**
+
+- **Scope:** `CITATION.cff`, `README.md`, `DOCUMENTATION.md`, the
+  [Phase 21 review guide](docs/research/capacity-phase-21/HANDOFF.md) and both logs.
+- **Summary:** Raouf asked for a Phase 21 tag. `phase-21-evidence-v1.0` is to be made on the
+  commit that merges this change. The citation names it, and the README keeps a separate
+  citation for the Phase 20 tag. The review guide told an outside operator to run
+  `operator_check.py`, which covers Phase 20 and the capacity study only. It now also gives
+  the distributed queue suite, its replay and the expected counts.
+- **Verification:** a fresh clone of `3174e9f8` on macOS arm64 with Python 3.12.2 and
+  OpenSSL 4.1.1 passed 155 continuity, 28 capacity and 28 queue tests. Both offline replays
+  and the 30-task queue replay matched their pinned digests. This is the project checking its
+  own work. No outside operator has replayed Phase 20 or 21. No tool, test, pack or protocol
+  changed, and no model was called.
+
 ### 2026-12-21 (Australia/Sydney) | Queue inspection and operator alerts
 
 At Raouf's request, Codex connected [the explorer](tools/simurgh-explorer/README.md#inspect-the-distributed-queue)
