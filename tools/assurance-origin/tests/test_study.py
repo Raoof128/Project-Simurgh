@@ -141,7 +141,10 @@ class Study(unittest.TestCase):
         def blob(pack):
             return gzip.compress(contracts.wire(pack), mtime=0)
 
-        self.assertEqual(blob(self.pack), PACK.read_bytes())
+        # The gzip header names the system that wrote it, so compare the contents.
+        self.assertEqual(
+            gzip.decompress(blob(self.pack)), gzip.decompress(PACK.read_bytes())
+        )
         edits = {
             "summary": lambda p: p["summary"]["declared"]["notes"].update(exact=13),
             "case": lambda p: p["rows"].pop(),

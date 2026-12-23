@@ -32,6 +32,10 @@ one machine's local agent configuration:
 - **Verification:** 26 tests and the replay on macOS arm64 with Python 3.12.2. Nine of ten deliberate
   faults in a copy failed the tests. The tenth removed a duplicate guard. No model was called, no
   outside operator has replayed this and no earlier pack, protocol or test changed.
+- **First CI run:** two failures. A new test compared compressed bytes, which differ between macOS
+  and Linux, and now compares the contents. The Stage 5Q census found the new workflow step
+  undeclared. `current` in `problem-gate-set.json` gains exactly that step (53 to 54), as the gate
+  directs, and `baseline` is unchanged.
 
 ### 2026-12-23 (Australia/Sydney) | Phase 21 evidence tag and the queue checks in the review guide
 

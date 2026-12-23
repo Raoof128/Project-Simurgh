@@ -114,6 +114,8 @@ python3.12 -B -m unittest discover -s tools/assurance-origin/tests -v
 
 Look for `"verified":true`, `"replayed":true` and `"model_inference":false`. The replay starts every
 session again and compares each note, entry, refusal and reading with the saved pack.
+A new capture made on another system can have a different digest, because the compressed file
+names the system that wrote it.
 
 ## Evidence boundary
 
