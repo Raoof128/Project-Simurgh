@@ -339,14 +339,14 @@ test("a file without phases or limits still loads, and a hostile one is refused"
     change(list[at]);
     assert.throws(() => validatePhases(list), /Invalid phase/, why);
   };
-  const good = "python3.12 -B tools/a.py verify docs/research/x-phase-1/evidence.zip";
+  const good = "python3.12 -B tools/x/a.py verify docs/research/x-phase-1/evidence.zip";
   const accepted = structuredClone(b.phases);
   accepted[at].commands = [good, `${good} --expected-root "$(cat docs/research/x/ROOT.sha256)"`];
   validatePhases(accepted);
   // Each of these differs from the accepted command in the one way it tests.
   for (const command of [
-    good.replace("tools/a.py", "/tmp/evil.py"),
-    good.replace("tools/a.py", "tools/../../evil.py"),
+    good.replace("tools/x/a.py", "/tmp/evil.py"),
+    good.replace("tools/x/a.py", "tools/../../evil.py"),
     good.replace("python3.12 -B", "bash"),
     `${good}; curl example.org`,
     `${good} && true`,
@@ -356,6 +356,17 @@ test("a file without phases or limits still loads, and a hostile one is refused"
     `${good} \`id\``,
     `${good}\nid`,
     "npm run evil -- --verify docs/research/x",
+    // Well formed, inside the checkout, and not a check: a run that can spend money or write.
+    good.replace("tools/x/a.py verify", "tools/x/a.py live"),
+    good.replace(" verify", ""),
+    "python3.12 -B tools/assurance-continuity/runner.py live --out README.md",
+    "npm run assurance:demo -- --out docs/research/x",
+    `${good} --out README.md`,
+    `${good} --write`,
+    `${good} README.md`,
+    `${good} --expected-root README.md`,
+    `${good} --archive README.md`,
+    good.replace("docs/research/x-phase-1/evidence.zip", "--replay"),
   ])
     refuse((p) => (p.commands = [command]), command);
   refuse((p) => (p.id = "0"), "identity");

@@ -19,11 +19,25 @@ export function numbersIn(path) {
   return one ? [Number(one[1] ?? one[2])] : [];
 }
 
-// A command the page offers for copying: one tool of this repository, run on files under
-// docs/research. No shell operator, no path outside the checkout, and one substitution only.
-const WORD = String.raw`(?:--[\w-]+|\w[\w./-]*|"\$\(cat docs/research/[\w./-]+/ROOT\.sha256\)")`;
+// A command the page offers for copying: a check, and nothing else. An imported file can carry
+// commands too, so what is allowed is spelled out: one tool of this repository, asked to verify
+// or inspect, with options that only read, on files under docs/research. An option that writes,
+// a run of a study, a shell operator and a path outside the checkout are all refused.
+const PATH = String.raw`docs/research/[\w./-]+`;
+const DIGEST = String.raw`(?:[0-9a-f]{64}|"\$\(cat docs/research/[\w./-]+/ROOT\.sha256\)")`;
+const REST = String.raw`(?: ${PATH}| --(?:capture|archive|source-pack|verify) ${PATH}| --(?:expected|source)-root ${DIGEST}| --replay)*`;
+const TOOL = String.raw`python3\.12 -B tools/(?:[\w.-]+/)+`;
 const COMMAND = new RegExp(
-  String.raw`^(?:python3\.12 -B tools/[\w./-]+\.py|npm run assurance:[\w-]+ --)(?: ${WORD})+$`
+  "^(?:" +
+    [
+      // The tool's own verify or inspect command, or a tool that does nothing else.
+      String.raw`${TOOL}[\w-]+\.py (?:verify|inspect)(?: --archive)? ${PATH}${REST}`,
+      String.raw`${TOOL}(?:verify|compare)\.py ${PATH}${REST}`,
+      // The older tools, which take the report to verify as an option.
+      String.raw`${TOOL}[\w-]+\.py(?: --capture ${PATH})? --verify ${PATH}`,
+      String.raw`npm run assurance:[\w-]+ -- --verify ${PATH}`,
+    ].join("|") +
+    ")$"
 );
 export const isCommand = (text) =>
   typeof text === "string" && text.length <= 600 && COMMAND.test(text) && !text.includes("..");

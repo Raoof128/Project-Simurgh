@@ -31,6 +31,9 @@ one machine's local agent configuration:
   no replay of their own. Both hosts belong to the project, so none of this is outside custody.
 - **Found on the way:** the pack check accepted a ZIP whose member had one name in the directory and
   another in its own header. It now refuses it, and every committed pack still reads.
+- **Review finding, fixed:** the allow-list for copied commands checked characters and not meaning,
+  so an imported file could offer a run that spends money or an option that writes a file. It now
+  accepts only a verify or inspect form with options that read. The same 21 commands are offered.
 - **Verification:** explorer unit, dashboard and browser tests. Seven deliberate faults in clones of
   the tree: six failed the tests, the seventh led to a new test that catches it, and an
   unbroken control passed. No model was called and no pack, protocol or evidence file changed.

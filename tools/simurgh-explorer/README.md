@@ -7,6 +7,9 @@ checks each pack. It reads files and verifies none of them.
 **Phases** opens every phase of the project, from the first to the newest: its pages, its sealed
 files and the commands its own pages give. The phases are found by listing `docs/research`, so a
 new folder appears without a change here, and a skipped number stops the build.
+A command is offered for copying only if it is a check: a tool of this repository asked to verify or
+inspect a file under `docs/research`, with options that only read. An import that carries anything
+else is refused.
 
 The default record covers the 32 Phase 19 packs. **Queue** connects the
 [Phase 20 study](../../docs/research/continuity-phase-20/RESULTS.md) to

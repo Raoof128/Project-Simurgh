@@ -67,7 +67,7 @@ export function commandsIn(text, fenced) {
       const python = line.match(/python[\d.]*"?(?: -B)? (tools\/\S+\.py .+)$/);
       return python ? `python3.12 -B ${python[1]}` : line;
     })
-    .filter((line) => /\b(verify|inspect|compare\.py)\b/.test(line) && isCommand(line));
+    .filter(isCommand);
 }
 
 // The design page first, then a folder's own front pages, then the rest by name.
