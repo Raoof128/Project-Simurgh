@@ -167,7 +167,7 @@ class Runner:
     ):
         self.request, self.run, self.log = request, run, log
         self.sdk_python, self.redis, self.seconds = sdk_python, redis, seconds
-        self.stop = threading.Event()
+        self.stop, self._totals = threading.Event(), threading.Lock()
 
     def answer(self, app: str, model: str, params: object) -> dict:
         """Make one call for an application. It may ask only for the model it was given."""
@@ -184,11 +184,19 @@ class Runner:
         ms = (time.monotonic_ns() - start) // 1_000_000
         if "response" in reply:
             self.run.event(app, model, "answered", "response", ms)
-        total = self.request.summary()
-        self.run.spent(round(total["committed_usd"] * NANO), total["requests"])
+        self.total()
+        return reply
+
+    def total(self) -> None:
+        """Read the ledger and store it as one step, so that an older total never lands last.
+
+        The amount can go down: a call in progress counts at its worst case until it settles.
+        """
+        with self._totals:
+            total = self.request.summary()
+            self.run.spent(round(total["committed_usd"] * NANO), total["requests"])
         if total["stopped"]:
             self.stop.set()
-        return reply
 
     def cell(self, app: str, model: str) -> tuple[str, str]:
         if self.stop.is_set():

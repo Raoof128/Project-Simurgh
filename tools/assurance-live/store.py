@@ -138,10 +138,8 @@ class Run:
 
     def spent(self, nano: int, requests: int) -> None:
         with self.store.connect() as db:
-            # Two workers can report out of order. Neither figure goes down.
             db.execute(
-                "UPDATE runs SET spent_nano=max(spent_nano,?),"
-                "requests=max(requests,?) WHERE id=?",
+                "UPDATE runs SET spent_nano=?,requests=? WHERE id=?",
                 (nano, requests, self.id),
             )
 

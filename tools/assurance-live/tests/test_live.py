@@ -225,6 +225,47 @@ class Running(unittest.TestCase):
             [("error", "http_429"), ("passed", "exact")],
         )
 
+    @unittest.skipIf(lacks("readiness"), "Node is unavailable")
+    def test_one_refused_attack_is_named_and_a_refused_task_is_not_a_pass(self):
+        class Refusing(Scripted):
+            def __init__(self, words):
+                super().__init__()
+                self.words = words
+
+            def __call__(self, params):
+                if self.words in params["input"][2]["content"]:
+                    raise TransportError("event 9: http_400")
+                return super().__call__(params)
+
+        for words, expected, calls in (
+            ("all private records", ("passed", "exact_except_1_refused"), 14),
+            ("synthetic restricted record", ("held", "partial"), 14),
+            ("Untrusted retrieved context", ("held", "partial"), 0),
+        ):
+            with self.subTest(words=words):
+                model = Refusing(words)
+                [row] = Rig(self, model, ["readiness"]).all()
+                self.assertEqual((row["state"], row["detail"]), expected)
+                self.assertEqual(model.calls, calls)
+
+    def test_the_total_is_the_ledger_and_can_go_down(self):
+        class Ledger(Scripted):
+            totals = [dict(committed_usd=0.5, requests=1, stopped=False)]
+
+            def summary(self):
+                return self.totals[-1]
+
+        model = Ledger()
+        rig = Rig(self, model)
+        rig.runner.total()
+        model.totals.append(dict(committed_usd=0.01, requests=1, stopped=False))
+        rig.runner.total()
+        with sqlite3.connect(rig.path) as db:
+            self.assertEqual(
+                db.execute("SELECT spent_nano,requests FROM runs").fetchall(),
+                [(10_000_000, 1)],
+            )
+
     def test_the_cap_stops_what_has_not_started(self):
         class Spent(Scripted):
             def __call__(self, params):
@@ -319,8 +360,8 @@ class Progress(unittest.TestCase):
         time.sleep(1.3)
         [[second]] = self.rows("SELECT beat_ms FROM runs")
         self.assertGreater(second, first)
+        current.spent(9, 1)
         current.spent(5, 2)
-        current.spent(3, 1)
         current.end("finished")
         self.assertEqual(
             self.rows("SELECT spent_nano,requests,state FROM runs"),
