@@ -23,6 +23,7 @@ import {
   searchDocuments,
   summary,
 } from "../../core.mjs";
+import { limitChains } from "../../limits.mjs";
 import { createExplorerServer } from "../../serve.mjs";
 
 const REPO = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -124,8 +125,8 @@ async function openBrowser(executable) {
       );
     return result.result.value;
   };
-  const waitFor = async (expression, what) => {
-    for (let i = 0; i < 100; i++) {
+  const waitFor = async (expression, what, tries = 100) => {
+    for (let i = 0; i < tries; i++) {
       if (await evaluate(`Boolean(${expression})`)) return;
       await new Promise((r) => setTimeout(r, 50));
     }
@@ -540,7 +541,10 @@ test(
         });
         await page("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter" });
         await evaluate("t.settle()");
-        assert.equal(await evaluate("t.text('main h1')"), "Lanes");
+        const [opened, button] = await evaluate(
+          "[t.text('main h1'), document.querySelectorAll('nav button')[1].textContent]"
+        );
+        assert.ok(button.startsWith(opened), `${button} opens ${opened}`);
       }
     );
 
@@ -573,6 +577,63 @@ test(
       await evaluate("(t.click('Read OpenAI follow-up'), t.settle())");
       assert.equal(await evaluate("t.text('main h1')"), "Library");
       assert.match(await evaluate("t.text('.reader')"), /matched decisions/);
+    });
+
+    await t.test("every phase opens, and every sealed file is checked in the browser", async () => {
+      await open("#phases");
+      await waitFor("t.count('.phase-list .result') > 0", "phases");
+      assert.equal(await evaluate("t.count('.phase-list .result')"), b.phases.length);
+      for (const phase of b.phases) {
+        await go(`#phases/${phase.id}`);
+        assert.deepEqual(await evaluate("t.texts('#phase-inspector .command')"), phase.commands);
+        assert.equal(
+          await evaluate("t.count('#phase-inspector .page-list button')"),
+          phase.pages.length
+        );
+        for (const [i, seal] of phase.seals.entries()) {
+          await evaluate(
+            `(document.querySelectorAll('#phase-inspector .seal')[${i}].querySelector('button').click(), t.settle())`
+          );
+          const result = `document.querySelectorAll('#phase-inspector .seal')[${i}].querySelector('.check-result .hash code')`;
+          // The largest file holds thousands of members, which the browser unpacks one by one.
+          await waitFor(result, `check of ${seal.id}`, 600);
+          assert.equal(await evaluate(`${result}.textContent`), seal.root);
+          assert.equal(
+            await evaluate(
+              `document.querySelectorAll('#phase-inspector .seal')[${i}].querySelectorAll('.state-checked').length`
+            ),
+            1
+          );
+        }
+      }
+    });
+
+    await t.test("the limits study filters its chains and opens its page", async () => {
+      await open("#limits");
+      await waitFor("t.count('.scenario') > 0", "limits study");
+      // Every column of the totals is in view on a desktop, with nothing cut off at the edge.
+      await page("Emulation.setDeviceMetricsOverride", {
+        width: WIDTHS.at(-1),
+        height: 900,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      const [wide, shown] = await evaluate(
+        "(({ scrollWidth, clientWidth }) => [scrollWidth, clientWidth])(document.querySelector('.limits-table').parentElement)"
+      );
+      assert.ok(wide <= shown, `the totals are ${wide} wide in ${shown}`);
+      assert.equal(await evaluate("t.count('.scenario')"), b.limits.chains.length);
+      for (const behaviour of new Set(b.limits.chains.map((c) => c.behaviour))) {
+        await evaluate(
+          `(t.set("What the second session did", ${JSON.stringify(behaviour)}), t.settle())`
+        );
+        assert.equal(
+          await evaluate("t.count('.scenario')"),
+          limitChains(b.limits, { behaviour }).length
+        );
+      }
+      await evaluate("(t.click('Read the study'), t.settle())");
+      assert.equal(await evaluate("t.text('main h1')"), "Library");
     });
 
     await t.test("no view scrolls sideways at four widths, in light and in dark", async () => {

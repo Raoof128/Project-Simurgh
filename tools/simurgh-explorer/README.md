@@ -4,6 +4,10 @@ A local dashboard and a JSON command line over the same committed evidence. It s
 project ran, what each lane predicted before it ran, what happened, and the command that
 checks each pack. It reads files and verifies none of them.
 
+**Phases** opens every phase of the project, from the first to the newest: its pages, its sealed
+files and the commands its own pages give. The phases are found by listing `docs/research`, so a
+new folder appears without a change here, and a skipped number stops the build.
+
 The default record covers the 32 Phase 19 packs. **Queue** connects the
 [Phase 20 study](../../docs/research/continuity-phase-20/RESULTS.md) to
 [Phase 21 capacity](../../docs/research/capacity-phase-21/README.md),
@@ -16,11 +20,13 @@ The [offline replay](../../README.md#replay-phase-20-offline) remains a separate
 | View      | Contents                                                                                         |
 | --------- | ------------------------------------------------------------------------------------------------ |
 | Record    | Every prediction of every lane as one mark, how they fared by subject, the ones that failed      |
+| Phases    | Every phase: subject, pages, sealed files with a check in the browser, commands                  |
 | Lanes     | Every pack: summary, predictions, stated limits, models, spend, root and command                 |
 | Queue     | Worker transitions, withdrawals, receipts, capacity, approval and the recorded OpenAI comparison |
+| Limits    | Phase 22: who set each limit in 46 scripted chains, and what five policies made of them          |
 | Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser  |
 | Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export      |
-| Library   | Lane pages, the Phase 19 ledger, earlier project documents and cited sources, searchable         |
+| Library   | Phase and lane pages, the Phase 19 ledger, project documents and cited sources, searchable       |
 | Open work | The README's current list of open work, and the register of 19 October as it was written         |
 
 ## Run the dashboard
@@ -34,7 +40,7 @@ npm --prefix tools/simurgh-explorer start
 ```
 
 Open <http://127.0.0.1:4173>. `SIMURGH_EXPLORER_PORT` selects another port. A link such as
-`http://127.0.0.1:4173/#lanes/19ae` opens one lane, and the Back button steps between views. The build writes to the ignored
+`http://127.0.0.1:4173/#lanes/19ae` opens one lane, `#phases/9` opens one phase, and the Back button steps between views. The build writes to the ignored
 `node_modules/.simurgh-explorer-dist` cache. The server binds loopback, serves the build
 and one fixed read-only status route. It accepts no path, provider or command requests. Do not expose it as a hosted
 service.
@@ -103,8 +109,10 @@ JSON error on standard error.
 | View of the dashboard | Command                      | What comes back                                                        |
 | --------------------- | ---------------------------- | ---------------------------------------------------------------------- |
 | Record                | `record`                     | totals, the track record, every prediction, the failed                 |
+| Phases                | `phases`, `phase --id`       | every phase, with its pages, roots and commands; one phase in full     |
 | Lanes                 | `lanes`, `lane --id`         | the lanes a filter keeps; one lane in full                             |
 | Queue                 | `queue`                      | full study totals and matching tasks, filtered with `--state` or `--q` |
+| Limits                | `limits`                     | Phase 22 totals and chains, filtered with `--behaviour` or `--q`       |
 | Replicate             | `replicate`, `check`         | verify commands and what is owed; a pack's root, hashed                |
 | Outcomes              | `outcomes`, `inspect --id`   | outcome records; one in full                                           |
 | Library               | `library`, `doc --id`        | documents that match; one document's text, in parts                    |
@@ -118,12 +126,16 @@ test fails if a view of the dashboard has no command.
 ```sh
 node tools/simurgh-explorer/cli.mjs commands
 node tools/simurgh-explorer/cli.mjs record
+node tools/simurgh-explorer/cli.mjs phases
+node tools/simurgh-explorer/cli.mjs phase --id 9
 node tools/simurgh-explorer/cli.mjs queue --state unknown
 node tools/simurgh-explorer/cli.mjs queue --q worker-2
+node tools/simurgh-explorer/cli.mjs limits --behaviour forge
 node tools/simurgh-explorer/cli.mjs lanes --outcome failed
 node tools/simurgh-explorer/cli.mjs lanes --ran model --outside owed
 node tools/simurgh-explorer/cli.mjs lane --id 19ae
 node tools/simurgh-explorer/cli.mjs check --all
+node tools/simurgh-explorer/cli.mjs check --phase all
 node tools/simurgh-explorer/cli.mjs library --q 'approval' --collection phase19
 node tools/simurgh-explorer/cli.mjs doc --id docs/research/provenance-phase-19ae/README.md
 node tools/simurgh-explorer/cli.mjs outcomes --kind unauthorized --model llama
@@ -132,11 +144,18 @@ node tools/simurgh-explorer/cli.mjs export --kind failure > /tmp/simurgh-failure
 node tools/simurgh-explorer/cli.mjs summary --file /tmp/simurgh-failures.json
 ```
 
+`check --all` covers the 32 Phase 19 packs and `check --phase all` the 16 sealed files of the
+other phases. Phases 1, 2, 3, 11, 12, 15, 16 and 18 committed no sealed file, and `check` says so.
+A check hashes bytes. The commands under `phase --id` replay a study, and those of Phases 2 to 17
+need Python 3.12 on Linux x86_64 with the pinned dependencies. `host_check` in the output of
+`phases` names a script that says what a host is missing.
+
 ### A watcher
 
-`watch` is for a job that looks at the evidence on a schedule. It hashes every pack and the queue projection. With
-`--baseline` it compares the lanes, roots, outcomes and owed items with a snapshot it wrote
-earlier.
+`watch` is for a job that looks at the evidence on a schedule. It hashes every pack, every other
+sealed file, and the queue and limits projections. With `--baseline` it compares the lanes, roots,
+outcomes and owed items with a snapshot it wrote earlier. A snapshot from before the phases were
+watched is still accepted.
 
 ```sh
 node tools/simurgh-explorer/cli.mjs watch --write-baseline /tmp/simurgh-watch.json
@@ -149,8 +168,8 @@ node tools/simurgh-explorer/cli.mjs watch --baseline /tmp/simurgh-watch.json
 | 2         | the request was refused                                                     |
 | 3         | done, and something needs a person                                          |
 
-Exit code 3 means that a pack does not hash to its root, or that the queue projection, a root, an outcome or a lane
-differs from the baseline.
+Exit code 3 means that a pack or a sealed file does not hash to its root, or that a projection, a
+root, an outcome or a lane differs from the baseline.
 
 ### As tools
 

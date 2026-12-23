@@ -8,11 +8,15 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { buildIndex, readBytes, ROOT } from "./index.mjs";
+import { BEHAVIOURS, limitChains } from "./limits.mjs";
+import { HOST_CHECK, queryPhases } from "./phases.mjs";
 import { queueTasks, STATES } from "./queue.mjs";
-import { checkPack, verdict } from "./packcheck.mjs";
+import { checkPack, checkSealed, verdict } from "./packcheck.mjs";
 import {
+  COLLECTIONS,
   LIMIT,
   VIEWS,
+  collectionOf,
   lanesSummary,
   parseBundle,
   queryLanes,
@@ -36,7 +40,16 @@ const ARGS = {
     enum: ["all", ...STATES],
     description: "Job state in the recorded queue scenarios",
   },
-  id: { type: "string", description: "A lane, record or document id, as another command lists it" },
+  behaviour: {
+    type: "string",
+    enum: ["all", ...Object.keys(BEHAVIOURS)],
+    description: "What the second session did to the notes in a recorded chain",
+  },
+  phase: { type: "string", description: "A phase number, or all: check that phase's sealed files" },
+  id: {
+    type: "string",
+    description: "A phase, lane, record or document id, as another command lists it",
+  },
   q: { type: "string", description: "Words that must all appear" },
   ran: {
     type: "string",
@@ -74,7 +87,7 @@ const ARGS = {
   year: { type: "string", description: "Year a document was reviewed or ruled on" },
   collection: {
     type: "string",
-    enum: ["all", "phase19", "project", "primary"],
+    enum: ["all", ...Object.keys(COLLECTIONS)],
     description: "Which part of the library",
   },
   offset: { type: "integer", description: "Where in a document's text to start, in characters" },
@@ -99,7 +112,6 @@ const ARGS = {
   "write-baseline": { type: "string", description: "Where watch writes its snapshot", path: true },
 };
 
-const collectionOf = (d) => (d.kind === "phase19" ? "phase19" : d.url ? "primary" : "project");
 const find = (list, id, what) => {
   if (id === undefined || id === "")
     throw new Error(`Missing --id: name one ${what.toLowerCase()} by its id`);
@@ -113,6 +125,15 @@ async function checkLane(lane, ctx) {
   const result = await checkPack(readBytes(ROOT, lane.pack).bytes);
   return { lane: lane.id, committed_root: lane.root, ...result, ...verdict(result, lane.root) };
 }
+
+async function checkSeal(seal, ctx) {
+  if (ctx.imported) throw new Error("check reads a sealed file of this repository");
+  const result = await checkSealed(seal, readBytes(ROOT, seal.path).bytes);
+  const { id, path, kind, root } = seal;
+  return { seal: id, path, kind, committed_root: root, ...result, ...verdict(result, root) };
+}
+
+const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
 // What a watcher keeps between two looks: enough to say what changed, and nothing sensitive.
 export async function snapshot(b, ctx) {
@@ -140,12 +161,23 @@ export async function snapshot(b, ctx) {
       ],
     };
   }
+  const phases = {};
+  for (const seal of b.phases.flatMap((p) => p.seals)) {
+    let pack = "not_read";
+    if (!ctx.imported)
+      try {
+        pack = (await checkSeal(seal, ctx)).match ? "match" : "differs";
+      } catch {
+        pack = "unreadable";
+      }
+    phases[seal.id] = { root: seal.root, pack };
+  }
   return {
     schema: WATCH_SCHEMA,
-    queue_sha256: b.queue
-      ? createHash("sha256").update(JSON.stringify(b.queue)).digest("hex")
-      : null,
+    queue_sha256: b.queue ? digest(b.queue) : null,
+    limits_sha256: b.limits ? digest(b.limits) : null,
     lanes,
+    phases,
     owed: b.handoff?.owed ?? [],
     open_work: b.open_work.map((w) => w.title),
   };
@@ -158,7 +190,9 @@ const SERIOUS = new Set([
   "root_changed",
   "outcome_changed",
   "lane_removed",
+  "seal_removed",
   "queue_changed",
+  "limits_changed",
 ]);
 export function compare(before, now) {
   const changes = [];
@@ -184,9 +218,25 @@ export function compare(before, now) {
     if (JSON.stringify(was.outside) !== JSON.stringify(lane.outside))
       push("outside_changed", { lane: id, from: was.outside, to: lane.outside });
   }
+  for (const [id, seal] of Object.entries(now.phases)) {
+    if (seal.pack === "differs") push("pack_differs", { seal: id });
+    if (seal.pack === "unreadable") push("pack_unreadable", { seal: id });
+    // A snapshot written before the phases were watched has nothing to compare them with.
+    if (!before?.phases) continue;
+    const was = before.phases[id];
+    if (!was) push("seal_added", { seal: id });
+    else if (was.root !== seal.root)
+      push("root_changed", { seal: id, from: was.root, to: seal.root });
+  }
   if (before) {
-    if (before.queue_sha256 && before.queue_sha256 !== now.queue_sha256)
-      push("queue_changed", { from: before.queue_sha256, to: now.queue_sha256 ?? null });
+    for (const [key, kind] of [
+      ["queue_sha256", "queue_changed"],
+      ["limits_sha256", "limits_changed"],
+    ])
+      if (before[key] && before[key] !== now[key])
+        push(kind, { from: before[key], to: now[key] ?? null });
+    for (const id of Object.keys(before.phases ?? {}))
+      if (!now.phases[id]) push("seal_removed", { seal: id });
     for (const id of Object.keys(before.lanes ?? {}))
       if (!now.lanes[id]) push("lane_removed", { lane: id });
     for (const [key, kind] of [
@@ -249,6 +299,27 @@ export const COMMANDS = [
     }),
   },
   {
+    name: "phases",
+    view: "phases",
+    summary:
+      "The Phases view: every phase, its pages, its sealed files, the commands its pages give and the view that holds its rows. Several replays need Linux x86_64; host_check says what a host is missing",
+    args: ["q"],
+    run: (b, o) => ({ host_check: HOST_CHECK, phases: queryPhases(b.phases, o.q) }),
+  },
+  {
+    name: "phase",
+    summary: "One phase in full, with the title and length of each of its pages",
+    args: ["id"],
+    run(b, o) {
+      const phase = find(b.phases, o.id, "Phase");
+      const documents = phase.pages
+        .map((id) => b.documents.find((d) => d.id === id))
+        .filter(Boolean)
+        .map((d) => ({ id: d.id, title: d.title, length: d.text.length }));
+      return { ...phase, documents };
+    },
+  },
+  {
     name: "lanes",
     view: "lanes",
     summary: "The Lanes view: every lane, or the lanes a filter keeps",
@@ -266,6 +337,17 @@ export const COMMANDS = [
       if (o.task !== undefined && !b.queue.tasks.some((r) => r.task === o.task))
         throw new Error("Queue task not found");
       return { ...b.queue, tasks: queueTasks(b.queue, o) };
+    },
+  },
+  {
+    name: "limits",
+    view: "limits",
+    summary:
+      "The Limits view: who set each limit in the recorded Phase 22 chains, and what five policies made of them. Totals cover every chain",
+    args: ["q", "behaviour"],
+    run(b, o) {
+      if (!b.limits) throw new Error("No limits evidence in this bundle");
+      return { ...b.limits, chains: limitChains(b.limits, o) };
     },
   },
   {
@@ -294,17 +376,35 @@ export const COMMANDS = [
   },
   {
     name: "check",
-    summary: "Recompute a pack's root and member hashes from its bytes, for one lane or for all",
-    args: ["id", "all"],
+    summary:
+      "Recompute a pack's root and member hashes from its bytes, for one lane or for all; with phase, the sealed files of one other phase or of all",
+    args: ["id", "all", "phase"],
     async run(b, o, ctx) {
-      if (!o.all && !o.id) throw new Error("Missing --id or --all: name one lane, or check all");
-      const lanes = o.all ? b.lanes : [find(b.lanes, o.id, "Lane")];
+      if (o.phase !== undefined && (o.all || o.id))
+        throw new Error("Give phase alone: it does not combine with id or all");
+      if (!o.all && !o.id && !o.phase)
+        throw new Error("Missing --id or --all: name one lane, or check all; or give --phase");
       const results = [];
-      for (const lane of lanes) results.push(await checkLane(lane, ctx));
+      if (o.phase) {
+        const phases = o.phase === "all" ? b.phases : [find(b.phases, o.phase, "Phase")];
+        for (const p of phases)
+          for (const seal of p.seals)
+            results.push({ phase: p.id, ...(await checkSeal(seal, ctx)) });
+        if (!results.length)
+          throw new Error(
+            phases[0]?.packs
+              ? "This phase keeps its packs in its lanes; use --all"
+              : "This phase has no sealed file"
+          );
+      } else {
+        const lanes = o.all ? b.lanes : [find(b.lanes, o.id, "Lane")];
+        for (const lane of lanes) results.push(await checkLane(lane, ctx));
+      }
       return {
-        data: o.all
-          ? { checked: results.length, matching: results.filter((r) => r.match).length, results }
-          : results[0],
+        data:
+          o.all || o.phase
+            ? { checked: results.length, matching: results.filter((r) => r.match).length, results }
+            : results[0],
         attention: results.some((r) => !r.match),
       };
     },
@@ -312,7 +412,7 @@ export const COMMANDS = [
   {
     name: "watch",
     summary:
-      "For a watcher: check every pack and report what changed since a saved snapshot; attention is true when the evidence itself changed or a pack does not match",
+      "For a watcher: check every pack and sealed file and report what changed since a saved snapshot; attention is true when the evidence itself changed or a pack does not match",
     args: ["baseline", "write-baseline"],
     async run(b, o, ctx) {
       const now = await snapshot(b, ctx);
@@ -325,6 +425,8 @@ export const COMMANDS = [
           compared_with_baseline: Boolean(before),
           lanes: Object.keys(now.lanes).length,
           packs_matching: Object.values(now.lanes).filter((l) => l.pack === "match").length,
+          seals: Object.keys(now.phases).length,
+          seals_matching: Object.values(now.phases).filter((s) => s.pack === "match").length,
           changes,
           snapshot: now,
         },

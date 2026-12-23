@@ -1007,6 +1007,45 @@ td small {
   font-variant-numeric: tabular-nums;
 }
 
+/* Phases and limits */
+.seal,
+.phase-command,
+.page-list,
+.limit-origins {
+  display: grid;
+  gap: 8px;
+}
+.phase-command {
+  justify-items: start;
+}
+.phase-command .command {
+  width: 100%;
+}
+.seal + .seal {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.page-list li {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.page-list button {
+  text-align: left;
+}
+.page-list code {
+  color: var(--ink-2);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.limits-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+.limits-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
 /* Folders without a pack */
 .other-list {
   display: grid;

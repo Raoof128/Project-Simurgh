@@ -1,9 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Shared, browser-safe interpretation. No I/O, inference, HTML or code execution.
+import { validateLimits } from "./limits.mjs";
+import { validatePhases } from "./phases.mjs";
 import { validateQueue } from "./queue.mjs";
 export const SCHEMA = "simurgh.explorer.v1";
 // The views of the dashboard. The command line has a command for each, and a test says so.
-export const VIEWS = ["record", "lanes", "queue", "replicate", "outcomes", "library", "open"];
+export const VIEWS = [
+  "record",
+  "phases",
+  "lanes",
+  "queue",
+  "limits",
+  "replicate",
+  "outcomes",
+  "library",
+  "open",
+];
+// The parts of the library, and which one a document belongs to.
+export const COLLECTIONS = {
+  phase: "Phase pages",
+  phase19: "Phase 19 pages",
+  project: "Project documents",
+  primary: "Primary sources",
+};
+export const collectionOf = (d) =>
+  ["phase", "phase19"].includes(d.kind) ? d.kind : d.url ? "primary" : "project";
 export const LIMIT = 12 * 1024 * 1024;
 const statuses = ["observed", "blocked", "denied", "declined", "unknown", "error", "invalid"];
 const controls = ["credential_only", "composed", "deny_all"];
@@ -315,6 +336,8 @@ export function validateBundle(b) {
   ensure(["public", "local_detail"].includes(b.mode), "Invalid bundle mode");
   validateLanes(b);
   validateQueue(b.queue);
+  validateLimits(b.limits);
+  b.phases = validatePhases(b.phases);
   // An imported producer's claim is never promoted to a verifier result.
   return { ...b, verification: "not_verified_by_explorer" };
 }
@@ -441,8 +464,10 @@ export function lanesSummary(b) {
 }
 export function summary(b) {
   return {
+    phases: b.phases.length,
     phase19: lanesSummary(b),
     queue: b.queue?.totals ?? null,
+    limits: b.limits ? { chains: b.limits.chains.length, refused: b.limits.refused } : null,
     records: b.records.length,
     controls: [...new Set(b.records.map((r) => r.outcome.control))].length,
     generations: new Set(

@@ -80,7 +80,14 @@ export async function readZip(bytes) {
     if (members.has(name)) refuse(`names ${name} twice`);
     if (local + 30 > bytes.length || view.getUint32(local, true) !== 0x04034b50)
       refuse("has a damaged member");
-    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+    // A ZIP names each member twice. Two readers must not see the same bytes under two names.
+    const own = view.getUint16(local + 26, true);
+    if (
+      own !== nameLength ||
+      bytes.subarray(local + 30, local + 30 + own).some((c, j) => c !== bytes[at + 46 + j])
+    )
+      refuse("gives one member two different names");
+    const start = local + 30 + own + view.getUint16(local + 28, true);
     if (start + packed > bytes.length) refuse("has a member that runs past its end");
     const data = bytes.subarray(start, start + packed);
     if (method === 0) {
@@ -138,6 +145,16 @@ export async function checkPack(bytes, { keep = false } = {}) {
     missing,
     unlisted,
   };
+}
+
+// A phase seals its evidence in one of two ways: a ZIP with a manifest, as above, or one file
+// whose own SHA-256 is the root. Both give the same answer to the same question.
+export async function checkSealed({ kind }, bytes, options) {
+  if (kind !== "file") return checkPack(bytes, options);
+  if (!(bytes instanceof Uint8Array)) refuse("must be given as bytes");
+  if (bytes.length > 4 * LIMIT) refuse("is larger than 256 MiB");
+  const none = { members: [], listed: 0, matching: 0, differing: [], missing: [], unlisted: [] };
+  return { ...none, root: await sha256(bytes) };
 }
 
 // What a reader is told. "match" is never called verified: the root it is compared with comes

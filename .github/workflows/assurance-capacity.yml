@@ -10,9 +10,8 @@ on:
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
       - "tools/simurgh-explorer/**"
-      - "docs/research/continuity-phase-20/**"
-      - "docs/research/capacity-phase-21/**"
-      - "docs/research/queue-phase-21/**"
+      - "docs/research/*PHASE*"
+      - "docs/research/*-phase-*/**"
   pull_request:
     paths:
       - ".github/workflows/assurance-capacity.yml"
@@ -22,9 +21,8 @@ on:
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
       - "tools/simurgh-explorer/**"
-      - "docs/research/continuity-phase-20/**"
-      - "docs/research/capacity-phase-21/**"
-      - "docs/research/queue-phase-21/**"
+      - "docs/research/*PHASE*"
+      - "docs/research/*-phase-*/**"
   workflow_dispatch:
 
 permissions:
@@ -64,7 +62,7 @@ jobs:
           python -B -m compare ../../docs/research/queue-phase-21/v1/evidence.json.gz \
             --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff
 
-  # active_phase: Phase 20 and 21 evidence inspection
+  # active_phase: inspection of the evidence of every phase
   # protected_surface: dashboard, CLI, stdio tools and the local queue reader
   # next_phase_behaviour: run only on the paths above or manual dispatch
   # maintenance_behaviour: update the shared queries and both clients together

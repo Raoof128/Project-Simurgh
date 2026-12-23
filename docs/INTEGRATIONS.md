@@ -26,6 +26,8 @@ The [explorer](../tools/simurgh-explorer/README.md) opens on the November Phase 
 Its [Queue view](../tools/simurgh-explorer/README.md#inspect-the-distributed-queue) and
 `queue` CLI expose the Phase 20 and 21 archive, including the separate OpenAI comparison.
 The operator can also monitor a local broker. A status sample covers the store alone.
+Its Phases view and `phases` CLI list every phase with its sealed files and commands, and
+its Limits view and `limits` CLI show the Phase 22 study.
 
 ## Agent research and evidence inspection
 

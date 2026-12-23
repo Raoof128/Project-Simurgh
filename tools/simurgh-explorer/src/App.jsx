@@ -1,8 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import React, { useEffect, useRef, useState } from "react";
-import { LIMIT, VIEWS, lanesSummary, parseBundle, searchDocuments, safeUrl } from "../core.mjs";
+import {
+  COLLECTIONS,
+  LIMIT,
+  VIEWS,
+  collectionOf,
+  lanesSummary,
+  parseBundle,
+  searchDocuments,
+  safeUrl,
+} from "../core.mjs";
 import { Lanes, OpenWork, Record, Replicate } from "./Phase19.jsx";
+import { Phases } from "./Phases.jsx";
 import { Queue } from "./Queue.jsx";
+import { Limits } from "./Limits.jsx";
 import { Outcomes } from "./Outcomes.jsx";
 import { Empty } from "./ui.jsx";
 import { fetchPack, runCheck } from "./PackCheck.jsx";
@@ -11,21 +22,25 @@ import { readChosen } from "../packcheck.mjs";
 
 const NAMES = {
   record: "Record",
-  queue: "Queue",
+  phases: "Phases",
   lanes: "Lanes",
+  queue: "Queue",
+  limits: "Limits",
   replicate: "Replicate",
   outcomes: "Outcomes",
   library: "Library",
   open: "Open work",
 };
 const PAGES = VIEWS.map((id) => [id, NAMES[id]]);
-const COLLECTIONS = [
-  ["all", "All sources"],
-  ["phase19", "Phase 19 pages"],
-  ["project", "Project documents"],
-  ["primary", "Primary sources"],
-];
-const collectionOf = (d) => (d.kind === "phase19" ? "phase19" : d.url ? "primary" : "project");
+// One entry of the library, named by the part it belongs to.
+const KINDS = {
+  phase: "Phase page",
+  phase19: "Phase 19",
+  primary: "Primary source",
+  project: "Project document",
+};
+// The views whose address can name one entry, and the panel that shows it.
+const PANELS = { phases: "phase-inspector", lanes: "lane-inspector" };
 
 // The command line calls the open work `open-work`; an address that says so opens it too.
 const ALIASES = { "open-work": "open" };
@@ -55,7 +70,7 @@ function Library({ bundle, imported, docId, setDocId }) {
               setQ(e.target.value);
               setDocId(null);
             }}
-            placeholder="Search lane pages, the ledger and cited sources"
+            placeholder="Search phase and lane pages, the ledger and cited sources"
           />
         </label>
         <label className="select">
@@ -65,7 +80,7 @@ function Library({ bundle, imported, docId, setDocId }) {
             value={collection}
             onChange={(e) => setCollection(e.target.value)}
           >
-            {COLLECTIONS.map(([id, name]) => (
+            {[["all", "All sources"], ...Object.entries(COLLECTIONS)].map(([id, name]) => (
               <option key={id} value={id}>
                 {name}
               </option>
@@ -90,12 +105,7 @@ function Library({ bundle, imported, docId, setDocId }) {
               onClick={() => setDocId(d.id)}
             >
               <span className="kicker">
-                {imported
-                  ? "Imported document"
-                  : { phase19: "Phase 19", primary: "Primary source", project: "Project document" }[
-                      collectionOf(d)
-                    ]}
-                , {d.reviewed}
+                {imported ? "Imported document" : KINDS[collectionOf(d)]}, {d.reviewed}
               </span>
               <strong>{d.title}</strong>
               <span className="snippet">{d.snippet}</span>
@@ -143,29 +153,31 @@ export function App({ initial }) {
   const [bundle, setBundle] = useState(initial),
     [page, setPage] = useState(start.page),
     [laneId, setLaneId] = useState(start.page === "lanes" ? start.id : null),
+    [phaseId, setPhaseId] = useState(start.page === "phases" ? start.id : null),
     [docId, setDocId] = useState(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [imported, setImported] = useState(null),
     [checks, setChecks] = useState({}),
-    [linked, setLinked] = useState(start.page === "lanes" && start.id ? 1 : 0);
+    [linked, setLinked] = useState(PANELS[start.page] && start.id ? 1 : 0);
   const file = useRef(null),
-    s = lanesSummary(bundle);
-  // Moving to another view is a step the Back button undoes. Choosing a lane inside the
-  // lanes view rewrites the address in place, so Back does not walk through every lane.
+    s = lanesSummary(bundle),
+    chosen = { lanes: laneId, phases: phaseId }[page];
+  // Moving to another view is a step the Back button undoes. Choosing a lane or a phase inside
+  // its view rewrites the address in place, so Back does not walk through every one.
   useEffect(() => {
-    const next = `#${page}${page === "lanes" && laneId ? `/${laneId}` : ""}`,
+    const next = `#${page}${chosen ? `/${chosen}` : ""}`,
       now = globalThis.location?.hash || "";
     if (!globalThis.history?.pushState || now === next) return;
     const sameView = now.replace(/^#/, "").split("/")[0] === page;
     globalThis.history[now && !sameView ? "pushState" : "replaceState"](null, "", next);
-  }, [page, laneId]);
-  // An address that names a lane, loaded or pasted, lands on that lane's panel. On a narrow
+  }, [page, chosen]);
+  // An address that names a lane or a phase, loaded or pasted, lands on its panel. On a narrow
   // screen the panel sits below the whole list; where it is already in view nothing moves.
   // The jump is instant, so it asks nothing of a reader who has turned motion down.
   useEffect(() => {
     if (!linked) return;
-    const inspector = globalThis.document?.getElementById("lane-inspector");
+    const inspector = globalThis.document?.getElementById(PANELS[fromHash().page]);
     if (inspector?.getBoundingClientRect?.().top > (globalThis.innerHeight ?? Infinity))
       inspector.scrollIntoView?.({ block: "start", behavior: "instant" });
   }, [linked]);
@@ -175,7 +187,8 @@ export function App({ initial }) {
       const next = fromHash();
       setPage(next.page);
       if (next.page === "lanes") setLaneId(next.id);
-      if (next.page === "lanes" && next.id) setLinked((n) => n + 1);
+      if (next.page === "phases") setPhaseId(next.id);
+      if (PANELS[next.page] && next.id) setLinked((n) => n + 1);
     };
     const target = globalThis.window ?? globalThis;
     for (const event of ["hashchange", "popstate"]) target.addEventListener?.(event, onHash);
@@ -197,8 +210,15 @@ export function App({ initial }) {
     if (inspector?.getBoundingClientRect?.().top > (globalThis.innerHeight ?? Infinity))
       inspector.scrollIntoView?.({ block: "start" });
   }
-  // A pack is checked in this browser, from this build's copy or from a file the reader
-  // chooses. The page fetches a pack only for the repository's own lanes.
+  function openPhase(id) {
+    setPhaseId(id);
+    setNotice("");
+    const inspector = globalThis.document?.getElementById(PANELS.phases);
+    if (inspector?.getBoundingClientRect?.().top > (globalThis.innerHeight ?? Infinity))
+      inspector.scrollIntoView?.({ block: "start" });
+  }
+  // A pack or a sealed file is checked in this browser, from this build's copy or from a file the reader
+  // chooses. The page fetches one only while it shows the repository's own evidence.
   const checking = {
     checks,
     canFetch: bundle === initial,
@@ -247,6 +267,7 @@ export function App({ initial }) {
       setChecks({});
       setImported(input.name);
       setLaneId(null);
+      setPhaseId(null);
       setDocId(null);
       setError("");
       setNotice(
@@ -262,6 +283,7 @@ export function App({ initial }) {
     setChecks({});
     setImported(null);
     setLaneId(null);
+    setPhaseId(null);
     setDocId(null);
     setError("");
     setNotice("Repository evidence restored.");
@@ -281,9 +303,17 @@ export function App({ initial }) {
       "The Phase 19 record",
       `${s.packs} evidence packs, what each predicted before it ran, and what happened.`,
     ],
+    phases: [
+      "Phases",
+      "Every phase: what it asked, its pages, its sealed files and how to check them.",
+    ],
     queue: [
       "Distributed queue",
       "Follow worker assignments, cancellations and delivery across Phases 20 and 21.",
+    ],
+    limits: [
+      "Who set this limit?",
+      "Phase 22: whether a limit an agent added can still be told from the person's own.",
     ],
     lanes: ["Lanes", "One lane is one question, one pack and one verify command."],
     replicate: [
@@ -294,7 +324,7 @@ export function App({ initial }) {
       "Outcomes",
       `${bundle.title}: every recorded outcome, with its control, its effects and its source.`,
     ],
-    library: ["Library", "Lane pages, the ledger, earlier project documents and cited sources."],
+    library: ["Library", "Phase and lane pages, the ledger, project documents and cited sources."],
     open: ["Open work", "What is not done, not repaired or not yet checked by anyone else."],
   }[page];
   return (
@@ -315,6 +345,12 @@ export function App({ initial }) {
           {PAGES.map(([id, name]) => (
             <button key={id} aria-current={page === id ? "page" : undefined} onClick={() => go(id)}>
               {name}
+              {id === "phases" && bundle.phases.length > 0 && (
+                <span className="nav-count">{bundle.phases.length}</span>
+              )}
+              {id === "limits" && bundle.limits && (
+                <span className="nav-count">{bundle.limits.chains.length} chains</span>
+              )}
               {id === "queue" && bundle.queue && (
                 <span className="nav-count">{bundle.queue.totals.tasks} tasks</span>
               )}
@@ -327,8 +363,8 @@ export function App({ initial }) {
           ))}
         </nav>
         <p className="rail-foot">
-          Local and read only. It can recompute a pack's root here. Replaying a lane stays with the
-          lane's own command.
+          Local and read only. It can recompute a root here. Replaying a phase or a lane stays with
+          its own command.
         </p>
       </header>
       <div className="shell">
@@ -381,6 +417,21 @@ export function App({ initial }) {
             </div>
           )}
           {page === "record" && <Record bundle={bundle} openLane={openLane} go={go} />}
+          {page === "phases" && (
+            <Phases
+              bundle={bundle}
+              selected={phaseId}
+              openPhase={openPhase}
+              names={NAMES}
+              go={go}
+              readPage={readPage}
+              notify={setNotice}
+              checking={checking}
+            />
+          )}
+          {page === "limits" && (
+            <Limits key={imported || "repository"} bundle={bundle} readPage={readPage} />
+          )}
           {page === "queue" && (
             <Queue
               key={imported || "repository"}

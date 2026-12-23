@@ -14,6 +14,27 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | Every phase in the dashboard and the CLI
+
+**Raouf:**
+
+- **Scope:** `tools/simurgh-explorer`, `docs/research/origin-phase-22/offline-v1/ROOT.sha256`, the
+  path filter of the hosted explorer job, the README, `docs/INTEGRATIONS.md` and both logs.
+- **Summary:** Raouf asked that every phase be connected to the dashboard and the CLI and working.
+  Phases 1 to 7, 9, 11, 12 and 22 could not be reached at all, and 8, 13 to 16 and 18 only as
+  Library pages. `phases-index.mjs` finds the phases by listing `docs/research`, so none is typed
+  in and a skipped number stops the build. Commands come from each phase's own pages or workflows
+  and must pass an allow-list before the page offers them for copying.
+- **Checks of the phases themselves:** at `d13ce88e`, the tests and replays of Phases 2 to 10, 13,
+  14, 17 and 17b and the 19d pack passed on Linux x86_64 with Python 3.12.3. Phase 1, the other 31
+  Phase 19 packs and Phases 20 to 22 passed on macOS arm64. Phases 11, 12, 15, 16 and 18 have
+  no replay of their own. Both hosts belong to the project, so none of this is outside custody.
+- **Found on the way:** the pack check accepted a ZIP whose member had one name in the directory and
+  another in its own header. It now refuses it, and every committed pack still reads.
+- **Verification:** explorer unit, dashboard and browser tests. Seven deliberate faults in clones of
+  the tree: six failed the tests, the seventh led to a new test that catches it, and an
+  unbroken control passed. No model was called and no pack, protocol or evidence file changed.
+
 ### 2026-12-23 (Australia/Sydney) | Phase 22, who set this limit
 
 **Raouf:**
