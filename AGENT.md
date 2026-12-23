@@ -14,6 +14,42 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | Check the README against the study records
+
+**Codex** edited `README.md` with Stop Slop at Raouf's request and updated both logs.
+
+- Checked the added counts against the cancellation, recovery and queue results, the
+  published model tables and the earlier operator record. The README now gives the
+  overall recovery result alongside the eight targeted cases and identifies missing
+  observations in the live study. The replay commands and evidence are unchanged.
+- On macOS arm64 at `e49bab5f0c1734d9c3faf19e7c70691868bc128b`, the Python 3.12.4
+  README command reproduced the saved JSON. The operator check passed both replays,
+  155 continuity tests and 28 capacity tests. The queue replay verified 30 tasks and
+  the queue suite passed 28 tests. No failures, errors or skips occurred in those suites.
+- Reviewed the fact checker's additions against the records. Weak prose findings fell
+  from three to zero. Checked the rendered links and tables, command text, formatting
+  and whitespace. No live inference, Linux-only transfer replay or full repository run.
+
+### 2026-12-23 (Australia/Sydney) | Lead the README with selective cancellation
+
+**Codex** rewrote `README.md` at Raouf's request and updated both logs.
+
+- The opening example compares all five policies from the
+  [cancellation study](docs/research/continuity-phase-20/RESULTS.md#offline-controls).
+  The guide separates the [later withdrawal cases](docs/research/capacity-phase-21/README.md)
+  from the first comparison and the private model runs. It preserves both replay anchors,
+  the October commands and a permanent link to the preceding README.
+- In a clean local clone of `e49bab5f0c1734d9c3faf19e7c70691868bc128b` on macOS arm64,
+  Python 3.12.4 and SQLite 3.45.3, the README verifier reproduced the saved JSON. The
+  [operator check](docs/research/capacity-phase-21/HANDOFF.md) passed both replays and
+  both suites. The continuity suite passed 155 tests and the capacity suite passed 28,
+  with no failures, errors or skips.
+- Checked the rendered Markdown, links, anchors, shell syntax, policy counts, remote Git
+  references, Prettier formatting and `git diff --check`. Compared the older Linux commands
+  with the workflow and the expected results with the archive. The Linux-only replay, full
+  repository suites and live model calls were outside this documentation check. No source
+  code, evidence or tag changed.
+
 ### 2026-12-23 (Australia/Sydney) | The author's statement on AI assistance
 
 **Raouf:**

@@ -1,5 +1,20 @@
 ## Change Log
 
+## 2026-12-23 | Full cancellation results and live test coverage
+
+**Codex** edited the [README](README.md) at Raouf's request. It now shows how often the
+approved item arrived across all 96 cancellations in the follow-up, explains the eight
+remaining failures and gives the case counts behind the live model results. The edit
+preserves the study records and replay commands.
+
+## 2026-12-23 | A reproducible cancellation example in the README
+
+**Codex** rewrote the [README](README.md) at Raouf's request. It opens with two reports
+and one delivery slot, compares five ways to handle a cancellation and shows how to
+[replay the experiment offline](README.md#replay-phase-20-offline). It explains when the
+first fix still loses approved work and what the separate live model runs tested. The
+underlying studies and evidence are unchanged.
+
 ## 2026-12-23 | The author's statement on AI assistance
 
 **Raouf:** the [author page](docs/AUTHOR_AND_METHOD.md#how-the-work-is-produced) now carries the
