@@ -351,6 +351,14 @@ export const COMMANDS = [
     },
   },
   {
+    name: "live",
+    view: "live",
+    summary:
+      "The Live view: the newest run of tools/assurance-live on this computer. Add --follow to print each event as it happens",
+    args: [],
+    local: true,
+  },
+  {
     name: "lane",
     summary: "One lane in full: summary, predictions, limits, models, spend, root, command",
     args: ["id"],
@@ -558,6 +566,9 @@ export function load(o) {
 export async function run(name, o = {}) {
   const command = COMMANDS.find((c) => c.name === name);
   if (!command) throw new Error("Unknown command; use commands to list them");
+  // A run in progress belongs to the person at this computer. It is not evidence, and the tool
+  // server does not offer it.
+  if (command.local) throw new Error(`${name} is available only from the command line`);
   for (const a of command.args) {
     const value = o[a] ?? o[a.replaceAll("-", "_")];
     if (value !== undefined && ARGS[a].enum && !ARGS[a].enum.includes(value))
@@ -581,7 +592,7 @@ export async function run(name, o = {}) {
 
 // The same commands as tools, for a client that speaks the Model Context Protocol over
 // standard input and output. A tool takes no path: it can read only this repository.
-const TOOLS = COMMANDS.filter((c) => c.name !== "records" && c.name !== "search");
+const TOOLS = COMMANDS.filter((c) => !["records", "search"].includes(c.name) && !c.local);
 const toolName = (c) => `simurgh_${c.name.replaceAll("-", "_")}`;
 const toolOf = (c) => ({
   name: toolName(c),

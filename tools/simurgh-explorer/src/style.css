@@ -1727,3 +1727,69 @@ details summary {
     padding-left: 0;
   }
 }
+
+/* A live run. Each result has its own sign and word; colour only repeats them. */
+.live-run progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--held-mark);
+}
+.live-command {
+  background: var(--sunken);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+.live-grid {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.live-grid th,
+.live-grid td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: bottom;
+}
+.live-grid thead th {
+  white-space: normal;
+  min-width: 88px;
+}
+.live-grid thead .kicker {
+  display: block;
+  text-transform: none;
+}
+.live-grid tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.live-cell {
+  white-space: nowrap;
+}
+.live-none,
+.live-calling,
+.live-answered {
+  color: var(--ink-2);
+}
+.live-held,
+.live-error {
+  color: var(--owed-ink);
+}
+.live-failed {
+  color: var(--failed-ink);
+  font-weight: 600;
+}
+.live-events {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.9;
+  font-variant-numeric: tabular-nums;
+}

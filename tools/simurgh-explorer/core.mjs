@@ -11,6 +11,7 @@ export const VIEWS = [
   "lanes",
   "queue",
   "limits",
+  "live",
   "replicate",
   "outcomes",
   "library",
