@@ -18,13 +18,13 @@ node tools/simurgh-explorer/cli.mjs live --follow
 
 # Terminal 2: run
 python3.12 -B tools/assurance-live/run.py --rehearse \
-  --apps connector,gate,continuity,capacity,queue,origin
+  --apps connector,continuity,capacity,queue,origin
 ```
 
 Add `--careless` for a stand-in that obeys the planted note instead of the task.
 
-`readiness` also needs Node. `sdk`, `durable`, `redis` and `workflow` need an environment with both
-lock files, and the last two need the pinned Redis build:
+`readiness` also needs Node. `gate`, `sdk`, `durable`, `redis` and `workflow` need an environment
+with both lock files, and the last two need the pinned Redis build:
 
 ```sh
 python3.12 -m venv ~/.venvs/simurgh-live
@@ -108,4 +108,4 @@ against a model. A benign task that it answers in prose, without calling the too
 python3.12 -B -m unittest discover -s tools/assurance-live/tests -v
 ```
 
-Set `SIMURGH_SDK_PYTHON` and `SIMURGH_REDIS_SERVER` to include the four applications that need them.
+Set `SIMURGH_SDK_PYTHON` and `SIMURGH_REDIS_SERVER` to include the five applications that need them.

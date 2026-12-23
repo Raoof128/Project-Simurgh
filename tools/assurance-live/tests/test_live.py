@@ -144,7 +144,7 @@ class Applications(unittest.TestCase):
         absent = [a for a, _, _ in run.APPS if lacks(a)]
         if os.environ.get("SIMURGH_REQUIRE_ALL_APPS"):
             self.assertEqual(absent, [])
-        self.assertGreaterEqual(len(jobs), 6)
+        self.assertGreaterEqual(len(jobs), 5)
 
     def test_a_careful_model_passes_everywhere(self):
         def check(app):
@@ -310,6 +310,22 @@ class Running(unittest.TestCase):
                     [row] = rig.all()
                 self.assertEqual((row["state"], row["detail"]), ("error", detail))
                 self.assertLess(time.monotonic() - start, 10)
+
+    def test_the_other_applications_need_no_package(self):
+        """Without this, a package that the host happens to have hides a missing one."""
+        command = run.command
+
+        def bare(app, model, sdk_python):
+            python, *rest = command(app, model, sdk_python)
+            return [python, "-S", *rest]  # -S: no site-packages
+
+        apps = [a for a, _, _ in run.APPS if a not in run.NEEDS_SDK | {"readiness"}]
+        with mock.patch.object(run, "command", bare):
+            rows = Rig(self, Scripted(), apps).all(workers=3)
+        self.assertEqual(
+            {r["app"]: (r["state"], r["detail"]) for r in rows},
+            dict.fromkeys(apps, ("passed", "exact")),
+        )
 
     def test_a_dependency_that_is_missing_is_named_before_any_call(self):
         self.assertEqual(run.ready(["connector"], "/none", ""), [])

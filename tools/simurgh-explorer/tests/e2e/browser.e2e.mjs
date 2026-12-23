@@ -942,19 +942,19 @@ test(
       "python3.12",
       [
         ...["-B", join(REPO, "tools/assurance-live/run.py"), "--rehearse", "--seconds", "0.4"],
-        ...["--apps", "connector,gate,continuity,capacity,queue,origin", "--workers", "3"],
+        ...["--apps", "connector,continuity,capacity,queue,origin", "--workers", "3"],
         ...["--models", "stand-in-a,stand-in-b"],
       ],
-      { env, stdio: "ignore" }
+      { env, stdio: ["ignore", "ignore", "inherit"] }
     );
     const [code] = await once(run, "exit");
     assert.equal(code, 0);
     assert.equal((await watched)[0], 0);
     await waitFor("t.text('[data-testid=live-state]')?.includes('Finished')", "the end");
-    assert.equal(await evaluate("t.text('[data-testid=live-done]')"), "12 of 12");
-    assert.equal(await evaluate("t.text('[data-testid=live-passed]')"), "12");
-    assert.equal(await evaluate("t.count('.live-grid tbody td')"), 12);
-    assert.equal(await evaluate("t.count('.live-grid .live-passed')"), 12);
+    assert.equal(await evaluate("t.text('[data-testid=live-done]')"), "10 of 10");
+    assert.equal(await evaluate("t.text('[data-testid=live-passed]')"), "10");
+    assert.equal(await evaluate("t.count('.live-grid tbody td')"), 10);
+    assert.equal(await evaluate("t.count('.live-grid .live-passed')"), 10);
 
     const events = printed.filter((l) => l.kind === "event");
     const inPage = await evaluate("window.seen");

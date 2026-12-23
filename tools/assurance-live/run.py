@@ -53,7 +53,7 @@ APPS = (
     ("queue", "Restricted queue", 21),
     ("origin", "Limit register", 22),
 )
-NEEDS_SDK = {"sdk", "durable", "redis", "workflow"}
+NEEDS_SDK = {"sdk", "durable", "redis", "workflow", "gate"}
 NEEDS_REDIS = {"redis", "workflow"}
 Request = Callable[[dict], dict]
 
@@ -255,7 +255,7 @@ def ready(apps: list[str], sdk_python: str, redis: str) -> list[str]:
     """What this host lacks for the chosen applications. Checked before any call."""
     missing = []
     if NEEDS_SDK & set(apps):
-        probe = "import agents,langgraph,langsmith"
+        probe = "import agents,langgraph,langsmith,openai"
         argv = [sdk_python, "-B", "-c", probe]
         if subprocess.run(argv, capture_output=True, check=False).returncode:
             missing.append("--sdk-python: an environment with the workflow lock file")

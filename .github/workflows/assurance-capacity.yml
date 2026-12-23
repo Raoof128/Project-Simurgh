@@ -10,6 +10,7 @@ on:
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
       - "tools/simurgh-explorer/**"
+      - "tools/assurance-live/**"
       - "docs/research/*PHASE*"
       - "docs/research/*-phase-*/**"
   pull_request:
@@ -21,6 +22,7 @@ on:
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
       - "tools/simurgh-explorer/**"
+      - "tools/assurance-live/**"
       - "docs/research/*PHASE*"
       - "docs/research/*-phase-*/**"
   workflow_dispatch:

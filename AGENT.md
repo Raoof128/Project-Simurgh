@@ -38,10 +38,15 @@ one machine's local agent configuration:
   at most 1.02 s.
 - **Limits:** one pass for each pair, one Mac, no protocol and no sealed pack, so this is not
   evidence of a rate. Prices come from the tariff in `campaign.py`, not from an invoice.
-- **Verification:** 20 runner tests, 88 explorer unit tests and 16 browser tests pass. Each
+- **Verification:** 21 runner tests, 88 explorer unit tests and 16 browser tests pass. Each
   application except `readiness` is tested with its own control broken and must then report `failed`;
   `readiness` relies on the bypass control of its own suite. On macOS one SDK test and five
   connector tests cannot run, because they need Linux pipes and namespaces.
+- **First CI run:** the hosted rehearsal of all eleven applications passed, and the explorer's
+  browser test failed. `gate` needs the `openai` package, which this Mac's Python happened to have.
+  Both full runs used that copy, 2.15.0. `gate` now runs in the locked environment, 3.31.0, where a
+  further live pass of all 18 models also passed. The runner names the missing package before a
+  call, and a new test runs the other applications with no installed package visible.
 
 ### 2026-12-23 (Australia/Sydney) | Every phase in the dashboard and the CLI
 
