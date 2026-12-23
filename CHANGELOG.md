@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-23 | The author's statement on AI assistance
+
+**Raouf:** the [author page](docs/AUTHOR_AND_METHOD.md#how-the-work-is-produced) now carries the
+author's own statement on AI assistance and names the assistant for each phase from 19 to 22. It
+also corrects a sentence about co-author lines, which most commits of Phases 20 and 21 do not
+carry. No evidence file changed.
+
 ## 2026-12-23 | Every application against every OpenAI model, watched live
 
 **Raouf:** a [live runner](tools/assurance-live/README.md) puts eleven applications of the project in
