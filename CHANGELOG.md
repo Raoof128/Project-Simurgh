@@ -1,5 +1,14 @@
 ## Change Log
 
+## 2026-12-23 | Every phase in the dashboard and the CLI
+
+**Raouf:** the [explorer](tools/simurgh-explorer/README.md) now lists every phase from 1 to 22.
+Eleven of them could not be reached from it before. A new Phases view, the `phases` and `phase`
+commands and matching agent tools give each phase's pages, sealed files and check commands.
+`check --phase all` and the page recompute the 16 sealed files outside Phase 19. A new Limits view
+and `limits` command show the Phase 22 study, which gains a `ROOT.sha256` beside its evidence.
+The pack check now refuses a ZIP that gives one member two names. No evidence file changed.
+
 ## 2026-12-23 | Phase 22, who set this limit
 
 **Raouf:** a [scripted study](docs/research/origin-phase-22/README.md) follows a limit that an agent

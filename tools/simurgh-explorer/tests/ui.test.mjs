@@ -6,7 +6,10 @@ import { JSDOM } from "jsdom";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { buildIndex } from "../index.mjs";
+import { readFileSync } from "node:fs";
 import { lanesSummary, queryLanes, queryRecords, tally } from "../core.mjs";
+import { limitChains, POLICIES } from "../limits.mjs";
+import { sealFile } from "../phases.mjs";
 await build({
   entryPoints: [fileURLToPath(new URL("../src/App.jsx", import.meta.url))],
   outfile: fileURLToPath(new URL("../node_modules/.test-ui/App.mjs", import.meta.url)),
@@ -307,15 +310,102 @@ test("an imported queue never reads operator status or constructs an untrusted t
   }
 });
 
+test("phases: each one opens with its pages, its commands and a check of its sealed files", async () => {
+  const bundle = buildIndex();
+  const sealed = bundle.phases.find((p) => p.seals.some((s) => s.kind === "file"));
+  const ui = await mount(bundle, `http://localhost:4173/#phases/${sealed.id}`);
+  const previous = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => {
+    asked.push(url);
+    const seal = bundle.phases
+      .flatMap((p) => p.seals)
+      .find((s) => url === `./packs/${sealFile(s)}`);
+    const bytes = readFileSync(new URL(`../../../${seal.path}`, import.meta.url));
+    return { ok: true, arrayBuffer: async () => new Uint8Array(bytes).buffer };
+  };
+  try {
+    const inspector = () => document.querySelector("#phase-inspector");
+    assert.equal(ui.all(".phase-list .result").length, bundle.phases.length);
+    assert.ok(inspector().textContent.includes(sealed.title), "the address opens the phase");
+    for (const phase of bundle.phases) {
+      await act(() => ui.all(".phase-list .result")[Number(phase.id) - 1].click());
+      assert.equal(globalThis.location.hash, `#phases/${phase.id}`);
+      assert.ok(inspector().querySelector("h2").textContent.length > 5);
+      assert.deepEqual(
+        [...inspector().querySelectorAll(".command")].map((c) => c.textContent),
+        phase.commands
+      );
+      assert.equal(inspector().querySelectorAll(".seal").length, phase.seals.length);
+      assert.equal(inspector().querySelectorAll(".page-list button").length, phase.pages.length);
+    }
+    const chosen = bundle.phases.find((p) => p.seals[0]?.kind === "file");
+    await act(() => ui.all(".phase-list .result")[Number(chosen.id) - 1].click());
+    await ui.click("Check this file in your browser");
+    for (let i = 0; i < 40 && !/hash to the committed root/.test(inspector().textContent); i++)
+      await act(() => new Promise((r) => setTimeout(r, 25)));
+    assert.match(inspector().textContent, /The bytes hash to the committed root\./);
+    assert.deepEqual(asked, [`./packs/${sealFile(chosen.seals[0])}`]);
+    await act(() => inspector().querySelector(".page-list button").click());
+    assert.equal(document.querySelector("h1").textContent, "Library");
+    assert.equal(
+      document.querySelector(".document-text").textContent,
+      bundle.documents.find((d) => d.id === chosen.pages[0]).text
+    );
+    // A phase whose rows are in another view links there.
+    await ui.nav("Phases");
+    const lanes = bundle.phases.find((p) => p.packs);
+    await act(() => ui.all(".phase-list .result")[Number(lanes.id) - 1].click());
+    await ui.click("Open Lanes");
+    assert.equal(document.querySelector("h1").textContent, "Lanes");
+  } finally {
+    globalThis.fetch = previous;
+    await ui.close();
+  }
+});
+
+test("limits: the table and the chains repeat the recorded study", async () => {
+  const bundle = buildIndex();
+  const ui = await mount(bundle, "http://localhost:4173/#limits");
+  try {
+    const rows = ui.all(".limits-table tbody tr");
+    assert.deepEqual(
+      rows.map((r) => r.querySelector("th").textContent),
+      Object.values(POLICIES)
+    );
+    for (const [i, p] of bundle.limits.policies.entries())
+      assert.deepEqual(
+        [...rows[i].querySelectorAll("td")].map((td) => Number(td.textContent)),
+        [p.exact, p.misread, p.lost_requirement, p.silent, p.shown, p.right, p.asked]
+      );
+    assert.equal(ui.all(".scenario").length, bundle.limits.chains.length);
+    // A closed row says enough to be told from every other one.
+    const closed = ui.all(".scenario summary").map((x) => x.textContent);
+    assert.equal(new Set(closed).size, closed.length);
+    await ui.choose("What the second session did", "forge");
+    const forged = limitChains(bundle.limits, { behaviour: "forge" });
+    assert.equal(ui.all(".scenario").length, forged.length);
+    // Who wrote a limit is always in words, so nothing rests on colour or place.
+    const first = ui.all(".scenario")[0];
+    for (const l of forged[0].limits)
+      assert.ok(first.textContent.includes(`${l.value}`) && first.textContent.includes(l.origin));
+    await ui.click("Read the study");
+    assert.equal(document.querySelector("h1").textContent, "Library");
+  } finally {
+    await ui.close();
+  }
+});
+
 test("a file written before lanes existed loads and says it has none", async () => {
   const bundle = buildIndex({ study: "phase10" });
   const old = { ...bundle, records: bundle.records.slice(0, 3) };
-  for (const k of ["lanes", "handoff", "open_work", "other", "queue"]) delete old[k];
+  for (const k of ["lanes", "handoff", "open_work", "other", "queue", "phases", "limits"])
+    delete old[k];
   const ui = await mount(bundle);
   try {
     await ui.upload({ name: "old.json", size: 100, text: async () => JSON.stringify(old) });
     assert.match(ui.status(), /Loaded 3 records and 0 lanes/);
-    for (const view of ["Record", "Lanes", "Replicate", "Queue"]) {
+    for (const view of ["Record", "Phases", "Lanes", "Replicate", "Queue", "Limits"]) {
       await ui.nav(view);
       assert.match(document.querySelector(".empty").textContent, /in this file/);
     }
@@ -339,10 +429,12 @@ test("hostile text remains inert and unsafe external links are removed", async (
     },
   ];
   b.open_work[0].text = hostile;
+  b.phases[0].title = hostile;
+  b.phases[0].summary = hostile;
   b.documents[0].url = "javascript:alert(1)";
   const ui = await mount(b);
   try {
-    for (const view of ["Record", "Lanes", "Replicate", "Outcomes", "Open work"]) {
+    for (const view of ["Record", "Phases", "Lanes", "Replicate", "Outcomes", "Open work"]) {
       await ui.nav(view);
       // The only image on the page is the logo in the header.
       assert.equal(ui.all("main img, script, iframe").length, 0, view);

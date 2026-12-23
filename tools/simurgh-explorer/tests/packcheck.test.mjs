@@ -192,6 +192,16 @@ test("a stored member whose directory entry lies about its size is refused", asy
   await assert.rejects(readZip(bytes), /stored member whose length is not the one it declares/);
 });
 
+test("a member that has one name in the directory and another in its own header is refused", async () => {
+  // A ZIP writes each name twice. A reader that trusts only one of them can be shown a file
+  // under a name that another reader, such as the pack's own verifier, does not see.
+  const bytes = bytesOf(join(REPO, b.lanes[0].pack));
+  await readZip(bytes);
+  const renamed = bytes.slice();
+  renamed[30] ^= 1; // the first letter of the first member's own copy of its name
+  await assert.rejects(readZip(renamed), /two different names/);
+});
+
 test("a chosen file is refused on its size before any of it is read", async () => {
   const huge = {
     name: "huge.zip",

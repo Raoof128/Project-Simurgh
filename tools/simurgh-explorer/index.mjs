@@ -16,6 +16,10 @@ import { loadTransfer } from "./transfer.mjs";
 import { loadQueue } from "./queue-index.mjs";
 import { QUEUE_PAGES } from "./queue.mjs";
 import { loadLanes } from "./lanes.mjs";
+import { LIMITS_PAGE } from "./limits.mjs";
+import { loadLimits } from "./limits-index.mjs";
+import { numbersIn, sealFile } from "./phases.mjs";
+import { loadPhases } from "./phases-index.mjs";
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export function readBound(root, path) {
   const base = realpathSync(root),
@@ -127,6 +131,28 @@ export function buildIndex({ root = ROOT, detail = false, study = "phase17" } = 
   b.open_work = phase19.open_work;
   b.other = phase19.other;
   b.documents.push(...phase19.documents);
+  b.limits = loadLimits(root, readBound);
+  const all = loadPhases(root, readBound, phase19);
+  b.phases = all.phases;
+  // A page the library already holds keeps its entry and its date, and says it is a phase page.
+  const held = new Map(b.documents.map((d) => [d.id, d]));
+  for (const doc of all.documents) {
+    const known = held.get(doc.id);
+    if (known) known.kind ??= doc.kind;
+    else b.documents.push(doc);
+  }
+  // Which view holds a phase's rows follows from the pages that view was read from.
+  const rows = {
+    lanes: b.lanes.map((l) => l.pages.readme),
+    queue: Object.values(QUEUE_PAGES),
+    limits: [LIMITS_PAGE],
+  };
+  for (const phase of b.phases) {
+    phase.views = Object.keys(rows).filter((view) =>
+      rows[view].some((path) => numbersIn(path).includes(Number(phase.id)))
+    );
+    if (study === `phase${phase.id}`) phase.views.push("outcomes");
+  }
   if (detail && study === "phase10") {
     const path = "docs/research/model-composition-phase-10/capture.json";
     const raw = readBound(root, path),
@@ -214,9 +240,14 @@ if (isMainModule(import.meta.url)) {
     const packs = resolve(dirname(out), "packs");
     rmSync(packs, { recursive: true, force: true });
     mkdirSync(packs);
-    for (const lane of JSON.parse(readFileSync(out, "utf8")).lanes) {
+    const built = JSON.parse(readFileSync(out, "utf8"));
+    for (const lane of built.lanes) {
       realpathSync(resolve(ROOT, lane.pack));
       copyFileSync(resolve(ROOT, lane.pack), resolve(packs, `${lane.id}.zip`));
+    }
+    for (const seal of built.phases.flatMap((p) => p.seals)) {
+      realpathSync(resolve(ROOT, seal.path));
+      copyFileSync(resolve(ROOT, seal.path), resolve(packs, sealFile(seal)));
     }
     console.log(`Copied the packs to ${packs}`);
   }

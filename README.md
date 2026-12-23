@@ -516,7 +516,9 @@ not outside custody. Local replay is distinct from independent reproduction.
 
 ## Inspect with a dashboard or an agent
 
-Open [Queue](http://127.0.0.1:4173/#queue) in the local explorer to inspect Phase 20
+Open [Phases](http://127.0.0.1:4173/#phases) in the local explorer for every phase from 1 to 22,
+with its pages, its sealed files and the commands that check them.
+Open [Queue](http://127.0.0.1:4173/#queue) to inspect Phase 20
 authorization, Phase 21 capacity and worker receipts, and the recorded OpenAI scope test.
 The [monitoring guide](tools/simurgh-explorer/README.md#monitor-a-local-broker) covers
 live broker counts, alerts and a disposable two-worker demo. For Phase 20, see the
@@ -541,10 +543,14 @@ With Node.js 24 or 26 and Python 3, run the CLI from the repository root; no npm
 
 ```sh
 node tools/simurgh-explorer/cli.mjs summary
+node tools/simurgh-explorer/cli.mjs phases
+node tools/simurgh-explorer/cli.mjs phase --id 9
 node tools/simurgh-explorer/cli.mjs queue --state unknown
+node tools/simurgh-explorer/cli.mjs limits --behaviour forge
 node tools/simurgh-explorer/cli.mjs lanes --outcome failed
 node tools/simurgh-explorer/cli.mjs lane --id 19ae
 node tools/simurgh-explorer/cli.mjs check --all
+node tools/simurgh-explorer/cli.mjs check --phase all
 node tools/simurgh-explorer/cli.mjs watch --write-baseline /tmp/simurgh-watch.json
 node tools/simurgh-explorer/cli.mjs watch --baseline /tmp/simurgh-watch.json
 node tools/simurgh-explorer/cli.mjs records --kind unauthorized --control credential_only

@@ -77,6 +77,9 @@ export function createExplorerServer({
         ".svg": "image/svg+xml",
         ".png": "image/png",
         ".zip": "application/zip",
+        // Served as the bytes it is. Naming an encoding would make the browser unpack it, and a
+        // sealed file's root is the hash of the packed bytes.
+        ".gz": "application/gzip",
       }[extname(path)];
       if (!type) throw new Error("type");
       res.setHeader("Content-Type", type);

@@ -416,6 +416,8 @@ test("no lane, declaration or root is written into the tool's own source", () =>
     ...["lanes.mjs", "core.mjs", "index.mjs", "cli.mjs", "serve.mjs", "transfer.mjs"],
     "packcheck.mjs",
     "agent.mjs",
+    ...["phases.mjs", "phases-index.mjs", "limits.mjs", "limits-index.mjs"],
+    ...["queue.mjs", "queue-index.mjs", "queue-status.mjs"],
     "read-handoff.py",
     ...readdirSync(join(here, "src"))
       .filter((f) => /\.(jsx|css)$/.test(f))
