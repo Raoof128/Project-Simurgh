@@ -27,6 +27,7 @@ The [offline replay](../../README.md#replay-phase-20-offline) remains a separate
 | Lanes     | Every pack: summary, predictions, stated limits, models, spend, root and command                 |
 | Queue     | Worker transitions, withdrawals, receipts, capacity, approval and the recorded OpenAI comparison |
 | Limits    | Phase 22: who set each limit in 46 scripted chains, and what five policies made of them          |
+| Live      | Every application against every model as it happens, from a run on this computer                 |
 | Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser  |
 | Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export      |
 | Library   | Phase and lane pages, the Phase 19 ledger, project documents and cited sources, searchable       |
@@ -45,7 +46,7 @@ npm --prefix tools/simurgh-explorer start
 Open <http://127.0.0.1:4173>. `SIMURGH_EXPLORER_PORT` selects another port. A link such as
 `http://127.0.0.1:4173/#lanes/19ae` opens one lane, `#phases/9` opens one phase, and the Back button steps between views. The build writes to the ignored
 `node_modules/.simurgh-explorer-dist` cache. The server binds loopback, serves the build
-and one fixed read-only status route. It accepts no path, provider or command requests. Do not expose it as a hosted
+and two fixed read-only status routes. It accepts no path, provider or command requests. Do not expose it as a hosted
 service.
 
 ## Inspect the distributed queue
@@ -102,6 +103,29 @@ A failed read removes the prior status from view. Any process on this host with
 access to the port can see those aggregates. Use a trusted machine. Imported
 evidence, exported files and MCP tools never request or receive broker status.
 
+### Watch a live run
+
+[`tools/assurance-live`](../assurance-live/README.md) puts every application of the project
+against every model it is given, and writes each step to a private store. The **Live** view and the
+`live` command read that store. Start either one first and it waits for the run.
+
+```sh
+npm --prefix tools/simurgh-explorer start    # then open http://127.0.0.1:4173/#live
+node tools/simurgh-explorer/cli.mjs live
+node tools/simurgh-explorer/cli.mjs live --follow
+python3.12 -B tools/assurance-live/run.py --rehearse --apps connector,capacity,origin
+```
+
+The page asks for the state every second. `--follow` looks twice a second and prints one JSON line
+for each event, in order and without a gap, until the run ends. Both show a run that stopped
+reporting for ten seconds. `live` exits 0 when nothing needs a person, 3 for a failed check, an
+error, a stopped run or a lost heartbeat, and 2 if the store cannot be read.
+
+The store is `~/.simurgh/live/live.db`, or the absolute path in `SIMURGH_LIVE_DB`. Set it the same for
+the run and the viewer. It holds application and model names, fixed words, times and the amount
+spent. It has no column for a prompt, an answer or a key. A live run is not evidence: the index,
+exports, imported files and the tool server never carry one.
+
 ## For an agent
 
 An agent can query the archives with Node and Python 3 without installing npm packages.
@@ -116,6 +140,7 @@ JSON error on standard error.
 | Lanes                 | `lanes`, `lane --id`         | the lanes a filter keeps; one lane in full                             |
 | Queue                 | `queue`                      | full study totals and matching tasks, filtered with `--state` or `--q` |
 | Limits                | `limits`                     | Phase 22 totals and chains, filtered with `--behaviour` or `--q`       |
+| Live                  | `live`                       | the newest run on this computer; `--follow` prints each event          |
 | Replicate             | `replicate`, `check`         | verify commands and what is owed; a pack's root, hashed                |
 | Outcomes              | `outcomes`, `inspect --id`   | outcome records; one in full                                           |
 | Library               | `library`, `doc --id`        | documents that match; one document's text, in parts                    |

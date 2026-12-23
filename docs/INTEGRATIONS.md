@@ -28,6 +28,8 @@ Its [Queue view](../tools/simurgh-explorer/README.md#inspect-the-distributed-que
 The operator can also monitor a local broker. A status sample covers the store alone.
 Its Phases view and `phases` CLI list every phase with its sealed files and commands, and
 its Limits view and `limits` CLI show the Phase 22 study.
+The [live runner](../tools/assurance-live/README.md) puts eleven of these applications in front of
+each OpenAI model, and the Live view and `live --follow` show the run while it happens.
 
 ## Agent research and evidence inspection
 

@@ -14,6 +14,7 @@ import { Lanes, OpenWork, Record, Replicate } from "./Phase19.jsx";
 import { Phases } from "./Phases.jsx";
 import { Queue } from "./Queue.jsx";
 import { Limits } from "./Limits.jsx";
+import { Live } from "./Live.jsx";
 import { Outcomes } from "./Outcomes.jsx";
 import { Empty } from "./ui.jsx";
 import { fetchPack, runCheck } from "./PackCheck.jsx";
@@ -26,6 +27,7 @@ const NAMES = {
   lanes: "Lanes",
   queue: "Queue",
   limits: "Limits",
+  live: "Live",
   replicate: "Replicate",
   outcomes: "Outcomes",
   library: "Library",
@@ -315,6 +317,10 @@ export function App({ initial }) {
       "Who set this limit?",
       "Phase 22: whether a limit an agent added can still be told from the person's own.",
     ],
+    live: [
+      "Live run",
+      "Every application against every model, as it happens. Read from this computer each second.",
+    ],
     lanes: ["Lanes", "One lane is one question, one pack and one verify command."],
     replicate: [
       "Replicate",
@@ -432,6 +438,7 @@ export function App({ initial }) {
           {page === "limits" && (
             <Limits key={imported || "repository"} bundle={bundle} readPage={readPage} />
           )}
+          {page === "live" && <Live local={bundle === initial} />}
           {page === "queue" && (
             <Queue
               key={imported || "repository"}

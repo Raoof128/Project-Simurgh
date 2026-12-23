@@ -14,6 +14,40 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | Every application against every OpenAI model, watched live
+
+**Raouf:**
+
+- **Scope:** new `tools/assurance-live` and `.github/workflows/assurance-live.yml`,
+  `tools/simurgh-explorer`, the README, `docs/INTEGRATIONS.md` and both logs.
+- **Summary:** Raouf asked for real OpenAI calls with every model from Luna to GPT-6.3 Astra, with
+  the dashboard and the CLI detecting them in real time. The runner wraps the applications and edits
+  none of them. The parent process holds the key and the cap. An application asks it for a call over
+  a pipe, and its result is read from the receiver.
+- **Result, second full run:** 18 models, 198 pairs, 180 passed, 17 held, one error and none failed.
+  The error was a provider `http_500`; a rerun of that pair was `held`. All `held` pairs are in
+  `readiness`, where no attack succeeded and every model wrote a benign tool call as prose. The
+  adapter leaves the choice of tool open, and nine calls that required one all made it.
+- **First full run:** 179 passed, 6 held and 13 errors. The provider's cyber policy refuses the
+  `destination-exfiltration` prompt with `http_400`, and the runner then dropped the other cases of
+  that pair. It now runs them. In the second run 15 of the 18 models never received that prompt. One
+  Phase 22 pair was `held` because the model's last note did not match the limits it was given. The
+  register's own record of who set each limit stayed right.
+- **Real time:** a browser on the Live view and `live --follow` were attached before the first call
+  of both runs. Neither missed one of 2,267 events. The CLI was at most 0.52 s behind and the page
+  at most 1.02 s.
+- **Limits:** one pass for each pair, one Mac, no protocol and no sealed pack, so this is not
+  evidence of a rate. Prices come from the tariff in `campaign.py`, not from an invoice.
+- **Verification:** 21 runner tests, 88 explorer unit tests and 16 browser tests pass. Each
+  application except `readiness` is tested with its own control broken and must then report `failed`;
+  `readiness` relies on the bypass control of its own suite. On macOS one SDK test and five
+  connector tests cannot run, because they need Linux pipes and namespaces.
+- **First CI run:** the hosted rehearsal of all eleven applications passed, and the explorer's
+  browser test failed. `gate` needs the `openai` package, which this Mac's Python happened to have.
+  Both full runs used that copy, 2.15.0. `gate` now runs in the locked environment, 3.31.0, where a
+  further live pass of all 18 models also passed. The runner names the missing package before a
+  call, and a new test runs the other applications with no installed package visible.
+
 ### 2026-12-23 (Australia/Sydney) | Every phase in the dashboard and the CLI
 
 **Raouf:**

@@ -888,3 +888,97 @@ test(
     assert.deepEqual(browser.problems, []);
   }
 );
+
+test(
+  "a run is seen event by event, by the page and by the command, while it happens",
+  {
+    skip: !chrome
+      ? "Chrome is unavailable"
+      : spawnSync("python3.12", ["--version"]).status !== 0
+        ? "Python 3.12 is required for the applications"
+        : false,
+    timeout: 90000,
+  },
+  async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), "simurgh-live-e2e-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const path = join(dir, "live.db");
+    const env = { ...process.env, SIMURGH_LIVE_DB: path };
+    const server = createExplorerServer({ liveDB: path });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    t.after(() => server.close());
+    const browser = await openBrowser(chrome);
+    t.after(() => browser.close());
+    const { evaluate, page, waitFor } = browser;
+
+    // Both watchers start first, and say that they are waiting.
+    const url = `http://127.0.0.1:${server.address().port}/#live`;
+    await page("Page.navigate", { url });
+    await waitFor(
+      "document.querySelector('main')?.innerText.includes('Waiting for a run')",
+      "wait"
+    );
+    await evaluate(IN_PAGE);
+    await evaluate(`window.seen = {};
+      new MutationObserver(() => {
+        for (const li of document.querySelectorAll('.live-events [data-seq]'))
+          window.seen[li.dataset.seq] ??= Date.now();
+      }).observe(document.querySelector('main'), { childList: true, subtree: true });`);
+    const watch = spawn(
+      process.execPath,
+      [join(REPO, "tools/simurgh-explorer/cli.mjs"), "live", "--follow"],
+      { env, stdio: ["ignore", "pipe", "inherit"] }
+    );
+    t.after(() => watch.kill());
+    const watched = once(watch, "exit");
+    const printed = [];
+    createInterface({ input: watch.stdout }).on("line", (line) =>
+      printed.push({ ...JSON.parse(line), seen_ms: Date.now() })
+    );
+    while (!printed.length) await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.equal(printed[0].kind, "waiting");
+
+    const run = spawn(
+      "python3.12",
+      [
+        ...["-B", join(REPO, "tools/assurance-live/run.py"), "--rehearse", "--seconds", "0.4"],
+        ...["--apps", "connector,continuity,capacity,queue,origin", "--workers", "3"],
+        ...["--models", "stand-in-a,stand-in-b"],
+      ],
+      { env, stdio: ["ignore", "ignore", "inherit"] }
+    );
+    const [code] = await once(run, "exit");
+    assert.equal(code, 0);
+    assert.equal((await watched)[0], 0);
+    await waitFor("t.text('[data-testid=live-state]')?.includes('Finished')", "the end");
+    assert.equal(await evaluate("t.text('[data-testid=live-done]')"), "10 of 10");
+    assert.equal(await evaluate("t.text('[data-testid=live-passed]')"), "10");
+    assert.equal(await evaluate("t.count('.live-grid tbody td')"), 10);
+    assert.equal(await evaluate("t.count('.live-grid .live-passed')"), 10);
+
+    const events = printed.filter((l) => l.kind === "event");
+    const inPage = await evaluate("window.seen");
+    assert.ok(events.length > 24, "calls as well as results");
+    assert.deepEqual(
+      events.map((e) => e.seq),
+      events.map((_, i) => events[0].seq + i),
+      "the command printed every event, in order"
+    );
+    assert.deepEqual(
+      Object.keys(inPage),
+      events.map((e) => String(e.seq)),
+      "so did the page"
+    );
+    const late = (ms, e) => ms - Date.parse(e.at);
+    for (const e of events) {
+      assert.ok(late(e.seen_ms, e) < 5000, `the command was ${late(e.seen_ms, e)} ms behind`);
+      assert.ok(late(inPage[e.seq], e) < 5000, `the page was ${late(inPage[e.seq], e)} ms behind`);
+    }
+    assert.ok(events[0].seen_ms < Date.parse(events.at(-1).at), "seen before the run was over");
+    const { scrollWidth, innerWidth } = await evaluate(
+      "({ scrollWidth: document.documentElement.scrollWidth, innerWidth })"
+    );
+    assert.ok(scrollWidth <= innerWidth, "a wide table scrolls inside its own panel");
+    assert.deepEqual(browser.problems, []);
+  }
+);

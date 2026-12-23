@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { readStatus } from "./queue-status.mjs";
+import { livePath, readLive } from "./live-status.mjs";
 import { createServer } from "node:http";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { resolve, relative, extname, dirname } from "node:path";
@@ -7,6 +8,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export function createExplorerServer({
   queueDB = null,
+  liveDB = null,
   directory = existsSync(resolve(HERE, "dist"))
     ? resolve(HERE, "dist")
     : resolve(HERE, "node_modules/.simurgh-explorer-dist"),
@@ -47,7 +49,11 @@ export function createExplorerServer({
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       if (pathname.includes("\0") || pathname.split("/").includes("..")) throw new Error("path");
-      if (pathname === "/queue-status.json") {
+      const reader = {
+        "/queue-status.json": queueDB && (() => readStatus(queueDB)),
+        "/live-status.json": liveDB && (() => readLive(liveDB)),
+      };
+      if (Object.hasOwn(reader, pathname)) {
         if (req.headers["sec-fetch-site"] && req.headers["sec-fetch-site"] !== "same-origin") {
           res.writeHead(403).end();
           return;
@@ -55,9 +61,9 @@ export function createExplorerServer({
         res.setHeader("Content-Type", "application/json; charset=utf-8");
         res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
         let data = null;
-        if (queueDB) {
+        if (reader[pathname]) {
           try {
-            data = readStatus(queueDB);
+            data = reader[pathname]();
           } catch {
             data = { unavailable: true };
           }
@@ -114,7 +120,7 @@ if (isMainModule(import.meta.url)) {
     stop("Invalid SIMURGH_EXPLORER_PORT: use a whole number from 1024 to 65535.");
   let server;
   try {
-    server = createExplorerServer({ queueDB: process.env.SIMURGH_QUEUE_DB });
+    server = createExplorerServer({ queueDB: process.env.SIMURGH_QUEUE_DB, liveDB: livePath() });
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     stop("The explorer is not built yet: run `npm run build` in tools/simurgh-explorer first.");

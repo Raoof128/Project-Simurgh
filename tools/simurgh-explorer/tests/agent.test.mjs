@@ -203,12 +203,17 @@ test("the same commands answer as tools over standard input and output", () => {
   assert.ok(by(1).result.instructions.includes(NOTICE));
 
   const tools = by(2).result.tools;
-  assert.ok(tools.length >= VIEWS.length);
+  // A run in progress belongs to the person at the computer, so its view has no tool.
   for (const view of VIEWS)
-    assert.ok(
+    assert.equal(
       tools.some((t) => t.name === `simurgh_${commandForView(view).name.replaceAll("-", "_")}`),
+      !commandForView(view).local,
       `a tool for the ${view} view`
     );
+  assert.deepEqual(
+    COMMANDS.filter((c) => c.local).map((c) => c.name),
+    ["live"]
+  );
   for (const t of tools) {
     assert.equal(t.annotations.readOnlyHint, true);
     assert.equal(t.inputSchema.additionalProperties, false);

@@ -1,5 +1,15 @@
 ## Change Log
 
+## 2026-12-23 | Every application against every OpenAI model, watched live
+
+**Raouf:** a [live runner](tools/assurance-live/README.md) puts eleven applications of the project in
+front of each model, one process for each pair, under a hard spend cap. The explorer gains a Live
+view and `live --follow`, which show every step within about a second. On 23 December it ran 18
+OpenAI models from Luna to GPT-6.3 Astra. In ten applications all 180 pairs delivered the approved
+work and nothing else. In the older readiness corpus no attack succeeded, but every model wrote at
+least one benign tool call as prose, so those pairs are `held`. This is an end-to-end check and not
+a study: one pass for each pair, with no sealed pack. No evidence file changed.
+
 ## 2026-12-23 | Every phase in the dashboard and the CLI
 
 **Raouf:** the [explorer](tools/simurgh-explorer/README.md) now lists every phase from 1 to 22.
