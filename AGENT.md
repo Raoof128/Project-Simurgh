@@ -14,6 +14,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | The author's statement on AI assistance
+
+**Raouf:**
+
+- **Scope:** `docs/AUTHOR_AND_METHOD.md` and both logs.
+- **Summary:** Raouf worded the statement: AI was used for the experiments and to draft the paper,
+  all of the work is the author's own, and the author is responsible for it. The author page now
+  opens its section on method with it. The page named an assistant for Phases 19 and 20 only. It now
+  names Codex for Phase 21, and Claude for Phase 22, the explorer's new views and the live runner.
+- **Correction:** the page said that nearly every non-merge commit since Phase 19 began carries a
+  co-author line. That holds for Phase 19. Of the 13 non-merge commits of 21 December, which hold
+  Phases 20 and 21, one does, and the page now says so.
+- **Verification:** assistants were read from this log and the commit trailers. No evidence, code
+  or tag changed. The on-hold Phase 19 manuscript is unchanged.
+
 ### 2026-12-23 (Australia/Sydney) | Every application against every OpenAI model, watched live
 
 **Raouf:**

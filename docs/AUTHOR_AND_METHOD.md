@@ -17,12 +17,24 @@ This page therefore makes no claim about the author that the repository cannot b
 
 ## How the work is produced
 
-The author directs AI coding agents. Claude assisted with much of the engineering in
-Phase 19. Codex assisted with the [Phase 20 implementation](../tools/assurance-continuity/README.md),
-tests, live runs and documentation. The author authorised the two provider budgets separately.
-The [execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
-identifies a local working tree by its source digests. This study has no independent
-preregistration or outside replay.
+The author's statement, given on 23 December 2026: AI was used for the experiments and to draft
+the paper. All of the work is the author's own, and the author is responsible for it.
+
+The author directs AI coding agents. The records name these from Phase 19 on:
+
+- **[Phase 19](research/PROVENANCE_PHASE_19.md):** Claude assisted with much of the engineering.
+- **[Phase 20](../tools/assurance-continuity/README.md) and
+  [Phase 21](../tools/assurance-queue/README.md):** Codex (OpenAI) assisted with the
+  implementation, tests, live runs and documentation.
+- **[Phase 22](research/origin-phase-22/README.md), the phase and live views of the
+  [explorer](../tools/simurgh-explorer/README.md) and the
+  [live runner](../tools/assurance-live/README.md):** Claude assisted with the implementation,
+  tests, live runs and documentation.
+
+For Phase 20 the author authorised the two provider budgets separately. Its
+[execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
+identifies a local working tree by its source digests, and it has no independent
+preregistration. Nobody outside the project has replayed Phases 20 to 22.
 
 The Phase 19 records show the following division of labour.
 
@@ -38,8 +50,8 @@ runs the captures and replays, and drafts the write-ups, including the first dra
 From 10 November each Phase 19 lane had a declaration committed before its run, and
 [AGENT.md](../AGENT.md) logs each change with its scope and verification. Commits made with the
 agent carry a co-author line: 346 of the 2,275 commits on `main` at 11 November 2026, and nearly
-every non-merge commit since Phase 19 began. An older commit without that line may still have had
-an assistant's help.
+every non-merge commit of Phase 19. Only one of the 13 non-merge commits of 21 December, which hold
+Phases 20 and 21, carries one. A commit without that line may still have had an assistant's help.
 
 A reviewer should weigh three consequences.
 
