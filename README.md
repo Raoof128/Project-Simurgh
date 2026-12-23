@@ -521,7 +521,10 @@ with its pages, its sealed files and the commands that check them.
 Open [Queue](http://127.0.0.1:4173/#queue) to inspect Phase 20
 authorization, Phase 21 capacity and worker receipts, and the recorded OpenAI scope test.
 The [monitoring guide](tools/simurgh-explorer/README.md#monitor-a-local-broker) covers
-live broker counts, alerts and a disposable two-worker demo. For Phase 20, see the
+live broker counts, alerts and a disposable two-worker demo.
+Open [Live](http://127.0.0.1:4173/#live), or follow it with `cli.mjs live --follow`, while the
+[live runner](tools/assurance-live/README.md) puts eleven applications of the project in front of
+each model. A rehearsal needs no key. For Phase 20, see the
 [model tables](docs/research/continuity-phase-20/MODELS.md) and [offline verifier](#replay-phase-20-offline).
 
 The local **React dashboard and JSON CLI share the same query layer**. Humans and agents can

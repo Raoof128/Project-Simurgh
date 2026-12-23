@@ -148,7 +148,7 @@ function LocalRun() {
             <dd data-testid="live-requests">{run.requests}</dd>
           </div>
           <div>
-            <dt>{run.mode === "live" ? "Spent, of the cap" : "Cost"}</dt>
+            <dt>{run.mode === "live" ? "Ledger total, of the cap" : "Cost"}</dt>
             <dd>{run.mode === "live" ? `${usd(run.spent_usd)} of ${usd(run.cap_usd)}` : "None"}</dd>
           </div>
         </dl>

@@ -168,6 +168,9 @@ class Runner:
         self.request, self.run, self.log = request, run, log
         self.sdk_python, self.redis, self.seconds = sdk_python, redis, seconds
         self.stop, self._totals = threading.Event(), threading.Lock()
+        # A folder can hold earlier runs. Its spend counts against the cap; its calls do not
+        # belong to this run.
+        self._earlier = request.summary()["requests"]
 
     def answer(self, app: str, model: str, params: object) -> dict:
         """Make one call for an application. It may ask only for the model it was given."""
@@ -194,7 +197,8 @@ class Runner:
         """
         with self._totals:
             total = self.request.summary()
-            self.run.spent(round(total["committed_usd"] * NANO), total["requests"])
+            calls = total["requests"] - self._earlier
+            self.run.spent(round(total["committed_usd"] * NANO), calls)
         if total["stopped"]:
             self.stop.set()
 

@@ -250,16 +250,16 @@ class Running(unittest.TestCase):
 
     def test_the_total_is_the_ledger_and_can_go_down(self):
         class Ledger(Scripted):
-            totals = [dict(committed_usd=0.5, requests=1, stopped=False)]
+            totals = [dict(committed_usd=0.004, requests=40, stopped=False)]
 
             def summary(self):
                 return self.totals[-1]
 
         model = Ledger()
         rig = Rig(self, model)
-        rig.runner.total()
-        model.totals.append(dict(committed_usd=0.01, requests=1, stopped=False))
-        rig.runner.total()
+        for spent in (0.5, 0.01):
+            model.totals.append(dict(committed_usd=spent, requests=41, stopped=False))
+            rig.runner.total()
         with sqlite3.connect(rig.path) as db:
             self.assertEqual(
                 db.execute("SELECT spent_nano,requests FROM runs").fetchall(),
