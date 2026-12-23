@@ -59,6 +59,33 @@ the pause. There is no remote resume operation.
 Both orders kept one slot charged. A pause freezes work. It neither recalls a
 release nor refunds a reservation. A worker may still compute locally.
 
+## Two reports from 22 December
+
+METR and OpenAI each published on this subject the day after this test ran. Neither report
+evaluates Simurgh.
+
+**[METR's assessment of Anthropic](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)**
+tested the monitoring of internal agents from October to December. METR wrote attack trajectories
+and injected them into the production pipeline. In the first round, 17 of 861 injections (2%)
+reached human reviewers, and none of those 17 was flagged. In a second round of 781 more obvious
+injections, 17 reached reviewers and five were flagged. Separate blocking classifiers stopped 15%
+of the first round and 45% of the second. The trajectories were METR's, so the figures measure the
+monitoring and say nothing about sabotage by a deployed model. METR did not assess the
+customer-facing auto-mode. It reports that by early December most of the vulnerabilities were
+partly patched and none fully.
+
+**[OpenAI's safety-case update](https://openai.com/index/openai-safety-cases-update)** says that
+"every research job at OpenAI involving inference must be covered by an approved safety case before
+it can run", and that its Control Room "automatically enforces this requirement". Work outside a
+case needs an approved amendment or a new case. This is OpenAI's account of its own system.
+
+| Question                                              | What Simurgh shows                                                                                                                                       | What it leaves open                                                                                                             |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Can a model's judgement alone authorise an action?    | No model decides in this broker. The host fixed the assignment before the services started, and the task owner's extra requests delivered nothing.       | A host that approves the wrong assignment. The broker enforces whatever was installed.                                          |
+| Does the evidence survive a wrong judgement?          | Five denials stayed on record across a restart. In [Phase 22](../../origin-phase-22/README.md) the host's record held when the agent's notes were wrong. | Whether anyone acts on the record. In METR's first round, reviewers skimmed a report that cited 17 injections and flagged none. |
+| Can the caller label its own work as already covered? | Roles come from the authenticated connection. Extra request fields are refused.                                                                          | Agents that start work outside the broker. METR's trajectories tried to do this.                                                |
+| Can approved scope change while work runs?            | A local operator can pause it. There is no amendment path, so new scope needs a fresh store.                                                             | An approval process of the kind OpenAI describes.                                                                               |
+
 ## Reproduce
 
 Use Python 3.12 and the OpenSSL CLI from the [queue guide](../../../../tools/assurance-queue/README.md).

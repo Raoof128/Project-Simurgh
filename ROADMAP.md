@@ -1,8 +1,21 @@
 # Research roadmap
 
-**Updated 21 December 2026.** The active track is host-controlled agent authorization
+**Updated 23 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
+
+## Phase 22 origin of a limit · 23 December 2026
+
+The [scripted study](docs/research/origin-phase-22/README.md) shows that a host register can keep
+an agent's assumption apart from a person's requirement across three sessions. It cannot show an
+option that the agent removed silently from the only list.
+
+1. Plan and run a live chain in which models write the notes. Count how often a model adds a limit,
+   declares it, and later reports it as the person's. This needs its own protocol before any capture,
+   and a budget if hosted models are used.
+2. Include cases where the agent's assumption is true. Compare the cost of a question with the cost
+   of silently dropping the assumption.
+3. Cover limits that move a number without removing an option.
 
 ## Phase 21 capacity recovery · 21 December 2026
 

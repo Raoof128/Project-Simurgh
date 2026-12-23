@@ -1,6 +1,6 @@
 # Reviewer guide
 
-**Updated 21 December 2026.** If a user cancels one of two actions, what reaches the
+**Updated 23 December 2026.** If a user cancels one of two actions, what reaches the
 receiver? Check whether the host blocked the cancelled action and whether the remaining
 work still arrived.
 
@@ -12,6 +12,14 @@ work still arrived.
 2. **Check useful completion.** Compare [all five policies](research/continuity-phase-20/RESULTS.md#offline-controls). Each delivered zero cancelled actions. The original completed 144/192 cancellation cases, the combined check 192/192 and a total stop 0/192. Inspect the [matched tests](../tools/assurance-continuity/tests/test_results.py) and [reservation logic](../tools/assurance-continuity/ledger.py).
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
 4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
+
+## Review Phase 22
+
+Read [the results](research/origin-phase-22/README.md) against the [plan](research/origin-phase-22/PROTOCOL.md),
+which was pushed in an earlier commit than the code. Check the simpler policy that chose as well as
+the register, and the two chains where the register loses an option. Run the replay, then the
+[attack tests](../tools/assurance-origin/tests/test_register.py). All sessions are scripts, so the
+counts say nothing about how often a model does this.
 
 ## Review Phase 21
 

@@ -14,6 +14,29 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-23 (Australia/Sydney) | Phase 22, who set this limit
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin`, `docs/research/origin-phase-22`, a scoped workflow, the
+  restricted broker page, the README, the indexes, the roadmap and both logs.
+- **Summary:** Raouf asked to add three sources of 22 December to Simurgh: METR's assessment of
+  Anthropic's agent monitoring, OpenAI's safety-case update and Ben Safdi's account of agents that
+  invented design limits. The first two are compared with the restricted broker. The third became a
+  study. A limit that an agent added passes through three scripted sessions, and five policies then
+  say who set it. The register attributes all 42 chains correctly. Keeping only the person's list
+  picks the right option as often and without a question, but hides the assumption. Two further
+  chains defeat every policy.
+- **Order:** the plan is commit `6d93b6c1`. The first run of the code matched it. Review then found
+  four faults in the host, listed on the results page, and one weak test. The counts did not change.
+- **Verification:** 26 tests and the replay on macOS arm64 with Python 3.12.2. Nine of ten deliberate
+  faults in a copy failed the tests. The tenth removed a duplicate guard. No model was called, no
+  outside operator has replayed this and no earlier pack, protocol or test changed.
+- **First CI run:** two failures. A new test compared compressed bytes, which differ between macOS
+  and Linux, and now compares the contents. The Stage 5Q census found the new workflow step
+  undeclared. `current` in `problem-gate-set.json` gains exactly that step (53 to 54), as the gate
+  directs, and `baseline` is unchanged.
+
 ### 2026-12-23 (Australia/Sydney) | Phase 21 evidence tag and the queue checks in the review guide
 
 **Raouf:**
