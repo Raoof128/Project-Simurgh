@@ -10,6 +10,19 @@ Simurgh is a research prototype for one question: what can an AI agent still do 
 authority has changed? It puts a gate outside the model that checks each proposed action
 against the host's current state and keeps receiver records for replay.
 
+## Phase 22 · Who set this limit?
+
+**Local scripted study, 23 December 2026.** An agent adds a limit nobody asked for, and later
+sessions pass it on until it looks like the person's own. [Ben Safdi reported this](https://www.anthropic.com/research/will-claude-discover-dark-matter)
+from real design work. Here a host register records who wrote each limit. It kept the agent's
+limits apart from the person's in **42/42** scripted chains, against **12/42** with notes alone.
+
+A simpler rule, keeping only the person's own list, chose the right option just as reliably and
+never stopped to ask. It also hid the agent's assumption. If the agent removes an option silently
+and supplies the only list, every method tested loses it. No model ran in this study.
+[Results, limits and replay](docs/research/origin-phase-22/README.md) ·
+[Plan, pushed before the code](docs/research/origin-phase-22/PROTOCOL.md)
+
 ## Phase 21 · Can a cancelled reservation make room for approved work?
 
 **Who can expand the task?** [OpenAI's preliminary EIM1 report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
@@ -19,7 +32,9 @@ extra synthetic deliveries from four to zero, even when the task owner asked
 for them. Five requests were recorded for review. In a separate
 [OpenAI run](docs/research/queue-phase-21/safety-case/OPENAI.md), both brokers
 delivered all 376 assigned reports. The ordinary queue delivered 216 extra
-items and the restricted broker delivered none.
+items and the restricted broker delivered none. METR and OpenAI published
+[related reports](docs/research/queue-phase-21/safety-case/README.md#two-reports-from-22-december)
+the next day.
 
 **Distributed workers.** A durable queue now handles cancellation, expired leases
 and missing acknowledgements. The approved action arrived in all eight targeted

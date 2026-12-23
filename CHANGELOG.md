@@ -1,5 +1,14 @@
 ## Change Log
 
+## 2026-12-23 | Phase 22, who set this limit
+
+**Raouf:** a [scripted study](docs/research/origin-phase-22/README.md) follows a limit that an agent
+invented across three sessions. A host register kept it apart from the person's own requirements in
+42 of 42 chains, and two further chains defeat the register. The plan was pushed before the code.
+The [restricted broker page](docs/research/queue-phase-21/safety-case/README.md#two-reports-from-22-december)
+now covers METR's assessment of Anthropic and OpenAI's safety-case update, both of 22 December.
+Earlier packs, protocols and tags are unchanged.
+
 ## 2026-12-23 | Phase 21 evidence tag
 
 **Raouf:** [CITATION.cff](CITATION.cff) and the README name `phase-21-evidence-v1.0`, the tag to be
