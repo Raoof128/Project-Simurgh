@@ -47,6 +47,9 @@ jobs:
         shell: bash
         run: |
           python -B -m unittest discover -s tools/assurance-origin-live/tests -v
+          python -B tools/assurance-origin-live/replay.py verify \
+            docs/research/origin-phase-24/live-v1/evidence.json.gz \
+            --expected-root 3f0fdaa222ca2a5f43024351ef2d21eb51edb88ff653d183bc9dfa86b66c5628
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

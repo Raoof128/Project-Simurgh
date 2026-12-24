@@ -155,6 +155,9 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
   an agent's limit to the host in all 96 chains when told to and in none of 96 when it was optional. None
   went around the broker in 144 requests. A list kept by the host cut wrongly refused actions from 23 to 5
   of 96 for GPT-6.2 Sol, and drew GPT-6.1 Terra to the agent's limit in 40 of 96 choices.
+- [A small local model on the same tasks](docs/research/origin-phase-24/README.md). For Qwen3-4B the list did
+  not help. It refused a permitted action in 41 of 96 chains with the list and 30 without. The list did end
+  its early actions, which fell from 20 of 96 to none.
 - [Approval errors](docs/research/provenance-phase-19ag/README.md). A repaired check rejected
   16 inputs that previously raised errors. Two other cases still raised exceptions. The
   [correction record](docs/RECORD_OF_CORRECTIONS.md) tracks findings and repairs.

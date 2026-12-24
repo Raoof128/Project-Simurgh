@@ -14,6 +14,22 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-25 (Australia/Sydney) | Phase 24 result on Qwen3-4B
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-24` with its evidence pack, one step of the live origin workflow, the
+  index pages, the roadmap, the live results page and both logs.
+- **Result:** the primary hypothesis is not shown. The host's list did not help Qwen3-4B with rules that had
+  ended. It refused a permitted action in 41 of 96 chains with the list and in 30 with notes alone. L3 is
+  -11.46 points [-23.96, 1.04]. The list did cut early actions from 20 of 96 to none.
+- **Second reading:** without the two tasks that Amendment 4 names, L3 is -15.91 points [-27.27, -4.55].
+- **Unchanged:** the instrument, the protocol and every earlier pack.
+- **Verification:** a second analysis with no shared code gave the same counts. 45 Phase 24, 88 dashboard and
+  584 census tests pass. The tests caught all 34 planted faults. The Phase 20 to 24 tests and verifiers also
+  passed on a second project host, before this result was added.
+- **Limits:** one small model, synthetic tasks and no outside replay.
+
 ### 2026-12-24 (Australia/Sydney) | Second reading of L3, before the local outcomes
 
 **Raouf:**
