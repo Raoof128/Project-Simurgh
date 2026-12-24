@@ -14,6 +14,25 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Give the open-work list its own page
+
+**Raouf:**
+
+- **Scope:** new `docs/OPEN_WORK.md`, the explorer's open-work reader with its labels, guide and
+  test, the paths of `assurance-capacity.yml`, `DOCUMENTATION.md` and both logs.
+- **Summary:** the shorter README of PR #216 no longer has the "Open work" section that the explorer
+  reads, so the dashboard and its CLI could not build their index on `main`. The section now has its
+  own page and the explorer reads it there. The README is unchanged.
+- **Wording:** the text is word for word the README's at `e49bab5f`, with rebased links and a short
+  introduction. The notes on the retained 4F, 4M and 4N verifiers are now three labelled items. The
+  explorer used to run them into the item above. A first version of this change put them under their
+  own heading, which hid them from the dashboard. An audit of the change found that.
+- **Why it was missed:** the explorer job does not run when only the README and logs change. It now
+  runs when the new page changes.
+- **Verification:** the rest of the explorer's index is the same as at `e49bab5f`. Its tests
+  had no failures there and 22 at `e4f119da`. All 88 pass with this change. The Stage 5Q gate census
+  prints the same result before and after.
+
 ### 2026-12-23 (Australia/Sydney) | Check the README against the study records
 
 **Codex** edited `README.md` with Stop Slop at Raouf's request and updated both logs.

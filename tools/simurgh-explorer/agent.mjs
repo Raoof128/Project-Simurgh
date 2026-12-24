@@ -501,7 +501,7 @@ export const COMMANDS = [
     name: "open-work",
     view: "open",
     summary:
-      "The Open work view: what the README lists as not done, not repaired or not yet checked",
+      "The Open work view: what the project lists as not done, not repaired or not yet checked",
     args: [],
     run: (b) => b.open_work,
   },

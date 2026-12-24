@@ -9,6 +9,7 @@ import { lanesSummary, parseBundle, queryLanes, tally, trackRecord } from "../co
 import {
   hypothesesOf,
   loadLanes,
+  OPEN_WORK,
   openWork,
   readHandoff,
   rulingDates,
@@ -171,10 +172,10 @@ test("totals are sums over the lanes, and filters return what they name", () => 
   assert.throws(() => queryLanes(b, { ran: "invented" }), /Unknown/);
 });
 
-test("open work is the README's own list, and lane pages join the library", () => {
-  const readme = readFileSync(join(REPO, "README.md"), "utf8");
+test("open work is the project's own list, and lane pages join the library", () => {
+  const page = readFileSync(join(REPO, OPEN_WORK), "utf8");
   const known = b.lanes.map((l) => l.id);
-  assert.deepEqual(b.open_work, openWork(readme, known));
+  assert.deepEqual(b.open_work, openWork(page, known));
   // A range such as "19aa to 19ac" names every lane in it, in the handoff's order.
   assert.deepEqual(
     openWork(
@@ -190,7 +191,7 @@ test("open work is the README's own list, and lane pages join the library", () =
       for (const id of known.slice(i, j + 1)) assert.ok(w.lanes.includes(id), `${w.id} ${id}`);
     }
   assert.ok(b.open_work.length >= 10);
-  for (const w of b.open_work) assert.ok(readme.includes(`**${w.title}:**`), w.title);
+  for (const w of b.open_work) assert.ok(page.includes(`**${w.title}:**`), w.title);
   for (const l of b.lanes)
     for (const path of Object.values(l.pages))
       assert.ok(

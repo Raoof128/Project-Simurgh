@@ -264,9 +264,11 @@ function lanesNamed(text, known) {
   return [...new Set(named)];
 }
 
-export function openWork(readme, known = []) {
-  const section = readme.match(/^### Open work\s*\n([\s\S]*?)(?=^#{1,3} )/m);
-  requireThat(section, "open work section missing from the README");
+export const OPEN_WORK = "docs/OPEN_WORK.md";
+
+export function openWork(page, known = []) {
+  const section = page.match(/^#{2,3} Open work\s*\n([\s\S]*?)(?=^#{1,3} )/m);
+  requireThat(section, `open work section missing from ${OPEN_WORK}`);
   return section[1]
     .split(/\n(?=- \*\*)/)
     .map((item) => item.match(/^- \*\*([^*]+?):?\*\*:?\s*([\s\S]+)$/))
@@ -443,7 +445,7 @@ export function loadLanes(root, readBound, handoff = readHandoff(root)) {
       source: "tools/assurance-provenance/handoff19.py status",
     },
     open_work: openWork(
-      readBound(root, "README.md").text,
+      readBound(root, OPEN_WORK).text,
       lanes.map((l) => l.id)
     ),
     documents,

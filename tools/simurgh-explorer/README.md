@@ -31,7 +31,7 @@ The [offline replay](../../README.md#replay-phase-20-offline) remains a separate
 | Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser  |
 | Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export      |
 | Library   | Phase and lane pages, the Phase 19 ledger, project documents and cited sources, searchable       |
-| Open work | The README's current list of open work, and the register of 19 October as it was written         |
+| Open work | The current list in `docs/OPEN_WORK.md`, and the register of 19 October as it was written        |
 
 ## Run the dashboard
 
@@ -144,7 +144,7 @@ JSON error on standard error.
 | Replicate             | `replicate`, `check`         | verify commands and what is owed; a pack's root, hashed                |
 | Outcomes              | `outcomes`, `inspect --id`   | outcome records; one in full                                           |
 | Library               | `library`, `doc --id`        | documents that match; one document's text, in parts                    |
-| Open work             | `open-work`, `gaps`, `other` | the README's list; the October register; other folders                 |
+| Open work             | `open-work`, `gaps`, `other` | the current list; the October register; other folders                  |
 | No view of its own    | `handoff`, `summary`         | what an outside operator still owes; counts of the index               |
 | Older names, kept     | `records`, `search`          | the same as `outcomes`; documents with their full text                 |
 
@@ -231,7 +231,7 @@ expects it to appear from its files alone.
 | Date                   | the first dated ruling in the ledger that names the lane's declaration     |
 | Verify command         | composed from the handoff table; a test matches it to `HANDOFF.md`         |
 | What is owed outside   | `handoff19.py status`, recomputed at build time from the receipts          |
-| Open work              | the "Open work" section of the repository's `README.md`                    |
+| Open work              | the "Open work" section of `docs/OPEN_WORK.md`                             |
 | Provider-returned ids  | the generated served-model page, which a test compares with its tool       |
 | Folders without a pack | a listing of `docs/research`: the handoff, hosted receipts, the manuscript |
 

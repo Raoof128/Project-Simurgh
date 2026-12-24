@@ -294,8 +294,8 @@ export function Record({ bundle, openLane, go }) {
               {s.owed_items} outside checks are still owed, and no pack has independent custody.
             </li>
             <li>
-              {bundle.open_work.length} items of open work are listed in the README, including
-              faults found and not repaired.
+              {bundle.open_work.length} items of open work are listed in docs/OPEN_WORK.md,
+              including faults found and not repaired.
             </li>
           </ul>
           <div className="row-actions">
@@ -799,8 +799,8 @@ export function OpenWork({ bundle, openLane, sourceLink }) {
       {bundle.open_work.length > 0 && (
         <section aria-labelledby="open-now">
           <div className="section-head">
-            <h2 id="open-now">Open now, as the README lists it</h2>
-            <p>{bundle.open_work.length} items, read from the repository's README.</p>
+            <h2 id="open-now">Open now, as the project lists it</h2>
+            <p>{bundle.open_work.length} items, read from docs/OPEN_WORK.md.</p>
           </div>
           <ul className="work-list">
             {bundle.open_work.map((w) => (
