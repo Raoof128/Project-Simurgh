@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-24 | Protocol for OpenAI models in Phases 22 to 24
+
+**Raouf:** approved three OpenAI models and a cap of 25 USD for a live part to Phases 22, 23 and 24. The
+[protocol](docs/research/openai-live-22-24/PROTOCOL.md) is committed before any code or request. Earlier
+protocols, evidence and results are unchanged.
+
 ## 2026-12-24 | Phase 24 Amendment 2, before any counted generation
 
 **Raouf:** corrected the code for the primary result, which gave credit that the protocol does not. The first

@@ -6,6 +6,7 @@ before any model is run for it. The instrument is committed and pushed before th
 never committed. [Its findings](#what-the-review-changed) are at the end.
 [Amendment 1](#amendment-1-24-december-2026) settles details that version 2 left open.
 [Amendment 2](#amendment-2-24-december-2026) corrects the code for L3.
+[Amendment 3](#amendment-3-24-december-2026) points to a separate study with hosted models.
 
 ## Motivation
 
@@ -222,6 +223,15 @@ checking the analysis against this file on made-up data.
   the second one goes in the pack.
 - **Time.** A generation took 6 to 23 seconds and half took under 12, with other work running on the
   laptop. At that speed both models need about 7 hours, not the 16 to 27 estimated above.
+
+## Amendment 3, 24 December 2026
+
+Written after both rehearsals and before the qualification of either local model was read. It changes
+nothing in this study.
+
+- **Hosted models.** Raouf approved three OpenAI models and a cap of 25 USD. They run these tasks under a
+  [separate protocol](../openai-live-22-24/PROTOCOL.md) and are never pooled with the local models. The
+  primary result here is still L3 on `qwen3-4b-4bit`.
 
 ## Delivery
 

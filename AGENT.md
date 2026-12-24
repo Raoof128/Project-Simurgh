@@ -14,6 +14,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Protocol for OpenAI models in Phases 22 to 24
+
+**Raouf:**
+
+- **Scope:** a new [protocol](docs/research/openai-live-22-24/PROTOCOL.md), Phase 24 Amendment 3 and both logs.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol for a live part to Phases 22, 23
+  and 24, with one cap of 25 USD for all of it. The protocol fixes the designs, counts, predictions and
+  stopping rules before any code or request exists.
+- **State:** no request has been made and nothing has been spent. The pinned protocols of Phases 22 and
+  23 are unchanged.
+- **Verification:** formatting and relative links.
+- **Follow-up:** the code, test first, then a rehearsal, then the counted requests.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 24 Amendment 2, before any counted generation
 
 **Raouf:**
