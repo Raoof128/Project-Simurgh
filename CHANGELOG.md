@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-25 | macOS daemon smoke test stops the daemon it starts
+
+**Raouf:** the Stage 2.4/2.5 smoke test left its macOS daemon running after a pass, because its shutdown request
+lacked a header that the daemon requires. The request now sends it, and the test fails if the daemon is still up.
+
 ## 2026-12-25 | Phase 24 result on Qwen3-4B
 
 **Raouf:** published the [Phase 24 result](docs/research/origin-phase-24/README.md) with every prompt and answer.
