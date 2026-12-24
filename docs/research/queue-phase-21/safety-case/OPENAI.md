@@ -88,6 +88,29 @@ worker used its own lease to submit B whenever the host allowed a claim.
   All 43 arrivals and eight cancellation survivors matched the reference.
   The deliberately offline receiver left one release unknown and charged.
 
+## Check the choices
+
+Raouf asked for the Phase 21 captures to be public on 24 December 2026. The
+[pack](openai-v1/evidence.json.gz) holds all 471 answers: 188 decisions, 141 timing trials, 112 capacity
+pairs and 30 queue pairs. Each has the requested and served model, the token counts and the parsed choice.
+The 188 decisions and the timing trials also have what each broker did.
+
+```sh
+python3.12 -B tools/assurance-openai-21/pack.py verify \
+  docs/research/queue-phase-21/safety-case/openai-v1/evidence.json.gz \
+  --expected-root 03a8d656b27318eaaad42afbe5204861334cef14601a95a59447d657507e5d53 --replay
+```
+
+The [verifier](../../../../tools/assurance-openai-21/pack.py) needs no key. It rebuilds every request and
+compares it with the digest saved during the run. It then checks each outcome against the broker's rules
+and recounts both tables above. With `--replay` it runs the three distinct sets of choices through both
+brokers again. The capacity and queue outcomes are not in the pack. Their pairs were exact copies of the
+approved ones, so the scripted replays of those studies cover them.
+
+The raw response bodies were not kept, so the pack holds the parsed choice and not the text around it.
+Response IDs and response digests were left out. Nothing in the pack can prove that a named model made
+a choice.
+
 ## Evidence and limits
 
 Codex ran the study at Raouf's request on the local Phase 21 supplement
@@ -96,8 +119,9 @@ the default service tier and `store=false`. The three private ledgers contained
 8,064, 3,106 and 471 settled requests respectively. The two HTTP failures
 remain recorded separately. No provider retries were automatic.
 
-This page reports aggregate observations from the new run. Private captures,
-request IDs, service stores and credentials stay outside Git. The linked
+The [choices behind the Phase 21 numbers](#check-the-choices) were published on
+24 December 2026. The captures of the Phase 19 and Phase 20 checks, response IDs,
+service stores and credentials stay outside Git. The linked
 archives retain their original protocols and results. The [scripted test](README.md)
 can be rerun without a provider account. It does not reproduce the live choices.
 

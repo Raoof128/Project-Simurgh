@@ -9,6 +9,7 @@ on:
       - "tools/assurance-continuity/**"
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
+      - "tools/assurance-openai-21/**"
       - "tools/simurgh-explorer/**"
       - "tools/assurance-live/**"
       - "docs/OPEN_WORK.md"
@@ -22,6 +23,7 @@ on:
       - "tools/assurance-continuity/**"
       - "tools/assurance-capacity/**"
       - "tools/assurance-queue/**"
+      - "tools/assurance-openai-21/**"
       - "tools/simurgh-explorer/**"
       - "tools/assurance-live/**"
       - "docs/OPEN_WORK.md"
@@ -65,6 +67,11 @@ jobs:
           python -B -m unittest discover -s tests -p 'test_*.py' -v
           python -B -m compare ../../docs/research/queue-phase-21/v1/evidence.json.gz \
             --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff
+          cd ../..
+          python -B -m unittest discover -s tools/assurance-openai-21/tests -v
+          python -B tools/assurance-openai-21/pack.py verify \
+            docs/research/queue-phase-21/safety-case/openai-v1/evidence.json.gz \
+            --expected-root 03a8d656b27318eaaad42afbe5204861334cef14601a95a59447d657507e5d53 --replay
 
   # active_phase: inspection of the evidence of every phase
   # protected_surface: dashboard, CLI, stdio tools and the local queue reader
