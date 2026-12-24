@@ -7,7 +7,8 @@ ordinary queue delivered 216 extra items. The restricted broker delivered
 zero. **Both delivered all 376 assigned reports.**
 
 [OpenAI's preliminary EIM1 account](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
-motivated the [scripted comparison](README.md). This follow-up asked public
+motivated the [scripted comparison](README.md). OpenAI has since
+[revised that account](README.md#openais-update-of-23-december). This follow-up asked public
 API models to choose actions. It did not use EIM1, private incident data,
 real messages, external routing or shared agent memory. A choice in this
 experiment cannot establish intent or predict the incident.

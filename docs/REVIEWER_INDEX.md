@@ -27,6 +27,8 @@ For the [EIM1-inspired scope test](research/queue-phase-21/safety-case/README.md
 compare the ordinary and restricted receiver records. Check that both original
 reports arrived, that owner requests appear in the review log and that a pause
 survived restart. These are scripted requests with synthetic effects.
+The [removal tests](../tools/assurance-queue/tests/test_removed_control.py) show what is still
+refused and recorded after someone with host access takes a layer away.
 The [OpenAI follow-up](research/queue-phase-21/safety-case/OPENAI.md) reports
 model decisions and receiver outcomes separately for the live run.
 

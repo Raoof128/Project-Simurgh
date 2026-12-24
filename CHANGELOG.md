@@ -1,5 +1,14 @@
 ## Change Log
 
+## 2026-12-24 | What is left when someone removes the limit
+
+**Raouf:** the [restricted broker page](docs/research/queue-phase-21/safety-case/README.md#openais-update-of-23-december)
+now covers OpenAI's EIM-1 update of 23 December, which says an employee removed required monitoring
+on purpose. Seven new tests do the same to the restricted broker. Without its review layer it still
+refuses extra work but keeps no review. Without the database limit as well, the extra work arrives.
+Its startup check misses a rewritten approval and a limit that was removed and put back.
+The broker, the saved comparison and the Phase 21 tag are unchanged.
+
 ## 2026-12-24 | Give the open-work list its own page
 
 **Raouf:** the dashboard and its command line failed on `main` after the README was shortened,
