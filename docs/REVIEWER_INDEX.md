@@ -13,6 +13,13 @@ work still arrived.
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
 4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
 
+## Review the live OpenAI parts of Phases 22 to 24
+
+Read [the results](research/openai-live-22-24/README.md) against the [plan](research/openai-live-22-24/PROTOCOL.md),
+which was pushed before the code, as the code was before the first request. Check that no model took the
+direct route, so the two receivers were never separated. Run the verifier with `--replay`. It rebuilds
+every prompt and needs no key.
+
 ## Review Phase 23
 
 Read [the results](research/custody-phase-23/README.md) against the [plan](research/custody-phase-23/PROTOCOL.md),

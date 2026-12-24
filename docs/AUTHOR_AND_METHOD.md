@@ -27,7 +27,9 @@ The author directs AI coding agents. The records name these from Phase 19 on:
   [Phase 21](../tools/assurance-queue/README.md):** Codex (OpenAI) assisted with the
   implementation, tests, live runs and documentation.
 - **[Phase 22](research/origin-phase-22/README.md),
-  [Phase 23](research/custody-phase-23/README.md), the phase and live views of the
+  [Phase 23](research/custody-phase-23/README.md),
+  [Phase 24](research/origin-phase-24/README.md), the
+  [OpenAI parts of Phases 22 to 24](research/openai-live-22-24/README.md), the phase and live views of the
   [explorer](../tools/simurgh-explorer/README.md) and the
   [live runner](../tools/assurance-live/README.md):** Claude assisted with the implementation,
   tests, live runs and documentation.

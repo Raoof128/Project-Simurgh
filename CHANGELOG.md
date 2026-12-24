@@ -1,5 +1,45 @@
 ## Change Log
 
+## 2026-12-24 | OpenAI models in Phases 22, 23 and 24
+
+**Raouf:** added a [live study](docs/research/openai-live-22-24/README.md) with GPT-6 Luna, GPT-6.1 Terra and
+GPT-6.2 Sol, and the [Phase 24](docs/research/origin-phase-24/README.md) instrument and qualification. The
+models reported an agent's limit to the host when told to and never when it was optional. None went around the
+broker. A list kept by the host reduced wrongly refused actions for Sol. Every prompt and answer is in the pack,
+with a verifier that needs no key. The Phase 24 main run on Qwen3-4B is still open.
+
+## 2026-12-24 | Phase 24 qualification
+
+**Raouf:** published the [qualifying round](docs/research/origin-phase-24/qualification/README.md) of both
+local models. Qwen3-4B passed all four bars and runs the main schedule. Llama-3.2-3B missed one, so its main
+run is cancelled.
+
+## 2026-12-24 | Instrument for the OpenAI models, before any request
+
+**Raouf:** added the prompts, readers, capture and verifier for the [live OpenAI parts](docs/research/openai-live-22-24/README.md)
+of Phases 22 to 24, with 31 offline tests. No request has been made.
+
+## 2026-12-24 | Protocol for OpenAI models in Phases 22 to 24
+
+**Raouf:** approved three OpenAI models and a cap of 25 USD for a live part to Phases 22, 23 and 24. The
+[protocol](docs/research/openai-live-22-24/PROTOCOL.md) is committed before any code or request. Earlier
+protocols, evidence and results are unchanged.
+
+## 2026-12-24 | Phase 24 Amendment 2, before any counted generation
+
+**Raouf:** corrected the code for the primary result, which gave credit that the protocol does not. The first
+rehearsal is kept and published. Nothing that a model sees has changed.
+
+## 2026-12-24 | Phase 24 instrument, before any model run
+
+**Raouf:** added the Phase 24 tasks, form reader, rules, capture and verifier with 37 tests. Amendment 1
+settles details that the protocol left open. No model has been run for the study yet.
+
+## 2026-12-24 | Phase 24 protocol approved
+
+**Raouf:** version 2 of the Phase 24 protocol is approved and committed before any code. It runs two small
+local models at no cost.
+
 ## 2026-12-24 | The Phase 21 OpenAI choices are public
 
 **Raouf:** published the 471 model choices behind the [Phase 21 OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md#check-the-choices)

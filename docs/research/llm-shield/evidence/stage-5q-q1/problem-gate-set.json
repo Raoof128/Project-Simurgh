@@ -86,8 +86,8 @@
     ]
   },
   "current": {
-    "as_of": "2026-12-24 phase 21 step gains the openai choices verifier",
-    "entry_count": 56,
+    "as_of": "2026-12-24 live origin chains step",
+    "entry_count": 57,
     "why": "the LIVE census, re-pinned by each stage that adds workflow steps. `baseline` is NOT touched: it is the v2.53.0 measurement the Q1-F002 finding cites, and a later stage may never move it to go green (5S-F015).",
     "gate_problems": [
       {
@@ -120,6 +120,10 @@
       },
       {
         "gate_id": "assurance-model-composed.yml::Validate composed model evidence",
+        "reason_code": "missing_committed_universe_query"
+      },
+      {
+        "gate_id": "assurance-origin-live.yml::Test and verify the live origin chains",
         "reason_code": "missing_committed_universe_query"
       },
       {

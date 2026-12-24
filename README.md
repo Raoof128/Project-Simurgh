@@ -151,6 +151,10 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
   went around its limit in scripted labs. A receiver with its own copy of the approval delivered 0 of
   37 unapproved items, and the Phase 21 receiver delivered 19. Requiring a monitor's record of each
   item also held back 12 of 20 approved items. One machine held every key.
+- [OpenAI models in the same places](docs/research/openai-live-22-24/README.md). Three GPT-6 models reported
+  an agent's limit to the host in all 96 chains when told to and in none of 96 when it was optional. None
+  went around the broker in 144 requests. A list kept by the host cut wrongly refused actions from 23 to 5
+  of 96 for GPT-6.2 Sol, and drew GPT-6.1 Terra to the agent's limit in 40 of 96 choices.
 - [Approval errors](docs/research/provenance-phase-19ag/README.md). A repaired check rejected
   16 inputs that previously raised errors. Two other cases still raised exceptions. The
   [correction record](docs/RECORD_OF_CORRECTIONS.md) tracks findings and repairs.

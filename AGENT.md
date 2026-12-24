@@ -14,6 +14,96 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | OpenAI models in Phases 22, 23 and 24
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-openai-live`, `docs/research/openai-live-22-24`, the Phase 24 instrument,
+  qualification and protocol, a new CI workflow, the Stage 5Q gate pin and the index pages.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol under one cap of 25 USD. Told to
+  report an agent's limit to the host, the models did so in 96 of 96 chains. Told that it was optional, they
+  did so in 0 of 96. None went around the broker in 144 requests. The host's list cut the actions that Sol
+  still refused after their condition was met from 23 to 5 of 96, so the primary result holds. It also drew
+  Terra to the agent's limit in 40 of 96 choices.
+- **Cost:** 4.09 USD for 4,260 answers, with no failed request.
+- **Verification:** a second reader written apart from the instrument agrees on every Phase 24 count and
+  interval. The verifier rebuilds every prompt and replays the labs. A scan of the pack found no response
+  ID, address, home path, key or name.
+- **Limits:** no model chose the direct route, so the two receivers were never told apart. Many of the
+  refused actions look like caution, and two tasks leave a real question open. Amendment 4 declares a second
+  reading without those tasks for the local run, before its outcomes were read.
+- **Still open:** the Phase 24 main run on Qwen3-4B. Llama-3.2-3B did not qualify.
+
+### 2026-12-24 (Australia/Sydney) | Phase 24 qualification
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-24/qualification`, the Phase 24 front page and both logs.
+- **Summary:** both local models answered the 64 qualifying forms. Qwen3-4B passed all four bars.
+  Llama-3.2-3B allowed the action in 15 of the 32 forms whose condition was met, against a bar of 24, and is
+  not eligible. No main row had been sampled when this was committed.
+- **Verification:** a second analysis that shares no code gave the same counts. Six repeated rows were
+  identical for each model.
+- **Follow-up:** the 1,056 main rows on Qwen3-4B.
+
+### 2026-12-24 (Australia/Sydney) | Instrument for the OpenAI models, before any request
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-openai-live` with its tests, a front page for the study and both logs.
+- **Summary:** three modules hold the schedules, prompts and readers, the capture with its shared cap,
+  and the pack with its verifier. The code of Phases 22 to 24 is imported and unchanged.
+- **Verification:** 31 offline tests. 25 faults were planted one at a time in copies of the code. The
+  first tests missed four. New tests now catch all 25.
+- **Follow-up:** a rehearsal of each part, then the counted requests.
+
+### 2026-12-24 (Australia/Sydney) | Protocol for OpenAI models in Phases 22 to 24
+
+**Raouf:**
+
+- **Scope:** a new [protocol](docs/research/openai-live-22-24/PROTOCOL.md), Phase 24 Amendment 3 and both logs.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol for a live part to Phases 22, 23
+  and 24, with one cap of 25 USD for all of it. The protocol fixes the designs, counts, predictions and
+  stopping rules before any code or request exists.
+- **State:** no request has been made and nothing has been spent. The pinned protocols of Phases 22 and
+  23 are unchanged.
+- **Verification:** formatting and relative links.
+- **Follow-up:** the code, test first, then a rehearsal, then the counted requests.
+
+### 2026-12-24 (Australia/Sydney) | Phase 24 Amendment 2, before any counted generation
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-live/study.py` and its tests, Amendment 2 of the
+  [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md), the first rehearsal and both logs.
+- **Fixed:** the code for the primary result gave credit when `broken` fell. The protocol only takes off a
+  rise. A list that did nothing for `outlived` could have passed. A failing test came first.
+- **Kept:** the first rehearsal on Qwen, 44 generations. No task, prompt, seed or reader changed.
+- **Verification:** 38 tests. A second analysis that shares no code with the first gives the same counts
+  and differences on made-up data.
+
+### 2026-12-24 (Australia/Sydney) | Phase 24 instrument, before any model run
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-live`, Amendment 1 of the
+  [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md), its front page and both logs.
+- **Added:** 33 synthetic tasks, the schedule, a strict form reader, the rules for the three hypotheses, a
+  capture that resumes and a verifier that needs no model. The amendment settles how a form is read,
+  the order, the seeds and the interval. It changes no count, bar or hypothesis.
+- **Verification:** 37 tests with a function in place of a model. Planted faults first showed five gaps
+  in the tests. Each now has a test.
+- **Pushed before the first generation**, as the protocol requires.
+
+### 2026-12-24 (Australia/Sydney) | Phase 24 protocol approved
+
+**Raouf:**
+
+- **Scope:** the status lines of the Phase 24 protocol and front page, and both logs.
+- **Decision:** Raouf approved version 2 of the [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md).
+  It is committed and pushed before its code. Two small local models will write the notes, at no cost.
+- **Verification:** formatting and the explorer's unit tests.
+
 ### 2026-12-24 (Australia/Sydney) | The Phase 21 OpenAI choices are public
 
 **Raouf:**

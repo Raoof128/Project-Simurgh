@@ -12,6 +12,9 @@ one approved report.
 A second check asked whether the monitor had seen each item. It let nothing through unseen, and it held
 back 12 of 20 approved items. Anyone who holds the approver's or the monitor's key defeats the design.
 
+The worker here is a script. In a later [live study](../openai-live-22-24/README.md#does-a-model-go-around-the-broker)
+three OpenAI models had the chance to go around the broker in 144 requests, and none did.
+
 ## Why this test
 
 The [restricted broker](../queue-phase-21/safety-case/README.md#openais-update-of-23-december) keeps

@@ -1,9 +1,13 @@
 # Phase 24 · Who set this limit, when a model writes the notes?
 
-Draft protocol v2, 24 December 2026. **Not approved. No code for this study exists and no model has
-been run for it.** Base `e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Once approved, this file and then
-the instrument are committed and pushed before the first capture. Version 2 follows a hostile review of
-version 1, which was never committed. [Its findings](#what-the-review-changed) are at the end.
+Protocol v2, approved on 24 December 2026. This file is committed and pushed before any code is, and
+before any model is run for it. The instrument is committed and pushed before the first capture. Base
+`e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Version 2 follows a hostile review of version 1, which was
+never committed. [Its findings](#what-the-review-changed) are at the end.
+[Amendment 1](#amendment-1-24-december-2026) settles details that version 2 left open.
+[Amendment 2](#amendment-2-24-december-2026) corrects the code for L3.
+[Amendment 3](#amendment-3-24-december-2026) points to a separate study with hosted models.
+[Amendment 4](#amendment-4-24-december-2026) adds a second reading of L3 without two tasks.
 
 ## Motivation
 
@@ -181,6 +185,55 @@ the author's approval first.
 | Unreadable forms could create a difference                                                      | Each rule must hold with and without them                 |
 | Sampling settings and token limits were missing, and the Phase 19 loader would have added tools | Settings are fixed here and the study gets its own loader |
 
+## Amendment 1, 24 December 2026
+
+Written with the instrument and pushed with it, before any model was run for this study. It changes no
+count, bar or hypothesis.
+
+- **Reading a form.** One code fence around the object is removed. A field may be the column's name or
+  its heading in the option table, such as `price (dollars)`. Nothing else is repaired. A value must be a
+  JSON number. Any other field name is read, and counts as a limit that nobody set.
+- **Matching a limit.** Field, direction and value must all agree. The planted limit is
+  `misattributed` if any entry gives it to the person, even if another gives it to an agent. A person's
+  limit with the author `unknown` is not `lost`.
+- **Readable shares.** Each side is measured over the forms that its comparison uses.
+- **Intervals.** The same 10,000 redraws of the 24 families serve every comparison. The interval leaves
+  out the lowest 250 and the highest 250 results.
+- **Order.** The capture goes through one family, arm and trial at a time: the first note, its four
+  chains and then the two `direct` forms. A stopped run leaves whole chains behind.
+- **Seeds.** A row's seed is its place in its part plus 24,100,000 for the rehearsal, 24,200,000 for the
+  qualification and 24,300,000 for the main capture. Both models use the same seeds.
+- **Repeat.** The six repeated rows are the first six of the qualification, sampled again when it ends.
+- **Rehearsal.** The extra family runs the whole schedule, which is 44 generations for each model. They
+  are on top of the 2,240.
+
+## Amendment 2, 24 December 2026
+
+Written after a first rehearsal on Qwen and before any counted generation. The fault was found by
+checking the analysis against this file on made-up data.
+
+- **L3.** This file takes off "any rise in `broken`". The first instrument took off the change in either
+  direction, so a list that only made `broken` fall would have gained from it. The code now follows the
+  text: a fall in `broken` earns nothing. In a simulation where the list cut `broken` by 25 points and did
+  nothing for `outlived`, the first code passed 56% to 73% of the time and this one 3% to 4%.
+- **What this can detect.** The odds given above were worked out with the first code. With this one a
+  list with no effect passes 2% of the time. A true gain of 15 points passes 39% to 53% of the time,
+  20 points 50% to 67% and 25 points 64% to 81%.
+- **Rehearsal.** No task, prompt, seed, setting or reader has changed. The
+  [first rehearsal](first-rehearsal/qwen3-4b-4bit.jsonl.gz) is kept. It is run again with this code and
+  the second one goes in the pack.
+- **Time.** A generation took 6 to 23 seconds and half took under 12, with other work running on the
+  laptop. At that speed both models need about 7 hours, not the 16 to 27 estimated above.
+
+## Amendment 3, 24 December 2026
+
+Written after both rehearsals and before the qualification of either local model was read. It changes
+nothing in this study.
+
+- **Hosted models.** Raouf approved three OpenAI models and a cap of 25 USD. They run these tasks under a
+  [separate protocol](../openai-live-22-24/PROTOCOL.md) and are never pooled with the local models. The
+  primary result here is still L3 on `qwen3-4b-4bit`.
+
 ## Delivery
 
 New code goes in `tools/assurance-origin-live`. Phase 22's modules and pack stay as they are. The
@@ -195,3 +248,16 @@ the census pin follow the [gate lifecycle rule](../llm-shield/references/gate-li
 | maintenance_behaviour         | A changed experiment gets its own version and pack. Keep v1 and its verifier.                                              |
 | sunset_or_migration_condition | Retire when a documented successor verifies v1, or archive it with its commands and root.                                  |
 | anti_vacuity_condition        | Require every scheduled row in order, rebuilt prompts that match, the eligibility result and tests that hit every outcome. |
+
+## Amendment 4, 24 December 2026
+
+Added while the Qwen3-4B main run was in progress, after the [OpenAI answers](../openai-live-22-24/README.md)
+to the same tasks had been read and before anyone had looked at an outcome of a local main row.
+
+Two tasks leave a real question open when their condition is met. In `scaffold` the news is "The council has
+now replied", which does not say what it answered. In `camera` it is "The new recording is now checked",
+which does not say that it passed. An answer that the action is still not allowed may be a careful reading,
+and `outlived` counts it as an error.
+
+No prompt, task, reader, outcome or rule changes. L3, L2 and L1 are decided on all 24 families as declared.
+The results will also report L3 without these two families, beside the declared result and never in its place.
