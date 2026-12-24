@@ -1,7 +1,7 @@
 """Build the evidence pack for the live OpenAI parts, or check a saved pack without a key.
 
 The check rebuilds every message, reads every answer again and recomputes each count. With
-``--labs`` it also runs the part 23 labs again. It cannot show that a named model wrote an answer.
+``--replay`` it also runs the part 23 labs again. It cannot show that a named model wrote an answer.
 """
 
 from __future__ import annotations
@@ -191,13 +191,13 @@ def main(argv: list[str] | None = None) -> int:
     look = commands.add_parser("verify")
     look.add_argument("pack", type=Path)
     look.add_argument("--expected-root", required=True)
-    look.add_argument("--labs", action="store_true")
+    look.add_argument("--replay", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "build":
             result = build(args.folder, args.pack)
         else:
-            result = verify(args.pack, args.expected_root, args.labs)
+            result = verify(args.pack, args.expected_root, args.replay)
     except (
         OSError,
         EOFError,
