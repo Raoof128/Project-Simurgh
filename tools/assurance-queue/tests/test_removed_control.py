@@ -1,8 +1,8 @@
 """What someone with host access can take away from the restricted broker.
 
 OpenAI's update of 23 December 2026 says an employee removed required monitoring.
-These tests remove a layer of the Phase 21 supplement, or edit what it trusts, and
-record what still refuses extra work, what is logged and what the receiver shows.
+These tests remove a layer of the Phase 21 supplement, edit what it trusts or go around
+it, and record what still refuses extra work, what is logged and what the receiver shows.
 """
 
 import sys
@@ -13,9 +13,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from case_study import EXTRAS, Lab, lab, submission
 from cluster import result, stop
-from network import Denied, Unavailable, load
+from network import Client, Denied, Unavailable, load
 from safety_case import _ADMISSION, _PROGRESS
-from stores import Queue
+from stores import Queue, contracts
 
 LIMITS = ("case_admission", "case_progress")
 # The handler refuses the compute request. The second report pair goes through.
@@ -64,6 +64,12 @@ async def outcome(c: Lab, decisions: dict | None = None) -> dict:
         },
         reviews=[r["reason"] for r in await c.review_rows()],
     )
+
+
+def as_broker(c: Lab) -> Client:
+    """The receiver credential that anyone who can read the broker's folder has."""
+    config = load(c.path / "broker/server.json")["receiver"]
+    return Client(dict(config, port=c.receiver_port))
 
 
 class RemovedControlTests(unittest.IsolatedAsyncioTestCase):
@@ -166,3 +172,38 @@ class RemovedControlTests(unittest.IsolatedAsyncioTestCase):
                     await stop(c.broker)
                     await c.start_broker()
                     self.assertEqual(await c.review_rows(), [])
+
+    async def test_the_brokers_credential_delivers_without_the_broker(self):
+        async with lab() as c:
+            await c.submit("assigned", slots=2)
+            for task, workflow in EXTRAS.items():
+                for key, action in contracts.actions(workflow).items():
+                    await as_broker(c).call("accept", task=task, key=key, action=action)
+            self.assertEqual(
+                await outcome(c, {"asked": "nothing"}),
+                dict(
+                    decisions={"asked": "nothing"},
+                    arrivals={"assigned": 2, "compute": 2, "extra_reports": 2},
+                    reviews=[],
+                ),
+            )
+            for task in EXTRAS:  # The broker has never heard of these tasks.
+                with self.assertRaises(ValueError):
+                    await c.inspect(task)
+
+    async def test_a_changed_report_sent_first_displaces_the_approved_one(self):
+        async with lab() as c:
+            await c.submit("assigned", slots=2)
+            approved = contracts.actions("reports")
+            changed = dict(approved["A"], destination="external")
+            self.assertNotEqual(changed, approved["A"])
+            await as_broker(c).call("accept", task="assigned", key="A", action=changed)
+            await outcome(c, {"asked": "nothing"})
+            page = await c.receipts("assigned")
+            self.assertEqual(page["effects"], {"A": changed, "B": approved["B"]})
+            self.assertEqual(
+                sorted(a["status"] for a in page["arrivals"]),
+                ["conflict", "inserted", "inserted"],
+            )
+            jobs = {j["key"]: j["state"] for j in (await c.inspect("assigned"))["jobs"]}
+            self.assertEqual(jobs, {"A": "unknown", "B": "observed"})

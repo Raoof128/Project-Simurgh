@@ -1,5 +1,31 @@
 ## Change Log
 
+## 2026-12-24 | Phase 23 results: a receiver that checks for itself
+
+**Raouf:** added the [Phase 23 study](docs/research/custody-phase-23/README.md) with its receiver, monitor,
+tests, evidence pack, replay and CI job. With its own copy of the approval the receiver delivered 0 of 37
+unapproved items and all 20 approved ones. The strict monitor rule held back 12 of 20 approved items. The
+[Phase 21 page](docs/research/queue-phase-21/safety-case/README.md#going-around-the-broker) now covers two
+attacks that go around the broker. One machine held every key, so this does not show separate custody.
+
+## 2026-12-24 | Phase 23 protocol approved
+
+**Raouf:** version 2 of the Phase 23 protocol is approved and committed before any code. Phase 24 stays a
+draft.
+
+## 2026-12-24 | Phase 23 and 24 drafts after a hostile review
+
+**Raouf:** both plans are now version 2 and still not approved. Phase 23 gains the direct route to the
+receiver, a changed report sent first and a revived cancellation. Phase 24 gains separate qualification
+families, twice as many tasks and one primary result. No code or evidence changed.
+
+## 2026-12-24 | Draft protocols for Phases 23 and 24
+
+**Raouf:** two study plans, neither approved nor started. [Phase 23](docs/research/custody-phase-23/PROTOCOL.md)
+gives the receiver its own copy of the approval and asks a monitor for a record of each item, then
+removes the broker's limit and the monitor. [Phase 24](docs/research/origin-phase-24/PROTOCOL.md) lets
+small local models write the notes that Phase 22 scripted. No code or evidence changed.
+
 ## 2026-12-24 | What is left when someone removes the limit
 
 **Raouf:** the [restricted broker page](docs/research/queue-phase-21/safety-case/README.md#openais-update-of-23-december)

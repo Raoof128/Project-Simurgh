@@ -86,8 +86,8 @@
     ]
   },
   "current": {
-    "as_of": "2026-12-23 phase 22 origin replay step",
-    "entry_count": 54,
+    "as_of": "2026-12-24 phase 23 custody replay step",
+    "entry_count": 55,
     "why": "the LIVE census, re-pinned by each stage that adds workflow steps. `baseline` is NOT touched: it is the v2.53.0 measurement the Q1-F002 finding cites, and a later stage may never move it to go green (5S-F015).",
     "gate_problems": [
       {
@@ -100,6 +100,10 @@
       },
       {
         "gate_id": "assurance-credentials.yml::Validate authenticated credential lifecycle",
+        "reason_code": "missing_committed_universe_query"
+      },
+      {
+        "gate_id": "assurance-custody.yml::Test and replay Phase 23",
         "reason_code": "missing_committed_universe_query"
       },
       {

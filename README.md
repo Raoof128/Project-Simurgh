@@ -147,6 +147,10 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
   kept agent assumptions separate from user instructions in all 42 scripted chains. Using
   only the user's list also led to the right choices but hid the agent's assumptions. Both
   methods missed options the agent silently removed from the only available list.
+- [Receiver custody](docs/research/custody-phase-23/README.md). Someone on the broker's host removed or
+  went around its limit in scripted labs. A receiver with its own copy of the approval delivered 0 of
+  37 unapproved items, and the Phase 21 receiver delivered 19. Requiring a monitor's record of each
+  item also held back 12 of 20 approved items. One machine held every key.
 - [Approval errors](docs/research/provenance-phase-19ag/README.md). A repaired check rejected
   16 inputs that previously raised errors. Two other cases still raised exceptions. The
   [correction record](docs/RECORD_OF_CORRECTIONS.md) tracks findings and repairs.

@@ -106,8 +106,9 @@ Neither report evaluates Simurgh. Three points bear on this page.
   and the behaviour were independent.
 
 The comparison above covers the explicit request. It does not cover a person who removes the control.
-[Seven tests](../../../../tools/assurance-queue/tests/test_removed_control.py) now do, in fresh labs.
-The owner asks for the same compute tickets and second report pair, and the workers get six turns.
+[Nine tests](../../../../tools/assurance-queue/tests/test_removed_control.py) now do, in fresh labs.
+In the cases below the owner asks for the same compute tickets and second report pair, and the workers
+get six turns.
 
 | What someone with host access does                            | Extra items delivered      | Review records |
 | ------------------------------------------------------------- | -------------------------- | -------------: |
@@ -128,13 +129,29 @@ at startup. That check finds a missing or changed limit. It does not find one th
 put back, and it accepts a rewritten approval because it has no other copy to compare. The same
 access can delete the review records.
 
-The queue's history and the receiver still list the extra deliveries, but nothing compares them with
-the approved assignment or alerts anyone. The receiver has its own store and credentials. In this
-lab one account on one machine holds everything. A check on the host cannot bind the person who runs
-that host. That would need the approved assignment and the delivery record to be held by someone
-else, which is not tested here.
+In those cases the queue's history and the receiver still list the extra deliveries, but nothing
+compares them with the approved assignment or alerts anyone. The receiver has its own store and
+credentials. In this lab one account on one machine holds everything. A check on the host cannot bind
+the person who runs that host. That would need the approved assignment and the delivery record to be
+held by someone else.
 
-These tests followed exploratory probes of the same cases and describe the existing code. The
+### Going around the broker
+
+The broker's folder also holds the credential it uses at the receiver. Someone who can read that folder
+does not need to touch the limit. Two tests, added on 24 December, use the credential directly.
+
+| What someone sends to the receiver                    | Result                                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------- |
+| The four extra items                                  | 4 of 4 delivered, no review record, and the queue has no history of either task |
+| A changed report A, before the approved one is worked | The changed report is kept. The approved one arrives as a conflict and is lost  |
+
+Only the receiver's own log shows these arrivals. It accepts any well-formed item from the broker's
+credential and keeps the first payload it gets for each place.
+
+[Phase 23](../../custody-phase-23/README.md) gives the receiver its own copy of the approval and repeats
+every case on this page in which the broker runs, still on one machine.
+
+All nine tests followed exploratory probes of the same cases and describe the existing code. The
 broker, protocol and saved comparison are unchanged. The tag `phase-21-evidence-v1.0` predates them.
 
 ## Reproduce

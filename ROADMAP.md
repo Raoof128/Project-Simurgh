@@ -4,6 +4,17 @@
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
+## Phase 23 receiver custody · 24 December 2026
+
+The [scripted study](docs/research/custody-phase-23/README.md) shows what a receiver with its own copy of
+the approval stops, and what a monitor's record of each item costs. One account on one machine held
+every key.
+
+1. Run it with the receiver and the approver's key held by a second person, on a host that the broker's
+   operator cannot reach.
+2. Measure how long approved work waits when a monitor is lost, and who may release it.
+3. Carry the owner's cancellation to the receiver, so that an item queued again does not arrive.
+
 ## Phase 22 origin of a limit · 23 December 2026
 
 The [scripted study](docs/research/origin-phase-22/README.md) shows that a host register can keep
