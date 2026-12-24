@@ -220,6 +220,21 @@ is stored. [agent-boundary-gate](https://github.com/interplay-adversarial/agent-
 adds signed heartbeats and durable leases. The four papers were read as abstracts. Any claim from this
 study is limited to its own comparison.
 
+## Amendment 1
+
+24 December 2026, after the code was first written and before the full run. No case, count or
+prediction changes.
+
+The contract says that a task with one slot stops at its first held item until a record arrives. That
+is wrong, and the table below repeats it. A one-slot task only ever sends one item, because a delivered
+item keeps its slot too. The real price is that the owner can cancel an unsent item and let the other
+one use the slot, and a held item can no longer be cancelled. The task then delivers nothing until a
+record arrives. The one-slot check covers this.
+
+Five labs ran while the code was being written: `none` with `own_copy`, `altered` with `today`, `healthy`
+and `late` with `record`, and `killed_after` with `lease`. All five matched. The code is committed before
+the full run.
+
 ## What the review changed
 
 Version 1 was reviewed as a hostile reader would before any approval. Scratch probes ran the existing
