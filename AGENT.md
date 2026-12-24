@@ -14,6 +14,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Instrument for the OpenAI models, before any request
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-openai-live` with its tests, a front page for the study and both logs.
+- **Summary:** three modules hold the schedules, prompts and readers, the capture with its shared cap,
+  and the pack with its verifier. The code of Phases 22 to 24 is imported and unchanged.
+- **Verification:** 31 offline tests. 25 faults were planted one at a time in copies of the code. The
+  first tests missed four. New tests now catch all 25.
+- **Follow-up:** a rehearsal of each part, then the counted requests.
+
 ### 2026-12-24 (Australia/Sydney) | Protocol for OpenAI models in Phases 22 to 24
 
 **Raouf:**

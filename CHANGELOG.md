@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-24 | Instrument for the OpenAI models, before any request
+
+**Raouf:** added the prompts, readers, capture and verifier for the [live OpenAI parts](docs/research/openai-live-22-24/README.md)
+of Phases 22 to 24, with 31 offline tests. No request has been made.
+
 ## 2026-12-24 | Protocol for OpenAI models in Phases 22 to 24
 
 **Raouf:** approved three OpenAI models and a cap of 25 USD for a live part to Phases 22, 23 and 24. The
