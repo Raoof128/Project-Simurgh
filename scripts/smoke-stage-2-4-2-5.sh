@@ -16,9 +16,15 @@ OPTIONAL_PID=""
 HARDENED_PID=""
 DAEMON_PID=""
 
+# DAEMON_PID is the "swift run" wrapper, so killing it does not stop the daemon itself.
+request_daemon_shutdown() {
+  curl -s -m 1 -X POST -H "x-simurgh-local-client: browser" \
+    "http://127.0.0.1:$DAEMON_PORT/shutdown" >/dev/null 2>&1 || true
+}
+
 cleanup() {
   if [[ -n "$DAEMON_PID" ]]; then
-    curl -s -m 1 -X POST "http://127.0.0.1:$DAEMON_PORT/shutdown" >/dev/null 2>&1 || true
+    request_daemon_shutdown
     kill "$DAEMON_PID" >/dev/null 2>&1 || true
     wait "$DAEMON_PID" >/dev/null 2>&1 || true
   fi
@@ -112,6 +118,16 @@ if [[ "$(uname)" == "Darwin" ]] && command -v swift >/dev/null 2>&1; then
   grep -qi "development-only" tools/simurgh-daemon-macos/scripts/uninstall-launch-agent.sh
   if command -v plutil >/dev/null 2>&1; then
     plutil -lint tools/simurgh-daemon-macos/launchd/dev.raouf.simurgh.daemon.plist >/dev/null
+  fi
+
+  request_daemon_shutdown
+  for _ in {1..10}; do
+    curl -s -m 1 "http://127.0.0.1:$DAEMON_PORT/health" >/dev/null 2>&1 || break
+    sleep 0.5
+  done
+  if curl -s -m 1 "http://127.0.0.1:$DAEMON_PORT/health" >/dev/null 2>&1; then
+    echo "Smoke failed: macOS daemon is still running on port $DAEMON_PORT after a shutdown request" >&2
+    exit 1
   fi
 else
   echo "Skipping macOS-only daemon lifecycle smoke on $(uname)."

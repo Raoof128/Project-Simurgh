@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-25 (Australia/Sydney) | macOS daemon smoke test stops the daemon it starts
+
+**Raouf:**
+
+- **Scope:** `scripts/smoke-stage-2-4-2-5.sh` and both logs.
+- **Fault:** the script asked the daemon to stop without the `x-simurgh-local-client` header that the daemon
+  requires. The daemon refused with 400, the script hid the answer, and a passing run left the daemon running.
+- **Fix:** the request now sends the header. The script also fails if the daemon still answers afterwards.
+- **Verification:** with the new check and no header the script failed. With the header it passed and no daemon
+  was left. The Stage 2.8C/D audit, which runs this script inside three others, passes on macOS.
+- **Unchanged:** the daemon, and every other test script.
+
 ### 2026-12-25 (Australia/Sydney) | Phase 24 result on Qwen3-4B
 
 **Raouf:**
