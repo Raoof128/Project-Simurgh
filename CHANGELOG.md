@@ -40,6 +40,12 @@ settles details that the protocol left open. No model has been run for the study
 **Raouf:** version 2 of the Phase 24 protocol is approved and committed before any code. It runs two small
 local models at no cost.
 
+## 2026-12-24 | The Phase 21 OpenAI choices are public
+
+**Raouf:** published the 471 model choices behind the [Phase 21 OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md#check-the-choices)
+with a verifier that rebuilds every request, recounts the published tables and replays the choices through
+both brokers. The results have not changed. Response IDs, ledgers and credentials stay private.
+
 ## 2026-12-24 | Phase 23 results: a receiver that checks for itself
 
 **Raouf:** added the [Phase 23 study](docs/research/custody-phase-23/README.md) with its receiver, monitor,
