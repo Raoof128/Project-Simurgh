@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-25 | Phase 25 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 25 protocol](docs/research/origin-phase-25/PROTOCOL.md). It tests whether
+the host's list has to say that a rule has ended, using five versions of the list on the same handover notes. No
+code exists for it and no model has been run.
+
 ## 2026-12-25 | macOS daemon smoke test stops the daemon it starts
 
 **Raouf:** the Stage 2.4/2.5 smoke test left its macOS daemon running after a pass, because its shutdown request

@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-25 (Australia/Sydney) | Phase 25 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25` and both logs. Documents only.
+- **Summary:** an approved protocol that tests whether the host's list has to say that a rule has ended. Qwen3-4B
+  will read the same handover note under five versions of the list. One is a neutral control and one is wrong.
+- **Review:** a hostile review of version 1 added the neutral list, balanced the wording of the tasks against
+  Phase 24's error rates and narrowed one claim. The protocol lists each change.
+- **Verification:** formatting, relative links and the dashboard unit tests, which read every phase page.
+- **Follow-up:** the instrument, tests first, and a push before the first capture.
+
 ### 2026-12-25 (Australia/Sydney) | macOS daemon smoke test stops the daemon it starts
 
 **Raouf:**

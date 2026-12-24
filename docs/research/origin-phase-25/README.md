@@ -1,0 +1,10 @@
+# Phase 25 · Must the list say that a rule has ended?
+
+This is an approved plan dated 25 December 2026. No model has been run for it and there are no results yet.
+
+In [Phase 24](../origin-phase-24/README.md) a list kept by the host did not help Qwen3-4B with rules that had
+ended. The list repeated the person's rule and did not say that its condition had been met. This study will
+test whether that silence is the cause. It shows one model the same handover note under five versions of the
+list. One adds a sentence that has nothing to do with the rule, and one is wrong on purpose.
+
+Read the [protocol](PROTOCOL.md) for the five lists, the schedule and the four hypotheses.
