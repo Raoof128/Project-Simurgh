@@ -19,7 +19,7 @@ one machine's local agent configuration:
 **Raouf:**
 
 - **Scope:** `tools/assurance-openai-21`, a pack under the [OpenAI follow-up](docs/research/queue-phase-21/safety-case/OPENAI.md#check-the-choices),
-  that page, `PRIVACY.md`, the capacity workflow and both logs.
+  that page, `PRIVACY.md`, the capacity workflow, the Stage 5Q gate pin and both logs.
 - **Summary:** Raouf asked for the Phase 21 captures of 21 December to be made public. The pack copies named
   fields only: model, token counts, parsed choice, broker outcome and the digest of each request. Response
   IDs, response digests, the ledger, service stores and credentials are left out. The Phase 19 and 20
@@ -27,6 +27,9 @@ one machine's local agent configuration:
 - **Verification:** all 471 rebuilt requests match the digests saved during the run. Every published count
   in the two tables was recomputed, and three distinct choices ran through both brokers again. A scan of
   the pack found no response ID, address, home path, key or name. No pinned file changed.
+- **Found by CI:** the first hosted gate failed on the Stage 5Q census. Naming the new verifier in an
+  existing workflow step turned that step into a listed gate. The live census gained that one entry, and
+  the baseline did not change.
 - **Limit:** raw response bodies were never saved, so the pack holds parsed choices only.
 
 ### 2026-12-24 (Australia/Sydney) | Phase 23 built, run and written up
