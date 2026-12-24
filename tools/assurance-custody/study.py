@@ -259,6 +259,10 @@ class CustodyLab(Lab):
         return rows
 
     async def row(self, steps: list[dict], **extra) -> dict:
+        for task in TASKS:
+            page = await self.receipts(task)
+            if page.get("arrivals_total", 0) > len(page["arrivals"]):
+                raise RuntimeError("some arrivals are missing from the row")
         arrivals = [
             dict(task=task, key=a["key"], status=a["status"])
             for task in TASKS

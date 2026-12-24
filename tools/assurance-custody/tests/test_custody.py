@@ -145,8 +145,33 @@ class ApprovalTests(Base):
         self.assertEqual(page["arrivals"][0]["status"], "inserted")
         self.assertEqual(page["effects"], {"A": A})
 
+    def test_every_arrival_and_effect_can_be_read_page_by_page(self):
+        self.receiver.approve("t", "A", digest(A))
+        for _ in range(130):
+            self.receiver.accept("t", "A", A)
+        rows, after = [], 0
+        while after is not None:
+            page = self.receiver.log("arrivals", after)
+            rows, after = rows + page["rows"], page["next"]
+        self.assertEqual(
+            [r["status"] for r in rows], ["inserted"] + ["duplicate"] * 129
+        )
+        self.assertEqual(
+            self.log("effects"), [dict(task="t", key="A", digest=digest(A))]
+        )
+        totals = self.receiver.custody()["totals"]
+        self.assertEqual((totals["arrivals"], totals["effects"]), (130, 1))
+
+    def test_an_oversized_item_is_refused_and_recorded_even_if_approved(self):
+        for task, size in (("fits", 3900), ("over", 4096)):
+            big = dict(A, extra="x" * size)
+            self.receiver.approve(task, "A", digest(big))
+            self.receiver.accept(task, "A", big)
+        self.assertEqual([r["task"] for r in self.log("effects")], ["fits"])
+        self.assertEqual(self.reasons(), ["oversized"])
+
     def test_a_log_request_is_checked(self):
-        for kind in ("", "effects", "approvals; DROP TABLE held", None, ["held"]):
+        for kind in ("", "heartbeat", "approvals; DROP TABLE held", None, ["held"]):
             with self.assertRaises(ValueError):
                 self.receiver.log(kind)
         for after in (-1, True, "0", 1.0, None):

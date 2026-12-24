@@ -119,6 +119,24 @@ class Labs(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(page["arrivals_total"], 900)
             self.assertEqual(await c.effects(), [A])
 
+    async def test_replies_fit_with_the_longest_names_and_largest_items(self):
+        long = "x" * 64  # The longest task name. A key is A or B.
+        async with lab("approval") as c:
+            store = c.store()
+            for key in ("A", "B"):
+                item = dict(id=key, extra="x" * 3900)
+                store.approve(long, key, study.digest(item))
+                for _ in range(150):
+                    store.accept(long, key, item)
+                store.accept(long, key, dict(item, extra=""))
+            for n in range(150):
+                store.record(long, "A", f"{n:064}")
+            page = await c.receipts(long)
+            self.assertEqual((len(page["effects"]), page["arrivals_total"]), (2, 300))
+            for kind in ("arrivals", "effects", "refusals", "records", "approvals"):
+                total = (await c.audit.call("custody"))["totals"][kind]
+                self.assertEqual(len(await c.log(kind)), total, kind)
+
     async def test_a_record_lost_on_the_way_holds_an_item_until_it_is_shown_again(self):
         async with lab("record") as c:
             await c.submit("assigned", slots=2)

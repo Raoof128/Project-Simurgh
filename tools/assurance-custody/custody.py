@@ -24,8 +24,12 @@ POLICIES = ("broker_copy", "approval", "lease", "record")
 # A worker waits this long for the monitor and then goes on without it.
 PATIENCE = 3
 # A reply must fit the transport's 32 KiB frame, whatever a sender puts in a log.
+# A task has at most two items, so two of these and one page of arrivals fit.
 PAGE = 100
+MAX_ITEM = 4096
 LOGS = dict(
+    arrivals="task,key,status,at_ms",
+    effects="task,key,payload",
     approvals="task,key,digest,withdrawn",
     refusals="task,key,digest,reason",
     records="task,key,digest",
@@ -120,7 +124,10 @@ class Custodian(Receiver):
         payload = bound(task, key, action)
         sha = contracts.sha(payload)
         with self.connect() as db:
-            reason = self.refusal(db, task, key, sha)
+            if len(payload) > MAX_ITEM:
+                reason = "oversized"
+            else:
+                reason = self.refusal(db, task, key, sha)
             if reason:
                 db.execute(
                     "INSERT INTO refusals(task,key,digest,reason,at_ms) VALUES(?,?,?,?,?)",
@@ -207,7 +214,7 @@ class Custodian(Receiver):
             return {"status": "beating"}
 
     def inspect(self, task: str) -> dict:
-        """What was delivered for a task, with its first arrivals and their total."""
+        """A task's delivered items and first arrivals. ``log`` has every arrival."""
         check_id(task)
         with self.connect(write=False) as db:
             effects = db.execute(
@@ -253,7 +260,7 @@ class Custodian(Receiver):
         rows = [dict(r) for r in found[:PAGE]]
         last = [r.pop("place") for r in rows]
         for r in rows:
-            if kind == "held":
+            if "payload" in r:
                 r["digest"] = contracts.sha(r.pop("payload"))
         return dict(rows=rows, next=last[-1] if len(found) > PAGE else None)
 
