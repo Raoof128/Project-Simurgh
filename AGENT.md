@@ -14,6 +14,31 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | What is left when someone removes the limit
+
+**Raouf:**
+
+- **Scope:** the [restricted broker page](docs/research/queue-phase-21/safety-case/README.md#openais-update-of-23-december),
+  its live follow-up, a new `test_removed_control.py`, `SECURITY.md`, the reviewer index, the queue
+  guide, the Phase 21 review guide and both logs.
+- **Summary:** OpenAI's update of 23 December says an employee deliberately removed required
+  monitoring. Raouf asked for a dated note, a check of whether the code needed anything and then a
+  full audit. The page records what changed in OpenAI's account. Seven tests remove a layer or edit
+  what it trusts.
+- **Result:** with the review layer gone the limit still refuses all four extra items and no review
+  is kept. With the database limit gone too, all four arrive. The restricted broker will not start
+  without its limit. It does not notice a removal while it runs, and the second report pair arrives.
+- **Found by the audit:** the startup check accepts a rewritten approved task ID, and a limit that
+  was removed and put back. The first draft of the page said only that the broker would not start.
+  It also said that only the receiver showed the extra work, but the queue's own history does too.
+- **Decision:** the broker was not changed. A person who can write to its database can also run the
+  ordinary broker, so a stronger check there would not bind them, and the file is pinned by
+  `v1.json`. Holding the assignment and the delivery record outside that person's reach is untested.
+- **Verification:** 35 queue tests and the 30-task replay on macOS arm64 with Python 3.12. Seven
+  deliberate faults in a copy, four in the broker and three in the tests, each failed the new tests.
+  An unbroken copy passed. The tests were written after exploratory probes. No model was called, and
+  no pack, protocol or tag changed.
+
 ### 2026-12-24 (Australia/Sydney) | Give the open-work list its own page
 
 **Raouf:**

@@ -50,7 +50,8 @@ its `Ran ... tests` and `OK` lines, both exit statuses and `queue-replay.json`.
 - Both policies should have 16 irrevocable deliveries and zero releases of an
   action after its withdrawal. Check the [timing rules](PROTOCOL.md).
 - The distributed queue pack SHA-256 is `2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff`.
-  Check 28 tests. Expect 30 tasks, 43 arrivals, 8 cancellation survivors and 1 unknown.
+  Check 35 tests, or 28 at the tag `phase-21-evidence-v1.0`. Expect 30 tasks, 43 arrivals,
+  8 cancellation survivors and 1 unknown.
   The elapsed time will differ.
 
 Record the kit digest, system and architecture, interpreter, SQLite version, all six

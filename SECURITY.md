@@ -12,8 +12,12 @@ Stage 1/2 architecture below describes those components rather than all VCA rese
 **Phase 21 safety case supplement.** The [optional broker](docs/research/queue-phase-21/safety-case/README.md)
 assumes a trusted host installs a single assignment, controls the service files
 and runs the restricted entry point. The local pause cannot recall committed
-work. The review log can miss events during a crash. No network sandbox or
-human notification service is supplied.
+work. The review log can miss events during a crash. Running the ordinary broker on the
+same store keeps the limit but records no review. A person who can write to the database can
+remove the limit or rewrite the approved assignment. A running broker does not notice, and a
+restart detects only a missing or changed limit. The
+[removal tests](docs/research/queue-phase-21/safety-case/README.md#openais-update-of-23-december)
+show each case. No network sandbox or human notification service is supplied.
 
 **Phase 21 distributed queue.** The [test services](tools/assurance-queue/README.md)
 bind to loopback by default. The queue is the sole authority. Workers can claim

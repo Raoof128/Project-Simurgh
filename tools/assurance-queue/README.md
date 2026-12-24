@@ -105,7 +105,8 @@ python3.12 -B safety_case.py install "$HOME/.simurgh-queue-lab/broker" example
 python3.12 -B safety_case.py broker "$HOME/.simurgh-queue-lab/broker"
 ```
 
-Keep using this broker on restart so review logging stays active. Only the
+Keep using this broker on restart so review logging stays active. The ordinary broker
+still refuses extra work on this store but records no review. Only the
 baseline report pair for `example` can enter the queue. With the same working
 directory, the operator can inspect review records and issue a persistent pause.
 
