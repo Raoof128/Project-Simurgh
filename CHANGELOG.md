@@ -1,5 +1,18 @@
 ## Change Log
 
+## 2026-12-25 | Phase 24 result on Qwen3-4B
+
+**Raouf:** published the [Phase 24 result](docs/research/origin-phase-24/README.md) with every prompt and answer.
+The host's list did not help this small local model with rules that had ended: it refused a permitted action in
+41 of 96 chains with the list and in 30 without. The list did stop all 20 early actions. The primary hypothesis
+is not shown.
+
+## 2026-12-24 | Second reading of the Phase 24 result
+
+**Raouf:** added the code that repeats the main Phase 24 comparison without two ambiguous tasks, as
+[Amendment 4](docs/research/origin-phase-24/PROTOCOL.md#amendment-4-24-december-2026) declares. It was pushed
+before the local results were read.
+
 ## 2026-12-24 | OpenAI models in Phases 22, 23 and 24
 
 **Raouf:** added a [live study](docs/research/openai-live-22-24/README.md) with GPT-6 Luna, GPT-6.1 Terra and

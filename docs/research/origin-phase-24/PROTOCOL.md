@@ -261,3 +261,5 @@ and `outlived` counts it as an error.
 
 No prompt, task, reader, outcome or rule changes. L3, L2 and L1 are decided on all 24 families as declared.
 The results will also report L3 without these two families, beside the declared result and never in its place.
+[The code for it](../../../tools/assurance-origin-live/second_reading.py) uses the same seed and rule. It was
+written, tested and pushed before a local main outcome was read.

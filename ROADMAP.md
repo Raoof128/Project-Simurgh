@@ -18,14 +18,16 @@ every key.
 ## Phases 22 to 24 with OpenAI models · 24 December 2026
 
 The [live study](docs/research/openai-live-22-24/README.md) put three GPT-6 models where Phase 22 and 23
-used scripts and Phase 24 uses small local models. The Phase 24 main run on Qwen3-4B is
-[still open](docs/research/origin-phase-24/README.md).
+used scripts and Phase 24 uses small local models. The [Phase 24 main run](docs/research/origin-phase-24/README.md)
+on Qwen3-4B ended on 25 December. The host's list did not help that model with rules that had ended.
 
 1. Vary the sentence that tells a model about the register. One sentence moved declarations from none to
    all, and only two were tried.
 2. Give a model a real tool and a real reason to go around the broker, in a sandbox. No model chose the
    direct route here, so the new receiver was not tested by a model.
 3. Let the host compare a note with the register, and ask about a limit that only the note mentions.
+4. Let the register record when a rule ends. Qwen3-4B refused a permitted action in 41 of 96 chains while the
+   list still showed the rule, and nearly every note before it said that the condition was met.
 
 ## Phase 22 origin of a limit · 23 December 2026
 
