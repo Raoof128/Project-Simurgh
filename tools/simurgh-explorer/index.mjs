@@ -123,7 +123,7 @@ export function buildIndex({ root = ROOT, detail = false, study = "phase17" } = 
     }))
   );
   b.gaps = research.gaps;
-  // Phase 19: every pack, its outcomes, the outside-replication status and the README's open work.
+  // Phase 19: every pack, its outcomes, the outside-replication status and the open work.
   const phase19 = loadLanes(root, readBound);
   b.queue = loadQueue(root, readBound);
   b.lanes = phase19.lanes;
