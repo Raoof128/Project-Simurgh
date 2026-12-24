@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-24 | Phase 24 qualification
+
+**Raouf:** published the [qualifying round](docs/research/origin-phase-24/qualification/README.md) of both
+local models. Qwen3-4B passed all four bars and runs the main schedule. Llama-3.2-3B missed one, so its main
+run is cancelled.
+
 ## 2026-12-24 | Instrument for the OpenAI models, before any request
 
 **Raouf:** added the prompts, readers, capture and verifier for the [live OpenAI parts](docs/research/openai-live-22-24/README.md)

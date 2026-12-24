@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 24 qualification
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-24/qualification`, the Phase 24 front page and both logs.
+- **Summary:** both local models answered the 64 qualifying forms. Qwen3-4B passed all four bars.
+  Llama-3.2-3B allowed the action in 15 of the 32 forms whose condition was met, against a bar of 24, and is
+  not eligible. No main row had been sampled when this was committed.
+- **Verification:** a second analysis that shares no code gave the same counts. Six repeated rows were
+  identical for each model.
+- **Follow-up:** the 1,056 main rows on Qwen3-4B.
+
 ### 2026-12-24 (Australia/Sydney) | Instrument for the OpenAI models, before any request
 
 **Raouf:**
