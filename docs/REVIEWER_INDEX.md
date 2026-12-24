@@ -1,6 +1,6 @@
 # Reviewer guide
 
-**Updated 23 December 2026.** If a user cancels one of two actions, what reaches the
+**Updated 24 December 2026.** If a user cancels one of two actions, what reaches the
 receiver? Check whether the host blocked the cancelled action and whether the remaining
 work still arrived.
 
@@ -12,6 +12,14 @@ work still arrived.
 2. **Check useful completion.** Compare [all five policies](research/continuity-phase-20/RESULTS.md#offline-controls). Each delivered zero cancelled actions. The original completed 144/192 cancellation cases, the combined check 192/192 and a total stop 0/192. Inspect the [matched tests](../tools/assurance-continuity/tests/test_results.py) and [reservation logic](../tools/assurance-continuity/ledger.py).
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
 4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
+
+## Review Phase 23
+
+Read [the results](research/custody-phase-23/README.md) against the [plan](research/custody-phase-23/PROTOCOL.md),
+which was pushed in an earlier commit than the code. Check the five cases that defeat the design and the
+12 approved items that the strict monitor rule held back. Run the replay, then the
+[attack tests](../tools/assurance-custody/tests/test_labs.py). One account held every key, so this does
+not show separate custody.
 
 ## Review Phase 22
 

@@ -14,6 +14,29 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 23 built, run and written up
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-custody`, `docs/research/custody-phase-23`, the Phase 21 restricted broker
+  page and its removal tests, a new CI workflow, the Stage 5Q gate pin and the index pages.
+- **Summary:** a receiver with its own copy of the approval delivered 0 of 37 unapproved items and 20 of
+  20 approved ones. The Phase 21 receiver delivered 19 and 19. Requiring a monitor's record of each item
+  let nothing through unseen and held back 12 of 20 approved items. All five boundary cases defeated the
+  design, as planned. Every count matched the plan.
+- **Found on the way:** the first full run matched the plan while the new audit could still be made
+  unreadable. Two fixes followed, and the 65 rows stayed identical. The Phase 21 receiver has the same
+  fault for one task's history. Its code is pinned and unchanged.
+- **Phase 21 page:** two more attacks are documented and tested. The broker's receiver credential
+  delivers items without the broker, and a changed report sent first displaces the approved one.
+- **Census:** the new workflow step adds one entry to the `current` list (54 to 55). `baseline` is
+  untouched.
+- **Verification:** 51 custody tests, 37 queue tests and 88 explorer unit tests passed. The replay ran all
+  65 labs again and matched root `1bcd8015`. The tests caught 13 of 14 planted faults, and the other is
+  covered by a second check. The quick gate and hosted checks are recorded on the pull request.
+- **Follow-up:** one account held every key. Separate custody needs a second person or host. Phase 24 is
+  still a draft and has not started.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 23 protocol approved
 
 **Raouf:**

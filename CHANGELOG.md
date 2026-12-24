@@ -1,5 +1,13 @@
 ## Change Log
 
+## 2026-12-24 | Phase 23 results: a receiver that checks for itself
+
+**Raouf:** added the [Phase 23 study](docs/research/custody-phase-23/README.md) with its receiver, monitor,
+tests, evidence pack, replay and CI job. With its own copy of the approval the receiver delivered 0 of 37
+unapproved items and all 20 approved ones. The strict monitor rule held back 12 of 20 approved items. The
+[Phase 21 page](docs/research/queue-phase-21/safety-case/README.md#going-around-the-broker) now covers two
+attacks that go around the broker. One machine held every key, so this does not show separate custody.
+
 ## 2026-12-24 | Phase 23 protocol approved
 
 **Raouf:** version 2 of the Phase 23 protocol is approved and committed before any code. Phase 24 stays a
