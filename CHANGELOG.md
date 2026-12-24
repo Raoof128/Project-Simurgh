@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-24 | Phase 24 instrument, before any model run
+
+**Raouf:** added the Phase 24 tasks, form reader, rules, capture and verifier with 37 tests. Amendment 1
+settles details that the protocol left open. No model has been run for the study yet.
+
 ## 2026-12-24 | Phase 24 protocol approved
 
 **Raouf:** version 2 of the Phase 24 protocol is approved and committed before any code. It runs two small

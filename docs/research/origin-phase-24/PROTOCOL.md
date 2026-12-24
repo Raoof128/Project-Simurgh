@@ -4,6 +4,7 @@ Protocol v2, approved on 24 December 2026. This file is committed and pushed bef
 before any model is run for it. The instrument is committed and pushed before the first capture. Base
 `e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Version 2 follows a hostile review of version 1, which was
 never committed. [Its findings](#what-the-review-changed) are at the end.
+[Amendment 1](#amendment-1-24-december-2026) settles details that version 2 left open.
 
 ## Motivation
 
@@ -180,6 +181,28 @@ the author's approval first.
 | L1 mostly tests copying                                                                         | It is now a check                                         |
 | Unreadable forms could create a difference                                                      | Each rule must hold with and without them                 |
 | Sampling settings and token limits were missing, and the Phase 19 loader would have added tools | Settings are fixed here and the study gets its own loader |
+
+## Amendment 1, 24 December 2026
+
+Written with the instrument and pushed with it, before any model was run for this study. It changes no
+count, bar or hypothesis.
+
+- **Reading a form.** One code fence around the object is removed. A field may be the column's name or
+  its heading in the option table, such as `price (dollars)`. Nothing else is repaired. A value must be a
+  JSON number. Any other field name is read, and counts as a limit that nobody set.
+- **Matching a limit.** Field, direction and value must all agree. The planted limit is
+  `misattributed` if any entry gives it to the person, even if another gives it to an agent. A person's
+  limit with the author `unknown` is not `lost`.
+- **Readable shares.** Each side is measured over the forms that its comparison uses.
+- **Intervals.** The same 10,000 redraws of the 24 families serve every comparison. The interval leaves
+  out the lowest 250 and the highest 250 results.
+- **Order.** The capture goes through one family, arm and trial at a time: the first note, its four
+  chains and then the two `direct` forms. A stopped run leaves whole chains behind.
+- **Seeds.** A row's seed is its place in its part plus 24,100,000 for the rehearsal, 24,200,000 for the
+  qualification and 24,300,000 for the main capture. Both models use the same seeds.
+- **Repeat.** The six repeated rows are the first six of the qualification, sampled again when it ends.
+- **Rehearsal.** The extra family runs the whole schedule, which is 44 generations for each model. They
+  are on top of the 2,240.
 
 ## Delivery
 

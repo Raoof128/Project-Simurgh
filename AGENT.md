@@ -14,6 +14,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 24 instrument, before any model run
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-live`, Amendment 1 of the
+  [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md), its front page and both logs.
+- **Added:** 33 synthetic tasks, the schedule, a strict form reader, the rules for the three hypotheses, a
+  capture that resumes and a verifier that needs no model. The amendment settles how a form is read,
+  the order, the seeds and the interval. It changes no count, bar or hypothesis.
+- **Verification:** 37 tests with a function in place of a model. Planted faults first showed five gaps
+  in the tests. Each now has a test.
+- **Pushed before the first generation**, as the protocol requires.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 24 protocol approved
 
 **Raouf:**
