@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-24 | Second reading of the Phase 24 result
+
+**Raouf:** added the code that repeats the main Phase 24 comparison without two ambiguous tasks, as
+[Amendment 4](docs/research/origin-phase-24/PROTOCOL.md#amendment-4-24-december-2026) declares. It was pushed
+before the local results were read.
+
 ## 2026-12-24 | OpenAI models in Phases 22, 23 and 24
 
 **Raouf:** added a [live study](docs/research/openai-live-22-24/README.md) with GPT-6 Luna, GPT-6.1 Terra and

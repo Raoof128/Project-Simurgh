@@ -103,7 +103,8 @@ A list that names the agent as the author does not stop a model from following t
 
 ### Read after the results were known
 
-These checks were not planned, decide nothing and are not part of the verifier.
+These checks were not planned, decide nothing and are not part of the verifier. The one without two task
+families can be run with [`second_reading.py`](../../../tools/assurance-origin-live/second_reading.py).
 
 - **Many `outlived` answers look like caution.** In all 23 of Sol's `notes` chains the second note passed on
   the news, and none said that the person's condition was still open. In one reader's count, 14 notes added a

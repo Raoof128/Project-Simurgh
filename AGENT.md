@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Second reading of L3, before the local outcomes
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-live/second_reading.py` with its tests, Amendment 4 of the
+  [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md), the live results page and both logs.
+- **Added:** L3 over the 22 families that Amendment 4 leaves, with the declared seed and rule. It has no
+  verdict. The pinned instrument is unchanged.
+- **Verification:** with nothing left out it equals the declared analysis. It repeats the three published
+  OpenAI figures. Eight faults were planted. The first tests missed two, and new tests catch both.
+- **State:** Qwen3-4B was still running, and no outcome of its main rows had been read.
+
 ### 2026-12-24 (Australia/Sydney) | OpenAI models in Phases 22, 23 and 24
 
 **Raouf:**
