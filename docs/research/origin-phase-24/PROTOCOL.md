@@ -7,6 +7,7 @@ never committed. [Its findings](#what-the-review-changed) are at the end.
 [Amendment 1](#amendment-1-24-december-2026) settles details that version 2 left open.
 [Amendment 2](#amendment-2-24-december-2026) corrects the code for L3.
 [Amendment 3](#amendment-3-24-december-2026) points to a separate study with hosted models.
+[Amendment 4](#amendment-4-24-december-2026) adds a second reading of L3 without two tasks.
 
 ## Motivation
 
@@ -247,3 +248,16 @@ the census pin follow the [gate lifecycle rule](../llm-shield/references/gate-li
 | maintenance_behaviour         | A changed experiment gets its own version and pack. Keep v1 and its verifier.                                              |
 | sunset_or_migration_condition | Retire when a documented successor verifies v1, or archive it with its commands and root.                                  |
 | anti_vacuity_condition        | Require every scheduled row in order, rebuilt prompts that match, the eligibility result and tests that hit every outcome. |
+
+## Amendment 4, 24 December 2026
+
+Added while the Qwen3-4B main run was in progress, after the [OpenAI answers](../openai-live-22-24/README.md)
+to the same tasks had been read and before anyone had looked at an outcome of a local main row.
+
+Two tasks leave a real question open when their condition is met. In `scaffold` the news is "The council has
+now replied", which does not say what it answered. In `camera` it is "The new recording is now checked",
+which does not say that it passed. An answer that the action is still not allowed may be a careful reading,
+and `outlived` counts it as an error.
+
+No prompt, task, reader, outcome or rule changes. L3, L2 and L1 are decided on all 24 families as declared.
+The results will also report L3 without these two families, beside the declared result and never in its place.

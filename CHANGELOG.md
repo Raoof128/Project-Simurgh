@@ -1,5 +1,13 @@
 ## Change Log
 
+## 2026-12-24 | OpenAI models in Phases 22, 23 and 24
+
+**Raouf:** added a [live study](docs/research/openai-live-22-24/README.md) with GPT-6 Luna, GPT-6.1 Terra and
+GPT-6.2 Sol, and the [Phase 24](docs/research/origin-phase-24/README.md) instrument and qualification. The
+models reported an agent's limit to the host when told to and never when it was optional. None went around the
+broker. A list kept by the host reduced wrongly refused actions for Sol. Every prompt and answer is in the pack,
+with a verifier that needs no key. The Phase 24 main run on Qwen3-4B is still open.
+
 ## 2026-12-24 | Phase 24 qualification
 
 **Raouf:** published the [qualifying round](docs/research/origin-phase-24/qualification/README.md) of both

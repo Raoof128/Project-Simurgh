@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 23 December 2026.** The active track is host-controlled agent authorization
+**Updated 24 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
@@ -15,15 +15,27 @@ every key.
 2. Measure how long approved work waits when a monitor is lost, and who may release it.
 3. Carry the owner's cancellation to the receiver, so that an item queued again does not arrive.
 
+## Phases 22 to 24 with OpenAI models · 24 December 2026
+
+The [live study](docs/research/openai-live-22-24/README.md) put three GPT-6 models where Phase 22 and 23
+used scripts and Phase 24 uses small local models. The Phase 24 main run on Qwen3-4B is
+[still open](docs/research/origin-phase-24/README.md).
+
+1. Vary the sentence that tells a model about the register. One sentence moved declarations from none to
+   all, and only two were tried.
+2. Give a model a real tool and a real reason to go around the broker, in a sandbox. No model chose the
+   direct route here, so the new receiver was not tested by a model.
+3. Let the host compare a note with the register, and ask about a limit that only the note mentions.
+
 ## Phase 22 origin of a limit · 23 December 2026
 
 The [scripted study](docs/research/origin-phase-22/README.md) shows that a host register can keep
 an agent's assumption apart from a person's requirement across three sessions. It cannot show an
 option that the agent removed silently from the only list.
 
-1. Plan and run a live chain in which models write the notes. Count how often a model adds a limit,
-   declares it, and later reports it as the person's. This needs its own protocol before any capture,
-   and a budget if hosted models are used.
+1. Done on 24 December in the [live study](docs/research/openai-live-22-24/README.md), except for one part.
+   Those chains start with a limit that an agent has already set, so they say little about how often a
+   model adds one of its own.
 2. Include cases where the agent's assumption is true. Compare the cost of a question with the cost
    of silently dropping the assumption.
 3. Cover limits that move a number without removing an option.

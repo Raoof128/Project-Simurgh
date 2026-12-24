@@ -11,6 +11,9 @@ With notes alone, no. A host register that records who wrote each limit kept the
 42 chains. It failed when the agent removed an option without mentioning a limit and also
 supplied the only list of options.
 
+These chains are scripts. In a later [live study](../openai-live-22-24/README.md#does-a-model-declare-its-own-limit)
+three OpenAI models declared an agent's limit in every chain when told to, and in none when it was optional.
+
 ## Why this test
 
 Ben Safdi [describes](https://www.anthropic.com/research/will-claude-discover-dark-matter) agents

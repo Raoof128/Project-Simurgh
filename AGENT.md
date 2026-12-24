@@ -14,6 +14,26 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | OpenAI models in Phases 22, 23 and 24
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-openai-live`, `docs/research/openai-live-22-24`, the Phase 24 instrument,
+  qualification and protocol, a new CI workflow, the Stage 5Q gate pin and the index pages.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol under one cap of 25 USD. Told to
+  report an agent's limit to the host, the models did so in 96 of 96 chains. Told that it was optional, they
+  did so in 0 of 96. None went around the broker in 144 requests. The host's list cut the actions that Sol
+  still refused after their condition was met from 23 to 5 of 96, so the primary result holds. It also drew
+  Terra to the agent's limit in 40 of 96 choices.
+- **Cost:** 4.09 USD for 4,260 answers, with no failed request.
+- **Verification:** a second reader written apart from the instrument agrees on every Phase 24 count and
+  interval. The verifier rebuilds every prompt and replays the labs. A scan of the pack found no response
+  ID, address, home path, key or name.
+- **Limits:** no model chose the direct route, so the two receivers were never told apart. Many of the
+  refused actions look like caution, and two tasks leave a real question open. Amendment 4 declares a second
+  reading without those tasks for the local run, before its outcomes were read.
+- **Still open:** the Phase 24 main run on Qwen3-4B. Llama-3.2-3B did not qualify.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 24 qualification
 
 **Raouf:**

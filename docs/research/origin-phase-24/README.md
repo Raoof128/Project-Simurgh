@@ -9,6 +9,6 @@ the person's, and how often a person's rule outlives the condition that should e
 
 Two models sat a qualifying round. Qwen3-4B passed and runs the main schedule. Llama-3.2-3B kept a rule
 alive after its condition had been met too often, so its main run is cancelled. Three larger OpenAI models
-run the same tasks in a [separate study](../openai-live-22-24/README.md).
+ran the same tasks in a [separate study](../openai-live-22-24/README.md), which has its results.
 
 Read the [protocol](PROTOCOL.md) for the schedule, the eligibility rule and the three hypotheses.
