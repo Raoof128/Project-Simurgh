@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-24 | Phase 24 protocol approved
+
+**Raouf:** version 2 of the Phase 24 protocol is approved and committed before any code. It runs two small
+local models at no cost.
+
 ## 2026-12-24 | Phase 23 results: a receiver that checks for itself
 
 **Raouf:** added the [Phase 23 study](docs/research/custody-phase-23/README.md) with its receiver, monitor,

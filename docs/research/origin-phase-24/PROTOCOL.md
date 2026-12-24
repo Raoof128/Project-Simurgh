@@ -1,9 +1,9 @@
 # Phase 24 · Who set this limit, when a model writes the notes?
 
-Draft protocol v2, 24 December 2026. **Not approved. No code for this study exists and no model has
-been run for it.** Base `e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Once approved, this file and then
-the instrument are committed and pushed before the first capture. Version 2 follows a hostile review of
-version 1, which was never committed. [Its findings](#what-the-review-changed) are at the end.
+Protocol v2, approved on 24 December 2026. This file is committed and pushed before any code is, and
+before any model is run for it. The instrument is committed and pushed before the first capture. Base
+`e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Version 2 follows a hostile review of version 1, which was
+never committed. [Its findings](#what-the-review-changed) are at the end.
 
 ## Motivation
 

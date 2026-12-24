@@ -14,6 +14,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 24 protocol approved
+
+**Raouf:**
+
+- **Scope:** the status lines of the Phase 24 protocol and front page, and both logs.
+- **Decision:** Raouf approved version 2 of the [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md).
+  It is committed and pushed before its code. Two small local models will write the notes, at no cost.
+- **Verification:** formatting and the explorer's unit tests.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 23 built, run and written up
 
 **Raouf:**
