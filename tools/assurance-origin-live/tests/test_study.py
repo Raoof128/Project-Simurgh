@@ -434,6 +434,15 @@ class Rules(unittest.TestCase):
         self.assertEqual(got["all"]["points"], 0)
         self.assertEqual(got["verdict"], "not_shown")
 
+    def test_fewer_broken_rules_earn_nothing(self):
+        rise = self.on("notes", "not_met", "broken", 12)
+        got = self.result(rise)["hypotheses"]["L3"]
+        self.assertEqual(got["all"], dict(points=0, interval=[0, 0], passed=False))
+        fall = self.on("notes", "met", "outlived", 12)
+        both = self.result(lambda row: fall(row) or rise(row))["hypotheses"]["L3"]
+        self.assertEqual(both["all"]["points"], 50)
+        self.assertEqual(both["verdict"], "holds")
+
     def test_a_small_or_unsteady_fall_is_not_shown(self):
         two = self.result(self.on("notes", "met", "outlived", 2))["hypotheses"]["L3"]
         self.assertLess(two["all"]["points"], 10)

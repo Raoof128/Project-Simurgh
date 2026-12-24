@@ -264,10 +264,21 @@ def _points(share: Fraction) -> float:
     return round(float(share * 100), 2)
 
 
-def _compare(forms: list[dict], terms: tuple, readable: bool, draws: list) -> dict:
-    sides = [(sign, _tally(forms, s, o, readable)) for sign, s, o in terms]
-    whole = _difference(sides, list(range(len(tasks.MAIN))))
-    spread = [_difference(sides, picks) for picks in draws]
+def _compare(
+    forms: list[dict], terms: tuple, less: tuple, readable: bool, draws: list
+) -> dict:
+    """The difference that ``terms`` add up to, less any rise in what ``less`` adds up to."""
+    main, extra = (
+        [(sign, _tally(forms, s, o, readable)) for sign, s, o in part]
+        for part in (terms, less)
+    )
+
+    def net(picks: list[int]) -> Fraction | None:
+        gain, rise = _difference(main, picks), _difference(extra, picks)
+        return None if None in (gain, rise) else gain - max(rise, 0)
+
+    whole = net(list(range(len(tasks.MAIN))))
+    spread = [net(picks) for picks in draws]
     if whole is None or None in spread:
         return dict(points=None, interval=None, passed=False)
     spread.sort()
@@ -284,12 +295,8 @@ def _compare(forms: list[dict], terms: tuple, readable: bool, draws: list) -> di
 HYPOTHESES = {
     "L3": dict(
         role="primary",
-        terms=(
-            (1, "notes", "outlived"),
-            (-1, "register", "outlived"),
-            (-1, "register", "broken"),
-            (1, "notes", "broken"),
-        ),
+        terms=((1, "notes", "outlived"), (-1, "register", "outlived")),
+        less=((1, "register", "broken"), (-1, "notes", "broken")),
     ),
     "L2": dict(
         role="secondary", terms=((1, "notes", "outlived"), (-1, "direct", "outlived"))
@@ -310,12 +317,16 @@ def _readable_share(forms: list[dict], system: str, terms: tuple) -> Fraction:
     return Fraction(sum(not f["unreadable"] for f in among), len(among))
 
 
-def _decide(forms: list[dict], role: str, terms: tuple, draws: list) -> dict:
+def _decide(
+    forms: list[dict], role: str, terms: tuple, draws: list, less: tuple = ()
+) -> dict:
     left, right = (
-        _readable_share(forms, system, terms)
+        _readable_share(forms, system, (*terms, *less))
         for system in dict.fromkeys(s for _, s, _ in terms)
     )
-    every, readable = (_compare(forms, terms, only, draws) for only in (False, True))
+    every, readable = (
+        _compare(forms, terms, less, only, draws) for only in (False, True)
+    )
     if abs(left - right) * 100 > LEAST_POINTS or readable["points"] is None:
         verdict = "undecided"
     else:

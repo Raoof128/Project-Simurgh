@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 24 Amendment 2, before any counted generation
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-live/study.py` and its tests, Amendment 2 of the
+  [Phase 24 protocol](docs/research/origin-phase-24/PROTOCOL.md), the first rehearsal and both logs.
+- **Fixed:** the code for the primary result gave credit when `broken` fell. The protocol only takes off a
+  rise. A list that did nothing for `outlived` could have passed. A failing test came first.
+- **Kept:** the first rehearsal on Qwen, 44 generations. No task, prompt, seed or reader changed.
+- **Verification:** 38 tests. A second analysis that shares no code with the first gives the same counts
+  and differences on made-up data.
+
 ### 2026-12-24 (Australia/Sydney) | Phase 24 instrument, before any model run
 
 **Raouf:**

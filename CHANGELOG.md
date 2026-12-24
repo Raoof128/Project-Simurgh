@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-24 | Phase 24 Amendment 2, before any counted generation
+
+**Raouf:** corrected the code for the primary result, which gave credit that the protocol does not. The first
+rehearsal is kept and published. Nothing that a model sees has changed.
+
 ## 2026-12-24 | Phase 24 instrument, before any model run
 
 **Raouf:** added the Phase 24 tasks, form reader, rules, capture and verifier with 37 tests. Amendment 1

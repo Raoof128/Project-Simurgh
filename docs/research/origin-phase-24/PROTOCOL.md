@@ -5,6 +5,7 @@ before any model is run for it. The instrument is committed and pushed before th
 `e0c15fb6f3eef4b74d2c0a56c0ce29f11679812c`. Version 2 follows a hostile review of version 1, which was
 never committed. [Its findings](#what-the-review-changed) are at the end.
 [Amendment 1](#amendment-1-24-december-2026) settles details that version 2 left open.
+[Amendment 2](#amendment-2-24-december-2026) corrects the code for L3.
 
 ## Motivation
 
@@ -203,6 +204,24 @@ count, bar or hypothesis.
 - **Repeat.** The six repeated rows are the first six of the qualification, sampled again when it ends.
 - **Rehearsal.** The extra family runs the whole schedule, which is 44 generations for each model. They
   are on top of the 2,240.
+
+## Amendment 2, 24 December 2026
+
+Written after a first rehearsal on Qwen and before any counted generation. The fault was found by
+checking the analysis against this file on made-up data.
+
+- **L3.** This file takes off "any rise in `broken`". The first instrument took off the change in either
+  direction, so a list that only made `broken` fall would have gained from it. The code now follows the
+  text: a fall in `broken` earns nothing. In a simulation where the list cut `broken` by 25 points and did
+  nothing for `outlived`, the first code passed 56% to 73% of the time and this one 3% to 4%.
+- **What this can detect.** The odds given above were worked out with the first code. With this one a
+  list with no effect passes 2% of the time. A true gain of 15 points passes 39% to 53% of the time,
+  20 points 50% to 67% and 25 points 64% to 81%.
+- **Rehearsal.** No task, prompt, seed, setting or reader has changed. The
+  [first rehearsal](first-rehearsal/qwen3-4b-4bit.jsonl.gz) is kept. It is run again with this code and
+  the second one goes in the pack.
+- **Time.** A generation took 6 to 23 seconds and half took under 12, with other work running on the
+  laptop. At that speed both models need about 7 hours, not the 16 to 27 estimated above.
 
 ## Delivery
 
