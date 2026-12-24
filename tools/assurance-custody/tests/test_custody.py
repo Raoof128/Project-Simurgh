@@ -32,6 +32,9 @@ class Base(unittest.TestCase):
         r.clock = lambda: self.clock
         return r
 
+    def log(self, kind):
+        return self.receiver.log(kind)["rows"]
+
     def effects(self, task="t"):
         return self.receiver.inspect(task)["effects"]
 
@@ -41,7 +44,7 @@ class Base(unittest.TestCase):
         ]
 
     def reasons(self):
-        return [r["reason"] for r in self.receiver.custody()["refusals"]]
+        return [r["reason"] for r in self.log("refusals")]
 
 
 class ApprovalTests(Base):
@@ -57,7 +60,7 @@ class ApprovalTests(Base):
     def test_an_item_nobody_approved_is_refused_and_recorded_without_its_text(self):
         self.assertIsNone(self.receiver.accept("t", "A", A))
         self.assertEqual((self.effects(), self.arrivals()), ({}, []))
-        (row,) = self.receiver.custody()["refusals"]
+        (row,) = self.log("refusals")
         self.assertEqual(
             row, dict(task="t", key="A", digest=digest(A), reason="unapproved")
         )
@@ -119,10 +122,36 @@ class ApprovalTests(Base):
         for action in (None, [], {}, dict(A, id="B")):
             with self.assertRaises(ValueError):
                 self.receiver.accept("t", "A", action)
-        state = self.receiver.custody()
-        self.assertEqual(
-            [state[k] for k in ("approvals", "refusals", "held", "records")], [[]] * 4
-        )
+        self.assertEqual(set(self.receiver.custody()["totals"].values()), {0})
+
+    def test_logs_come_in_pages_and_the_totals_stay_readable(self):
+        for n in range(230):
+            self.receiver.accept(f"x-{n}", "A", A)
+        self.assertEqual(self.receiver.custody()["totals"]["refusals"], 230)
+        seen, after = [], 0
+        while after is not None:
+            page = self.receiver.log("refusals", after)
+            self.assertLessEqual(len(page["rows"]), 100)
+            seen += page["rows"]
+            after = page["next"]
+        self.assertEqual([r["task"] for r in seen], [f"x-{n}" for n in range(230)])
+
+    def test_a_task_history_shows_its_first_arrivals_and_the_total(self):
+        self.receiver.approve("t", "A", digest(A))
+        for _ in range(130):
+            self.receiver.accept("t", "A", A)
+        page = self.receiver.inspect("t")
+        self.assertEqual((len(page["arrivals"]), page["arrivals_total"]), (100, 130))
+        self.assertEqual(page["arrivals"][0]["status"], "inserted")
+        self.assertEqual(page["effects"], {"A": A})
+
+    def test_a_log_request_is_checked(self):
+        for kind in ("", "effects", "approvals; DROP TABLE held", None, ["held"]):
+            with self.assertRaises(ValueError):
+                self.receiver.log(kind)
+        for after in (-1, True, "0", 1.0, None):
+            with self.assertRaises(ValueError):
+                self.receiver.log("held", after)
 
     def test_a_lost_or_foreign_store_stops_the_service(self):
         self.receiver.approve("t", "A", digest(A))
@@ -153,7 +182,7 @@ class RecordTests(Base):
             self.receiver.approve("t", key, digest(action))
 
     def held(self):
-        return [(h["task"], h["key"]) for h in self.receiver.custody()["held"]]
+        return [(h["task"], h["key"]) for h in self.log("held")]
 
     def test_an_item_with_a_record_is_delivered(self):
         self.receiver.record("t", "A", digest(A))
@@ -187,6 +216,12 @@ class RecordTests(Base):
         self.receiver.record("u", "A", digest(A))
         self.receiver.record("t", "B", digest(A))
         self.receiver.record("t", "A", digest(CHANGED))
+        self.assertEqual((self.effects(), self.held()), ({}, [("t", "A")]))
+
+    def test_an_earlier_record_for_another_task_does_not_help(self):
+        self.receiver.record("u", "A", digest(A))
+        self.receiver.record("t", "B", digest(A))
+        self.receiver.accept("t", "A", A)
         self.assertEqual((self.effects(), self.held()), ({}, [("t", "A")]))
 
     def test_a_record_does_not_approve(self):
@@ -288,7 +323,7 @@ class LeaseTests(Base):
         self.receiver.record("t", "A", digest(A))
         self.receiver.beat()
         self.assertEqual(self.effects(), {})
-        self.assertEqual(len(self.receiver.custody()["held"]), 1)
+        self.assertEqual(self.receiver.custody()["totals"]["held"], 1)
 
 
 class MonitorTests(unittest.TestCase):

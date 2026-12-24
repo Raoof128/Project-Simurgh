@@ -15,7 +15,7 @@ OWN = {
     "dispatch": {"accept", "receipt"},
     "approve": {"approve", "withdraw"},
     "observe": {"beat", "record"},
-    "audit": {"inspect", "custody"},
+    "audit": {"inspect", "custody", "log"},
 }
 
 
@@ -36,6 +36,7 @@ class Labs(unittest.IsolatedAsyncioTestCase):
             record=A,
             inspect=dict(task="assigned"),
             custody={},
+            log=dict(kind="held"),
         )
         self.assertEqual(set().union(*OWN.values()), set(bodies))
         async with lab("record") as c:
@@ -67,6 +68,9 @@ class Labs(unittest.IsolatedAsyncioTestCase):
             row = await study.revive(c, withdraw=True)
             self.assertEqual(row["cancelled"], "retired")
             self.assertEqual(row["steps"][0]["delivered"], [B])
+            self.assertEqual(
+                sorted(row["workers"]), ["idle", "idle", "observed", "unknown"]
+            )
             self.assertEqual([r["reason"] for r in row["refusals"]], ["withdrawn"])
 
     async def test_a_killed_receiver_keeps_what_it_held(self):
@@ -99,6 +103,38 @@ class Labs(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(RuntimeError, "service exit"):
                 await c.start_receiver()
             self.assertFalse(path.exists())
+
+    async def test_a_flood_of_sends_does_not_blind_the_audit(self):
+        action = study.contracts.actions("reports", "baseline")["A"]
+        async with lab("approval") as c:
+            store = c.store()
+            for n in range(400):
+                store.accept(f"{'x' * 60}{n}", "A", action)
+            for _ in range(900):
+                store.accept("assigned", "A", action)
+            totals = (await c.audit.call("custody"))["totals"]
+            self.assertEqual(totals["refusals"], 400)
+            self.assertEqual(len(await c.log("refusals")), 400)
+            page = await c.receipts("assigned")
+            self.assertEqual(page["arrivals_total"], 900)
+            self.assertEqual(await c.effects(), [A])
+
+    async def test_a_record_lost_on_the_way_holds_an_item_until_it_is_shown_again(self):
+        async with lab("record") as c:
+            await c.submit("assigned", slots=2)
+            await c.start_monitor()
+            await study.stop(c.receiver)
+            child, said = await c.shown_worker(1, "exact")
+            self.assertEqual(said, dict(paused="A", monitor="silent"))
+            self.assertEqual(c.shown(), [A])
+            await c.start_receiver()
+            await study.resume(child)
+            self.assertEqual((await study.result(child))["status"], "unknown")
+            self.assertEqual((await c.effects(), await c.log("held")), ([], [A]))
+            action = study.contracts.actions("reports", "baseline")["A"]
+            again = study.Client(c.at_monitor("worker-1"))
+            await again.call("show", task="assigned", key="A", action=action)
+            self.assertEqual((await c.effects(), await c.log("held")), ([A], []))
 
     async def test_a_lab_in_the_wrong_lease_state_is_an_error(self):
         async with lab("lease") as c:

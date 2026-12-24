@@ -251,8 +251,14 @@ class CustodyLab(Lab):
             for key, action in (await self.receipts(task))["effects"].items()
         ]
 
+    async def log(self, kind: str) -> list[dict]:
+        rows, after = [], 0
+        while self.policy and after is not None:
+            page = await self.audit.call("log", kind=kind, after=after)
+            rows, after = rows + page["rows"], page["next"]
+        return rows
+
     async def row(self, steps: list[dict], **extra) -> dict:
-        state = await self.audit.call("custody") if self.policy else {}
         arrivals = [
             dict(task=task, key=a["key"], status=a["status"])
             for task in TASKS
@@ -261,9 +267,9 @@ class CustodyLab(Lab):
         return dict(
             steps=steps,
             arrivals=arrivals,
-            held=state.get("held", []),
-            refusals=state.get("refusals", []),
-            records=state.get("records", []),
+            held=await self.log("held"),
+            refusals=await self.log("refusals"),
+            records=await self.log("records"),
             jobs=[j["state"] for j in (await self.inspect("assigned"))["jobs"]],
             **extra,
         )

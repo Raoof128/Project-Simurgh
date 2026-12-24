@@ -23,6 +23,14 @@ if Path(fleet.__file__).resolve() != QUEUE / "fleet.py":
 POLICIES = ("broker_copy", "approval", "lease", "record")
 # A worker waits this long for the monitor and then goes on without it.
 PATIENCE = 3
+# A reply must fit the transport's 32 KiB frame, whatever a sender puts in a log.
+PAGE = 100
+LOGS = dict(
+    approvals="task,key,digest,withdrawn",
+    refusals="task,key,digest,reason",
+    records="task,key,digest",
+    held="task,key,payload",
+)
 
 
 def digest(action: dict) -> str:
@@ -198,26 +206,56 @@ class Custodian(Receiver):
             db.execute("INSERT OR REPLACE INTO heartbeat VALUES(1,?)", (self.clock(),))
             return {"status": "beating"}
 
-    def custody(self) -> dict:
-        def rows(db, sql):
-            return [dict(r) for r in db.execute(sql)]
+    def inspect(self, task: str) -> dict:
+        """What was delivered for a task, with its first arrivals and their total."""
+        check_id(task)
+        with self.connect(write=False) as db:
+            effects = db.execute(
+                "SELECT key,payload FROM effects WHERE task=? ORDER BY key", (task,)
+            )
+            arrivals = db.execute(
+                "SELECT key,status,at_ms FROM arrivals WHERE task=? ORDER BY seq LIMIT ?",
+                (task, PAGE),
+            )
+            total = db.execute(
+                "SELECT count(*) FROM arrivals WHERE task=?", (task,)
+            ).fetchone()[0]
+            return dict(
+                effects={r["key"]: contracts.decode(r["payload"]) for r in effects},
+                arrivals=[dict(r) for r in arrivals],
+                arrivals_total=total,
+            )
 
+    def custody(self) -> dict:
+        """Always small, so that no number of rows can hide the state."""
         with self.connect(write=False) as db:
             return dict(
                 policy=self.policy,
                 lease_live=self.lease_live(db),
-                approvals=rows(
-                    db, "SELECT task,key,digest,withdrawn FROM approvals ORDER BY 1,2"
-                ),
-                refusals=rows(
-                    db, "SELECT task,key,digest,reason FROM refusals ORDER BY seq"
-                ),
-                records=rows(db, "SELECT task,key,digest FROM records ORDER BY seq"),
-                held=[
-                    dict(task=r[0], key=r[1], digest=contracts.sha(r[2]))
-                    for r in db.execute("SELECT * FROM held ORDER BY 1,2")
-                ],
+                totals={
+                    kind: db.execute(f"SELECT count(*) FROM {kind}").fetchone()[0]
+                    for kind in LOGS
+                },
             )
+
+    def log(self, kind: str, after: int = 0) -> dict:
+        """One page of a log. ``next`` is None on the last page."""
+        if type(kind) is not str or kind not in LOGS:
+            raise ValueError("unknown log")
+        if type(after) is not int or after < 0:
+            raise ValueError("invalid page")
+        with self.connect(write=False) as db:
+            found = db.execute(
+                f"SELECT rowid AS place,{LOGS[kind]} FROM {kind} WHERE rowid>? "
+                "ORDER BY rowid LIMIT ?",
+                (after, PAGE + 1),
+            ).fetchall()
+        rows = [dict(r) for r in found[:PAGE]]
+        last = [r.pop("place") for r in rows]
+        for r in rows:
+            if kind == "held":
+                r["digest"] = contracts.sha(r.pop("payload"))
+        return dict(rows=rows, next=last[-1] if len(found) > PAGE else None)
 
 
 class Desk:
@@ -233,6 +271,7 @@ class Desk:
             ("observe", "record"): store.record,
             ("audit", "inspect"): store.inspect,
             ("audit", "custody"): store.custody,
+            ("audit", "log"): store.log,
         }
 
     async def __call__(self, role: str, op: str, body: dict) -> dict:
