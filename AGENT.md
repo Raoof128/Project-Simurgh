@@ -14,6 +14,61 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-24 (Australia/Sydney) | Phase 23 protocol approved
+
+**Raouf:**
+
+- **Scope:** the status lines of the Phase 23 protocol and front page, and both logs.
+- **Decision:** Raouf approved version 2 of the [Phase 23 protocol](docs/research/custody-phase-23/PROTOCOL.md).
+  It is committed and pushed before any code. The Phase 24 plan is committed beside it as a draft and is
+  not approved.
+- **Verification:** the quick gate passed on the text before this status change (96 passed, 0 failed, 6
+  skipped). Formatting, links and the explorer's unit tests were run again after it.
+
+### 2026-12-24 (Australia/Sydney) | Phase 23 and 24 drafts after a hostile review
+
+**Raouf:**
+
+- **Scope:** both uncommitted protocol drafts, the Phase 23 front page and both logs.
+- **Summary:** Raouf asked for the plans to be attacked before approval. Each protocol is now version 2
+  and lists what the review found.
+- **Phase 23:** probes of the existing Phase 21 code found three routes the draft had missed. Someone who
+  can read the broker's folder can send straight to the receiver, can put a changed report in the place
+  of the approved one, and can revive a cancelled item in the store. The first two are now cases and the
+  third is a case the design should fail. The price of refusing or holding an item is stated.
+- **Phase 24:** the forms that qualified a model were also a comparison group, the design would have
+  missed a 15-point difference about half the time, and six equal hypotheses had no primary. It now has
+  separate qualification families, 24 families, one primary result and a rule that takes off new errors.
+- **State:** neither plan is approved. No study code exists, no model was run and nothing was spent. The
+  Phase 21 code, evidence and published page are unchanged. That page does not mention the direct route.
+- **Verification:** a separate script recomputed every total. The simulations and probes stay outside
+  the repository. Formatting, links, the explorer's unit tests and the quick gate were run again.
+
+### 2026-12-24 (Australia/Sydney) | Draft protocols for Phases 23 and 24
+
+**Raouf:**
+
+- **Scope:** new [Phase 23](docs/research/custody-phase-23/PROTOCOL.md) and
+  [Phase 24](docs/research/origin-phase-24/PROTOCOL.md) protocol drafts, a short front page for each
+  and both logs.
+- **Summary:** Raouf asked for the gaps found in a search of 2026 documents to be written up. Phase 23
+  asks whether a receiver that holds its own approval, and asks for a monitor's record of each item,
+  still delivers extra or unseen work after the broker's limit or the monitor is removed. Phase 24
+  repeats the question of Phase 22 with local models writing the notes.
+- **State:** both are drafts and neither is approved. No code exists for them, no model was run and
+  nothing was spent. The predictions in Phase 23 come from its rules and the existing Phase 21 tests.
+  A scratch probe before the draft showed that the present receiver stores a report pair for a task
+  nobody approved.
+- **Correction on the way:** the first ranking treated work that continues without its monitor as an
+  open gap. Phase 6 already stops dispatch when a monitor's lease expires. Phase 23 covers only what
+  that lease cannot show, which is whether the monitor saw the item.
+- **Verification:** a separate script recomputed the predicted totals and the schedule counts. Quoted
+  phrases were matched against saved copies of their sources. Formatting and relative links were
+  checked. The explorer lists every phase folder, and one of its tests failed until each draft had a
+  dated front page. All 88 of its unit tests now pass. No code, evidence, pack or tag changed.
+- **Follow-up:** Raouf's approval of each protocol, then a commit and push of the protocol before any
+  code.
+
 ### 2026-12-24 (Australia/Sydney) | What is left when someone removes the limit
 
 **Raouf:**
