@@ -5,7 +5,8 @@
 **Raouf:** the dashboard and its command line failed on `main` after the README was shortened,
 because they read their list of open work from it. The list now lives in
 [docs/OPEN_WORK.md](docs/OPEN_WORK.md) with its wording unchanged, and the explorer reads it there.
-A change to that page now runs the explorer's tests.
+The retained-verifier faults are now items of their own. A change to that page now runs the
+explorer's tests.
 
 ## 2026-12-23 | Full cancellation results and live test coverage
 

@@ -1,9 +1,9 @@
 # Known faults and open work
 
 This list was part of the [README](https://github.com/Raoof128/Project-Simurgh/blob/e49bab5f0c1734d9c3faf19e7c70691868bc128b/README.md#open-work)
-until 23 December 2026. The wording is unchanged. "The gate" is the Phase 19 approval gate. The
-dashboard and the `open-work` command read the list from this page. No outside operator has
-replayed Phases 20 to 22.
+until 23 December 2026. The wording is unchanged apart from the labels on the last three items.
+"The gate" is the Phase 19 approval gate. The dashboard and the `open-work` command read the list
+from this page. No outside operator has replayed Phases 20 to 22.
 
 ## Open work
 
@@ -73,24 +73,22 @@ replayed Phases 20 to 22.
 - **Security review:** the [19 October local Phase 8 review](research/PHASE_8_REVIEW_2026-10-19.md)
   is complete within its stated scope. It preserves the earlier interrupted review and does
   not constitute an independent or repository-wide security audit.
+- **Stage 4F verifier:** The retained Stage 4F frontier verifier has confirmed
+  unsigned-certificate and utility-binding gaps. Its result is not assurance against a dishonest producer; see the
+  [scoped finding and probe](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m94--retained-stage-4f-frontier-is-unsigned-and-does-not-meet-the-dishonest-evaluator-claim).
+- **Stage 4M verifier:** The retained Stage 4M public-tier verifier accepted altered or
+  missing disclosure/chain files without changes to the signed attestation; the 21 October repair closed that Tier-P binding gap
+  (re-verified 31 October: altered, deleted and forged disclosure files now return raw 22). Its
+  residuals stay open: upstream and proof digests, non-claims and known-limitation lists are not
+  recomputed under a pinned key, an unknown `--tier` value skips claim recomputation, and the
+  acknowledgement key is read from the bundle. See the
+  [original finding](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m106--stage-4m-public-tier-verification-omits-signed-disclosure-and-chain-bindings)
+  and [SECURITY.md](../SECURITY.md#retained-stage-4m-public-tier-disclosure-verification). The 4F gap
+  above remains open.
+- **Stage 4N verifier:** The Stage 4N heartbeat CLI also omits manifest authentication
+  and accepts inputs beyond its advertised disclosure bound; see the [verification limits and probe](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m107--stage-4n-cli-consistency-does-not-authenticate-a-feed-or-bound-all-public-disclosure).
 
-## Retained attestation verifiers
-
-The retained Stage 4F frontier verifier has confirmed unsigned-certificate and utility-binding
-gaps. Its result is not assurance against a dishonest producer; see the
-[scoped finding and probe](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m94--retained-stage-4f-frontier-is-unsigned-and-does-not-meet-the-dishonest-evaluator-claim).
-
-The retained Stage 4M public-tier verifier accepted altered or missing disclosure/chain files
-without changes to the signed attestation; the 21 October repair closed that Tier-P binding gap
-(re-verified 31 October: altered, deleted and forged disclosure files now return raw 22). Its
-residuals stay open: upstream and proof digests, non-claims and known-limitation lists are not
-recomputed under a pinned key, an unknown `--tier` value skips claim recomputation, and the
-acknowledgement key is read from the bundle. See the
-[original finding](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m106--stage-4m-public-tier-verification-omits-signed-disclosure-and-chain-bindings)
-and [SECURITY.md](../SECURITY.md#retained-stage-4m-public-tier-disclosure-verification). The 4F gap
-above remains open.
-The Stage 4N heartbeat CLI also omits manifest authentication and accepts inputs beyond its
-advertised disclosure bound; see the [verification limits and probe](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m107--stage-4n-cli-consistency-does-not-authenticate-a-feed-or-bound-all-public-disclosure).
+## Related records
 
 The full [manual finding register](documentation-audit-2026-10-19/MANUAL_REVIEW.md)
 also records later-stage verifier limits, including Stage 5S witness authentication and comparison
