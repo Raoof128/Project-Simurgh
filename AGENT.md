@@ -14,6 +14,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-25 (Australia/Sydney) | Phase 25 instrument, before any capture
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-ended` with its tests, one step and the paths of the live origin workflow, the
+  Phase 25 front page and both logs.
+- **Summary:** 24 new tasks and one for the rehearsal, the five lists, the schedule, the four rules, the capture
+  and the evidence pack. Phase 24's prompts, form reader, scoring and model loader are imported unchanged.
+- **Verification:** 33 tests pass. They caught 30 of 32 planted faults at first. Two tests were added, and all 32
+  are now caught. The 584 census tests and the census gate pass with the workflow edit.
+- **Status:** no model has been run.
+- **Follow-up:** the rehearsal, then the main capture. No outcome is read before the last row is saved.
+
 ### 2026-12-25 (Australia/Sydney) | Phase 25 protocol, before any code
 
 **Raouf:**

@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-25 | Phase 25 instrument, before any capture
+
+**Raouf:** added the [Phase 25 instrument](tools/assurance-origin-ended/ended.py): the new tasks, the five lists, the
+rules, the capture and the evidence pack. It was pushed before any model was run. CI tests it without a model.
+
 ## 2026-12-25 | Phase 25 protocol, before any code
 
 **Raouf:** approved and committed the [Phase 25 protocol](docs/research/origin-phase-25/PROTOCOL.md). It tests whether
