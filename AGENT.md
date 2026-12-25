@@ -14,6 +14,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 26 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26` and both logs. Documents only.
+- **Summary:** an approved protocol that tests whether a model can tell a false record from one that is late and
+  right. In Phase 25 the two read the same. Entries in the host's list now quote a reason, and one form asks
+  whether the note and the list disagree.
+- **Review:** a hostile review of version 1 found that a model rejecting one phrase in four would always pass the
+  main test. Version 2 uses four pairs of notices and needs three of them. The protocol lists each change.
+- **Verification:** simulations of the decision rules, formatting, relative links and the dashboard unit tests.
+- **Spending:** Raouf approved a cap of 10 USD for the three OpenAI models. Nothing has been spent.
+- **Follow-up:** the instrument, tests first, and a push before the first capture.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 25 results on Qwen3-4B and three OpenAI models
 
 **Raouf:**

@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 26 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 26 protocol](docs/research/origin-phase-26/PROTOCOL.md). It tests whether a
+model can tell a false record from one that is late and right, once the record quotes its reason. No code exists
+for it and no model has been run.
+
 ## 2026-12-26 | Phase 25 results on Qwen3-4B and three OpenAI models
 
 **Raouf:** published the [Phase 25 results](docs/research/origin-phase-25/README.md) with every prompt and answer. For
