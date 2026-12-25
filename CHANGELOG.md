@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 25 amendment for three OpenAI models, before any code
+
+**Raouf:** added [Amendment 1](docs/research/origin-phase-25/PROTOCOL.md#amendment-1-26-december-2026) to the Phase 25
+protocol. Three OpenAI models will run the same tasks under a cap of 10 USD. Their primary result is whether a
+wrong record leads GPT-6.2 Sol to report an action as allowed. No outcome had been read.
+
 ## 2026-12-25 | Phase 25 instrument, before any capture
 
 **Raouf:** added the [Phase 25 instrument](tools/assurance-origin-ended/ended.py): the new tasks, the five lists, the

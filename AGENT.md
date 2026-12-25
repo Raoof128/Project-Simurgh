@@ -14,6 +14,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 25 amendment for three OpenAI models, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25/PROTOCOL.md`, its front page and both logs.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol for Phase 25. Amendment 1 fixes the
+  settings, a cap of 10 USD, the rows and the primary result of that part, which is E3 on Sol.
+- **Verification:** written with 566 of 1,248 local rows saved and no outcome read. The local study is unchanged.
+- **Follow-up:** the code, test first, then the offline checks on a fresh copy, the rehearsal and the main rows.
+
 ### 2026-12-25 (Australia/Sydney) | Phase 25 instrument, before any capture
 
 **Raouf:**

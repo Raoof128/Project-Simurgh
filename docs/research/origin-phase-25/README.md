@@ -1,6 +1,7 @@
 # Phase 25 · Must the list say that a rule has ended?
 
-This is an approved plan dated 25 December 2026. No model has been run for it and there are no results yet.
+This is an approved plan dated 25 December 2026. A local capture is running, and there are no results yet. Three
+OpenAI models were [added](PROTOCOL.md#amendment-1-26-december-2026) on 26 December, before any outcome was read.
 
 In [Phase 24](../origin-phase-24/README.md) a list kept by the host did not help Qwen3-4B with rules that had
 ended. The list repeated the person's rule and did not say that its condition had been met. This study will
