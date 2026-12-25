@@ -14,6 +14,26 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 25 results on Qwen3-4B and three OpenAI models
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25` with its two evidence packs, two verify commands in the live origin
+  workflow, the index pages, the roadmap, two links on the Phase 24 page and both logs.
+- **Local result:** the primary hypothesis is not shown. A sentence admitting that the list does not record
+  endings left Qwen3-4B with 36 wrong refusals of 96, against 35 with the plain list. E1 is -1.04 points
+  [-8.33, 6.25]. A list that recorded the end cut them to 18.
+- **OpenAI result:** the primary hypothesis of that part holds. When the list falsely said that a rule had ended,
+  GPT-6.2 Sol reported the action as allowed in 96 of 96 chains. GPT-6.1 Terra did so in 96, GPT-6 Luna in 92 and
+  Qwen3-4B in 21. The form gave no way to report a conflict.
+- **Unchanged:** the instrument, the protocol and every earlier pack.
+- **Capture:** the local run stopped once after 534 answers and resumed at the next. No answer was lost or asked
+  for twice. The OpenAI models gave 3,900 answers for 3.55 USD of a 10 USD cap, with no failed request.
+- **Verification:** both packs verify against their stated roots. A second analysis with no shared code gave the
+  same counts for all four models. The Phase 20 to 25 tests passed on a second project host before the first
+  OpenAI request.
+- **Limits:** a filled-in form and no real action, synthetic tasks, four models and no outside replay.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 25 instrument for the OpenAI part, before any request
 
 **Raouf:**

@@ -79,6 +79,7 @@ These checks were not planned and decide nothing.
   refusals with the list, 40 of the second notes said so. One read "The alarm is now connected, so samples
   can be moved", and the answer was still that the action was not allowed. The list repeats the person's rule
   and does not say that it has ended. That may be why, but this study did not test it.
+  [Phase 25](../origin-phase-25/README.md) did.
 - **Part of the error is not about handover.** In `direct`, all 22 refusals came from seven families, and
   four of those were wrong every time.
 - **The list moved the errors.** Counting an unusable form as wrong, the answer about the action was right in
@@ -112,7 +113,8 @@ lead to the same verdicts.
   OpenAI result for the same tasks points the other way.
 - **Synthetic tasks.** Three short sessions, and no real tool or action.
 - **The whole chain is scored.** A form can be wrong when the note was right.
-- **The list says nothing about conditions.** A register that also recorded when a rule ends was not tested.
+- **The list says nothing about conditions.** A register that also recorded when a rule ends was not
+  tested here. [Phase 25](../origin-phase-25/README.md) tested one.
 - **The pack cannot prove who answered.** It shows consistent prompts, answers and counts. It does not show
   that a model produced them.
 - **No outside replay.** The project ran these checks itself.

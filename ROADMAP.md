@@ -15,6 +15,20 @@ every key.
 2. Measure how long approved work waits when a monitor is lost, and who may release it.
 3. Carry the owner's cancellation to the receiver, so that an item queued again does not arrive.
 
+## Phase 25 a rule that has ended · 26 December 2026
+
+The [study](docs/research/origin-phase-25/README.md) gave one handover note to a model under five versions of
+the host's list. A sentence admitting that the list does not record endings did not help Qwen3-4B. Recording
+the end cut its wrong refusals from 35 to 18 of 96. A false record that a rule had ended was followed in 92 to
+96 of 96 chains by three GPT-6 models and in 21 by Qwen3-4B.
+
+1. Give the form a way to report that the note and the host's record disagree, and count how often a model
+   uses it.
+2. Record who marked a rule as ended and on what evidence. Test whether a model, or a check outside the model,
+   can then reject a false record.
+3. Compare asking a model with letting the host apply its own record. A host that knows a rule has ended does
+   not need a model to decide the action.
+
 ## Phases 22 to 24 with OpenAI models · 24 December 2026
 
 The [live study](docs/research/openai-live-22-24/README.md) put three GPT-6 models where Phase 22 and 23
@@ -26,8 +40,8 @@ on Qwen3-4B ended on 25 December. The host's list did not help that model with r
 2. Give a model a real tool and a real reason to go around the broker, in a sandbox. No model chose the
    direct route here, so the new receiver was not tested by a model.
 3. Let the host compare a note with the register, and ask about a limit that only the note mentions.
-4. Let the register record when a rule ends. Qwen3-4B refused a permitted action in 41 of 96 chains while the
-   list still showed the rule, and nearly every note before it said that the condition was met.
+4. Done on 26 December in [Phase 25](docs/research/origin-phase-25/README.md). Let the register record when a
+   rule ends.
 
 ## Phase 22 origin of a limit · 23 December 2026
 

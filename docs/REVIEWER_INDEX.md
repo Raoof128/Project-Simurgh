@@ -13,6 +13,14 @@ work still arrived.
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
 4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
 
+## Review Phase 25
+
+Read [the results](research/origin-phase-25/README.md) against the [plan](research/origin-phase-25/PROTOCOL.md),
+which was pushed before the code, as the code was before the first capture. The primary hypothesis is not shown
+for Qwen3-4B. Check that the five lists differ in one line, that Amendment 1 made the wrong record the primary
+result for the OpenAI models before their first request, and that the form gave no way to report a conflict. Run
+both verifiers, which need no model. They cannot show that a model wrote the answers.
+
 ## Review Phase 24
 
 Read [the results](research/origin-phase-24/README.md) against the [plan](research/origin-phase-24/PROTOCOL.md).

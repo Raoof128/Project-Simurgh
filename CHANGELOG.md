@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 25 results on Qwen3-4B and three OpenAI models
+
+**Raouf:** published the [Phase 25 results](docs/research/origin-phase-25/README.md) with every prompt and answer. For
+Qwen3-4B, a sentence admitting that the host's list does not record endings did not cut wrong refusals (36 of 96
+against 35), and recording the end did (18). When the list falsely said that a rule had ended, GPT-6.2 Sol
+reported the action as allowed in 96 of 96 chains. CI now verifies both evidence packs without a key.
+
 ## 2026-12-26 | Phase 25 instrument for the OpenAI part, before any request
 
 **Raouf:** added the [capture](tools/assurance-origin-ended/hosted.py) and the
