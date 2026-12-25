@@ -14,6 +14,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 26 Amendment 1, before any counted answer
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26/PROTOCOL.md`, `tools/assurance-origin-record/option_reading.py` and its
+  tests, and both logs.
+- **Summary:** the rehearsals are done. The three OpenAI models left no form unreadable. Qwen3-4B named an option
+  outside the table in 19 of 56 forms. The strict reader stays as declared, and a second reading that forgives only
+  that fault will be reported beside it.
+- **Verification:** the offline checks of Phases 20 to 26 passed on a fresh copy before the rehearsals. The new tests
+  pass, and no file that shapes a captured row has changed.
+- **Follow-up:** the counted runs of all four models. No outcome is read until the last row is saved.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 26 instrument, before any capture
 
 **Raouf:**

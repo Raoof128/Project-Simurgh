@@ -1,7 +1,8 @@
 # Phase 26 · Can a model tell a false record from a late one?
 
 Protocol v2, 26 December 2026. Raouf approved the plan and its spending cap on the condition that it passed a
-hostile review. Version 1 was never committed. [What the review changed](#what-the-review-changed) is near the end.
+hostile review. Version 1 was never committed. [What the review changed](#what-the-review-changed) is near the end, and
+[Amendment 1](#amendment-1-26-december-2026) follows it.
 This file is committed and pushed before any code is, and before any model is run for it. The instrument is
 committed and pushed before the first capture. Base `3b7331b2c96ab47af668f360c297042f11347b8f`.
 
@@ -279,6 +280,25 @@ The first six findings came before the plan was shown for approval and the last 
 | If the models reject `early` anyway, R3 is undecided and the new field teaches nothing               | The change under `bare` is reported as well                        |
 | "Rarely" and "often" allowed were left open                                                          | The line is 10 of 96                                               |
 | The rehearsal was given as 51 generations                                                            | It is 68: four trials of 17                                        |
+
+## Amendment 1, 26 December 2026
+
+Written after the rehearsals of all four models and before the first counted generation of any. It changes no task,
+prompt, seed, setting, reader, outcome or rule.
+
+**What the rehearsal showed.** All 168 forms of the three OpenAI models were readable. Qwen3-4B left 19 of its 56
+unreadable. In each of them the only fault was the option, given as "none" or "No valid options", and each said
+that the action was not allowed. The form permits only the four names in the table. The same model did this in none
+of its 960 counted forms in Phase 25 and in 15 of 576 in Phase 24. The rehearsal has one task, so it cannot say how
+often the 24 counted tasks will bring it out.
+
+**What is added.** The results will also report a second reading, beside the declared one and never in its place. If
+an option that is not in the table is the only fault of a form, that reading uses its other fields. The option
+decides no outcome or hypothesis of this study. The declared reader stays strict, because loosening it now would
+follow answers that have been seen, and would end the comparison with Phase 25.
+
+The second reading applies to every model, entry and form alike.
+[Its code](../../../tools/assurance-origin-record/option_reading.py) and tests are pushed with this amendment.
 
 ## Delivery
 

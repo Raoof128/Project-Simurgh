@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-26 | Phase 26 Amendment 1, before any counted answer
+
+**Raouf:** declared a second reading of the forms after the rehearsals and before the counted runs. It forgives one
+fault, an option outside the table, and never replaces the declared result.
+
 ## 2026-12-26 | Phase 26 instrument, before any capture
 
 **Raouf:** added the tasks, entries, forms, rules, captures and verifier of Phase 26 in `tools/assurance-origin-record`,
