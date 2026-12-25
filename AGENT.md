@@ -14,6 +14,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 25 instrument for the OpenAI part, before any request
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-ended/hosted.py`, `hosted_pack.py`, their tests and both logs.
+- **Summary:** the capture and the evidence pack for Amendment 1. The transport, the reading of a response and
+  the rules for asking again are imported from the earlier OpenAI study unchanged. The files of the local
+  capture are untouched.
+- **Verification:** 12 new tests pass without a network. No request has been made.
+- **Follow-up:** planted faults and the offline checks of Phases 20 to 25 on a fresh copy, before the rehearsal.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 25 amendment for three OpenAI models, before any code
 
 **Raouf:**

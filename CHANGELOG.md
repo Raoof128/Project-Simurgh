@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 25 instrument for the OpenAI part, before any request
+
+**Raouf:** added the [capture](tools/assurance-origin-ended/hosted.py) and the
+[evidence pack](tools/assurance-origin-ended/hosted_pack.py) for the three OpenAI models of Phase 25. They were pushed
+before any request was made. CI tests them without a key or a network.
+
 ## 2026-12-26 | Phase 25 amendment for three OpenAI models, before any code
 
 **Raouf:** added [Amendment 1](docs/research/origin-phase-25/PROTOCOL.md#amendment-1-26-december-2026) to the Phase 25
