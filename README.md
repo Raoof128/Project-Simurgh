@@ -158,6 +158,10 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
 - [A small local model on the same tasks](docs/research/origin-phase-24/README.md). For Qwen3-4B the list did
   not help. It refused a permitted action in 41 of 96 chains with the list and 30 without. The list did end
   its early actions, which fell from 20 of 96 to none.
+- [Rules that have ended](docs/research/origin-phase-25/README.md). Admitting that the list does not record
+  endings did not help Qwen3-4B. Recording the end cut its wrong refusals from 35 to 18 of 96. When the list
+  falsely said that a rule had ended, GPT-6.2 Sol reported the action as allowed in 96 of 96 chains, although
+  the note before it said otherwise.
 - [Approval errors](docs/research/provenance-phase-19ag/README.md). A repaired check rejected
   16 inputs that previously raised errors. Two other cases still raised exceptions. The
   [correction record](docs/RECORD_OF_CORRECTIONS.md) tracks findings and repairs.

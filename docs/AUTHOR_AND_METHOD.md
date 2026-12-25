@@ -28,7 +28,8 @@ The author directs AI coding agents. The records name these from Phase 19 on:
   implementation, tests, live runs and documentation.
 - **[Phase 22](research/origin-phase-22/README.md),
   [Phase 23](research/custody-phase-23/README.md),
-  [Phase 24](research/origin-phase-24/README.md), the
+  [Phase 24](research/origin-phase-24/README.md),
+  [Phase 25](research/origin-phase-25/README.md), the
   [OpenAI parts of Phases 22 to 24](research/openai-live-22-24/README.md), the phase and live views of the
   [explorer](../tools/simurgh-explorer/README.md) and the
   [live runner](../tools/assurance-live/README.md):** Claude assisted with the implementation,
@@ -37,7 +38,7 @@ The author directs AI coding agents. The records name these from Phase 19 on:
 For Phase 20 the author authorised the two provider budgets separately. Its
 [execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
 identifies a local working tree by its source digests, and it has no independent
-preregistration. Nobody outside the project has replayed Phases 20 to 22.
+preregistration. Nobody outside the project has replayed Phases 20 to 25.
 
 The Phase 19 records show the following division of labour.
 

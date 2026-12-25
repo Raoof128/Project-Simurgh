@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
       - "tools/assurance-openai-live/**"
+      - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
       - "tools/assurance-origin/*.py"
       - "tools/assurance-custody/*.py"
@@ -13,10 +14,12 @@ on:
       - "tools/assurance-queue/*.py"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
+      - "docs/research/origin-phase-25/**"
   pull_request:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
       - "tools/assurance-openai-live/**"
+      - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
       - "tools/assurance-origin/*.py"
       - "tools/assurance-custody/*.py"
@@ -25,14 +28,15 @@ on:
       - "tools/assurance-queue/*.py"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
+      - "docs/research/origin-phase-25/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  # The gate lifecycle is declared in docs/research/openai-live-22-24/PROTOCOL.md and
-  # docs/research/origin-phase-24/PROTOCOL.md. No step calls a provider or runs a model.
+  # The gate lifecycle is declared in docs/research/openai-live-22-24/PROTOCOL.md,
+  # docs/research/origin-phase-24/PROTOCOL.md and docs/research/origin-phase-25/PROTOCOL.md. No step calls a provider or runs a model.
   offline-replay:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -50,6 +54,13 @@ jobs:
           python -B tools/assurance-origin-live/replay.py verify \
             docs/research/origin-phase-24/live-v1/evidence.json.gz \
             --expected-root 3f0fdaa222ca2a5f43024351ef2d21eb51edb88ff653d183bc9dfa86b66c5628
+          python -B -m unittest discover -s tools/assurance-origin-ended/tests -v
+          python -B tools/assurance-origin-ended/pack.py verify \
+            docs/research/origin-phase-25/local-v1/evidence.json.gz \
+            --expected-root 3280ff59a4ef1247ac04b64115222d4c61ff92c704ecb3d45b2bfaccdc4a596b
+          python -B tools/assurance-origin-ended/hosted_pack.py verify \
+            docs/research/origin-phase-25/openai-v1/evidence.json.gz \
+            --expected-root 08fc20339abc584e10571af68e413b057542a5b4162a241ab596757006f7760c
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

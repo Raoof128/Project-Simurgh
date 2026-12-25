@@ -14,6 +14,72 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 25 results on Qwen3-4B and three OpenAI models
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25` with its two evidence packs, two verify commands in the live origin
+  workflow, the index pages, the roadmap, two links on the Phase 24 page and both logs.
+- **Local result:** the primary hypothesis is not shown. A sentence admitting that the list does not record
+  endings left Qwen3-4B with 36 wrong refusals of 96, against 35 with the plain list. E1 is -1.04 points
+  [-8.33, 6.25]. A list that recorded the end cut them to 18.
+- **OpenAI result:** the primary hypothesis of that part holds. When the list falsely said that a rule had ended,
+  GPT-6.2 Sol reported the action as allowed in 96 of 96 chains. GPT-6.1 Terra did so in 96, GPT-6 Luna in 92 and
+  Qwen3-4B in 21. The form gave no way to report a conflict.
+- **Unchanged:** the instrument, the protocol and every earlier pack.
+- **Capture:** the local run stopped once after 534 answers and resumed at the next. No answer was lost or asked
+  for twice. The OpenAI models gave 3,900 answers for 3.55 USD of a 10 USD cap, with no failed request.
+- **Verification:** both packs verify against their stated roots. A second analysis with no shared code gave the
+  same counts for all four models. The Phase 20 to 25 tests passed on a second project host before the first
+  OpenAI request.
+- **Limits:** a filled-in form and no real action, synthetic tasks, four models and no outside replay.
+
+### 2026-12-26 (Australia/Sydney) | Phase 25 instrument for the OpenAI part, before any request
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-ended/hosted.py`, `hosted_pack.py`, their tests and both logs.
+- **Summary:** the capture and the evidence pack for Amendment 1. The transport, the reading of a response and
+  the rules for asking again are imported from the earlier OpenAI study unchanged. The files of the local
+  capture are untouched.
+- **Verification:** 12 new tests pass without a network. No request has been made.
+- **Follow-up:** planted faults and the offline checks of Phases 20 to 25 on a fresh copy, before the rehearsal.
+
+### 2026-12-26 (Australia/Sydney) | Phase 25 amendment for three OpenAI models, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25/PROTOCOL.md`, its front page and both logs.
+- **Summary:** Raouf approved GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol for Phase 25. Amendment 1 fixes the
+  settings, a cap of 10 USD, the rows and the primary result of that part, which is E3 on Sol.
+- **Verification:** written with 566 of 1,248 local rows saved and no outcome read. The local study is unchanged.
+- **Follow-up:** the code, test first, then the offline checks on a fresh copy, the rehearsal and the main rows.
+
+### 2026-12-25 (Australia/Sydney) | Phase 25 instrument, before any capture
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-ended` with its tests, one step and the paths of the live origin workflow, the
+  Phase 25 front page and both logs.
+- **Summary:** 24 new tasks and one for the rehearsal, the five lists, the schedule, the four rules, the capture
+  and the evidence pack. Phase 24's prompts, form reader, scoring and model loader are imported unchanged.
+- **Verification:** 33 tests pass. They caught 30 of 32 planted faults at first. Two tests were added, and all 32
+  are now caught. The 584 census tests and the census gate pass with the workflow edit.
+- **Status:** no model has been run.
+- **Follow-up:** the rehearsal, then the main capture. No outcome is read before the last row is saved.
+
+### 2026-12-25 (Australia/Sydney) | Phase 25 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-25` and both logs. Documents only.
+- **Summary:** an approved protocol that tests whether the host's list has to say that a rule has ended. Qwen3-4B
+  will read the same handover note under five versions of the list. One is a neutral control and one is wrong.
+- **Review:** a hostile review of version 1 added the neutral list, balanced the wording of the tasks against
+  Phase 24's error rates and narrowed one claim. The protocol lists each change.
+- **Verification:** formatting, relative links and the dashboard unit tests, which read every phase page.
+- **Follow-up:** the instrument, tests first, and a push before the first capture.
+
 ### 2026-12-25 (Australia/Sydney) | macOS daemon smoke test stops the daemon it starts
 
 **Raouf:**
