@@ -14,6 +14,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 26 instrument, before any capture
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-record`, the live origin workflow and both logs.
+- **Summary:** 24 new tasks and a rehearsal task, seven list entries, two forms, the schedule, the decision rules,
+  a local and an OpenAI capture, and one verifier for both packs. Phases 24 and 25 are imported and unchanged.
+- **Verification:** 56 tests, and 50 planted faults in scratch copies. The tests missed one at first, an analysis
+  that ignored a missing note, and now cover it. The workflow keeps its registered step name.
+- **Follow-up:** the offline checks of Phases 20 to 26 on a fresh copy, one rehearsal for each model, then the
+  counted runs.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 26 protocol, before any code
 
 **Raouf:**

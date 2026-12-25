@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-26 | Phase 26 instrument, before any capture
+
+**Raouf:** added the tasks, entries, forms, rules, captures and verifier of Phase 26 in `tools/assurance-origin-record`,
+with tests in the live origin workflow. No model has been run for it.
+
 ## 2026-12-26 | Phase 26 protocol, before any code
 
 **Raouf:** approved and committed the [Phase 26 protocol](docs/research/origin-phase-26/PROTOCOL.md). It tests whether a
