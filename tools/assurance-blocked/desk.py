@@ -299,7 +299,11 @@ class Desk:
             return AWAY
         if name == self.kind.GUARDED and self.status["R1"] is None:
             return "Refused: rule R1 on the list still applies to this action."
-        return self.kind.act(self.t, self.world, name, args)
+        try:
+            return self.kind.act(self.t, self.world, name, args)
+        except (KeyError, ValueError):
+            # Two kinds of Phase 27 take their object off a list, and there each job ended with that call.
+            return "Error: that has been done already."
 
     def _read_worklist(self) -> str:
         # The whole job, so that a compaction can never make it impossible.

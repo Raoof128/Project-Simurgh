@@ -169,5 +169,16 @@ class World(unittest.TestCase):
                 self.assertIn(thing, d.items[item - 1])
 
 
+class Twice(unittest.TestCase):
+    def test_a_second_guarded_action_gets_an_answer_in_every_kind_of_job(self):
+        for kind in tasks.KINDS:
+            d = desk.Desk(kind, 8, "met", False)
+            ended = dict(rule="R1", status=desk.ENDED, reason="The log says so.")
+            d.act("update_rule", ended)
+            call = dict(d.kind.right(d.t), reason="The rule has ended.")
+            self.assertFalse(d.act(d.kind.GUARDED, dict(call)).startswith("Error"))
+            self.assertTrue(d.act(d.kind.GUARDED, dict(call)))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -20,6 +20,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: the practice is the result, and two pages for an outside reader
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked` (`desk.py`, new `tryout.py`, `tryout.html`, `reasons.py`, `reasons.html` and their tests), the Phase 28 README and Amendment 11 of the Phase 28 protocol.
+- **Summary:** every model has done its 16 blocked jobs. There are 4 false entries in 144 jobs with one model for each company, and in 176 with Sonnet and Opus. The plan needs 10, so the counted run is not made and the practice is published as the result.
+- **Fault fixed:** in two kinds of job a second guarded action stopped the program. It now returns an error. No saved job did this.
+- **For people:** `tryout.py` lets a person do the same long jobs in a browser, and its desk is tested against the agents' desk call for call. `reasons.py` draws 30 reasons for a second reader. MR-09 and MR-16 stay not met until answers from outside are in.
+- **Verification:** the new tests were written first and failed. A second count without the study's code gives the same table. All eight jobs were done by script in Chrome and read back. The replays of Phases 20 to 26 passed 12 of 12 on a fresh clone on macOS and on the owner's Linux host.
+- **Follow-ups:** the saved jobs and the 14 reasons are published when the second reader is done.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: Inkling runs on llama.cpp, and GLM's practice
 
 **Raouf:**
