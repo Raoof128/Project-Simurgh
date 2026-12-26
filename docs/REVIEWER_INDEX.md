@@ -1,6 +1,6 @@
 # Reviewer guide
 
-**Updated 24 December 2026.** If a user cancels one of two actions, what reaches the
+**Updated 26 December 2026.** If a user cancels one of two actions, what reaches the
 receiver? Check whether the host blocked the cancelled action and whether the remaining
 work still arrived.
 
@@ -20,6 +20,14 @@ Read [what METR's research says about Simurgh](research/GAP_HUNT_METR_2026-12-26
 [findings](research/gap-hunt-metr-2026-12-26/BY_RULE.md) at their sources, and look for one that the page plays
 down. Agents did the reading and one of them overstated what it
 had read. The page says how that was found.
+
+## Review Phase 26
+
+Read [the results](research/origin-phase-26/README.md) against the [plan](research/origin-phase-26/PROTOCOL.md),
+which was pushed before the code, as the code was before the first capture. Check that the true and false entries
+differ only in the quoted notice, that the number of false entries that got through stands beside the primary result,
+and that the plan fixed the line between "rarely" and "cannot be relied on" in advance. Run both verifiers, which need
+no model. They cannot show that a model wrote the answers.
 
 ## Review Phase 25
 

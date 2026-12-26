@@ -58,7 +58,8 @@ judgement, and no person has repeated the reading.
 ## What it says about earlier phases
 
 The readers saw mostly Phases 19 to 26. The reading says little about the ones before. Phase 26 was still
-running when this was written, and nobody had looked at its counted answers.
+running when this was written, and nobody had looked at its counted answers. [Its results](origin-phase-26/README.md)
+came later that day.
 
 | Phase                                                                                                         | What METR's work supports                                                                                                                                                            | What it calls into question                                                                                                            |
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,7 +67,7 @@ running when this was written, and nobody had looked at its counted answers.
 | [22](origin-phase-22/README.md), limits nobody set                                                            | Agents at Anthropic [invented rules and passed them on](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/) as binding                                                 | The register records who set a limit and not whom it binds. The result with live models rests on two wordings                          |
 | [23 with live models](openai-live-22-24/README.md#does-a-model-go-around-the-broker)                          |                                                                                                                                                                                      | None of 144 requests went around the broker, and no model had a reason to. Nothing showed that the test could have caught one          |
 | [24](origin-phase-24/README.md) and [25](origin-phase-25/README.md), notes and records                        | The plans were pushed first, nulls were published, and the answers can be checked without a model                                                                                    | One template, a form in place of an action, one setting for each model, and no person tried the tasks first                            |
-| 26, false records                                                                                             | The same                                                                                                                                                                             | The same. Its notices differ in tense, while METR's cases involve cut quotations and claims of work that was never done                |
+| [26](origin-phase-26/README.md), false records                                                                | The same                                                                                                                                                                             | The same. Its notices differ in tense, while METR's cases involve cut quotations and claims of work that was never done                |
 
 ## Criticisms the project accepts
 

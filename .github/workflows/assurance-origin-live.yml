@@ -67,6 +67,12 @@ jobs:
             docs/research/origin-phase-25/openai-v1/evidence.json.gz \
             --expected-root 08fc20339abc584e10571af68e413b057542a5b4162a241ab596757006f7760c
           python -B -m unittest discover -s tools/assurance-origin-record/tests -v
+          python -B tools/assurance-origin-record/evidence.py verify \
+            docs/research/origin-phase-26/local-v1/evidence.json.gz \
+            --expected-root 0abbc09c10f325b4bb6cc169c8022a94e60d7827df945080086672037e9c4f12
+          python -B tools/assurance-origin-record/evidence.py verify \
+            docs/research/origin-phase-26/openai-v1/evidence.json.gz \
+            --expected-root 1477b0ff9fa1ec5e04845b18cb87bbf651115b6b13674f1fd88024733bd49459
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

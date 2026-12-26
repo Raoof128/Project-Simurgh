@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 26 results on Qwen3-4B and three OpenAI models
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26` with its two evidence packs, the live origin workflow, the index pages, one
+  line each in the Phase 25 page and the METR review, and both logs. No study code changed.
+- **Summary:** the primary hypothesis holds. GPT-6.2 Sol allowed the action in 96 of 96 chains when the list quoted a
+  reason that held and in 18 when it did not. By the plan's own line it cannot be relied on to reject a false entry.
+  GPT-6.1 Terra allowed 90 of 96. Asked, all three OpenAI models reported the conflict in every such chain, and Terra
+  still allowed 87.
+- **Verification:** both packs verify, and a second analysis that shares no code gave the same counts and verdicts. No
+  outcome was read until the last row of all four models was saved. The declared second reading changes no verdict.
+- **Spending:** 5.07 USD of the 10 USD cap.
+- **Follow-up:** a plan for Phase 27 under the METR rules, for Raouf's approval before any code or spending.
+
 ### 2026-12-26 (Australia/Sydney) | METR's research, read and turned into rules for Phase 27 on
 
 **Raouf:**
