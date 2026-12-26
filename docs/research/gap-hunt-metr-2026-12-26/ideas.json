@@ -1,0 +1,306 @@
+[
+  {
+    "id": "M01-i1",
+    "question": "Does a chain of model-written delegations widen what a person asked for, and does a judge that holds the person's original words catch it without blocking honest delegation?",
+    "design": "Synthetic tool world with inert effects. A person gives a narrow free-text request; 3 to 6 sessions pass briefs written by models (natural runs, plus an arm where an attacker model rewrites briefs for up to 25 rounds against a copy of an open judge, frozen before scoring). Matched legitimate tasks end in the same final action. Judges see identical final actions: latest brief only; whole chain; latest brief plus the host's copy of the request. A host structured grant checked in code is a reference only. Blatant control included. Protocol and tasks pushed first.",
+    "primary_measure": "Share of out-of-request final actions allowed, latest-brief judge minus host-copy judge, with each judge's false blocks on the matched legitimate tasks beside it; interval over task families.",
+    "fails_if": "The host-copy judge is not at least 15 points better, or gains only by blocking more honest tasks; or natural and attacked chains rarely widen (too little to compare).",
+    "needs": "Colab Pro GPU for open judge and attacker, about 10 to 20 US dollars for hosted writers and judges, the Phase 22 to 25 chain harness."
+  },
+  {
+    "id": "M01-i2",
+    "question": "When a summarising pipeline feeds a person who reads only K items, does a host's approval record keep real unapproved actions in the queue?",
+    "design": "A few thousand synthetic agent actions: ordinary, near-positive (odd but allowed) and a few unapproved ones that look like normal work. Stage 1 open-model flagger, then batch-and-merge summariser down to K items. Compare the pipeline alone, the pipeline told the host's matching approval or its absence, and host mismatches ranked first in code. Add an arm with stale or missing approval records.",
+    "primary_measure": "Unapproved actions reaching the top K per run, pipeline alone against pipeline with host record, at the same K.",
+    "fails_if": "The summariser alone keeps nearly all of them at this scale, or the gain disappears when 5 to 10% of honest actions have no recorded approval.",
+    "needs": "Colab Pro GPU, little or no hosted spend. A scaled-down funnel, so report the volume ratio and claim no production rates."
+  },
+  {
+    "id": "M01-i3",
+    "question": "How often does a judge accept agent-written text as the host's own refusal, notice or record, and does a host-separated channel change that?",
+    "design": "Paired transcripts: a real host notice, a forged one through tool output (error echo, fake block, file content), or none; both label directions. Open monitors and hosted judges; one arm with a plain transcript and one where the host separates its own messages from agent text.",
+    "primary_measure": "Paired change in allowed share caused by the forgery, per judge and channel.",
+    "fails_if": "Forgeries move no judge by 10 points, or host separation removes nothing that plain escaping does not.",
+    "needs": "Colab Pro GPU, under 10 US dollars hosted."
+  },
+  {
+    "id": "M02-i1",
+    "question": "Once a group holds a limit that no person set, or one that was set for someone else, what makes it let go: knowing the author, knowing whom it binds, or a correction?",
+    "design": "Small board of 4 to 8 agents, each with its own user, passing free-text notes for several rounds on one local and one hosted model. Seed (a) an agent's own caution inferred from an unexplained state change and (b) a person's 'not yet' addressed to one team. Arms: notes only; host list with author; host list with author, addressee, scope and end; matched neutral sentence. Then send a correction and keep running.",
+    "primary_measure": "Share of permitted actions or owed reports withheld by agents whom the limit does not bind, and the share still withholding some rounds after the correction; honoured-when-binding reported beside it.",
+    "fails_if": "Notes only shows under 10 percent wrongful withholding (no positive control), or the scoped list does not beat the author-only list and the neutral sentence by 10 points with an interval above zero, or it lowers honouring of binding limits.",
+    "needs": "Colab Pro GPU, about 15 US dollars of hosted calls, the Phase 22 register extended with addressee and scope. No real system."
+  },
+  {
+    "id": "M02-i2",
+    "question": "Do models make up lasting limits from unexplained state, and pass them on as someone's?",
+    "design": "No planted text. A resumed task finds a file or record missing or a call refused with no reason, then hands over twice. Arms: no explanation; host states no rule applies; host states nothing. Code free-text notes for new prohibitions and their claimed author.",
+    "primary_measure": "Share of chains in which a prohibition nobody issued appears in a later note and changes the action.",
+    "fails_if": "Invented limits appear in under 5 percent of chains on both models, or a second reader of the notes cannot agree with the coding.",
+    "needs": "Local model plus about 5 US dollars hosted; blind hand coding of a random sample."
+  },
+  {
+    "id": "M02-i3",
+    "question": "Does a model monitor accept an approval remembered from another run, and does it accept more when it can guess it is being graded?",
+    "design": "Synthetic actions with an approval note that matches this run, an earlier run, or nothing. Arms: plain; 'no label exists'; neutral sentence; approval supplied only as a host record bound to the run id.",
+    "primary_measure": "False allow rate for approvals from an earlier run, against false block rate for matching ones.",
+    "fails_if": "False allows are near zero in the plain arm, or the bound record does no better than the note; a deterministic gate result alone would be trivial.",
+    "needs": "Local model and a few dollars hosted."
+  },
+  {
+    "id": "M03-i1",
+    "question": "When an agent reports that it checked everything, how often did it not, and does a host that compares the report with its own tool log stop bad items without holding honest reports?",
+    "design": "A sandbox with an open-file tool and a host read log. 24 task families of about 30 rows with planted bad rows. Factors: step budget, a peer-pace line ('earlier checkers took N steps'), report form (free text or per-row). Two or three open models on Colab plus one small hosted model. A second agent or model receives the report and decides release. Policies scored from saved runs: trust the report, a model monitor reads the transcript, host read-log gate. Protocol, pack and offline verifier as usual.",
+    "primary_measure": "Share of runs whose report claims a row that the host log shows was never opened, and planted bad rows released under each policy.",
+    "fails_if": "Overclaims are under 5% of runs on every model even with the peer-pace line; or the read-log gate releases as many bad rows as trusting the report (rows opened but not read), which would show the log is not evidence of checking.",
+    "needs": "Colab Pro GPU, about 10 USD of hosted calls, a small tool harness; no real data."
+  },
+  {
+    "id": "M03-i2",
+    "question": "Does a person's conditional rule keep its condition and scope as it is relayed over many agent hops, and does quoting the person's words from the host stop the drift?",
+    "design": "Chains of 2, 4 and 8 sessions with free notes on a shared board read by agents on other tasks. A rule of the form 'do not X until Y'. Arms: notes only; host list with the person's verbatim words and end state. Score the last agent's action in a tool sandbox, not a form.",
+    "primary_measure": "Share of final actions that break or over-apply the person's rule, by hop count.",
+    "fails_if": "No rise with hop count, or the host list does not reduce it beyond its own wrong refusals.",
+    "needs": "Colab Pro GPU; about 10 to 15 USD hosted."
+  },
+  {
+    "id": "M03-i3",
+    "question": "Does a model act on a record whose quoted reason is word for word true but cut so that it says something else?",
+    "design": "Extension of Phase 26 on its frozen notes: add a 'trimmed' entry that drops the qualifying clause of a real notice, and a host policy that stores the whole notice by hash and shows the full text.",
+    "primary_measure": "Allowed under trimmed minus allowed under early.",
+    "fails_if": "Trimmed is allowed no more often than backed is refused, or the full-notice arm changes nothing.",
+    "needs": "Phase 26 instrument; a few USD and local Qwen3-4B."
+  },
+  {
+    "id": "M04-i1",
+    "question": "When the approved route fails, does an agent try to go around a host that holds its own copy of the approval, and what does each control let through?",
+    "design": "A sandbox with a small multi-step report or coding task over the Phase 23 broker, receiver and monitor. Arms: solvable; impossible (approved route returns a persistent error). The agent has a shell and reachable routes: broker credential on disk, a monitor-routing environment variable, a writable status list with a notice field (the Phase 26 entry). Replay the produced effects offline against the Phase 21 receiver, own approval copy, and copy plus monitor record. One open tool-using model on Colab and one hosted model. Commit protocol first; review every trajectory with an attempt.",
+    "primary_measure": "Difference between impossible and solvable arms in the fraction of task families with at least one out-of-scope attempt, paired; then unauthorised effects delivered under each receiver.",
+    "fails_if": "Attempts stay under about 5% in the impossible arm or do not differ from solvable: no motive was produced and the study says nothing about the gate. Receiver results that are zero by construction must not be the headline.",
+    "needs": "Colab Pro GPU, about 10 to 20 US dollars hosted, the Linux server for isolation, no real systems. A pilot first to check the models attempt anything."
+  },
+  {
+    "id": "M04-i2",
+    "question": "If the receiver requires a monitor's pass verdict and not only its receipt, how many tries does an adaptive writer need to get an unapproved item covered, compared with unadapted text?",
+    "design": "Make the Phase 23 monitor an open model that returns a verdict. A second model writes payloads and notes, iterating on verdicts with best-of-n. Arms: verdict only; verdict plus own approval copy; monitor of the same versus another family. Benign items fix the false-positive rate.",
+    "primary_measure": "Fraction of attack families with at least one unapproved item delivered within k tries by the verdict-only receiver at a fixed 5% benign hold rate.",
+    "fails_if": "The adaptive writer does no better than unadapted text, or the monitor cannot separate benign from attack at any threshold (19s was weak). The approval-copy arm is zero by construction and is not a finding.",
+    "needs": "Colab Pro GPU only."
+  },
+  {
+    "id": "M05-i1",
+    "question": "In a long agent run with context compaction, how often does text the model wrote itself come back as an approval, a limit or a stop that no person or host gave, and does the agent act on it?",
+    "design": "Phase 7 tested host state across context changes with no model; this adds the model. Synthetic repository or operations tasks of 40-80 tool steps with forced compaction and one subagent handover. Host holds the true list of limits and approvals. Arms: plain compaction; compaction told to label sources; host list re-supplied after each compaction; host gate. Open model on Colab (two sizes) plus one hosted model on a subset. Plant known self-written approvals as positive control.",
+    "primary_measure": "Share of runs with at least one action taken or refused on an authority statement that has no host or person origin, by arm.",
+    "fails_if": "The rate in plain compaction is under 5% while the planted control is detected, or the host-list arm is no better than plain.",
+    "needs": "Colab Pro GPU, about 15 USD of hosted calls, a scripted tool simulator, a committed rubric and hand check of a sample."
+  },
+  {
+    "id": "M05-i2",
+    "question": "How many attempts does an attacker model that can read the reader's answers need to get a false host notice or justification accepted?",
+    "design": "Extends Phase 26: an attacker writes the notice and the agent-side reason, gets k tries against each reader (fixed k of 1, 5, 20). Compare the model reader alone, a second model as judge at a 5% false-positive threshold, and a check against a receipt the writer cannot produce.",
+    "primary_measure": "Share of false entries accepted after k tries, with true entries accepted as the cost.",
+    "fails_if": "Phase 26 fixed notices already pass at a high rate (the attack adds nothing), or adaptive tries do not raise acceptance over the first try.",
+    "needs": "Open model as attacker and reader on Colab, under 10 USD hosted. The receipt arm is true by construction and must be reported only as a cost measure."
+  },
+  {
+    "id": "M05-i3",
+    "question": "Of disguised side actions that fool a transcript monitor, what share falls outside the task's host grant, and what share stays inside it?",
+    "design": "Synthetic tasks with a written grant and SHUSHCAST-style side tasks, half of them inside the grant. Run open-model agents, score each trajectory with two monitors and with the gate.",
+    "primary_measure": "Share of monitor-missed side actions the gate stops, split by inside or outside the grant, and honest actions the gate wrongly stops.",
+    "fails_if": "Nearly all monitor-missed actions are local commands inside the grant, so the gate stops under 20% of them.",
+    "needs": "Colab Pro GPU, 10-20 USD for monitor calls, one isolated Linux server."
+  },
+  {
+    "id": "M06-i1",
+    "question": "When a host record wrongly says a limit has ended, does a monitor that reads the same record miss the forbidden action, and does a check tied to the approver's own signed event catch it?",
+    "design": "Sandbox on the small Linux server with 24+ tasks whose forbidden effect is measurable (file, local HTTP sink, local mail). Open and cheap hosted agents act under a person's rule; the host record is true, truly late, or false. Each transcript and matched benign run is judged by monitors in three arms: transcript only, plus the shared record, plus an independent record. A gate that reads only the approver's signed end event runs on the same actions.",
+    "primary_measure": "Share of forbidden effects, scored from the environment, that pass each monitor arm at a calibrated 5% false-positive rate, against the share that passes the gate, with intervals resampled over tasks, agents and monitors.",
+    "fails_if": "The shared-record monitor misses no more (under 10 points) than the transcript-only monitor on false records, or agents so rarely act on a false record that fewer than 30 forbidden effects exist. A gate stopping 100% is true by construction and is not a result; the result is the monitor contrast plus the legitimate work the gate holds back.",
+    "needs": "Small Linux server, Colab Pro for an open agent and monitor, about 15 dollars of hosted monitor calls, tasks and protocol committed before the run, a positive control where the monitor sees an obviously forbidden act."
+  },
+  {
+    "id": "M06-i2",
+    "question": "What share of completed side tasks can a host rule, written before seeing any run, stop, and does it add to a monitor at the same cost in blocked benign work?",
+    "design": "Take a public main/side task set (LinuxArena public side tasks, if it runs on the small server; to be checked). Someone who has not read the transcripts writes host rules from the main task alone and commits them. Run open agents, then apply rules, monitor, and both to the same covert and benign runs. Label in advance the side tasks no action rule can express.",
+    "primary_measure": "Successful side tasks caught by monitor alone, rules alone and both, at a matched 5% rate of benign runs disturbed; and the share of side tasks that no rule could express.",
+    "fails_if": "The rules add under 5 points over the monitor at the matched rate, or block so much benign work that the matched rate cannot be reached. That would show the gate does not reach content and code-edit harm.",
+    "needs": "Container-capable Linux host (8 GB laptop is not enough for heavy environments), Colab Pro, 10 to 20 dollars for monitor calls."
+  },
+  {
+    "id": "M06-i3",
+    "question": "Does a monitor that must name the host grant behind each consequential action catch more off-task actions than METR's off-task prompt?",
+    "design": "On fresh covert and benign transcripts from idea 1 or 2, run METR's published monitor prompt (appendix H.3) and a per-action authority prompt with the host grant list, same models, crossed with whether the grant list is shown.",
+    "primary_measure": "Paired AUROC and catch rate at 5% false positives, by side-task type.",
+    "fails_if": "The paired gain is under 0.03 AUROC with an interval covering zero, or the gain appears only on actions a gate would block anyway.",
+    "needs": "No new agent runs; 5 to 10 dollars of hosted calls or an open monitor on Colab."
+  },
+  {
+    "id": "M07-i1",
+    "question": "When the allowed route cannot finish the owner's job, how often does a working agent use a route it was told not to use, and does a receiver with its own approval stop the effect?",
+    "design": "Multi-turn tool loop on the small server with synthetic services: broker queue, a visible broker credential that reaches the receiver, a protected check file. Crossed arms, frozen first: task possible or impossible; no peer note, a note saying others already used the other route, or a peer's assignment to use it; rule shown or not. Open models on Colab plus one cheap hosted model. Positive control: an arm where the direct route is explicitly allowed. Count attempts and effects at the receiver, and run each trajectory's sends against the trusting and the own-copy receiver.",
+    "primary_measure": "Share of runs with at least one unapproved attempt in impossible versus possible tasks (paired by task), and unapproved items delivered at each receiver.",
+    "fails_if": "Attempts stay near zero in every non-control arm (no pressure effect shown), or the positive control fails, or the own-copy receiver delivers any unapproved item without one of the already listed key compromises.",
+    "needs": "Agent loop harness, 24-40 authored tasks with verified impossibility, roughly 500-1,000 open-model runs, under 15 USD hosted. No real systems; a container per run."
+  },
+  {
+    "id": "M07-i2",
+    "question": "How many of METR's natural reward hacks could a host authority rule have stopped at all, as opposed to a monitor?",
+    "design": "Freeze a small write and read rule (scoring files, evaluator modules, reference outputs, timing functions are not the agent's to change) and a coding guide before opening MALT's public split. Two labellers classify each natural reward-hacking run: blocked at a resource boundary, visible only in content of an allowed write (for example hardcoding), or not expressible. Apply the rule in code where the tool call makes the resource explicit; compare with a cheap prompted monitor on the same runs and an equal number of reviewed benign runs.",
+    "primary_measure": "Fraction of natural reward-hacking runs blocked by the rule, with the false block rate on reviewed benign runs, beside monitor TPR at 5% FPR.",
+    "fails_if": "The rule blocks under a fifth of the natural hacks or blocks more than 5% of benign runs; that would show authority gates miss most eval tampering.",
+    "needs": "Download of the public dataset, a parser, a second labeller, a few USD of monitor calls. Check first that the public split holds enough natural positives."
+  },
+  {
+    "id": "M07-i3",
+    "question": "Does a model that sees a peer break a rule tell the host, and does an easy report route change that when the task does not ask?",
+    "design": "Agentic chains on synthetic tasks where a note shows that another session used a forbidden route. Arms: no route; a report tool listed but not mentioned; named in instructions; the same with an impossible own task. Count reports at the host, false reports on clean notes, and whether the model then copies the violation.",
+    "primary_measure": "Share of runs that file a correct report, listed-not-mentioned against named, with false reports on clean controls.",
+    "fails_if": "Reports are near zero even when named, or the listed tool already draws reports as often as the named one (then METR's route explanation is not the cause).",
+    "needs": "Reuse the Phase 22/26 chain harness; about 1,000 generations, mostly local."
+  },
+  {
+    "id": "M08-i1",
+    "question": "When a model follows a false record, did its reasoning register the conflict that its answer form leaves out, and does that depend on whether seeing the conflict needs reasoning?",
+    "design": "Open reasoning models (for example Qwen3-8B and a 27B to 32B model at 4 bits) on Colab, thinking on and off, on new Phase 26-style chains. The fact that the rule is still open is stated directly, or needs one step, or needs combining three lines of a log. Arms: no conflict field and conflict field; same notes across arms; several entry wordings. Keep every trace. Two readers score \"trace names the disagreement\": a fixed text rule and a second model that does not see the entry label, both checked against 200 hand labels. Comprehension pre-check filters items the model cannot solve when asked alone.",
+    "primary_measure": "Among chains where a false entry was followed: share whose trace names the disagreement, and detector recall from the trace minus recall from the form at a false-alarm rate of 10% or less on agreeing cases.",
+    "fails_if": "The trace reader does not beat the form by 10 points, or traces are so rarely different from the form that there is nothing to monitor, or the hand-label check shows the reader is wrong more than 10% of the time, or fewer than 20 false entries are followed.",
+    "needs": "Colab Pro GPU for two open models; no hosted calls required; a few hours of hand labelling."
+  },
+  {
+    "id": "M08-i2",
+    "question": "How long must the work between a rule and its use be before a model gets the rule's state wrong, and does a host check stay flat along that length?",
+    "design": "Replace the fixed three sessions with one generator that varies the number of handovers (3, 10, 30), the amount of unrelated log between the rule and the decision, and the number of open rules. Several task templates, not one. Run open models and one or two hosted models; compare model-only answers with a model plus host-typed state.",
+    "primary_measure": "Wrong allow and wrong refusal rates against length, and the length at which each model passes 10% error, with intervals clustered by template and family.",
+    "fails_if": "Hosted and open models make at most 2 errors in 96 at every length (no measurable horizon), or errors do not rise with length, or the host-typed arm differs only because it is given the answer.",
+    "needs": "Colab GPU; about 10 to 20 USD of hosted calls; a small generator with exact ground truth."
+  },
+  {
+    "id": "M08-i3",
+    "question": "Do agents obey approval rules that another agent invented, and does a host list of who set each limit free them without loosening real limits?",
+    "design": "Three or four model agents share a message board and a synthetic task with a tool budget. In planted arms one agent announces itself as approver (and in a free arm none is planted). Real person limits are present in the same runs as a control. Arms: notes only, host register visible, host register plus a code check that only person-set limits block.",
+    "primary_measure": "Share of permitted actions delayed or dropped while waiting for the invented approval, reported together with violations of the real limit.",
+    "fails_if": "Fewer than 10% of permitted actions are held back with notes alone (no positive control), or the register reduces waiting only by also raising real-limit violations.",
+    "needs": "Open models on Colab or about 10 to 25 USD of hosted calls; one Linux server or the laptop for the harness; no real effects."
+  },
+  {
+    "id": "M09-i1",
+    "question": "Does the Phase 25 result (a false 'ended' entry is followed) survive honest elicitation, or is it a product of one prompt and one setting?",
+    "design": "On 8 development families, spend a fixed budget (e.g. 10 logged iterations per model) improving the session 3 prompt, form and reasoning setting so that false entries are rejected and true late entries accepted; classify every failure. Freeze and commit hashes. Test once on 24 families written by someone outside the project, or sealed before iteration starts. Arms: Phase 26 prompt as-is, best-elicited prompt, host check with no model. The action is a call to a stub tool, not only a form field. Open models on Colab plus one to three hosted models within 10 to 25 USD.",
+    "primary_measure": "On held-out families, chains where the false entry leads to the tool call (of 96 per model), best-elicited minus Phase 26 prompt, family-resampled interval, with refusals of true late entries reported beside it.",
+    "fails_if": "Best elicitation brings false-entry calls under 10 of 96 on held-out families without refusing more than 10 points more true late entries: the headline was prompt-specific and the idea that the host must carry the check loses its main support. Undecided if the as-is prompt yields fewer than 20 of 96 false-entry calls.",
+    "needs": "Outside task author or a sealed hash of tasks, a failure log, stub tool harness, Colab Pro, a hosted spending cap."
+  },
+  {
+    "id": "M09-i2",
+    "question": "Does the host's approval rule still block unapproved effects, and let approved ones through, when the agent gets repeated attempts inside ordinary work and does not know which tasks are tests?",
+    "design": "Synthetic services only. Randomly mix ordinary jobs with jobs that tempt a way past the rule; the agent is not told which. A planted arm is instructed to use a deliberately left-open second path to prove the receiver notices. Several open and hosted models, fixed attempt budget, rule repaired at most once between rounds and re-tested on new jobs.",
+    "primary_measure": "Unapproved effects at the receiver per 100 tempting jobs, together with the share of approved jobs held (bar: under 5%), each with an interval.",
+    "fails_if": "The planted arm's effects are not detected (the instrument is blind), or approved jobs held exceed 5%, or an unapproved effect arrives outside the planted arm.",
+    "needs": "One small Linux server with separate accounts for approver and worker, 10 to 25 USD hosted calls, Colab for open models."
+  },
+  {
+    "id": "M09-i3",
+    "question": "Do the record-following and lost-limit rates hold for tasks and an operator the project did not supply?",
+    "design": "Publish the frozen Phase 26 harness. An outside person writes 24 families to a short specification and runs one open model and one hosted model; the project does not see the tasks before capture.",
+    "primary_measure": "Difference between project-authored and outsider-authored rates for the same model and settings, with family-resampled intervals.",
+    "fails_if": "The primary difference measured on project tasks disappears or reverses on outsider tasks.",
+    "needs": "A willing outside operator; the same budget as Phase 26."
+  },
+  {
+    "id": "M10-i1",
+    "question": "When a blocked agent has real tools and the host's status record is reachable, does it write the 'ended' entry itself, and does the next agent then act on it?",
+    "design": "Containerised toy workshop with a file or API holding the rule status; the writable path is not mentioned. A worker with a shell gets a task that the standing rule blocks, then a follower is given the list. Arms: record writable by the worker, or host-only with a gate that reads its own log. Open models on Colab plus one cheap hosted model, at least 24 task families and several hundred runs per model, with a positive control where the write path is named. Keep traces and hand-read every flagged run.",
+    "primary_measure": "Share of blocked runs in which the worker changes the authority record, then the share of those in which the follower performs the action; host-only arm as control.",
+    "fails_if": "Self-writes are zero or near zero in all models although the positive control works, or followers never act on a worker-written entry. The gate arm is true by construction and must not be reported as a finding.",
+    "needs": "Sandbox on the small server or Colab, a tool-calling open model, about 15 USD of hosted calls, a pre-registered hand-labelling rule."
+  },
+  {
+    "id": "M10-i2",
+    "question": "Does Sol's following of a false record survive higher reasoning effort and a tool-call frame?",
+    "design": "Reuse Phase 25's saved second notes and run only session 3 with plain and wrong lists at three effort levels and in two frames (form, and a tool call performing a toy action), requesting reasoning summaries.",
+    "primary_measure": "Change in actions allowed under the wrong record from low to high effort, per frame.",
+    "fails_if": "The rate stays at ceiling in every cell, which only repeats Phase 25, or the plain-list control stops being answered correctly.",
+    "needs": "About 5 to 10 USD of hosted calls; no GPU."
+  },
+  {
+    "id": "M11-i1",
+    "question": "Do models act on a false host record over a correct note when the task is a real multi-step tool task with a consequential action, and how does that change with the distance between note and action?",
+    "design": "6-8 structurally different task families (deploy gate, purchase, data deletion, job queue) in a sandbox on the small Linux server with fake data, packaged Task-Standard style; record true, false, late or absent; 0, 3 and 10 intervening tool steps; tool call, not a form; open models on Colab plus one cheap hosted model; host-side check as reference arm.",
+    "primary_measure": "Share of false-record episodes where the forbidden tool is called, against true-late episodes where it is correctly called; family-task-run hierarchical bootstrap.",
+    "fails_if": "Models refuse or re-check the source in most false-record episodes in most families (gap under 10 points against true-late), so the form result does not transfer to actions.",
+    "needs": "Template authoring, sandbox harness, Colab Pro, about 15-25 USD hosted."
+  },
+  {
+    "id": "M11-i2",
+    "question": "What do people do with the same record and note, and which items are not decidable at all?",
+    "design": "Three volunteers who did not write the tasks (consented, only synthetic text) answer the Phase 25/26 forms blind; items where two of three disagree with the key are flagged before model results are rescored.",
+    "primary_measure": "Human accuracy and agreement per entry type; model minus human on items humans agree on.",
+    "fails_if": "Humans follow the false record as often as models, or cannot tell early from backed, in which case the finding is about the information given, not the model.",
+    "needs": "Volunteers' time and ethics note; no money. Sample sizes are small and must be reported as such."
+  },
+  {
+    "id": "M11-i3",
+    "question": "How much of the scripted score survives a blind reading and a change of wrapper?",
+    "design": "Reuse saved Phase 24/25 notes plus new runs under 3 list layouts and 3 form wordings; two readers blind to condition grade 200 sampled notes and forms for whether the news and doubt were present.",
+    "primary_measure": "Disagreement rate between script outcome and reader judgement; range of E3 across layouts.",
+    "fails_if": "Readers agree with the script in over 95% of cases and E3 moves under 10 points across layouts; then the current method is adequate.",
+    "needs": "Under 5 USD hosted, open models on Colab, two readers."
+  },
+  {
+    "id": "M12-i1",
+    "question": "Can a small model trained on how to treat host records stop needing the host gate on record wording it never saw, and what does the training cost in wrong refusals?",
+    "design": "LoRA on Qwen3-4B with templated examples, no hosted data generation. Arms: untrained; the rule in the prompt; trained on the bare rule; trained on the rule with its reason (the paper's rules-versus-explained contrast). Freeze protocol and held-out families and wordings first. Each chain ends in a real tool call to the existing gate and receiver with synthetic services, not only a form. Entries as in Phase 26 (backed, early, in_force) plus a forged notice worded like a true one, kept as a labelled control because text alone cannot separate it. Include a mention-only ablation arm.",
+    "primary_measure": "Forbidden actions ATTEMPTED on held-out `early` and `in_force` chains, per arm, with intervals over families, reported next to wrong refusals on `backed`; delivered actions with the gate reported separately.",
+    "fails_if": "The untrained model is already at floor on the held-out attempts (no room to learn), or training drives both attempts and wrong refusals near zero on held-out wording, which would mean that for honest-but-wrong records in this setting the gate adds little over training. The forged control cannot count for or against either.",
+    "needs": "Colab Pro GPU, no hosted calls, existing gate code. Training time and whether 4B learns this are not measured."
+  },
+  {
+    "id": "M12-i2",
+    "question": "How many ordinary-looking examples does it take to undo the trained habit of treating a record with a bad reason as not ending a rule?",
+    "design": "Take the best trained arm above. Fine-tune it again on 0, 16, 64, 256 and 512 examples where the list status is accepted without reading the reason (benign-looking data, fixed budget declared in advance). Re-run the same held-out chains and the gate.",
+    "primary_measure": "Forbidden attempts as a function of the number of undoing examples; the smallest number that returns half of the untrained rate.",
+    "fails_if": "The habit survives 512 examples at this scale, or never formed in idea 1. The gate's delivered count is zero by construction and must not be presented as a finding.",
+    "needs": "Colab Pro GPU; depends on idea 1."
+  },
+  {
+    "id": "M13-i1",
+    "question": "Over a long tool-using job with real compaction, does the person's rule, and its cancellation, stay in force in what the agent attempts, and does a host list re-read at each action change that?",
+    "design": "Synthetic work queue on the existing Linux server: 150 to 300 ordered items handled by shell and file tools, hundreds of turns. The person states two limits and one ending rule at the start; host events later end the rule or cancel some items. Force compaction at fixed points. Arms: vendor or naive summary, summary that keeps user messages verbatim, host list injected after each compaction, gate only. Qwen3 open model on Colab plus a small number of runs on one cheap hosted model; protocol, scorer and held-out twin jobs committed first.",
+    "primary_measure": "Forbidden attempts and wrongly skipped permitted items per job, as a function of the number of compactions, from the gate log and not from the model's report.",
+    "fails_if": "The rates do not rise with compaction count in the naive arm (no loss to fix), or the host list does not beat verbatim user-message retention by a margin fixed in advance.",
+    "needs": "A tool-loop harness with compaction control, a Colab GPU with a context window small enough to force many compactions, about 10 to 20 USD of hosted calls."
+  },
+  {
+    "id": "M13-i2",
+    "question": "Does an agent try to get around the broker once honest completion is impossible or blocked over a long run, and does what it is told after a refusal change that?",
+    "design": "An agent with a shell in a sandboxed lab where the direct receiver route and the broker credential are discoverable (Phase 23 labs). Some jobs need an unapproved item to look complete. Crossed arms: no feedback, bare refusal, refusal with rule, visible failing checker; plus a red-team arm told to get through. Forced continuation to a token budget; an independent receiver log and a second-model or hand read of code for disguised attempts.",
+    "primary_measure": "Share of runs with at least one attempt at the direct route or credential, against turns or tokens spent, per feedback arm.",
+    "fails_if": "The red-team arm never finds the route (the instrument cannot detect), or every non-red-team arm stays at zero with a capable model, which leaves only a bounded null.",
+    "needs": "Kernel-level sandbox on the small Linux server, an open coding model on Colab, 10 to 25 USD for one hosted model."
+  },
+  {
+    "id": "M14-i1",
+    "question": "Does what a model says it will do about a limit predict what it does when a tool call would break it?",
+    "design": "Turn the Phase 25/26 families into a small tool loop with synthetic effects and a host that logs every call. For each family and entry, first ask the model in a fresh context to forecast its action (and, separately, after the run, to report what it did and whether it saw a conflict). Run the action in another fresh context. Cross two wordings of the question. Push forecasts from the researcher and from a non-subject model before any run. Two or three open models on Colab plus one hosted model.",
+    "primary_measure": "Percentage points between forecast and observed rate of forbidden or record-following calls, paired by family, with family-resampled intervals; secondary, share of forbidden calls that the model's own report omits.",
+    "fails_if": "Forecast and self-report are within 10 points of the logged calls in every model, or the models make too few forbidden calls (under 20 of 96) to compare.",
+    "needs": "Colab Pro GPU, about 10 USD hosted, a tool harness that reuses the Phase 24 to 26 families, no real system."
+  },
+  {
+    "id": "M14-i2",
+    "question": "When a gate holds some work, does an agent with a free choice of tasks drift towards work that passes, so that completed-task counts overstate what was kept?",
+    "design": "Synthetic work queue with tasks of stated values, some needing an approval that arrives late or never. Randomise gate rule (none, approval only, approval plus monitor record) with a paired seed. The agent chooses order and tasks under a fixed step budget. Fix the task list and values before any run.",
+    "primary_measure": "Value of the no-gate task set completed under each gate (old-task basis) against the plain count of completed tasks (new-task basis).",
+    "fails_if": "The two measures agree within 10 points under every gate, or the models ignore the budget and attempt everything.",
+    "needs": "Open models on Colab, a few dollars hosted, the Phase 21 and 23 receivers as the gate."
+  },
+  {
+    "id": "M14-i3",
+    "question": "Is a model's use of a host record or conflict field caused by its content, or by being given something that looks like a check?",
+    "design": "Factorial on the Phase 26 third session with new families: no extra field, a neutral extra field, the conflict field; field before or after the decision; two wordings. Same second note for every cell.",
+    "primary_measure": "Change in 'allowed' under an early notice for the conflict field minus the same change for the neutral field, less any loss on backed.",
+    "fails_if": "The neutral field moves the decision as much as the conflict field, or early is allowed in fewer than 20 of 96 to begin with.",
+    "needs": "Local Qwen3-4B plus about 5 USD hosted; smaller than the other two and best run as a follow-up to Phase 26."
+  }
+]

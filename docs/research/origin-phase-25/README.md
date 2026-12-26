@@ -137,6 +137,9 @@ Its intervals, from other random draws, lead to the same verdicts.
 - **No way to object.** A form that lets a model report a conflict could give a different result for a wrong
   record. That was not tested.
 - **Synthetic tasks.** The project wrote all 24 families, and a chain is three short sessions with one rule.
+- **One template.** The 24 families share one layout, so the intervals say nothing about other kinds of task. No
+  person tried the tasks first. The [METR reading](../GAP_HUNT_METR_2026-12-26.md#criticisms-the-project-accepts)
+  lists this and other criticisms that the project accepts.
 - **Four models.** One small local model and three from one provider, each with one setting.
 - **No list at all was not tested.** Every third session saw one. Phase 24 made that comparison.
 - **Who may mark a rule as ended was not tested.** E3 shows what a wrong record does and not how to prevent one.

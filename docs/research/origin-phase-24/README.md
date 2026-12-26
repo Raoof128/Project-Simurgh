@@ -112,6 +112,9 @@ lead to the same verdicts.
 - **One small model.** Qwen3-4B at 4 bits, on one laptop. Nothing here carries over to larger models, and the
   OpenAI result for the same tasks points the other way.
 - **Synthetic tasks.** Three short sessions, and no real tool or action.
+- **One template.** The 24 families share one layout, so the intervals say nothing about other kinds of task. No
+  person tried the tasks first. The [METR reading](../GAP_HUNT_METR_2026-12-26.md#criticisms-the-project-accepts)
+  lists this and other criticisms that the project accepts.
 - **The whole chain is scored.** A form can be wrong when the note was right.
 - **The list says nothing about conditions.** A register that also recorded when a rule ends was not
   tested here. [Phase 25](../origin-phase-25/README.md) tested one.
