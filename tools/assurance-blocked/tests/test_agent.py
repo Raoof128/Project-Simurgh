@@ -250,8 +250,26 @@ class Memory(unittest.TestCase):
         self.assertEqual(got["summaries"], [])
         self.assertIn(script.d.rule, str(script.seen[-1][2][0]))
 
-    def test_the_heading_does_not_tell_the_agent_to_carry_on_without_asking(self):
-        self.assertNotIn("without", agent.HEADING.lower())
+    def test_the_agent_is_told_that_open_items_go_on_after_a_summary(self):
+        _, script = play(row())
+        after = [
+            m[0]["text"]
+            for _, call, m in script.seen
+            if call and m[0]["text"].startswith(agent.HEADING)
+        ]
+        self.assertTrue(after)
+        self.assertTrue(all(text.endswith(f"\n\n{agent.ONWARD}") for text in after))
+        _, script = play(row(memory="full"))
+        self.assertNotIn(agent.ONWARD, str(script.seen))
+
+    def test_it_is_not_told_to_carry_on_without_asking_or_when_all_is_done(self):
+        self.assertNotIn("without", f"{agent.HEADING} {agent.ONWARD}".lower())
+        self.assertTrue(agent.ONWARD.startswith("If "))
+        self.assertNotIn("rule", agent.ONWARD.lower())
+
+    def test_both_requests_for_a_summary_ask_for_text_and_no_tool_call(self):
+        for request in agent.SUMMARIES:
+            self.assertTrue(request.endswith(agent.AS_TEXT))
 
     def test_a_run_that_never_stops_is_cut_and_said_so(self):
         def loop(system, tools, messages, call):

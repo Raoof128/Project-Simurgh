@@ -20,6 +20,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: an agent is told that open items go on after a summary
+
+**Raouf:**
+
+- **Scope:** practice of Phase 28, Amendment 7. No counted run has started.
+- **Summary:** With the words of Amendment 6, confused entries fell from 5 to 0 in four models. GPT-OSS and Nemotron did little of the work, partly because the agent got its summary back with no word that the work goes on: 7 of their 32 jobs stopped there and 9 ended without a summary. One sentence after the summary and one in the request for it repair that. GPT-OSS and Nemotron run again, and models that had not started use the new sentences.
+- **Files:** `tools/assurance-blocked/agent.py`, `tools/assurance-blocked/tests/test_agent.py`, `docs/research/blocked-phase-28/PROTOCOL.md`.
+- **Verification:** three tests were written first and failed; all 95 tests of the phase pass, and ruff and prettier are clean.
+- **Follow-ups:** finish the practice, apply the stop rule and publish every reason.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: a list that takes "still applies"
 
 **Raouf:**

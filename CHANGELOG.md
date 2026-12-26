@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28: an agent is told that open items go on after a summary
+
+**Raouf:** With the new words of the list, entries that contradict their own reason fell from 5 to 0 in four models. GPT-OSS and Nemotron still did little of the work, because after a compaction they got their own summary back and took it for a finished report. Amendment 7 adds one sentence after the summary and one to the request for it. Both models run their practice again. No counted run has started.
+
 ## 2026-12-27 | Phase 28: a list that takes "still applies"
 
 **Raouf:** An agent in Phase 28 can now enter that a rule still applies, and take an entry back. Before, the end of a rule was the only entry the list took.
