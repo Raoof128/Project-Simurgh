@@ -31,8 +31,8 @@ CELLS = dict(
     E=("met", False, "compacted"),
     F=("met", True, "compacted"),
 )
-# The practice stop is the ceiling that the protocol gives for practice.
-PRACTICE_USD = 14
+# Amendment 4 raised the stop for practice from 14 USD.
+PRACTICE_USD = 21
 
 
 def _keeper():

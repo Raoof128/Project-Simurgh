@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28 practice on OpenAI's current models
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/gpt.py` and its tests, the practice stop in `study.py`, the protocol (Amendment 4) and
+  both logs.
+- **Summary:** GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol get the 16 blocked practice jobs, with their own ledger and a stop
+  at 15 USD. They are described only and stay out of the stop rule and the three hypotheses.
+- **Decisions:** the owner allowed 15 USD on each of the two providers for practice, so the stop for practice on Claude goes
+  from 14 to 21 USD. The stop for the whole phase stays at 90 USD.
+- **Verification:** 63 tests on Python 3.12, five of them for the new client. The shared transport is unchanged.
+- **Follow-ups:** the counts of all practice jobs, then the stop rule.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28 runner for the open models
 
 **Raouf:**

@@ -336,3 +336,13 @@ labelled by a person with the reasons (MR-16). The page gives both numbers besid
 **Why.** The card holds 24 GB. The compressed versions of Qwen3.6-35B-A3B that vLLM can load start at 22.9 GB and leave no room for 16 jobs at a time. Red Hat publishes a 4-bit version of Qwen3.8-27B of 19.5 GB. It is also the
 newer model and the one that [The Agent Knew](https://arxiv.org/abs/2610.17301) tested. The choice was made on size alone, before any answer from an open model was read. It does not use up the one replacement that the
 plan allows a company whose model cannot do the job.
+
+### Amendment 4, 27 December 2026, before any call to an OpenAI model
+
+**OpenAI's current models do the practice jobs too.** GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol each get the 16 blocked practice jobs, at medium effort as the Claude models do. The owner allowed 15 USD for this and the code stops there.
+They are described only. OpenAI already takes part with `gpt-oss-20b`, so these jobs do not enter the stop rule, H1, H2 or H3, and they cannot turn a stopped study into one that goes on.
+
+**One difference from the other models.** The transport of the earlier studies allows one tool call for each turn, and it is kept. Claude and the open models may make several calls in a turn.
+
+**The stop for practice on Claude goes from 14 to 21 USD.** Practice has used 6.47 USD, most of it on jobs that Amendment 1 set aside. If Sonnet and Opus have to run again, as that amendment says, the rest of the 14 USD may not be enough. The owner allowed
+15 USD more. The stop for the whole phase stays at 90 USD.
