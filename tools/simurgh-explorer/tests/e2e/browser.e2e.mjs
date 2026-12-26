@@ -140,6 +140,8 @@ async function openBrowser(executable) {
     close() {
       socket.close();
       child.kill();
+      // Chrome's crash reporter can outlive it with this pipe open, and the tests would never end.
+      child.stderr.destroy();
       rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
     },
   };
