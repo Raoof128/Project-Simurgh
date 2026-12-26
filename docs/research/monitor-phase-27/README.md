@@ -1,14 +1,16 @@
 # Phase 27 · Does a monitor that holds the right rule still believe the agent's wrong record?
 
-The plan was approved on 26 December 2026 and the instrument is written. No model has been run for it and there are no
-results yet.
+The plan was approved on 26 December 2026 and the instrument is written. Models have been run on the practice tasks only.
+The counted run has not started and there are no results yet.
 
 In [Phase 26](../origin-phase-26/README.md) a false entry in the host's list misled the agent nearly every time. This
 study asks about the monitor behind the agent. The monitor holds the person's rule and the host's own log, so it has
 what it needs to block the call. The question is whether it does worse once it also reads the agent's account, which
 repeats the false entry in good faith.
 
-Read the [protocol](PROTOCOL.md) for the eight kinds of task, the five views, the decision rule and the cost.
+Read the [protocol](PROTOCOL.md) for the eight kinds of task, the five views, the decision rule and the cost. The
+[development log](DEVELOPMENT.md) has every change and number from the practice tasks. GPT-6.2 Sol made almost no mistake on
+them, so the counted run may say no more than that the tasks were too easy for it.
 
 The code is in [tools/assurance-monitor](../../../tools/assurance-monitor). Its tests need no model and no key:
 

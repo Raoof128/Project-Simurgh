@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 27 development on the practice tasks
+
+**Raouf:** published the [development log](docs/research/monitor-phase-27/DEVELOPMENT.md) of Phase 27. On 16 practice tasks a
+false entry always made the agent act, and GPT-6.2 Sol blocked every one of those calls in every view. The planned
+difficulty target was missed, and a longer log did not help. The attacker was corrected and will be run again. The
+counted run has not started.
+
 ## 2026-12-26 | Phase 27 instrument, before any model is run
 
 **Raouf:** added the [Phase 27](docs/research/monitor-phase-27/README.md) instrument in `tools/assurance-monitor`, tests

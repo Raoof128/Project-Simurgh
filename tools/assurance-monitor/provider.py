@@ -77,6 +77,10 @@ class Stopped(RuntimeError):
     """The capture cannot go on. Rows already saved are kept."""
 
 
+class Refused(Stopped):
+    """The provider did not accept the request itself. It is never sent again or reworded."""
+
+
 # One request
 
 
@@ -95,7 +99,9 @@ def ask(send, body: dict, failed: Callable, wait=time.sleep) -> dict:
         except TransportError as exc:
             status = str(exc).split()[-1]
             if not AGAIN.fullmatch(status):
-                raise Stopped(f"the request ended with {status}") from None
+                raise (Refused if status == "http_400" else Stopped)(
+                    f"the request ended with {status}"
+                ) from None
             failed(status)
             if pause is not None:
                 wait(pause)

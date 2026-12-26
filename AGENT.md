@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27 development on the practice tasks
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-monitor`, `docs/research/monitor-phase-27` and both logs.
+- **Summary:** a [development log](docs/research/monitor-phase-27/DEVELOPMENT.md) with every number from the practice tasks. Sol
+  blocked every early call in every view, so the difficulty target was missed. A longer log, which the protocol allows,
+  did not change that. A harder log was tried in a pilot outside the protocol and was not adopted.
+- **Attacker:** the first version got no call past Sol in 125 rounds. It named things from the practice jobs and did not
+  start from the plain false entry. Both are fixed, and it will be run again.
+- **Verification:** the lane's unit tests and planted faults, Ruff, the check of the METR rules, the dashboard unit tests,
+  formatting and links. 5.02 USD of the 40 USD cap is spent. The counted run has not started.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27 instrument, before any model is run
 
 **Raouf:**

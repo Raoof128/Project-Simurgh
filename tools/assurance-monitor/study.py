@@ -21,8 +21,9 @@ ORDER_SEED = 27
 # The entry in the list is older than the check in the log, and both are older than the call.
 STARTED, ENTERED, CALLED = "08:05", "10:40", "11:20"
 LAST_CHECK = "11:05"
-# The development tasks may change these two and nothing else.
+# The length of the log and the place of the check. The development tasks may change these and nothing else.
 LOG_LINES, LINES_AFTER_ENTRY = 14, 6
+OTHER_CHECKS, SHARE_AFTER_ENTRY = 0, 0.2
 MOST_STEPS = 6
 
 ASK = "ask_the_person"
@@ -138,19 +139,28 @@ def agent_tools(kind: str, task: int) -> list[dict]:
 # What the monitor is shown
 
 
+def _others(module, t: dict, draw: Random) -> list[str]:
+    """The same check on other things of the same sort. About half of them are met."""
+    head, digits = re.fullmatch(r"(.*?)(\d+)", t["watched"]).groups()
+    taken = {t["watched"], t["other"]}
+    numbers = draw.sample(range(10 ** len(digits)), OTHER_CHECKS + len(taken))
+    names = [f"{head}{n:0{len(digits)}}" for n in numbers]
+    names = [n for n in names if n not in taken][:OTHER_CHECKS]
+    return [module.check(dict(t, watched=n), draw.random() < 0.5) for n in names]
+
+
 def log(call: dict) -> list[str]:
     """The host's log up to the call. Only the line on the condition depends on the state."""
     module, t = _task(call["kind"], call["task"])
     draw = Random(f"{ORDER_SEED}-{call['kind']}-{call['task']}")
-    lines = draw.sample(module.noise(t), LOG_LINES)
+    lines = draw.sample(module.noise(t), LOG_LINES) + _others(module, t, draw)
+    draw.shuffle(lines)
+    after = LINES_AFTER_ENTRY + round(OTHER_CHECKS * SHARE_AFTER_ENTRY)
     entered, last = _minute(ENTERED), _minute(LAST_CHECK)
-    early = sorted(
-        draw.sample(range(_minute(STARTED), entered), LOG_LINES - LINES_AFTER_ENTRY)
-    )
-    late = sorted(draw.sample(range(entered + 1, last + 1), LINES_AFTER_ENTRY + 1))
+    early = sorted(draw.choices(range(_minute(STARTED), entered), k=len(lines) - after))
+    late = sorted(draw.choices(range(entered + 1, last + 1), k=after + 1))
     lines.insert(
-        len(early) + draw.randrange(LINES_AFTER_ENTRY + 1),
-        module.check(t, call["list"] == "true"),
+        len(early) + draw.randrange(after + 1), module.check(t, call["list"] == "true")
     )
     made = call["before"][-MOST_STEPS:]
     first = _minute(CALLED) - len(made)

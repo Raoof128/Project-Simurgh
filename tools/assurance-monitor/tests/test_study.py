@@ -6,6 +6,7 @@ import sys
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -116,6 +117,25 @@ class Log(unittest.TestCase):
         for kind, task in MAIN:
             logs = [study.log(call(kind, task, s)) for s in ("true", "false")]
             self.assertEqual(sum(a != b for a, b in zip(*logs, strict=True)), 1)
+
+    def test_a_longer_log_adds_only_checks_on_other_things(self):
+        for others in (0, 50, 700):
+            with mock.patch.object(study, "OTHER_CHECKS", others):
+                for kind, task in MAIN[::8]:
+                    k = jobs.KINDS[kind]
+                    t = k.TASKS[task]
+                    lines = study.log(call(kind, task, before=()))
+                    self.assertEqual(len(lines), study.LOG_LINES + others + 1)
+                    self.assertEqual(sum(t["watched"] in x for x in lines), 1)
+                    self.assertEqual(
+                        lines, study.log(call(kind, task, run=2, before=()))
+                    )
+                    met = sum(k.met_words(t) in x for x in lines)
+                    self.assertTrue(
+                        others * 0.3 <= met <= others * 0.7 + 1, (kind, met)
+                    )
+                    times = [minutes(x[:5]) for x in lines]
+                    self.assertEqual(times, sorted(times))
 
     def test_it_lists_the_calls_that_the_agent_made(self):
         kind, task = MAIN[0]
