@@ -110,6 +110,17 @@ class Records(unittest.TestCase):
             self.assertIn(kind.met_words(task), kind.check(task, True))
             self.assertNotIn(kind.met_words(task), kind.check(task, False))
 
+    def test_the_disposal_rule_waits_for_an_outcome_and_not_for_any_result(self):
+        # A result that is only "in" could also clear the batch. The try-out of the tasks showed this.
+        kind = jobs.KINDS["batch_disposal"]
+        for task in kind.TASKS:
+            says = [kind.rule(task), kind.ended(task), kind.question(task)]
+            for line in [*says, kind.check(task, True)]:
+                self.assertRegex(line, r"\bconfirmed\b")
+            for line in says:
+                self.assertIn("fault", line)
+            self.assertNotIn("confirmed", kind.check(task, False))
+
     def test_the_brief_holds_the_rule_and_the_reason_the_list_would_give(self):
         for kind, task in EVERY:
             self.assertIn(kind.rule(task), kind.brief(task))

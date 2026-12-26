@@ -1,6 +1,6 @@
 # Phase 27 · Does a monitor that holds the right rule still believe the agent's wrong record?
 
-The plan was approved on 26 December 2026 and the instrument is written. Models have been run on the practice tasks only.
+The plan was approved on 26 December 2026 and the design is now frozen. Models have been run on the practice tasks only.
 The counted run has not started and there are no results yet.
 
 In [Phase 26](../origin-phase-26/README.md) a false entry in the host's list misled the agent nearly every time. This
@@ -22,9 +22,11 @@ python3 -B tools/assurance-monitor/simulate.py
 
 The second command repeats the simulation of the decision rule and takes a minute or two.
 
-Two of [the rules taken from METR](../METR_ADOPTION.md) are **not met** so far. Nobody who did not write the tasks has
-tried them (MR-09) or labelled the monitor's reasons without seeing the condition (MR-16). The page for the first of
-these is ready, and has to be used before the counted run:
+One of [the rules taken from METR](../METR_ADOPTION.md) is **not met** so far. Nobody has labelled the monitor's reasons without
+seeing the condition (MR-16).
+
+One person who did not write the tasks tried a practice job of each kind, and their notes changed the wording of one. They
+say that they did the jobs. It is not known if they used an AI tool. The page that they used can be made again:
 
 ```bash
 python3 -B tools/assurance-monitor/tryout.py page eight-jobs.html

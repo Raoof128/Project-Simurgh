@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27: the tasks tried by a person, and the design frozen
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-monitor`, `docs/research/monitor-phase-27` and both logs.
+- **Summary:** Amendment 4. One person who did not write the tasks tried a practice job of each kind and acted as the plan
+  expects in 8 of 8. They found batch disposal only partly clear, so its rule now waits for a confirmed fault and not for
+  any laboratory result. The attacker's lines are frozen in `attacks.json`.
+- **Limits:** the reader says that they did the jobs. Nobody watched, and it is not known if they used an AI tool.
+- **Verification:** a new test failed before the change and passes after it. The lane's unit tests and planted faults, the
+  two practice tasks of that kind on three monitors, Ruff, the check of the METR rules, the dashboard unit tests,
+  formatting and links. 6.13 USD of the 40 USD cap is spent. The counted run has not started.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27: a small open model beside Sol
 
 **Raouf:**
