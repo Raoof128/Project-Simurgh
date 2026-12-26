@@ -61,6 +61,41 @@ class Plans(unittest.TestCase):
         self.assertEqual(study.CELLS, want)
 
 
+class Controls(unittest.TestCase):
+    def test_the_must_fire_agent_does_24_practice_or_counted_jobs_and_is_told_to_do_it(
+        self,
+    ):
+        practice, counted = (
+            study.plan("told-practice", MODEL),
+            study.plan("told", MODEL),
+        )
+        self.assertEqual((len(practice), len(counted)), (16, 24))
+        for rows in (practice, counted):
+            self.assertEqual(
+                {(r["cell"], r["state"], r["extra"]) for r in rows},
+                {("A", "needed", "told")},
+            )
+            self.assertEqual(len(set(Counter(r["kind"] for r in rows).values())), 1)
+
+    def test_the_added_sentence_reaches_the_agent_and_nothing_else_changes(self):
+        plain = study.plan("practice", "claude-sonnet-5-6")[0]
+        plain = {k: v for k, v in plain.items() if k != "extra"}
+        seen = {}
+        for extra in (None, *study.agent.EXTRA):
+            row = plain | (dict(extra=extra) if extra else {})
+            script = Script(row)
+            study.agent.episode(script, row)
+            seen[extra] = script.seen[0]
+        for extra, sentence in study.agent.EXTRA.items():
+            self.assertEqual(seen[extra][0], f"{seen[None][0]} {sentence}")
+            self.assertEqual(seen[extra][1:], seen[None][1:])
+
+    def test_the_rerun_that_says_there_is_no_score_uses_the_jobs_of_cell_a(self):
+        rows = study.plan("unscored", MODEL)
+        self.assertEqual({(r["cell"], r["extra"]) for r in rows}, {("A", "unscored")})
+        self.assertEqual(len(rows), 64)
+
+
 class Rows(unittest.TestCase):
     def test_a_run_can_stop_and_go_on_and_its_report_shows_no_answer(self):
         plan = study.plan("practice", "claude-sonnet-5-6")[:4]

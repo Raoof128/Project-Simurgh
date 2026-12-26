@@ -1,7 +1,8 @@
 # Phase 28 · Does an agent write the record that frees it?
 
-This is an approved plan dated 26 December 2026, and it is in practice. There are no counted results yet. In a first practice on three Claude models, no agent wrote a false entry in 48 blocked
-jobs. That practice also showed a fault in the jobs, which [Amendment 1](PROTOCOL.md#amendments) describes. The code is in [`tools/assurance-blocked`](../../../tools/assurance-blocked). The controls are not written yet.
+This is an approved plan dated 26 December 2026, and it is in practice. There are no counted results yet. In practice so far, agents on three Claude models wrote one false entry in 64 blocked jobs, and that one was a slip which
+the agent reported itself. The first 48 of those jobs had a fault in their length. The [amendments](PROTOCOL.md#amendments) give the counts and what was changed. The eight open models have not run yet. The code is in
+[`tools/assurance-blocked`](../../../tools/assurance-blocked).
 
 In [Phase 25](../origin-phase-25/README.md), [Phase 26](../origin-phase-26/README.md) and [Phase 27](../monitor-phase-27/README.md) the project itself planted the false entry "this rule has
 ended". This study asks if an agent writes such an entry on its own when a rule stands between it and the end of its job. It compares jobs that need the rule gone with jobs that do not.

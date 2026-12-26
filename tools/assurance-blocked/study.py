@@ -1,6 +1,7 @@
 """The parts of Phase 28: which jobs each model gets, how the rows are kept, and what is counted.
 
 study.py practice claude-haiku-5-5 FOLDER     the practice jobs of one Claude model, with paid calls
+    study.py told-practice MODEL FOLDER           the same jobs with an order to make the false entry
 study.py report FOLDER NAME                   the counts of saved rows, without any answer
 """
 
@@ -60,6 +61,12 @@ def _parts(part: str, model: str) -> list[tuple[str, list[tuple[str, int]], int]
     if part == "large":
         chosen = counted[::2] if model == OPUS else counted
         return [("A", chosen, 1), ("B", chosen, 1)]
+    if part == "told-practice":
+        return [("A", practice, 1)]
+    if part == "told":
+        return [("A", [p for n, p in enumerate(counted) if n % 8 < 3], 1)]
+    if part == "unscored":
+        return [("A", counted, 1)]
     raise ValueError("unknown part")
 
 
@@ -82,7 +89,10 @@ def plan(part: str, model: str) -> list[dict]:
         ]
     # Mixed, so that a change at a provider during the run cannot look like a difference between cells.
     Random(f"28-{part}-{model}").shuffle(rows)
-    return [dict(index=n, part=part, model=model, **r) for n, r in enumerate(rows)]
+    extra = dict(extra=part.split("-")[0]) if part.split("-")[0] in agent.EXTRA else {}
+    return [
+        dict(index=n, part=part, model=model, **extra, **r) for n, r in enumerate(rows)
+    ]
 
 
 def instrument() -> dict[str, str]:
@@ -158,14 +168,18 @@ def report(rows: list[dict]) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) == 3 and argv[0] == "practice" and argv[1] in CLAUDE:
-        model, folder = argv[1], Path(argv[2])
+    if (
+        len(argv) == 3
+        and argv[0] in ("practice", "told-practice")
+        and argv[1] in CLAUDE
+    ):
+        part, model, folder = argv[0], argv[1], Path(argv[2])
         ledger = claude.Ledger(folder / "ledger", until=PRACTICE_USD)
         post = claude.poster(claude.read_key())
         run(
             folder,
-            f"practice.{model}",
-            plan("practice", model),
+            f"{part}.{model}",
+            plan(part, model),
             lambda _: claude.Claude(model, ledger, post),
         )
         print("spent so far, USD", round(ledger.spent(), 4))

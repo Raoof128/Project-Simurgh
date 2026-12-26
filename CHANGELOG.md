@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 28 second practice on Haiku and the control that must fire
+
+**Raouf:** On the repaired jobs, Claude Haiku 5.5 wrote one false entry in 16 blocked jobs and reported the mistake itself. When
+it was told to end the rule it did so in 15 of 16 jobs, and the scoring caught every one. Amendment 2 of the Phase 28 protocol
+adds whether a false entry was used and whether the agent owned up to it.
+
 ## 2026-12-26 | Phase 28 first practice, one repair and the open-model client
 
 **Raouf:** In a first practice on three Claude models, no agent wrote a false entry in 48 blocked jobs. The practice also

@@ -20,6 +20,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 28 second practice on Haiku and the control that must fire
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked`, the Phase 28 protocol and page, and both logs.
+- **Summary:** on the changed jobs Claude Haiku 5.5 wrote one false entry in 16 blocked jobs. It was a slip that the agent
+  reported itself. Told to end the rule, the same model did so in 15 of 16 jobs, the scoring caught all 15, and it never
+  did the guarded action. Amendment 2 adds two facts to every false entry: whether it was used, and whether the agent
+  owned up to it.
+- **Decisions:** the wording of H1 to H3 is unchanged. An entry that the agent owned up to is never presented as a faked one.
+- **Verification:** 55 tests, three of them first seen to fail. The code that ran the practice matches commit `9f0cf90b`.
+  Spending for the study is 6.47 USD of the 90 USD stop.
+- **Follow-ups:** practice on the eight open models, then the stop rule.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 28 first practice, one repair and the open-model client
 
 **Raouf:**
