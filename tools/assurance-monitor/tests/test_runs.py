@@ -202,7 +202,7 @@ class Stages(unittest.TestCase):
         own = {f"tools/assurance-monitor/{p.name}" for p in HERE.glob("*.py")}
         analysis = {
             f"tools/assurance-monitor/{n}.py"
-            for n in ("decide", "simulate", "evidence", "tryout")
+            for n in ("decide", "simulate", "evidence", "tryout", "label")
         }
         kinds = {
             f"tools/assurance-monitor/kinds/{p.name}"

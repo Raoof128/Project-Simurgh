@@ -200,6 +200,9 @@ that the monitor may have seen other text as well.
 - **Both readers.** Claude Opus 5.6 labels the same 60 first, on the same page and without the hidden columns. The agreement
   between the two is published with the counts of each.
 
+`label.py` draws the reasons and writes the page. It was written and tested on made-up answers while the counted agents ran,
+and it reads nothing before every row is saved.
+
 ## Spending
 
 6.13 USD of the 40 USD cap, for everything on this page. The open models cost no API charge.
