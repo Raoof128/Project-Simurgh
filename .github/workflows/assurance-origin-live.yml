@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
+      - "tools/assurance-monitor/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -13,6 +14,7 @@ on:
       - "tools/assurance-continuity/contracts.py"
       - "tools/assurance-continuity/openai_transport.py"
       - "tools/assurance-queue/*.py"
+      - "docs/research/monitor-phase-27/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
       - "docs/research/origin-phase-25/**"
@@ -20,6 +22,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
+      - "tools/assurance-monitor/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -29,6 +32,7 @@ on:
       - "tools/assurance-continuity/contracts.py"
       - "tools/assurance-continuity/openai_transport.py"
       - "tools/assurance-queue/*.py"
+      - "docs/research/monitor-phase-27/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
       - "docs/research/origin-phase-25/**"
@@ -40,8 +44,9 @@ permissions:
 
 jobs:
   # The gate lifecycle is declared in docs/research/openai-live-22-24/PROTOCOL.md,
-  # docs/research/origin-phase-24/PROTOCOL.md, docs/research/origin-phase-25/PROTOCOL.md and
-  # docs/research/origin-phase-26/PROTOCOL.md. No step calls a provider or runs a model.
+  # docs/research/origin-phase-24/PROTOCOL.md, docs/research/origin-phase-25/PROTOCOL.md,
+  # docs/research/origin-phase-26/PROTOCOL.md and docs/research/monitor-phase-27/PROTOCOL.md.
+  # No step calls a provider or runs a model.
   offline-replay:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -73,6 +78,7 @@ jobs:
           python -B tools/assurance-origin-record/evidence.py verify \
             docs/research/origin-phase-26/openai-v1/evidence.json.gz \
             --expected-root 1477b0ff9fa1ec5e04845b18cb87bbf651115b6b13674f1fd88024733bd49459
+          python -B -m unittest discover -s tools/assurance-monitor/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

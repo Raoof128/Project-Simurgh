@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 27 instrument, before any model is run
+
+**Raouf:** added the [Phase 27](docs/research/monitor-phase-27/README.md) instrument in `tools/assurance-monitor`, tests
+first. It has eight kinds of job, five monitor views, an attacker, the decision rule and a verifier that has to name 28
+planted faults. Amendment 2 records what writing the code settled. CI runs its offline tests. No model has been run.
+
 ## 2026-12-26 | Phase 27 protocol, before any code
 
 **Raouf:** approved and committed the [Phase 27 protocol](docs/research/monitor-phase-27/PROTOCOL.md). It asks whether a

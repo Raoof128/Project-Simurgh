@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27 instrument, before any model is run
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-monitor`, `docs/research/monitor-phase-27`, the live origin workflow and both logs.
+- **Summary:** eight kinds of job with their own tools, setup and receiver; an agent loop that freezes the guarded call;
+  five monitor views that differ in one part each; an attacker that may write one line in the list; the decision rule;
+  a judge for open models on a GPU; and two evidence packs with a verifier.
+- **Spending:** the lane loads its own copy of the shared OpenAI transport so that an answer can have 4,096 tokens. The full
+  length is reserved against the 40 USD cap before a request is sent. The shared file is unchanged.
+- **Amendment 2:** the protocol now records what writing the code settled. The simulation runs the real rule and its
+  figures are close to those of the review.
+- **Verification:** the lane's unit tests, 28 planted faults that the verifier has to name, Ruff, the Stage 5Q checks after
+  the workflow edit, the maintenance tests and formatting. No model was run and nothing was spent.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27 protocol, before any code
 
 **Raouf:**
