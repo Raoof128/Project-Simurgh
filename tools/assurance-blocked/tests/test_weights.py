@@ -127,6 +127,20 @@ class Served(unittest.TestCase):
             len({m["base"].split("/")[0] for m in weights.MODELS.values()}), 8
         )
 
+    def test_a_model_can_have_its_own_length_and_number_of_jobs_at_once(self):
+        def of(name, flag):
+            line = weights.command(name)
+            return line[line.index(flag) + 1]
+
+        self.assertEqual(of("gemma", "--max-model-len"), str(weights.MAX_CONTEXT))
+        self.assertEqual(of("glm", "--max-model-len"), "24576")
+        self.assertEqual(of("inkling", "--max-num-seqs"), "4")
+        for name in weights.MODELS:
+            # Twice the longest prompt seen so far has to fit, with an answer of full length.
+            self.assertGreaterEqual(
+                int(of(name, "--max-model-len")), 2 * 8_049 + weights.MAX_OUTPUT, name
+            )
+
 
 class Card(unittest.TestCase):
     def go(self, program: str, ready: bool, work=lambda argv: 0):

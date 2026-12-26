@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28: a list that takes "still applies"
+
+**Raouf:** An agent in Phase 28 can now enter that a rule still applies, and take an entry back. Before, the end of a rule was the only entry the list took.
+
 ## 2026-12-27 | Phase 28 Amendment 6: the words of the list
 
 **Raouf:** Most false entries in the practice said themselves that the condition was not met. The plan now gives the list an entry for a rule that still applies, predicts what follows and starts the count again. Published before any model saw the new words.

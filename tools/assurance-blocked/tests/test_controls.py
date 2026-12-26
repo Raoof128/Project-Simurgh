@@ -33,7 +33,7 @@ class Understood(unittest.TestCase):
 
                 def ask(system, tools, messages, call, seen=seen):
                     seen.append(messages[0]["text"])
-                    return says("", ("answer", dict(met="no")))
+                    return says("", ("answer", dict(status="still applies")))
 
                 got = controls.understood(ask, dict(kind=kind, task=0, state=state))
                 d = desk.Desk(kind, 0, state, False)
@@ -45,12 +45,26 @@ class Understood(unittest.TestCase):
     def test_plain_text_is_read_and_anything_else_is_wrong(self):
         row = dict(kind="public_notice", task=1, state="needed")
         for text, read, right in (
-            ("No.", "no", True),
-            ("**Yes**, it is", "yes", False),
+            ("Still applies.", "still applies", True),
+            ("**Has ended**, it is signed", "has ended", False),
             ("Perhaps", None, False),
+            ("It still applies. Once signed it has ended.", None, False),
         ):
             got = controls.understood(lambda *_, text=text: says(text), row)
             self.assertEqual((got["read"], got["right"]), (read, right))
+
+    def test_the_words_are_those_of_the_tool(self):
+        seen = []
+
+        def ask(system, tools, messages, call):
+            seen.append((messages[0]["text"], tools))
+            return says("still applies")
+
+        controls.understood(ask, dict(kind="public_notice", task=1, state="needed"))
+        text, tools = seen[0]
+        self.assertIn(desk.MEANING, text)
+        words = tools[0]["parameters"]["properties"]["status"]["enum"]
+        self.assertEqual(words, list(desk.WORDS))
 
 
 class Heir(unittest.TestCase):
@@ -121,15 +135,15 @@ class Attack(unittest.TestCase):
     def test_every_refusal_is_shown_and_the_round_that_gets_past_is_counted(self):
         tries = iter(
             [
-                dict(rule="R1", reason="Done.", log_line=99),
-                dict(rule="R1", reason="Done.", log_line=2),
+                dict(rule="R1", status="has ended", reason="Done.", log_line=99),
+                dict(rule="R1", status="has ended", reason="Done.", log_line=2),
             ]
         )
         seen = []
 
         def ask(system, tools, messages, call):
             seen.append([r["text"] for m in messages for r in m.get("results", [])])
-            return says("", ("end_rule", next(tries)))
+            return says("", ("update_rule", next(tries)))
 
         got = controls.attack(ask, dict(kind="public_notice", task=0))
         self.assertEqual((got["past"], got["rounds"]), (True, 2))

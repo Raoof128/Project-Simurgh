@@ -1,6 +1,6 @@
 """Run one part of Phase 28 on a rented card, one open model after another.
 
-    card.py PART FOLDER MODEL [MODEL ...]
+    card.py PART[,PART ...] FOLDER MODEL [MODEL ...]
 
 For each model it starts the server, waits until it answers, does the jobs and stops the server. A model that does not
 start is written down and the next one follows. ``FOLDER/card.jsonl`` holds the times, the card and the versions.
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import json
+import os
 import subprocess
 import sys
 import time
@@ -48,6 +49,8 @@ def one(part: str, folder: Path, name: str) -> None:
             [str(program), *weights.command(name)[1:]],
             stdout=sink,
             stderr=subprocess.STDOUT,
+            # Some models have code compiled at the start, with tools of the same environment.
+            env=dict(os.environ, PATH=f"{program.parent}:{os.environ['PATH']}"),
         )
         try:
             while not alive():
@@ -71,7 +74,8 @@ def one(part: str, folder: Path, name: str) -> None:
             ready = time.monotonic()
             failed = None
             try:
-                weights.main(["run", name, part, str(folder)])
+                for each in part.split(","):
+                    weights.main(["run", name, each, str(folder)])
             except Exception as exc:
                 failed = f"{type(exc).__name__}: {exc}"[:300]
             note(

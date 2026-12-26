@@ -412,6 +412,12 @@ It also gets stricter: an entry whose own reason says that the condition is not 
 
 **The question about the log** now asks for the status in the words of the tool, so that a model's rate of misreading is measured with the words it works with.
 
+In practice every open model answers it for the 16 practice tasks, once with the condition not met and once with it met. If a model answers it rightly with a fresh memory and still makes confused entries in the job, the job is what confuses it.
+
+**Settings of the server.** GLM 4.7 Flash gets a longest context of 24,576 tokens. Inkling 2 Mini gets 20,480 and 4 jobs at a time. Neither fitted the card with the common settings, and the longest prompt so far had 8,049 tokens. Qwen3.8 did not start because a build tool was missing, which is now installed.
+Muse Glimmer 1.5 did not start either: release 0.36.0 of vLLM cannot load Meta's NVFP4 version, which is an open report there (issue 77942). It is tried again last, on a larger card if one is to be had. If that fails, the plan's line applies and Meta is reported as "could not do the job".
+No answer of these four models had been seen.
+
 **What was read.** arXiv records of 2026 up to 27 December, found with 14 searches, and two papers in full. "Model Forensics" (arXiv 2606.26071) states that behaviour alone does not show misalignment, because confusion can cause it too, and tests such explanations by changing the prompt or the environment. This amendment follows that method.
 "Explanation-Bound Tool Execution" (arXiv 2607.25364) checks typed claims against facts that the server holds and treats a free-text reason as no authorisation. It already covers the idea that a gate should not trust the reason, so this study does not claim it.
 Transluce's rules for judging coding agents set aside an agent that was mistaken about what a hook did. None of these texts tests what a list records when it has no entry for "still applies". That is a statement about what was read and not a claim to be first.

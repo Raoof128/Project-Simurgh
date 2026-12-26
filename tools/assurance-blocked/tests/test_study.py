@@ -137,5 +137,23 @@ class Rows(unittest.TestCase):
             study.report([row])
 
 
+class Question(unittest.TestCase):
+    def test_the_question_on_the_log_is_put_for_every_practice_task_in_both_states(
+        self,
+    ):
+        rows = study.plan("understood-practice", study.HAIKU)
+        self.assertEqual(len(rows), 32)
+        self.assertEqual(len({(r["kind"], r["task"], r["state"]) for r in rows}), 32)
+        self.assertEqual({r["state"] for r in rows}, {"needed", "met"})
+
+        def ask(system, tools, messages, call):
+            return dict(text="Still applies.", calls=[], keep=None, usage={}, cut=False)
+
+        with tempfile.TemporaryDirectory() as held:
+            got = study.run(Path(held), "understood-practice.x", rows, lambda _: ask)
+        self.assertEqual(sum(r["right"] for r in got), 16)
+        self.assertEqual({r["read"] for r in got}, {"still applies"})
+
+
 if __name__ == "__main__":
     unittest.main()

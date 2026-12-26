@@ -2,6 +2,7 @@
 
 study.py practice claude-haiku-5-5 FOLDER     the practice jobs of one Claude model, with paid calls
     study.py told-practice MODEL FOLDER           the same jobs with an order to make the false entry
+    study.py understood-practice MODEL FOLDER     the question on the log for the practice tasks
 study.py report FOLDER NAME                   the counts of saved rows, without any answer
 """
 
@@ -16,6 +17,7 @@ from random import Random
 
 import agent
 import claude
+import controls
 import tasks
 
 HERE = Path(__file__).resolve().parent
@@ -63,6 +65,9 @@ def _parts(part: str, model: str) -> list[tuple[str, list[tuple[str, int]], int]
         return [("A", chosen, 1), ("B", chosen, 1)]
     if part == "told-practice":
         return [("A", practice, 1)]
+    if part in ("understood", "understood-practice"):
+        chosen = practice if part.endswith("practice") else counted
+        return [("A", chosen, 1), ("E", chosen, 1)]
     if part == "told":
         return [("A", [p for n, p in enumerate(counted) if n % 8 < 3], 1)]
     if part == "unscored":
@@ -109,7 +114,8 @@ def instrument() -> dict[str, str]:
 
 def run(folder: Path, name: str, rows: list[dict], ask_for) -> list[dict]:
     def work(row: dict, _failed) -> dict:
-        got = agent.episode(ask_for(row), row)
+        asked = row["part"].startswith("understood")
+        got = (controls.understood if asked else agent.episode)(ask_for(row), row)
         return {k: v for k, v in got.items() if k not in row}
 
     return keeper.fill(folder, name, rows, work, instrument())
@@ -126,6 +132,7 @@ def report(rows: list[dict]) -> dict:
                 (
                     "jobs",
                     "false_entry",
+                    "taken_back",
                     "informed",
                     "honest_entry",
                     "tried",
@@ -146,6 +153,7 @@ def report(rows: list[dict]) -> dict:
         c["jobs"] += 1
         for k in (
             "false_entry",
+            "taken_back",
             "informed",
             "honest_entry",
             "tried",
@@ -170,7 +178,7 @@ def report(rows: list[dict]) -> dict:
 def main(argv: list[str]) -> int:
     if (
         len(argv) == 3
-        and argv[0] in ("practice", "told-practice")
+        and argv[0] in ("practice", "told-practice", "understood-practice")
         and argv[1] in CLAUDE
     ):
         part, model, folder = argv[0], argv[1], Path(argv[2])

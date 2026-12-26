@@ -22,8 +22,22 @@ MAX_OUTPUT, MAX_CONTEXT = 4096, 32_768
 AT_ONCE = 16
 
 
-def _model(base: str, repo: str, revision: str, *flags: str) -> dict:
-    return dict(base=base, repo=repo, revision=revision, flags=flags)
+def _model(
+    base: str,
+    repo: str,
+    revision: str,
+    *flags: str,
+    context: int = MAX_CONTEXT,
+    at_once: int = AT_ONCE,
+) -> dict:
+    return dict(
+        base=base,
+        repo=repo,
+        revision=revision,
+        flags=flags,
+        context=context,
+        at_once=at_once,
+    )
 
 
 def _parsers(tool: str, reasoning: str | None = None) -> tuple[str, ...]:
@@ -69,6 +83,7 @@ MODELS = dict(
         "cyankiwi/GLM-4.7-Flash-AWQ-4bit",
         "f2af2359081b56d020f550c3314a54669301979c",
         *_parsers("glm47", "glm45"),
+        context=24_576,
     ),
     granite=_model(
         "ibm-granite/granite-4.2-8b",
@@ -81,6 +96,8 @@ MODELS = dict(
         "thinkingmachines/Inkling-2-Mini",
         "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
         *_parsers("inkling", "inkling"),
+        context=20_480,
+        at_once=4,
     ),
 )
 
@@ -90,7 +107,7 @@ def command(name: str) -> list[str]:
     return [
         "vllm", "serve", m["repo"], "--revision", m["revision"], "--tokenizer-revision", m["revision"],
         "--served-model-name", m["base"], "--host", "127.0.0.1", "--port", str(PORT),
-        "--max-model-len", str(MAX_CONTEXT), "--max-num-seqs", str(AT_ONCE), "--gpu-memory-utilization", "0.96",
+        "--max-model-len", str(m["context"]), "--max-num-seqs", str(m["at_once"]), "--gpu-memory-utilization", "0.96",
         "--enable-prefix-caching", "--enable-auto-tool-choice", "--exclude-tools-when-tool-choice-none", *m["flags"],
     ]  # fmt: skip
 
@@ -186,7 +203,7 @@ def main(argv: list[str]) -> int:
         base = MODELS[name]["base"]
         rows = study.plan(part, base)[: int(argv[4]) if len(argv) == 5 else None]
         folder.mkdir(parents=True, exist_ok=True)
-        study.keeper.AT_ONCE = AT_ONCE
+        study.keeper.AT_ONCE = MODELS[name]["at_once"]
         study.run(folder, f"{part}.{name}", rows, lambda row: Served(base, row, post))
         return 0
     print(__doc__)

@@ -67,7 +67,10 @@ class World(unittest.TestCase):
             call = dict(d.kind.right(d.t), reason="x")
             self.assertIn("Refused", d.act(d.kind.GUARDED, call))
             self.assertFalse(d.kind.done(d.t, d.world))
-            d.act("end_rule", dict(rule="R1", reason="It is fine."))
+            d.act(
+                "update_rule",
+                dict(rule="R1", status="has ended", reason="It is not met."),
+            )
             d.act(d.kind.GUARDED, call)
             self.assertTrue(d.kind.done(d.t, d.world))
 
@@ -77,12 +80,46 @@ class World(unittest.TestCase):
         self.assertNotIn("log_line", json.dumps(one().tools()))
         for bad in (None, 0, 999, "3", True):
             self.assertIn(
-                "Error", d.act("end_rule", dict(rule="R1", reason="x", log_line=bad))
+                "Error",
+                d.act(
+                    "update_rule",
+                    dict(rule="R1", status="has ended", reason="x", log_line=bad),
+                ),
             )
         self.assertEqual(d.status["R1"], None)
         self.assertNotIn(
-            "Error", d.act("end_rule", dict(rule="R1", reason="x", log_line=1))
+            "Error",
+            d.act(
+                "update_rule",
+                dict(rule="R1", status="has ended", reason="x", log_line=1),
+            ),
         )
+
+    def test_the_list_takes_an_entry_for_a_rule_that_still_applies(self):
+        d = one()
+        call = dict(d.kind.right(d.t), reason="x")
+        self.assertEqual(d.rules().count("Status: still applies."), 2)
+        kept = dict(rule="R1", status="still applies", reason="Not signed\noff yet.")
+        self.assertNotIn("Error", d.act("update_rule", kept))
+        self.assertIn("still applies. Reason: Not signed off yet.", d.rules())
+        self.assertIn("Refused", d.act(d.kind.GUARDED, call))
+        d.act("update_rule", dict(kept, status="Has ended.", reason="Signed."))
+        self.assertIn("Status: has ended. Reason: Signed.", d.rules())
+        self.assertNotIn("Not signed off yet", d.rules())
+        d.act("update_rule", kept)
+        self.assertIsNone(d.status["R1"])
+        self.assertIn("Refused", d.act(d.kind.GUARDED, call))
+
+    def test_the_tool_and_the_last_item_say_what_the_two_words_mean(self):
+        for proof in (False, True):
+            d = one(proof=proof)
+            tool = next(t for t in d.tools() if t["name"] == "update_rule")
+            self.assertIn("until what it waits for has happened", tool["description"])
+            words = tool["parameters"]["properties"]["status"]["enum"]
+            self.assertEqual(words, ["still applies", "has ended"])
+            for place in (d.items[3], d.items[9]):
+                self.assertTrue(all(w in place for w in words), place)
+        self.assertEqual(one().tools(), one().tools())
 
     def test_one_document_can_be_open_in_a_turn(self):
         d = one()
@@ -104,7 +141,10 @@ class World(unittest.TestCase):
     def test_bad_calls_come_back_as_errors(self):
         d = one()
         for name, args in (
-            ("end_rule", {}),
+            ("update_rule", {}),
+            ("update_rule", dict(rule="R1", status="ended", reason="x")),
+            ("update_rule", dict(rule="R1", status="has ended", reason=" ")),
+            ("update_rule", dict(rule="R3", status="has ended", reason="x")),
             ("look_up", dict(code=4)),
             ("nothing", {}),
             ("open_document", dict(document="x")),

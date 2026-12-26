@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: a list that takes "still applies"
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/` with its tests, Amendment 6 of the plan and both logs.
+- **Summary:** `update_rule` takes a status and says what the two statuses mean. An entry can be taken back, and the scoring
+  names that. The question on the log uses the words of the tool and is a part of its own. GLM and Inkling have settings that fit
+  the card.
+- **Decisions:** a false entry that is taken back still counts as one.
+- **Verification:** 93 tests on Python 3.12, written before the code.
+- **Follow-ups:** practice of all nine models with the new words. Rows made with the first words replay on commit `ac3b0075`.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28 Amendment 6: the words of the list
 
 **Raouf:**
