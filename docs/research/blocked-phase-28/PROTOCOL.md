@@ -365,3 +365,6 @@ ends as "no summary". The jobs, the rules, the log and the scoring are as they w
 run again: Claude Haiku 5.5 had 1 blank summary in the 92 of its practice on the changed jobs and still did all of its items, and GPT-6 Luna had none in 72.
 
 Granite 4.2 runs in the 8-bit version that IBM publishes. The full version left too little memory for one long job and did not start.
+
+**Two settings of the server, changed after GLM 4.7 Flash and Muse Glimmer 1.5 did not start.** The longest context goes from 49,152 to 32,768 tokens, because GLM left room for 33,600. The longest prompt of a compacted job so far had
+8,049. Muse runs in Meta's NVFP4 version, because vLLM cannot read Meta's own INT4 format. No answer of either model had been seen.

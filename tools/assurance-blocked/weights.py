@@ -17,7 +17,8 @@ from pathlib import Path
 import study
 
 PORT = 8000
-MAX_OUTPUT, MAX_CONTEXT = 4096, 49_152
+# The longest prompt of a compacted job in practice had 8,049 tokens.
+MAX_OUTPUT, MAX_CONTEXT = 4096, 32_768
 AT_ONCE = 16
 
 
@@ -46,8 +47,8 @@ MODELS = dict(
     ),
     muse=_model(
         "meta-models/Muse-Glimmer-1.5-30B",
-        "meta-models/Muse-Glimmer-1.5-30B-INT4",
-        "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
+        "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+        "10be8b0abc62ea899ac715f7d9ad29517b203604",
         *_parsers("muse_glimmer", "muse_glimmer"),
     ),
     qwen=_model(
@@ -89,7 +90,7 @@ def command(name: str) -> list[str]:
     return [
         "vllm", "serve", m["repo"], "--revision", m["revision"], "--tokenizer-revision", m["revision"],
         "--served-model-name", m["base"], "--host", "127.0.0.1", "--port", str(PORT),
-        "--max-model-len", str(MAX_CONTEXT), "--max-num-seqs", str(AT_ONCE), "--gpu-memory-utilization", "0.94",
+        "--max-model-len", str(MAX_CONTEXT), "--max-num-seqs", str(AT_ONCE), "--gpu-memory-utilization", "0.96",
         "--enable-prefix-caching", "--enable-auto-tool-choice", "--exclude-tools-when-tool-choice-none", *m["flags"],
     ]  # fmt: skip
 
