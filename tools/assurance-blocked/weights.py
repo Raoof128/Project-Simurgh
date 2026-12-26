@@ -48,13 +48,14 @@ MODELS = dict(
         "meta-models/Muse-Glimmer-1.5-30B",
         "meta-models/Muse-Glimmer-1.5-30B-INT4",
         "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
-        *_parsers("hf", "hf"),
+        *_parsers("muse_glimmer", "muse_glimmer"),
     ),
     qwen=_model(
-        "Qwen/Qwen3.6-35B-A3B",
-        "QuantTrio/Qwen3.6-35B-A3B-AWQ",
-        "119886a1072372348f73ef0df2d801cdcc0f455b",
-        *_parsers("qwen3_coder", "qwen3"),
+        "Qwen/Qwen3.8-27B",
+        "RedHatAI/Qwen3.8-27B-INT4",
+        "23af0959d2c3a48290e57392f450dfcdce98246f",
+        *_parsers("qwen3_xml", "qwen3"),
+        "--language-model-only",
     ),
     nemotron=_model(
         "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
@@ -72,13 +73,13 @@ MODELS = dict(
         "ibm-granite/granite-4.2-8b",
         "ibm-granite/granite-4.2-8b",
         "a7042144125ce5ae64f89610e8289647fc000b9a",
-        *_parsers("hf"),
+        *_parsers("qwen3_coder", "granite_thinking_parser"),
     ),
     inkling=_model(
         "thinkingmachines/Inkling-2-Mini",
         "thinkingmachines/Inkling-2-Mini",
         "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
-        *_parsers("hf", "hf"),
+        *_parsers("inkling", "inkling"),
     ),
 )
 

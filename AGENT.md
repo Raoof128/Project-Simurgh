@@ -24,11 +24,13 @@ one machine's local agent configuration:
 
 **Raouf:**
 
-- **Scope:** `tools/assurance-blocked/card.py`, `open_models.ipynb`, the open-model list, their tests and both logs.
+- **Scope:** `tools/assurance-blocked/card.py`, `open_models.ipynb`, the open-model list, their tests, the protocol
+  (Amendment 3) and both logs.
 - **Summary:** a runner that serves one open model after another on a rented card, does the jobs and writes down a model
   that does not start. A notebook asks Colab for an NVIDIA L4 and lets an outside reader run the practice without a key.
-- **Decisions:** Muse Glimmer 1.5 uses the 4-bit version that Meta publishes. Qwen3.6-35B-A3B has no version that fits
-  24 GB yet, so practice settles how that company takes part.
+- **Decisions:** Muse Glimmer 1.5 uses the 4-bit version that Meta publishes. Alibaba takes part
+  with Qwen3.8-27B, because no version of Qwen3.6-35B-A3B leaves room on 24 GB (Amendment 3). Muse, Granite and Inkling
+  use the parsers made for them.
 - **Verification:** 58 tests on Python 3.12, three of them for the runner and the notebook.
 - **Follow-ups:** practice on the open models.
 
