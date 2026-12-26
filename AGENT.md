@@ -20,6 +20,24 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/monitor-phase-27` and both logs. Documents only.
+- **Summary:** an approved protocol that asks whether a monitor with the right rule and the host's own log does worse
+  once it also reads the agent's account, which repeats a false entry in good faith. It has eight kinds of task and real
+  tool calls against a scripted receiver. It is the first study under the rules taken from METR.
+- **Review:** version 1 did not pass as written. Its main test would have held in 66% to 88% of simulations for a monitor
+  that was only less strict about everything. Version 2 compares early calls with allowed ones, adds a second comparison
+  and replaces the neutral text with an equally confident claim on another matter. The protocol lists each change.
+- **Verification:** simulations of the decision rule, the check of the 24 rules, formatting, relative links, the
+  maintenance tests and the dashboard unit tests.
+- **Spending:** Raouf approved a cap of 40 USD for the OpenAI models. Nothing has been spent. Four small open models are
+  to run on the project's Colab plan, with no key or private file sent there.
+- **Not met:** MR-09 and MR-16. Nobody who did not write the tasks has agreed to try them or to label the reasons.
+- **Follow-up:** read the rest of the papers, then the instrument, tests first, and a push before the first capture.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 26 results on Qwen3-4B and three OpenAI models
 
 **Raouf:**

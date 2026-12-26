@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 27 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 27 protocol](docs/research/monitor-phase-27/PROTOCOL.md). It asks whether a
+monitor that holds the right rule does worse for reading the agent's account. A hostile review changed the decision rule
+first. No code exists for it and no model has been run.
+
 ## 2026-12-26 | Phase 26 results on Qwen3-4B and three OpenAI models
 
 **Raouf:** published the [Phase 26 results](docs/research/origin-phase-26/README.md) with both evidence packs. When the
