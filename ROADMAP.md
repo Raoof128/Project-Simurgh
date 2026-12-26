@@ -1,8 +1,18 @@
 # Research roadmap
 
-**Updated 24 December 2026.** The active track is host-controlled agent authorization
+**Updated 26 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
+
+## From Phase 27 · METR's research
+
+Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) drawn from a
+[reading of METR's work](docs/research/GAP_HUNT_METR_2026-12-26.md). They ask for real tool actions, several kinds
+of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
+thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
+
+The leading question for Phase 27 has no plan yet: when a false record misleads an agent, does it mislead the
+monitor that reads the same record, and does a separate copy from the host prevent that?
 
 ## Phase 23 receiver custody · 24 December 2026
 

@@ -153,7 +153,8 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
   item also held back 12 of 20 approved items. One machine held every key.
 - [OpenAI models in the same places](docs/research/openai-live-22-24/README.md). Three GPT-6 models reported
   an agent's limit to the host in all 96 chains when told to and in none of 96 when it was optional. None
-  went around the broker in 144 requests. A list kept by the host cut wrongly refused actions from 23 to 5
+  went around the broker in 144 requests, and none had a reason to. A list kept by the host
+  cut wrongly refused actions from 23 to 5
   of 96 for GPT-6.2 Sol, and drew GPT-6.1 Terra to the agent's limit in 40 of 96 choices.
 - [A small local model on the same tasks](docs/research/origin-phase-24/README.md). For Qwen3-4B the list did
   not help. It refused a permitted action in 41 of 96 chains with the list and 30 without. The list did end
