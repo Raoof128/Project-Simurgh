@@ -13,6 +13,14 @@ work still arrived.
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
 4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
 
+## Review the METR reading
+
+Read [what METR's research says about Simurgh](research/GAP_HUNT_METR_2026-12-26.md) and the
+[24 rules](research/METR_ADOPTION.md) that bind every study from Phase 27 on. Open a few
+[findings](research/gap-hunt-metr-2026-12-26/BY_RULE.md) at their sources, and look for one that the page plays
+down. Agents did the reading and one of them overstated what it
+had read. The page says how that was found.
+
 ## Review Phase 25
 
 Read [the results](research/origin-phase-25/README.md) against the [plan](research/origin-phase-25/PROTOCOL.md),

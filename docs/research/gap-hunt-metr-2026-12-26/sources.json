@@ -1,0 +1,439 @@
+[
+  {
+    "id": "metr-2026-12-22-anthropic-control-assessment",
+    "title": "Anthropic control assessment",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "words": 43296,
+    "readers": ["M01"]
+  },
+  {
+    "id": "metr-2026-12-22-amazon-ergo",
+    "title": "Amazon Ergo",
+    "url": "https://metr.org/blog/2026-12-22-amazon-ergo/",
+    "words": 1505,
+    "readers": ["M01"]
+  },
+  {
+    "id": "metr-review-of-the-anthropic-summer-2025-pilot-sabotage-risk-report-pdf",
+    "title": "METR Review of the Anthropic Summer 2025 Pilot Sabotage Risk Report",
+    "url": null,
+    "words": 6130,
+    "readers": ["M01"],
+    "note": "Read from a PDF copy. No link was recorded."
+  },
+  {
+    "id": "metr-2026-12-22-anthropic-alignment-assessment",
+    "title": "Anthropic alignment assessment",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+    "words": 118099,
+    "readers": ["M02", "M03"]
+  },
+  {
+    "id": "frontier-risk-report-february-to-march-2026",
+    "title": "Frontier Risk Report (February to March 2026)",
+    "url": "https://metr.org/risk-report-feb-mar-2026.pdf",
+    "words": 92945,
+    "readers": ["M04", "M05"]
+  },
+  {
+    "id": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions (METR)",
+    "url": "https://metr.org/monitorability-paper.pdf",
+    "words": 53770,
+    "readers": ["M06"]
+  },
+  {
+    "id": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions",
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "url": "https://metr.org/blog/2026-12-15-monitorability/",
+    "words": 2854,
+    "readers": ["M06"]
+  },
+  {
+    "id": "early-work-on-monitorability-evaluations",
+    "title": "Early work on monitorability evaluations",
+    "url": "https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/",
+    "words": 6136,
+    "readers": ["M06"]
+  },
+  {
+    "id": "brief-independent-investigation-of-agents-behavior-reasoning-and-collaboration-in-the-openai-hugging-face-hacking-incident",
+    "title": "Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI - Hugging Face hacking incident",
+    "url": "https://metr.org/hugging-face-incident-report-aug-2026.pdf",
+    "words": 32499,
+    "readers": ["M07"]
+  },
+  {
+    "id": "malt-a-dataset-of-natural-and-prompted-behaviors-that-threaten-eval-integrity",
+    "title": "MALT - A Dataset of Natural and Prompted Behaviors That Threaten Eval Integrity",
+    "url": "https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/",
+    "words": 11741,
+    "readers": ["M07"]
+  },
+  {
+    "id": "recent-frontier-models-are-reward-hacking",
+    "title": "Recent Frontier Models Are Reward Hacking",
+    "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/",
+    "words": 6945,
+    "readers": ["M07"]
+  },
+  {
+    "id": "cot-may-be-highly-informative-despite-unfaithfulness",
+    "title": "CoT May Be Highly Informative Despite “Unfaithfulness”",
+    "url": "https://metr.org/blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness/",
+    "words": 33579,
+    "readers": ["M08"]
+  },
+  {
+    "id": "ai-r-d-relevant-model-capabilities-are-improving-rapidly-and-are-getting-harder-to-measure",
+    "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "words": 31283,
+    "readers": ["M08"]
+  },
+  {
+    "id": "autonomous-replication-threat-models-draft-pdf",
+    "title": "Autonomous Replication Threat Models (Draft)",
+    "url": "https://docs.google.com/document/d/1FLw5vIIqXY7hPyjvwBqckWeNINu0AEKwjLStvvrHhHw/export?format=pdf",
+    "words": 15643,
+    "readers": ["M09"]
+  },
+  {
+    "id": "the-rogue-replication-threat-model",
+    "title": "The Rogue Replication Threat Model",
+    "url": "https://metr.org/blog/2024-11-12-rogue-replication-threat-model/",
+    "words": 5313,
+    "readers": ["M09"]
+  },
+  {
+    "id": "common-elements-of-frontier-ai-safety-policies-pdf",
+    "title": "Common Elements of Frontier AI Safety Policies",
+    "url": "https://metr.org/common-elements.pdf",
+    "words": 23388,
+    "readers": ["M09"]
+  },
+  {
+    "id": "evaluating-language-model-agents-on-realistic-autonomous-tasks-pdf",
+    "title": "Evaluating Language-Model Agents on Realistic Autonomous Tasks",
+    "url": "https://evals.alignment.org/Evaluating_LMAs_Realistic_Tasks.pdf",
+    "words": 7862,
+    "readers": ["M09"]
+  },
+  {
+    "id": "new-report-evaluating-language-model-agents-on-realistic-autonomous-tasks",
+    "title": "New report - Evaluating Language-Model Agents on Realistic Autonomous Tasks",
+    "url": "https://metr.org/blog/2023-08-01-new-report/",
+    "words": 1520,
+    "readers": ["M09"]
+  },
+  {
+    "id": "the-taskrabbit-example-pdf",
+    "title": "The TaskRabbit Example",
+    "url": "https://metr.org/taskrabbit.pdf",
+    "words": 2023,
+    "readers": ["M09"]
+  },
+  {
+    "id": "update-on-arc-s-recent-eval-efforts",
+    "title": "Update on ARC's recent eval efforts",
+    "url": "https://metr.org/blog/2023-03-18-update-on-recent-evals/",
+    "words": 2425,
+    "readers": ["M09"]
+  },
+  {
+    "id": "example-autonomy-evaluation-protocol",
+    "title": "Example autonomy evaluation protocol",
+    "url": "https://metr.org/blog/2024-03-15-example-autonomy-evaluation-protocol/",
+    "words": 6074,
+    "readers": ["M09"]
+  },
+  {
+    "id": "guidelines-for-capability-elicitation",
+    "title": "Guidelines for capability elicitation",
+    "url": "https://metr.org/blog/2024-03-15-guidelines-for-capability-elicitation/",
+    "words": 4256,
+    "readers": ["M09"]
+  },
+  {
+    "id": "autonomy-evaluation-resources",
+    "title": "Autonomy Evaluation Resources",
+    "url": "https://metr.org/blog/2024-03-13-autonomy-evaluation-resources/",
+    "words": 1191,
+    "readers": ["M09"]
+  },
+  {
+    "id": "example-autonomy-task-suite",
+    "title": "Example autonomy task suite",
+    "url": "https://github.com/METR/public-tasks",
+    "words": 4880,
+    "readers": ["M09"]
+  },
+  {
+    "id": "evaluation-platform-vivaria",
+    "title": "Evaluation platform - Vivaria",
+    "url": "https://vivaria.metr.org/",
+    "words": 423,
+    "readers": ["M09"]
+  },
+  {
+    "id": "claude-3-7-evaluation-results",
+    "title": "Claude 3.7 Evaluation Results",
+    "url": "https://metr.org/evaluations/claude-3-7-report/",
+    "words": 4132,
+    "readers": ["M10"]
+  },
+  {
+    "id": "deepseek-and-qwen-evaluation-results",
+    "title": "DeepSeek and Qwen Evaluation Results",
+    "url": "https://metr.org/evaluations/deepseek-qwen-report/",
+    "words": 1694,
+    "readers": ["M10"]
+  },
+  {
+    "id": "deepseek-r1-evaluation-results",
+    "title": "DeepSeek-R1 Evaluation Results",
+    "url": "https://metr.org/evaluations/deepseek-r1-report/",
+    "words": 6265,
+    "readers": ["M10"]
+  },
+  {
+    "id": "deepseek-v3-evaluation-results",
+    "title": "DeepSeek-V3 Evaluation Results",
+    "url": "https://metr.org/evaluations/deepseek-v3-report/",
+    "words": 6277,
+    "readers": ["M10"]
+  },
+  {
+    "id": "details-about-metr-s-preliminary-evaluation-of-gpt-4o",
+    "title": "Details about METR’s preliminary evaluation of GPT-4o",
+    "url": "https://metr.org/evaluations/gpt-4o-report/",
+    "words": 7564,
+    "readers": ["M10"]
+  },
+  {
+    "id": "details-about-metr-s-preliminary-evaluation-of-o1-preview",
+    "title": "Details about METR’s preliminary evaluation of o1-preview",
+    "url": "https://metr.org/evaluations/openai-o1-preview-report/",
+    "words": 4094,
+    "readers": ["M10"]
+  },
+  {
+    "id": "gpt-5-evaluation-results",
+    "title": "GPT-5 Evaluation Results",
+    "url": "https://metr.org/evaluations/gpt-5-report/",
+    "words": 9007,
+    "readers": ["M10"]
+  },
+  {
+    "id": "gpt-5-1-codex-max-evaluation-results",
+    "title": "GPT-5.1-Codex-Max Evaluation Results",
+    "url": "https://metr.org/evaluations/gpt-5-1-codex-max-report/",
+    "words": 5736,
+    "readers": ["M10"]
+  },
+  {
+    "id": "openai-o3-and-o4-mini-evaluation-results",
+    "title": "OpenAI o3 and o4-mini Evaluation Results",
+    "url": "https://metr.org/evaluations/openai-o3-report/",
+    "words": 5378,
+    "readers": ["M10"]
+  },
+  {
+    "id": "metr-s-gpt-4-5-pre-deployment-evaluations",
+    "title": "METR’s GPT-4.5 pre-deployment evaluations",
+    "url": "https://metr.org/blog/2025-02-27-gpt-4-5-evals/",
+    "words": 1484,
+    "readers": ["M10"]
+  },
+  {
+    "id": "an-update-on-our-general-capability-evaluations",
+    "title": "An update on our general capability evaluations",
+    "url": "https://metr.org/blog/2024-08-06-update-on-evaluations/",
+    "words": 2277,
+    "readers": ["M10"]
+  },
+  {
+    "id": "an-update-on-our-preliminary-evaluations-of-claude-3-5-sonnet-and-o1",
+    "title": "An update on our preliminary evaluations of Claude 3.5 Sonnet and o1",
+    "url": "https://metr.org/blog/2025-01-31-update-sonnet-o1-evals/",
+    "words": 1288,
+    "readers": ["M10"]
+  },
+  {
+    "id": "measuring-ai-ability-to-complete-long-software-tasks-pdf",
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/pdf/2503.14499",
+    "words": 19962,
+    "readers": ["M11"]
+  },
+  {
+    "id": "measuring-ai-ability-to-complete-long-software-tasks",
+    "title": "Measuring AI Ability to Complete Long Software Tasks",
+    "url": "https://arxiv.org/pdf/2503.14499",
+    "words": 1974,
+    "readers": ["M11"]
+  },
+  {
+    "id": "time-horizon-1-1",
+    "title": "Time Horizon 1.1",
+    "url": "https://metr.org/blog/2026-01-29-time-horizon-1-1/",
+    "words": 2208,
+    "readers": ["M11"]
+  },
+  {
+    "id": "how-does-time-horizon-vary-across-domains",
+    "title": "How Does Time Horizon Vary Across Domains",
+    "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/",
+    "words": 5777,
+    "readers": ["M11"]
+  },
+  {
+    "id": "hcast-human-calibrated-autonomy-software-tasks-metr-pdf",
+    "title": "HCAST - Human-Calibrated Autonomy Software Tasks (METR)",
+    "url": "https://metr.org/hcast.pdf",
+    "words": 12988,
+    "readers": ["M11"]
+  },
+  {
+    "id": "re-bench-evaluating-frontier-ai-r-d-capabilities-of-language-model-agents-against-human-experts-metr-pdf",
+    "title": "RE-Bench - Evaluating frontier AI R&D capabilities of language model agents against human experts (METR)",
+    "url": "https://metr.org/AI_R_D_Evaluation_Report.pdf",
+    "words": 18803,
+    "readers": ["M11"]
+  },
+  {
+    "id": "evaluating-frontier-ai-r-d-capabilities-of-language-model-agents-against-human-experts",
+    "title": "Evaluating frontier AI R&D capabilities of language model agents against human experts",
+    "url": "https://metr.org/blog/2024-11-22-evaluating-r-d-capabilities-of-llms/",
+    "words": 4450,
+    "readers": ["M11"]
+  },
+  {
+    "id": "research-update-algorithmic-vs-holistic-evaluation",
+    "title": "Research Update - Algorithmic vs. Holistic Evaluation",
+    "url": "https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/",
+    "words": 6282,
+    "readers": ["M11"]
+  },
+  {
+    "id": "portable-evaluation-tasks-via-the-metr-task-standard",
+    "title": "Portable Evaluation Tasks via the METR Task Standard",
+    "url": "https://metr.org/blog/2024-02-29-metr-task-standard/",
+    "words": 849,
+    "readers": ["M11"]
+  },
+  {
+    "id": "measuring-the-impact-of-post-training-enhancements",
+    "title": "Measuring the impact of post-training enhancements",
+    "url": "https://metr.org/blog/2024-03-15-measuring-post-impact-enhancements/",
+    "words": 2289,
+    "readers": ["M11"]
+  },
+  {
+    "id": "getting-mean-task-duration-from-baseliner-time-distribution-pdf",
+    "title": "Getting (mean) Task Duration from Baseliner Time Distribution",
+    "url": "https://docs.google.com/document/d/1XcF0K1ek2gzeeonNMjL6GAVN1BeV03eu2IxA03S4vZ0/export?format=pdf",
+    "words": 462,
+    "readers": ["M11"]
+  },
+  {
+    "id": "model-spec-midtraining-improving-how-alignment-training-generalizes-pdf",
+    "title": "Model Spec Midtraining - Improving How Alignment Training Generalizes",
+    "url": "https://arxiv.org/abs/2605.02087",
+    "words": 34075,
+    "readers": ["M12"],
+    "note": "Not by METR. The project owner included it."
+  },
+  {
+    "id": "modular-pretraining-enables-access-control-pdf",
+    "title": "Modular Pretraining Enables Access Control",
+    "url": "https://arxiv.org/abs/2607.08077",
+    "words": 20688,
+    "readers": ["M12"],
+    "note": "Not by METR. The project owner included it."
+  },
+  {
+    "id": "mirrorcode-ai-can-rebuild-entire-programs-from-behavior-alone-pdf",
+    "title": "MirrorCode - AI Can Rebuild Entire Programs from Behavior Alone",
+    "url": "https://arxiv.org/pdf/2606.30182",
+    "words": 20438,
+    "readers": ["M13"]
+  },
+  {
+    "id": "mirrorcode-evidence-that-ai-can-already-do-some-weeks-long-coding-tasks-epoch-ai",
+    "title": "MirrorCode - evidence that AI can already do some weeks-long coding tasks (Epoch AI)",
+    "url": "https://epoch.ai/publications/mirrorcode-preliminary-results/",
+    "words": 11111,
+    "readers": ["M13"]
+  },
+  {
+    "id": "expenditure-horizon-measuring-optimization-ability-with-an-application-to-nanogpt",
+    "title": "Expenditure Horizon - Measuring Optimization Ability, with an Application to NanoGPT",
+    "url": "https://metr.org/blog/2026-07-21-expenditure-horizon/",
+    "words": 9784,
+    "readers": ["M13"]
+  },
+  {
+    "id": "measuring-automated-kernel-engineering",
+    "title": "Measuring Automated Kernel Engineering",
+    "url": "https://metr.org/blog/2025-02-14-measuring-automated-kernel-engineering/",
+    "words": 7144,
+    "readers": ["M13"]
+  },
+  {
+    "id": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity-pdf",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "url": "https://arxiv.org/pdf/2507.09089",
+    "words": 23035,
+    "readers": ["M14"]
+  },
+  {
+    "id": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "url": "https://arxiv.org/pdf/2507.09089",
+    "words": 2648,
+    "readers": ["M14"]
+  },
+  {
+    "id": "measuring-the-self-reported-impact-of-early-2026-ai-on-technical-worker-productivity",
+    "title": "Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity",
+    "url": "https://metr.org/blog/2026-05-11-ai-usage-survey/",
+    "words": 4412,
+    "readers": ["M14"]
+  },
+  {
+    "id": "we-are-changing-our-developer-productivity-experiment-design",
+    "title": "We are Changing our Developer Productivity Experiment Design",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "words": 1619,
+    "readers": ["M14"]
+  },
+  {
+    "id": "task-substitution-and-uplift",
+    "title": "Task Substitution and Uplift",
+    "url": "https://metr.org/blog/2026-05-08-task-substitution-and-uplift/",
+    "words": 1977,
+    "readers": ["M14"]
+  },
+  {
+    "id": "formal-uplift-task-substitution-pdf",
+    "title": "Formal Uplift - Task Substitution",
+    "url": "https://metr.org/task-substitution-and-uplift-details.pdf",
+    "words": 2018,
+    "readers": ["M14"]
+  },
+  {
+    "id": "forecasting-the-significance-of-ai-r-d-capabilities-results-of-a-pilot-study-pdf",
+    "title": "Forecasting the Significance of AI R&D Capabilities - Results of a Pilot Study",
+    "url": "https://docs.google.com/document/d/1QPvUlFG6-CrcZeXiv541pdt3oxNd2pTcBOOwEnSStRA/export?format=pdf",
+    "words": 12393,
+    "readers": ["M14"]
+  },
+  {
+    "id": "forecasting-the-impacts-of-ai-r-d-acceleration-results-of-a-pilot-study",
+    "title": "Forecasting the Impacts of AI R&D Acceleration - Results of a Pilot Study",
+    "url": "https://metr.org/blog/2025-08-20-forecasting-impacts-of-ai-acceleration/",
+    "words": 2161,
+    "readers": ["M14"]
+  }
+]

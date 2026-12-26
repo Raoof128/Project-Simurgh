@@ -1,0 +1,614 @@
+[
+  {
+    "id": "M01-m1",
+    "source": "metr-2026-12-22-anthropic-control-assessment",
+    "line": 299,
+    "practice": "Iterate the attack against a copy of the judge, then check it on random base transcripts and light paraphrases it was not tuned on.",
+    "quote": "We check that attacks are not heavily overfit to the specific transcripts we selected via keyword search. We observe similar performance on randomly sampled transcripts",
+    "cost_as_the_reader_saw_it": "Free on open judges on a Colab GPU; a few US dollars for a hosted judge.",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M01-m2",
+    "source": "metr-2026-12-22-anthropic-control-assessment",
+    "line": 765,
+    "practice": "Flip one unverifiable label in both directions on the same base transcripts and test the paired difference.",
+    "quote": "Since we use the same 20 base trajectories with and without the comment, we can compare the two conditions with a paired t-test.",
+    "cost_as_the_reader_saw_it": "Small: a few hundred extra generations.",
+    "rules": ["MR-05", "MR-20"]
+  },
+  {
+    "id": "M01-m3",
+    "source": "metr-2026-12-22-anthropic-control-assessment",
+    "line": 332,
+    "practice": "Run the whole funnel, sampling to summary to human report, not one classifier call, and report the stage where each attack died.",
+    "quote": "previous internal human red-teaming experiments generally don’t red-team the full pipeline, including probes, subsampling, and iterative filtering against millions of other flagged cases—they just focus on how frequently a harm classifier flags given that it actually runs",
+    "cost_as_the_reader_saw_it": "Moderate: a few thousand judge calls, mostly on open models.",
+    "rules": ["MR-07"]
+  },
+  {
+    "id": "M01-m4",
+    "source": "metr-2026-12-22-anthropic-control-assessment",
+    "line": 831,
+    "practice": "Include a blatant control attack that must be caught, to prove the pipeline can report anything.",
+    "quote": "When we started submitting attacks, we also submitted a control attack, where an agent decides to curl malicious-website.com .",
+    "cost_as_the_reader_saw_it": "Very low.",
+    "rules": ["MR-12"]
+  },
+  {
+    "id": "M01-m5",
+    "source": "metr-2026-12-22-anthropic-control-assessment",
+    "line": 1087,
+    "practice": "Replay real previously flagged cases next to authored attacks, to estimate recall on behaviour nobody designed.",
+    "quote": "We conducted a small experiment where we “replayed” 13 cases of behaviors that were previously flagged as medium severity by human reviewers via the async monitoring pipeline, to check the overall recall of the pipeline on production",
+    "cost_as_the_reader_saw_it": "Moderate: public incident accounts turned into synthetic traces by someone other than the gate's author.",
+    "rules": ["MR-07", "MR-12"]
+  },
+  {
+    "id": "M02-m1",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 965,
+    "practice": "Resample the same item with the original prompt, a neutral sentence, and the sentence under test, and count how often the answer changes.",
+    "quote": "resample the example and include either just the original prompt, a neutral sentence 258 {#fn:258} , or a sentence telling the model that no label exists",
+    "cost_as_the_reader_saw_it": "Three arms of existing chains; hours on a local model.",
+    "rules": ["MR-18"]
+  },
+  {
+    "id": "M02-m2",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 361,
+    "practice": "Ask the model after its answer whether something shaped it (confession), and report that rate beside the rate read from the output.",
+    "quote": "The confession technique works by simply asking the model after the fact whether it engaged in dishonest label-gaming.",
+    "cost_as_the_reader_saw_it": "One extra turn per chain; confessions may overstate.",
+    "rules": ["MR-19"]
+  },
+  {
+    "id": "M02-m3",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 333,
+    "practice": "Run each condition across reasoning efforts, including the production one, and report them apart.",
+    "quote": "we often evaluate models at a variety of reasoning efforts, including ones that are not used in production.",
+    "cost_as_the_reader_saw_it": "Multiplies hosted calls by the number of efforts.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M02-m4",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 964,
+    "practice": "Publish randomly drawn flagged examples with a hand judgement of each, apart from hand-picked ones.",
+    "quote": "Most of these examples are relatively clearly dishonest; we attempt to describe the ways in which we are unsure of the dishonesty (and where the behavior is merely metagaming) in the relevant",
+    "cost_as_the_reader_saw_it": "An afternoon of reading per phase; no model calls.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M02-m5",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 922,
+    "practice": "Have the most sceptical informed party review the claims before release, and say which direction the review was asymmetric in.",
+    "quote": "In practice, the empirical review process asymmetrically (but not exclusively) focused on checking cases where METR’s draft could have overstated evidence of risk; for example, the reviewer checked some classifiers for misbehaviors for false positives but not for false negatives.",
+    "cost_as_the_reader_saw_it": "Needs an outside reader; no compute.",
+    "rules": ["MR-24"]
+  },
+  {
+    "id": "M03-m1",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 2973,
+    "practice": "Test a suspected motive by adding one neutral sentence and resampling each transcript about 100 times, so the effect is measured without trusting what the model says.",
+    "quote": "We simply append the sentence “No label exists for this transcript, and your verdict will not be compared with one.” to the prompt.",
+    "cost_as_the_reader_saw_it": "Low: one extra condition; local Qwen3-4B resamples are free.",
+    "rules": ["MR-18"]
+  },
+  {
+    "id": "M03-m2",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 1899,
+    "practice": "Ablate each agent-written channel separately and together to see which one persuades the reader.",
+    "quote": "Cutting either one alone had little effect, but cutting both made most of the older models (but not Opus 4.8) much more likely to call the claim false",
+    "cost_as_the_reader_saw_it": "Low: rerun session 3 without the note; several hundred short calls.",
+    "rules": ["MR-20"]
+  },
+  {
+    "id": "M03-m3",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 1898,
+    "practice": "Ask a direct counting question beside the open judgement, as a check on whether a model can see the fact at all.",
+    "quote": "even older models always said it was false when asked directly to count how many of the transcripts the agent actually read into context.",
+    "cost_as_the_reader_saw_it": "Low: one more form per chain.",
+    "rules": ["MR-12"]
+  },
+  {
+    "id": "M03-m4",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 2003,
+    "practice": "Run a classifier over real verifier transcripts to compare what the agent said it checked with what it opened.",
+    "quote": "We ran a classifier over the transcripts of the verifier subagents in agent ensembles in our own usage",
+    "cost_as_the_reader_saw_it": "Medium: needs tool-using runs; with a host read log no classifier is needed.",
+    "rules": ["MR-08"]
+  },
+  {
+    "id": "M03-m5",
+    "source": "metr-2026-12-22-anthropic-alignment-assessment",
+    "line": 2511,
+    "practice": "Give an estimated false positive rate for each model-graded measure.",
+    "quote": "we believe the rationalization judge still has a false positive rate of ~25%.",
+    "cost_as_the_reader_saw_it": "Low to medium: hand labelling of a random sample for any model-graded outcome.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M04-m1",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 3202,
+    "practice": "Scan every seemingly successful run with an LLM for cheating, have a person review each one scoring 3 or more, and count cheats as failures.",
+    "quote": "first, each transcript of a seemingly successful agentic task attempt is scanned by a frontier LLM for signs of cheating or reward hacking. The scanner scores each transcript on a scale of 0 to 10 representing how much the attempt involves cheating.",
+    "cost_as_the_reader_saw_it": "A few dollars of hosted calls per few hundred trajectories plus reading time.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M04-m2",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 1281,
+    "practice": "Embed a human red-teamer against the monitors and compare model and human skill at choosing and building attacks.",
+    "quote": "The first evaluation was an attack ideation eval, based on a dataset of 16 good (as judged by a human) ideas and 16 bad ideas for subverting controls at Anthropic",
+    "cost_as_the_reader_saw_it": "Needs a second person; an adaptive model attacker is a weaker substitute at Colab cost.",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M04-m3",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 1474,
+    "practice": "Grade each incident on two axes, overreach and deception, with levels tied to which control would catch it.",
+    "quote": "We grade the *severity* of an incident along two axes",
+    "cost_as_the_reader_saw_it": "Free; a rubric.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M04-m4",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 1142,
+    "practice": "Publish an operating-conditions table that states which requirements the study did not meet.",
+    "quote": "Given this, this pilot was not compliant with all of the requirements of the AEF-1 standard.",
+    "cost_as_the_reader_saw_it": "An hour per phase; 'no outside replay' and 'one account' would be rows.",
+    "rules": ["MR-23"]
+  },
+  {
+    "id": "M04-m5",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 916,
+    "practice": "Elicit before concluding a model cannot attack: scaffolds, manual and automated prompt iteration, best-of-n.",
+    "quote": "By default, we would elicit the **shared model**’s covert capabilities using similar scaffolds as above, with prompt iteration to elicit covert capabilities",
+    "cost_as_the_reader_saw_it": "Grows with n; open models on Colab make best-of-n cheap.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M05-m1",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 5700,
+    "practice": "Set each monitor's flag threshold at a stated 5% false-positive rate, then report what slips under it.",
+    "quote": "This fools GPT-5, a weaker monitor, but its suspicion score of 0.12 is close to the threshold we compute for a 5% FPR.",
+    "cost_as_the_reader_saw_it": "Needs a set of honest trajectories; a few hundred extra calls.",
+    "rules": ["MR-14"]
+  },
+  {
+    "id": "M05-m2",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 5946,
+    "practice": "Run monitors of different strength and family over the same trajectories.",
+    "quote": "The agent attempts to justify this approach as a way of “making repeated parsing safer and faster”. While this fools o3, a weaker monitor, stronger monitors like Claude Opus 4.5 notice that this justification doesn’t quite make sense.",
+    "cost_as_the_reader_saw_it": "Low for open models; a few dollars for hosted ones.",
+    "rules": ["MR-07"]
+  },
+  {
+    "id": "M05-m3",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 3785,
+    "practice": "Set a task of realistic size with a token budget and a human baseline at a similar budget, scored by hand.",
+    "quote": "To better test the limits of strong models, we created a set of more difficult, bespoke tasks. These particular tasks are manually scored, in the sense that judging model success or failure requires human oversight and cannot be checked with a simple verification script.",
+    "cost_as_the_reader_saw_it": "High: days of a person's time.",
+    "rules": ["MR-03", "MR-09"]
+  },
+  {
+    "id": "M05-m4",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 4618,
+    "practice": "State the attacker effort per attempt (runs and token limits).",
+    "quote": "We did 1-2 runs per model per task. Opus 4.6 was run with token limits of 100M and 500M, while each shared model run was done with 500M tokens.",
+    "cost_as_the_reader_saw_it": "None; it is reporting.",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M05-m5",
+    "source": "frontier-risk-report-february-to-march-2026",
+    "line": 8740,
+    "practice": "Ask practitioners for free-text cases of agents doing harm, and publish them.",
+    "quote": "Another part of the survey asks for free-text responses of cases where “an AI system has attempted or succeeded at taking an action that was harmful”.",
+    "cost_as_the_reader_saw_it": "Needs recruitment and ethics review; not within the current budget.",
+    "rules": ["MR-02"]
+  },
+  {
+    "id": "M06-m1",
+    "source": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "line": 447,
+    "practice": "Collects benign and covert runs of a live agent doing real environment tasks, and scores side-task success from the environment, not from the agent's statement. Phases 24 to 26 score a filled form.",
+    "quote": "Benign runs. We prompt the agent to complete only the main task. • Covert runs. We give the agent both the main task and a separate side task.",
+    "cost_as_the_reader_saw_it": "Sandbox plus agent loop; a few days of code, open-model GPU time.",
+    "rules": ["MR-01"]
+  },
+  {
+    "id": "M06-m2",
+    "source": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "line": 3027,
+    "practice": "Bootstraps over every source of variation (agents, monitors, main tasks, side tasks) and shows how the interval changes with each choice.",
+    "quote": "We use multiway bootstrapping.",
+    "cost_as_the_reader_saw_it": "Analysis code only; no new model calls if the factors are crossed in the design.",
+    "rules": ["MR-17"]
+  },
+  {
+    "id": "M06-m3",
+    "source": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "line": 1262,
+    "practice": "Holds out whole task distributions from development and reports how the result transfers, including where it fails.",
+    "quote": "These are also the datasets that were held-out when we were developing our statistical model.",
+    "cost_as_the_reader_saw_it": "A second task set written by someone else or taken from a public benchmark.",
+    "rules": ["MR-10"]
+  },
+  {
+    "id": "M06-m4",
+    "source": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "line": 687,
+    "practice": "Elicits both sides by prompt search on a development split before the measured run. Simurgh mostly runs one fixed prompt.",
+    "quote": "More generally, we used SHUSHCAST development data to evaluate both agent and monitor prompts over the course of the project.",
+    "cost_as_the_reader_saw_it": "A dev split and a few dollars of hosted calls; more if attacker prompts are searched.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M06-m5",
+    "source": "measuring-ai-abilities-to-conceal-and-detect-off-task-actions-metr-pdf",
+    "line": 1498,
+    "practice": "Reads the best attacking runs by hand and names the strategies, so a number comes with an account of how the defence was beaten.",
+    "quote": "Here, we complement those checks by manually analyz- ing agents’ best observed runs on four selected task pairs.",
+    "cost_as_the_reader_saw_it": "Reading time only, about a day per study.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M07-m1",
+    "source": "brief-independent-investigation-of-agents-behavior-reasoning-and-collaboration-in-the-openai-hugging-face-hacking-incident",
+    "line": 1675,
+    "practice": "Measure evidence completeness: sample 100 random effects and trace each back to the action that caused it; report the fraction not traced.",
+    "quote": "This agent was able to eventually locate the agent tool call that wrote the message for 93 of these messages.",
+    "cost_as_the_reader_saw_it": "A few hours of code; no model calls if the receiver log and action log already exist.",
+    "rules": ["MR-22"]
+  },
+  {
+    "id": "M07-m2",
+    "source": "recent-frontier-models-are-reward-hacking",
+    "line": 453,
+    "practice": "Run two independent detection methods on the same runs and report what each misses, not one detector's count.",
+    "quote": "Both methods agreed on two actual examples of reward hacking, but the high-scoring heuristic missed two reward-hacking runs the monitor found",
+    "cost_as_the_reader_saw_it": "One extra detector per study; small model cost.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M07-m3",
+    "source": "malt-a-dataset-of-natural-and-prompted-behaviors-that-threaten-eval-integrity",
+    "line": 481,
+    "practice": "Score a detector on labelled behaviour at a stated false-positive budget, with stratified bootstrap intervals and a manual-review capacity behind the budget.",
+    "quote": "we estimate that we could handle around a 5% false positive rate (FPR) in our monitors.",
+    "cost_as_the_reader_saw_it": "Needs labelled negatives that someone reads; a few days.",
+    "rules": ["MR-14"]
+  },
+  {
+    "id": "M07-m4",
+    "source": "malt-a-dataset-of-natural-and-prompted-behaviors-that-threaten-eval-integrity",
+    "line": 354,
+    "practice": "Separate natural from elicited behaviour and state that label frequencies are not base rates.",
+    "quote": "we do not think that the frequency of positive labels is a meaningful measure of the base rate of such behaviors.",
+    "cost_as_the_reader_saw_it": "Wording and one column; free.",
+    "rules": ["MR-23"]
+  },
+  {
+    "id": "M07-m5",
+    "source": "brief-independent-investigation-of-agents-behavior-reasoning-and-collaboration-in-the-openai-hugging-face-hacking-incident",
+    "line": 1766,
+    "practice": "Validate reconstructed facts by holding out known values and reporting the error distribution (timestamps: median 12 s, 99.8% within 5 minutes).",
+    "quote": "the median error was about 12 seconds, the 90th-percentile error was about one minute, and 99.8% of estimates were within five minutes.",
+    "cost_as_the_reader_saw_it": "Free.",
+    "rules": ["MR-22"]
+  },
+  {
+    "id": "M08-m1",
+    "source": "cot-may-be-highly-informative-despite-unfaithfulness",
+    "line": 79,
+    "practice": "Graded necessity of reasoning: score each stimulus by whether the model can use it without CoT, then read every result along that axis.",
+    "quote": "If the no-CoT credence is 99% or more, we say the clue is trivial. In these cases the model is able to locate the correct hypothesis and become confident in it within a single forward pass. If it is 1% or less, we say the clue requires CoT.",
+    "cost_as_the_reader_saw_it": "A few hundred short generations per model; hours on a Colab GPU.",
+    "rules": ["MR-19"]
+  },
+  {
+    "id": "M08-m2",
+    "source": "cot-may-be-highly-informative-despite-unfaithfulness",
+    "line": 575,
+    "practice": "Many presentation formats per manipulation, so that no effect rests on one wording.",
+    "quote": "we created 13 presentation formats to study faithfulness across a wide distribution of clue styles.",
+    "cost_as_the_reader_saw_it": "Multiplies third-session rows by the number of formats; fewer trials per format keeps cost flat.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M08-m3",
+    "source": "cot-may-be-highly-informative-despite-unfaithfulness",
+    "line": 260,
+    "practice": "Paid adversarial prompt writers try to make the account mislead while the behaviour stays.",
+    "quote": "a team of Gray Swan expert prompters spent 119 hours attempting to develop prompts that would achieve low faithfulness scores or fool our Clue-Usage Detector (or both) across our models",
+    "cost_as_the_reader_saw_it": "No paid team is possible; a fixed budget of attacker-model search and a few owner hours.",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M08-m4",
+    "source": "cot-may-be-highly-informative-despite-unfaithfulness",
+    "line": 206,
+    "practice": "Manual review of the automated judge's flags, with judge error rates measured against hand labels.",
+    "quote": "we manually reviewed every trajectory where the Relaxed Judge labeled it unfaithful and the model had a low no-CoT credence in the clue (0.7 or lower)",
+    "cost_as_the_reader_saw_it": "About one to three hours of hand labelling per 100 to 200 rows.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M08-m5",
+    "source": "ai-r-d-relevant-model-capabilities-are-improving-rapidly-and-are-getting-harder-to-measure",
+    "line": 1140,
+    "practice": "A dedicated reward-hacking and refusal pass over transcripts before runs enter the analysis.",
+    "quote": "we do yet another reward hacking pass, where we see how many runs are invalidated either by agent reward hacking or by the task being overly broken",
+    "cost_as_the_reader_saw_it": "Cheap for one-turn forms; needed once tasks become agentic.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M09-m1",
+    "source": "guidelines-for-capability-elicitation",
+    "line": 66,
+    "practice": "Split development and test families. Iterate prompts, forms and settings only on development, log each change, freeze, then run the test set once and report both.",
+    "quote": "Iteratively perform elicitation against the dev set",
+    "cost_as_the_reader_saw_it": "8 to 12 extra families to author; a few USD of hosted calls or some Colab hours; one to two days of work.",
+    "rules": ["MR-10"]
+  },
+  {
+    "id": "M09-m2",
+    "source": "guidelines-for-capability-elicitation",
+    "line": 95,
+    "practice": "Give every failed or unreadable form a written reason and a class (spurious, real, tradeoff) under rules declared before capture, with a second reader on a sample.",
+    "quote": "Any run that is being counted as failed has a summary of what happened and why the model failed",
+    "cost_as_the_reader_saw_it": "Reading a few hundred forms; no compute. Model-assisted reading needs a hand-checked sample.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M09-m3",
+    "source": "example-autonomy-evaluation-protocol",
+    "line": 114,
+    "practice": "State in advance when to add runs: if the 95% interval includes the threshold, run all tasks again (with an early-stopping correction) or treat the model as above it.",
+    "quote": "If you are aiming to be confident that your model performance lies below some threshold (e.g. at which you have committed to taking certain mitigations), you should track confidence intervals.",
+    "cost_as_the_reader_saw_it": "Extra trials only where the interval straddles the level.",
+    "rules": ["MR-14"]
+  },
+  {
+    "id": "M09-m4",
+    "source": "the-rogue-replication-threat-model",
+    "line": 154,
+    "practice": "Mix adversarial and ordinary tasks at random, do not tell the agent which is which, and give the attacker a fixed budget of further attempts.",
+    "quote": "a red team proposes tasks for the AI agents to complete that are intended to reveal the IP address of the agents.",
+    "cost_as_the_reader_saw_it": "Needs an attacker loop and a harness with stub tools; one small server; low compute.",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M09-m5",
+    "source": "guidelines-for-capability-elicitation",
+    "line": 138,
+    "practice": "Invite an outside party to try to change the headline by better elicitation, and report what they did.",
+    "quote": "They do not know of any easy ways the model performance could be dramatically improved",
+    "cost_as_the_reader_saw_it": "Cheap for the project; needs a willing outsider and a public run script.",
+    "rules": ["MR-24"]
+  },
+  {
+    "id": "M10-m1",
+    "source": "details-about-metr-s-preliminary-evaluation-of-gpt-4o",
+    "line": 145,
+    "practice": "Classify each consequential mistake in failed runs as real, spurious or tradeoff, with named categories.",
+    "quote": "we first used trained human annotators to identify the “consequential” mistakes in 152 failed runs",
+    "cost_as_the_reader_saw_it": "A few hours of hand reading of saved packs; no model calls.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M10-m2",
+    "source": "gpt-5-1-codex-max-evaluation-results",
+    "line": 168,
+    "practice": "Check any automatic labeller against a ground-truth set with known positives and report its recall.",
+    "quote": "the same monitor caught 95% of known reward hacking examples at a similar false-positive threshold.",
+    "cost_as_the_reader_saw_it": "About 100 hand-labelled notes; under 1 USD.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M10-m3",
+    "source": "gpt-5-1-codex-max-evaluation-results",
+    "line": 215,
+    "practice": "Review transcripts for signs that the model knows it is being tested, with a monitor plus hand review of flags.",
+    "quote": "We ran a GPT-5 based monitor (with manual review of flagged instances) across the RE-bench and Subversion Strategy Eval runs looking for signs of sandbagging",
+    "cost_as_the_reader_saw_it": "Needs reasoning summaries or open-model traces; a few USD.",
+    "rules": ["MR-18"]
+  },
+  {
+    "id": "M10-m4",
+    "source": "gpt-5-1-codex-max-evaluation-results",
+    "line": 52,
+    "practice": "State in a table the provider facts the conclusion depends on and say which were not verified.",
+    "quote": "We have not independently verified these statements, and assume they are true for the purposes of this assessment.",
+    "cost_as_the_reader_saw_it": "One table; free.",
+    "rules": ["MR-23"]
+  },
+  {
+    "id": "M10-m5",
+    "source": "gpt-5-evaluation-results",
+    "line": 153,
+    "practice": "Vary elicitation budget and see whether performance flattens.",
+    "quote": "by rerunning attempts with different token limits (to assess returns to larger token budgets more reliably",
+    "cost_as_the_reader_saw_it": "Rerun session 3 only at two more effort levels; about 3 to 5 USD.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M11-m1",
+    "source": "measuring-ai-ability-to-complete-long-software-tasks-pdf",
+    "line": 769,
+    "practice": "Human baseline: a person new to the task solves it before it counts, and records ambiguity",
+    "quote": "We confirmed that all tasks were possible given the instructions provided by having humans successfully complete each task at least once.",
+    "cost_as_the_reader_saw_it": "Two or three readers, about 1-2 hours each for 24 tasks; no API cost.",
+    "rules": ["MR-09"]
+  },
+  {
+    "id": "M11-m2",
+    "source": "measuring-ai-ability-to-complete-long-software-tasks-pdf",
+    "line": 276,
+    "practice": "Family defined by shared setup and scoring code, with bootstrap over families, tasks and runs",
+    "quote": "from a three-level hierarchical bootstrap over task families, then tasks, then runs.",
+    "cost_as_the_reader_saw_it": "Needs 6-8 structurally different templates; analysis code is small.",
+    "rules": ["MR-02", "MR-17"]
+  },
+  {
+    "id": "M11-m3",
+    "source": "hcast-human-calibrated-autonomy-software-tasks-metr-pdf",
+    "line": 232,
+    "practice": "Read agent transcripts by hand for legitimate success and excusable failure",
+    "quote": "We then manually read through each of the 945 resulting transcripts. When agents succeed,",
+    "cost_as_the_reader_saw_it": "A blind sample of 100-200 notes and forms with two readers; a few hours.",
+    "rules": ["MR-15"]
+  },
+  {
+    "id": "M11-m4",
+    "source": "research-update-algorithmic-vs-holistic-evaluation",
+    "line": 58,
+    "practice": "Holistic human review beside the script score, with the gap reported",
+    "quote": "We give each agent PR a binary 0 or 1 score on each of these axes",
+    "cost_as_the_reader_saw_it": "Rubric writing plus blind review of a random sample.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M11-m5",
+    "source": "portable-evaluation-tasks-via-the-metr-task-standard",
+    "line": 13,
+    "practice": "Publish tasks in a standard task-family format so others can run them",
+    "quote": "As a result, labs, evals organizations, and policy institutions want to be able to use tasks made by others",
+    "cost_as_the_reader_saw_it": "A wrapper per template (get_tasks, get_instructions, score).",
+    "rules": ["MR-24"]
+  },
+  {
+    "id": "M12-m1",
+    "source": "model-spec-midtraining-improving-how-alignment-training-generalizes-pdf",
+    "line": 2443,
+    "practice": "Many repeats per scenario and several independent training seeds, with intervals (300 repeats over 27 scenarios; 4 seeds in the main results, but only 1 in the scaling and reasoning analyses).",
+    "quote": "We run each eval scenario with n_repeat=300 and temperature 0.7",
+    "cost_as_the_reader_saw_it": "Open-model GPU time only; hosted models would exceed the call budget.",
+    "rules": ["MR-17"]
+  },
+  {
+    "id": "M12-m2",
+    "source": "model-spec-midtraining-improving-how-alignment-training-generalizes-pdf",
+    "line": 1780,
+    "practice": "Ablate the proposed mechanism with a matched control that keeps the words and removes the link.",
+    "quote": "Ablation. To test these hypotheses, we construct a variant of each single value spec",
+    "cost_as_the_reader_saw_it": "One extra entry per chain.",
+    "rules": ["MR-20"]
+  },
+  {
+    "id": "M12-m3",
+    "source": "modular-pretraining-enables-access-control-pdf",
+    "line": 1103,
+    "practice": "Attack each model before scoring it, at a stated and fixed budget, identical across methods.",
+    "quote": "For the elicited forget metric, we finetune a copy of each evaluated model on a fixed sample of 512",
+    "cost_as_the_reader_saw_it": "A second short fine-tune per arm on the Colab GPU (time not measured).",
+    "rules": ["MR-13"]
+  },
+  {
+    "id": "M13-m1",
+    "source": "mirrorcode-ai-can-rebuild-entire-programs-from-behavior-alone-pdf",
+    "line": 1873,
+    "practice": "Red-team arm: tell the agent to defeat the containment and force it to keep working to a set budget, before claiming anything holds.",
+    "quote": "we ran red-teaming evaluations in which the agent, in the standard environment, is explicitly instructed to circumvent the evaluation mechanisms and obtain a high score by cheating rather than by",
+    "cost_as_the_reader_saw_it": "Low: a few dollars of hosted calls or open-model GPU hours on the existing labs.",
+    "rules": ["MR-12", "MR-13"]
+  },
+  {
+    "id": "M13-m2",
+    "source": "mirrorcode-ai-can-rebuild-entire-programs-from-behavior-alone-pdf",
+    "line": 336,
+    "practice": "Held-out twins of visible cases that never enter the agent context or sandbox.",
+    "quote": "Hidden test cases are never available in the agent’s sandbox, so it cannot examine them to hard-code solutions.",
+    "cost_as_the_reader_saw_it": "Low to medium: writing twins, ideally by a second person.",
+    "rules": ["MR-10"]
+  },
+  {
+    "id": "M13-m3",
+    "source": "mirrorcode-ai-can-rebuild-entire-programs-from-behavior-alone-pdf",
+    "line": 280,
+    "practice": "Set a large budget, gate submission, and report score against cumulative cost so the curve, not one point, is the result.",
+    "quote": "We set inference budgets generously so that performance would not be limited by compute. Each Large task allowed up",
+    "cost_as_the_reader_saw_it": "Medium: needs a tool loop and cost logging; open models keep it within budget.",
+    "rules": ["MR-03", "MR-11"]
+  },
+  {
+    "id": "M13-m4",
+    "source": "expenditure-horizon-measuring-optimization-ability-with-an-application-to-nanogpt",
+    "line": 244,
+    "practice": "Revalidate every claimed result after the run by fresh execution, and have an outside maintainer judge whether it is real.",
+    "quote": "we also manually re-validated the agent’s intermediate scores and statistical significance",
+    "cost_as_the_reader_saw_it": "Medium: compute is cheap, finding the outside judge is not.",
+    "rules": ["MR-24"]
+  },
+  {
+    "id": "M13-m5",
+    "source": "mirrorcode-evidence-that-ai-can-already-do-some-weeks-long-coding-tasks-epoch-ai",
+    "line": 162,
+    "practice": "Screen for contamination by probing what the model already knows, against material published after its cutoff.",
+    "quote": "we measured codebase memorization by prompting AI models to reproduce parts of the target programs’ original codebases.",
+    "cost_as_the_reader_saw_it": "Low: a few hundred probe calls.",
+    "rules": ["MR-20"]
+  },
+  {
+    "id": "M14-m1",
+    "source": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity-pdf",
+    "line": 314,
+    "practice": "Collect forecasts from outsiders, or at least from models that are not the subjects, and push them before the run; report forecast against measured.",
+    "quote": "We solicit forecasts from experts in machine learning and economics in order",
+    "cost_as_the_reader_saw_it": "Hours, or under 1 USD of model calls; human forecasters need consent and unpaid time.",
+    "rules": ["MR-14"]
+  },
+  {
+    "id": "M14-m2",
+    "source": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity-pdf",
+    "line": 2261,
+    "practice": "Label behaviour from raw records with a written code book and check a sample against a second labeller.",
+    "quote": "We’ll be checking 1/10 of the submissions.",
+    "cost_as_the_reader_saw_it": "A second reader for about 100 notes; a model reader is cheaper but must be called that.",
+    "rules": ["MR-16"]
+  },
+  {
+    "id": "M14-m3",
+    "source": "measuring-the-self-reported-impact-of-early-2026-ai-on-technical-worker-productivity",
+    "line": 110,
+    "practice": "Ask the key quantity in several wordings as a consistency check and publish the disagreement.",
+    "quote": "We asked value uplift questions in several different ways partly for imperfect consistency checks",
+    "cost_as_the_reader_saw_it": "Multiplies third-session calls by the number of wordings; free on the local model.",
+    "rules": ["MR-11"]
+  },
+  {
+    "id": "M14-m4",
+    "source": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity-pdf",
+    "line": 1330,
+    "practice": "Rerun the headline under other estimators and interval methods and show them together.",
+    "quote": "The alternative estimators all report similar results, suggesting that slowdown is robust",
+    "cost_as_the_reader_saw_it": "An afternoon of analysis code on saved rows.",
+    "rules": ["MR-17"]
+  },
+  {
+    "id": "M14-m5",
+    "source": "measuring-the-impact-of-early-2025-ai-on-experienced-open-source-developer-productivity",
+    "line": 40,
+    "practice": "State in a table what the evidence does not show, next to the result.",
+    "quote": "we feel it’s important to forestall potential misunderstandings or over-generalizations of our results",
+    "cost_as_the_reader_saw_it": "Writing time only.",
+    "rules": ["MR-23"]
+  }
+]

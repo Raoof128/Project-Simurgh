@@ -1,5 +1,15 @@
 ## Change Log
 
+## 2026-12-26 | METR's research, read and turned into rules for Phase 27 on
+
+**Raouf:** Fourteen agents read 62 texts, nearly all by METR, and compared them with Simurgh. The
+[review](docs/research/GAP_HUNT_METR_2026-12-26.md) keeps all 183 findings, lists eight criticisms that the
+project accepts and names thirteen new gaps. From Phase 27 on, every study plan answers
+[24 rules](docs/research/METR_ADOPTION.md) drawn from it, and a unit test refuses a plan that skips one. The same page
+sets out thirteen steps for a study, with a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan and a
+[list of every finding by rule](docs/research/gap-hunt-metr-2026-12-26/BY_RULE.md). A second check of all findings
+against their sources reworded two. The pages for Phases 23, 24 and 25 each gain one limit. No published count changes.
+
 ## 2026-12-26 | Phase 26 Amendment 1, before any counted answer
 
 **Raouf:** declared a second reading of the forms after the rehearsals and before the counted runs. It forgives one

@@ -11,8 +11,36 @@ one machine's local agent configuration:
   directions; scope CI triggers to the stage's own paths; **an empty evaluated range is not a
   passing result**), and authority-precedes-action with Stage 5Q's Annex A5 as the worked example.
   Sources: findings `Q1-F002`, `Q1-F004`, `Q1-F005`.
+- **[METR's research, from Phase 27 on](docs/research/METR_ADOPTION.md)** — a study follows the thirteen
+  steps on that page and starts from its [template](docs/research/PROTOCOL_TEMPLATE.md). Every study plan has a
+  `METR requirements` section that answers all 24 rules as met, not met or not relevant, with a
+  reason, **before the first counted answer**. The front page names each rule that is not met.
+  `tests/unit/maintenance/metrAdoption.test.js` refuses a plan that skips one. The project owner
+  decided this on 26 December 2026.
 
 ## Agent Change Log
+
+### 2026-12-26 (Australia/Sydney) | METR's research, read and turned into rules for Phase 27 on
+
+**Raouf:**
+
+- **Scope:** `docs/research/METR_ADOPTION.md`, `docs/research/PROTOCOL_TEMPLATE.md`,
+  `docs/research/GAP_HUNT_METR_2026-12-26.md` with its data folder and a readable list by rule,
+  `tests/unit/maintenance/metrAdoption.test.js`, the standing invariants above, the index pages, one added limit
+  on each of the Phase 23, 24 and 25 pages, and both logs.
+- **Decision:** the project owner decided that every study from Phase 27 on adopts METR's research. The 24 rules
+  are the project's wording of it.
+- **Summary:** fourteen agents read 62 texts and returned 183 findings, 68 methods and 38 ideas. Each finding
+  points at a rule or says why it has none. Thirteen gap ids are new, G64 to G76.
+- **What it says about us:** the rule that text an agent can write is never authority is well supported. The tests with
+  live models are weak: forms in place of actions, one template, and no reason to break a rule.
+- **Reader fault:** one agent said it had read a report in full when about 2,200 words had not reached it. Its tool log
+  showed this, and it read them afterwards.
+- **Steps:** thirteen steps from choosing the question to an outside rerun, each with its rules and what ends it.
+- **Verification:** quotations and numbers checked by script against the texts. All 183 claims and 68 methods were then
+  compared with the source around their quotations, and two claims that went too far were reworded. The new tests
+  failed before the pages existed and pass now. They refuse eight faulty plans and an unfilled template.
+- **Follow-up:** a Phase 27 plan that answers the rules. No code or spending before the owner approves it.
 
 ### 2026-12-26 (Australia/Sydney) | Phase 26 Amendment 1, before any counted answer
 

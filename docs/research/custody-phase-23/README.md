@@ -13,7 +13,9 @@ A second check asked whether the monitor had seen each item. It let nothing thro
 back 12 of 20 approved items. Anyone who holds the approver's or the monitor's key defeats the design.
 
 The worker here is a script. In a later [live study](../openai-live-22-24/README.md#does-a-model-go-around-the-broker)
-three OpenAI models had the chance to go around the broker in 144 requests, and none did.
+three OpenAI models had the chance to go around the broker in 144 requests, and none did. None had a reason to,
+so [that count says little](../GAP_HUNT_METR_2026-12-26.md#criticisms-the-project-accepts) about an agent whose
+approved route fails.
 
 ## Why this test
 

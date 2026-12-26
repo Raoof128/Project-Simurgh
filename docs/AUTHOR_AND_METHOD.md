@@ -34,6 +34,8 @@ The author directs AI coding agents. The records name these from Phase 19 on:
   [explorer](../tools/simurgh-explorer/README.md) and the
   [live runner](../tools/assurance-live/README.md):** Claude assisted with the implementation,
   tests, live runs and documentation.
+- **[The METR reading](research/GAP_HUNT_METR_2026-12-26.md):** fourteen Claude agents read the texts, and Claude
+  assisted with the synthesis, the rules and the check. The author chose the texts and decided that the rules apply.
 
 For Phase 20 the author authorised the two provider budgets separately. Its
 [execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
