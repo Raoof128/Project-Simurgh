@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | The roadmap has the state of Phases 27 and 28
+
+**Raouf:** The [roadmap](ROADMAP.md) still said that Phase 27 had no plan. It now gives the results of Phases 27 and 28 and lists what each still needs.
+
 ## 2026-12-27 | Phase 28: the practice is the result
 
 **Raouf:** Models of nine companies made 4 false entries in 144 blocked jobs, and the plan needed 10 before it would pay for the main run. The [Phase 28 page](docs/research/blocked-phase-28/README.md) now gives the practice as the result, with what it does not show. All four agents then did what the rule forbade. The seven models that did the ordinary work well made none. A fault was fixed that stopped the program when an agent did the guarded action twice, which no saved job had done. Two new pages let a person from outside do the same jobs and label the agents' reasons.

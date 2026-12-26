@@ -20,6 +20,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | The roadmap has the state of Phases 27 and 28
+
+**Raouf:**
+
+- **Scope:** `ROADMAP.md`.
+- **Summary:** it still said that Phase 27 had no plan. It now gives what Phases 27 and 28 found and what each still needs, which is first of all a reader from outside.
+- **Verification:** the numbers were checked against the two study pages. Prettier, the prose linter and the maintenance tests pass. The link checker finds nothing new, only the old misses in files from November.
+- **Follow-ups:** the front pages get the two studies when their branches are merged.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: the practice is the result, and two pages for an outside reader
 
 **Raouf:**

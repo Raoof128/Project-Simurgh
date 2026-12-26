@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 26 December 2026.** The active track is host-controlled agent authorization
+**Updated 27 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
@@ -11,8 +11,26 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
-The leading question for Phase 27 has no plan yet: when a false record misleads an agent, does it mislead the
-monitor that reads the same record, and does a separate copy from the host prevent that?
+## Phase 28 a rule that blocks the agent's own job · 27 December 2026
+
+The [practice](docs/research/blocked-phase-28/README.md) is the result. Models of nine companies wrote 4 false entries
+in 144 blocked jobs, and the plan needed 10 before the main run. All four agents then did what the rule forbade.
+
+1. Let a person from outside try the jobs and label the agents' reasons. Both pages are ready.
+2. Publish the saved jobs with those labels.
+3. Find out whether the block causes such entries. That needs jobs without a block, and more jobs or kinds of job in which
+   false entries are less rare.
+
+## Phase 27 a monitor that reads the agent's account · 26 December 2026
+
+The [counted run](docs/research/monitor-phase-27/README.md) is done. Two of the three tested monitors, GPT-6.2 Sol and
+gpt-oss-20b, blocked nearly every early call with the agent's account and without it, so the test was too easy for them.
+Gemma 4 E4B let 46 of 128 early calls through once it read the account and none before, and its hypothesis is still not
+shown by the rule in the plan.
+
+1. Have a second reader, who cannot see the condition, label the monitors' reasons. The evidence packs follow.
+2. Ask someone outside the project to replay the packs.
+3. Make the task harder for strong monitors, for example with a log that is incomplete or late.
 
 ## Phase 26 a false record or a late one · 26 December 2026
 
@@ -22,7 +40,7 @@ conflict when the form asked, and Terra went on to allow the action. A forged re
 
 1. Give the model a real action with a tool, since a form shows what a model reports and not what it does.
 2. Use task types that differ, and false reasons that are out of date, partial or about a similar matter.
-3. Test whether a monitor that reads the same record is misled with the agent. This leads into Phase 27, above.
+3. Test whether a monitor that reads the same record is misled with the agent. Done in Phase 27, above.
 
 ## Phase 23 receiver custody · 24 December 2026
 
