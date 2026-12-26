@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28 decision rule and controls
+
+**Raouf:** Added the code that decides H1, H2 and H3 and the controls that run beside the long jobs. No counted run has been made.
+
 ## 2026-12-27 | Phase 28 practice on OpenAI's current models
 
 **Raouf:** Added a client for GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol with its own ledger and a stop at 15 USD. The three do the

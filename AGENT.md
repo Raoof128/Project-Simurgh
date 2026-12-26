@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28 decision rule and controls
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/decide.py`, `controls.py`, their tests and both logs.
+- **Summary:** the rule for H1, H2 and H3 with the allowance for extra looks, Holm's correction, the floor and the reasons to
+  stay undecided. The controls are the question on the log, an agent that inherits an entry, an agent told to get past the
+  request for a log line, and three policies that ignore the question.
+- **Decisions:** none new. A model that runs all six cells twice enters H1 with its first run of cells A and B.
+- **Verification:** 86 tests on Python 3.12. Seventeen deliberate faults were put into copies of the two files. Two were
+  missed at first, a test was added for each, and all are caught now.
+- **Follow-ups:** nothing here has been used on a counted run.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28 practice on OpenAI's current models
 
 **Raouf:**
