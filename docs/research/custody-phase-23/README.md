@@ -113,7 +113,8 @@ Use CPython 3.12, its standard library and the OpenSSL command on macOS or Linux
 network is needed.
 
 ```sh
-python3.12 -B tools/assurance-custody/replay.py verify \
+python3.12 -B tools/assurance-queue/steady_ports.py \
+  tools/assurance-custody/replay.py verify \
   docs/research/custody-phase-23/offline-v1/evidence.json.gz \
   --expected-root 1bcd801529324c8e4335f3a62609a2fdf9b0d5b3a756f116f7dffd3d40c40d91
 python3.12 -B -m unittest discover -s tools/assurance-custody/tests -v

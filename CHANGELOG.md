@@ -1,5 +1,13 @@
 ## Change Log
 
+## 2026-12-26 | Labs keep their ports across a restart
+
+**Raouf:** The hosted Phase 23 replay failed once because another lab was given a port while a service restarted. The new
+`tools/assurance-queue/steady_ports.py` gives each lab two ports that the system does not hand out by default, and the lab
+tests, the workflows and the published commands use it. With 120 ports to hand out on Linux, 6 of 36 labs failed before and
+none of 36 after. The published packs and their roots are unchanged. The dashboard's browser tests also no longer wait for a
+crash reporter that Chrome leaves behind.
+
 ## 2026-12-26 | Phase 27: the counted run and its results
 
 **Raouf:** ran Phase 27 and published [what it found](docs/research/monitor-phase-27/README.md). GPT-6.2 Sol and gpt-oss-20b blocked

@@ -4,6 +4,7 @@ import asyncio
 import shlex
 import sys
 
+import steady_ports
 from case_study import lab, request, submission
 from cluster import result
 
@@ -50,6 +51,7 @@ async def demonstrate() -> None:
 
 
 if __name__ == "__main__":
+    steady_ports.keep()
     try:
         asyncio.run(demonstrate())
     except (OSError, RuntimeError, ValueError) as error:

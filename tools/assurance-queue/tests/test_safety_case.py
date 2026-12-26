@@ -10,10 +10,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from case_study import DOCS, lab, run, submission
+import steady_ports
 from fleet import proposal
 from network import Client, Denied, Unavailable, load
 from safety_case import check_installation, install, pause, reviews
 from stores import Queue, contracts
+
+steady_ports.keep()
 
 
 def receipt(workflow: str, keys: str) -> dict:

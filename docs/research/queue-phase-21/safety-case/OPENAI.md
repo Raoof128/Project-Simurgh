@@ -96,7 +96,8 @@ pairs and 30 queue pairs. Each has the requested and served model, the token cou
 The 188 decisions and the timing trials also have what each broker did.
 
 ```sh
-python3.12 -B tools/assurance-openai-21/pack.py verify \
+python3.12 -B tools/assurance-queue/steady_ports.py \
+  tools/assurance-openai-21/pack.py verify \
   docs/research/queue-phase-21/safety-case/openai-v1/evidence.json.gz \
   --expected-root 03a8d656b27318eaaad42afbe5204861334cef14601a95a59447d657507e5d53 --replay
 ```

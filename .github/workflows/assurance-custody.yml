@@ -36,6 +36,6 @@ jobs:
         shell: bash
         run: |
           python -B -m unittest discover -s tools/assurance-custody/tests -v
-          python -B tools/assurance-custody/replay.py verify \
+          python -B tools/assurance-queue/steady_ports.py tools/assurance-custody/replay.py verify \
             docs/research/custody-phase-23/offline-v1/evidence.json.gz \
             --expected-root 1bcd801529324c8e4335f3a62609a2fdf9b0d5b3a756f116f7dffd3d40c40d91

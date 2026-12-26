@@ -17,7 +17,8 @@ explorer. No model account is needed.
 
 ```sh
 python3.12 -B -m unittest discover -s tools/assurance-queue/tests -v
-python3.12 -B tools/assurance-queue/compare.py \
+python3.12 -B tools/assurance-queue/steady_ports.py \
+  tools/assurance-queue/compare.py \
   docs/research/queue-phase-21/v1/evidence.json.gz \
   --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff
 ```
@@ -29,11 +30,17 @@ per-action transitions, attempts, final decisions, capacity, exact receipts and
 arrival counts. Worker identity, independent action ordering and timing can vary.
 Temporary task stores and service credentials are private and removed on exit.
 
+The labs restart services on the ports they had before. `steady_ports.py` picks those ports
+from a range the system does not hand out by default, so another lab cannot be given one in between.
+The tools also run without it. A run that then ends with `failed (OSError)` most likely lost a
+port to another program. A changed outcome names the task that differs.
+
 To save a separate capture, choose a path that does not already exist.
 
 ```sh
 work=$(mktemp -d)
-python3.12 -B tools/assurance-queue/e2e.py --out "$work/queue.json.gz"
+python3.12 -B tools/assurance-queue/steady_ports.py \
+  tools/assurance-queue/e2e.py --out "$work/queue.json.gz"
 ```
 
 ## Operate a local cluster

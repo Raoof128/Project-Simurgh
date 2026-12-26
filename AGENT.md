@@ -20,6 +20,22 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Labs keep their ports across a restart
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-queue/steady_ports.py` with its tests, the lab tests and demo that restart a service, two
+  workflows, the commands on four pages and the dashboard's list of commands it may offer. No file that a published pack
+  hashes was changed.
+- **Summary:** The hosted Phase 23 replay stopped once with `Queue command failed (OSError)`. A lab restarts its services on the
+  ports they had, and the system could give such a port to another lab in between. `cluster.py` already uses a port that it finds
+  set, so the new file sets both ports first, from a range that is not handed out by default.
+- **Verification:** On Linux with 120 ports to hand out, 6 of 36 labs failed without the change and none of 36 with it. The queue
+  tests (46) and custody tests (51) pass, and the Phase 21 and 23 packs verify against their published roots.
+- **Also:** The dashboard's browser tests could pass and then never end, because Chrome's crash reporter kept a pipe open. The test
+  now closes its own end.
+- **Follow-ups:** Two separate runs on one computer can still pick the same port, which is rare. The older commands also work.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27: the counted run and its results
 
 **Raouf:**

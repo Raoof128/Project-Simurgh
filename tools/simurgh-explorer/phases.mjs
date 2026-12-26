@@ -26,7 +26,9 @@ export function numbersIn(path) {
 const PATH = String.raw`docs/research/[\w./-]+`;
 const DIGEST = String.raw`(?:[0-9a-f]{64}|"\$\(cat docs/research/[\w./-]+/ROOT\.sha256\)")`;
 const REST = String.raw`(?: ${PATH}| --(?:capture|archive|source-pack|verify) ${PATH}| --(?:expected|source)-root ${DIGEST}| --replay)*`;
-const TOOL = String.raw`python3\.12 -B tools/(?:[\w.-]+/)+`;
+// The queue's launcher keeps a lab's ports and then runs the tool named after it.
+const LAUNCHER = String.raw`(?:tools/assurance-queue/steady_ports\.py )?`;
+const TOOL = String.raw`python3\.12 -B ${LAUNCHER}tools/(?:[\w.-]+/)+`;
 const COMMAND = new RegExp(
   "^(?:" +
     [

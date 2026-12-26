@@ -162,7 +162,7 @@ or run the second command to print a fresh capture. The third runs the removal t
 
 ```sh
 python3.12 -B -m unittest discover -s tools/assurance-queue/tests -p 'test_safety_case.py' -v
-python3.12 -B tools/assurance-queue/case_study.py
+python3.12 -B tools/assurance-queue/steady_ports.py tools/assurance-queue/case_study.py
 python3.12 -B -m unittest discover -s tools/assurance-queue/tests -p 'test_removed_control.py' -v
 ```
 

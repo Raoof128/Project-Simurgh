@@ -10,6 +10,11 @@ import study  # noqa: E402
 from custody import Denied, Unavailable  # noqa: E402
 from study import APPROVED, lab  # noqa: E402
 
+sys.path.append(str(study.QUEUE))
+import steady_ports  # noqa: E402
+
+steady_ports.keep()
+
 A, B = APPROVED
 OWN = {
     "dispatch": {"accept", "receipt"},
