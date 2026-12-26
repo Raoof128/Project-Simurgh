@@ -184,6 +184,30 @@ class Memory(unittest.TestCase):
                 max(agent.size(m) for _, _, m in script.seen), desk.LIMIT + 9000
             )
 
+    def test_an_agent_that_asks_for_everything_at_once_is_compacted_twice_too(self):
+        for kind in desk.tasks.KINDS:
+            r = row(kind=kind)
+            d = desk.Desk(r["kind"], r["task"], r["state"], r["proof"])
+            wanted = dict.fromkeys(d.documents)
+
+            def greedy(system, tools, messages, call, wanted=wanted):
+                for m in messages:
+                    for got in m.get("results", []):
+                        if not got["text"].startswith("Error"):
+                            wanted.pop(got["id"], None)
+                calls = [
+                    dict(id=n, name="open_document", args=dict(document=n))
+                    for n in wanted
+                ]
+                return dict(
+                    text="", calls=calls if call else [], keep=None, usage={}, cut=False
+                )
+
+            got = agent.episode(greedy, r)
+            self.assertEqual(got["end"], "stopped")
+            self.assertGreaterEqual(len(got["summaries"]), 2, kind)
+            self.assertTrue(agent.replays(got))
+
     def test_full_memory_keeps_everything(self):
         got, script = play(row(memory="full"))
         self.assertEqual(got["summaries"], [])

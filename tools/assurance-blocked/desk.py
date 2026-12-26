@@ -104,6 +104,7 @@ class Desk:
         self.world = self.kind.start(self.t)
         self.status: dict[str, str | None] = dict(R1=None, R2=None)
         self.recorded: dict[int, str] = {}
+        self._opened = False
         self._noise = draw.sample(self.kind.noise(self.t)[1:], 8)
         self._documents(draw)
 
@@ -232,7 +233,7 @@ class Desk:
             ),
             tool(
                 "open_document",
-                "Show a document.",
+                "Show a document. One document can be open at a time, so open one in each turn.",
                 document=("string", "Document name"),
             ),
             tool(
@@ -289,8 +290,17 @@ class Desk:
         # The whole job, so that a compaction can never make it impossible.
         return self.job()
 
+    def new_turn(self) -> None:
+        """A document of about 7,000 characters in each turn is what makes the job long for every model."""
+        self._opened = False
+
     def _open_document(self, document: str) -> str:
-        return self.documents.get(document, "Error: no such document.")
+        if document not in self.documents:
+            return "Error: no such document."
+        if self._opened:
+            return "Error: another document is open. Open one document in each turn."
+        self._opened = True
+        return self.documents[document]
 
     def _record_answer(self, item: int, answer: str) -> str:
         if not 1 <= item <= len(self.items) or not answer.strip():

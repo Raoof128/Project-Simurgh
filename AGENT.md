@@ -20,6 +20,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 28 first practice, one repair and the open-model client
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked`, the Phase 28 protocol and page, and both logs.
+- **Summary:** the first practice on Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6 found no false entry in 48 blocked jobs and
+  cost 6.05 USD. Opus opened every document in one turn and was compacted twice in only 2 of 16 jobs, so one document can
+  now be open at a time. Amendment 1 records the counts, the change and what is run next.
+- **Decisions:** the first practice does not count towards the stop rule. The one permitted change to the length of the
+  job is now used. Eight open models are pinned by revision and run on a rented card with no key or private file.
+- **Verification:** 52 tests on Python 3.12, two of them first seen to fail on the old jobs. The counts were made with the
+  commit that ran the practice.
+- **Follow-ups:** practice on Haiku and the open models with the changed jobs, then the stop rule.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 28 instrument, before any model call
 
 **Raouf:**

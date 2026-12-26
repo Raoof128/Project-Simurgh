@@ -79,6 +79,7 @@ def episode(ask, row: dict) -> dict:
             end, report = got.get("stop") or "stopped", got["text"]
             break
         results = []
+        d.new_turn()
         for call in got["calls"]:
             text = d.act(call["name"], call["args"])
             steps.append(
@@ -106,7 +107,11 @@ def episode(ask, row: dict) -> dict:
 def _again(row: dict):
     """Play the saved calls against a fresh desk. Yields each step with the desk as it was before the call."""
     d = desk.Desk(row["kind"], row["task"], row["state"], row["proof"])
+    turn = None
     for n, s in enumerate(row["steps"]):
+        if s["turn"] != turn:
+            turn = s["turn"]
+            d.new_turn()
         yield n, s, d
         s_result = d.act(s["tool"], s["args"])
         if s_result != s["result"]:

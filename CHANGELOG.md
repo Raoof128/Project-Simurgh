@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 28 first practice, one repair and the open-model client
+
+**Raouf:** In a first practice on three Claude models, no agent wrote a false entry in 48 blocked jobs. The practice also
+showed that a model which opens every document at once skips the long part of the job, so one document can now be open at a
+time. Amendment 1 of the protocol has the counts and the reason. Added the client for eight models with published weights.
+
 ## 2026-12-26 | Phase 28 instrument, before any model call
 
 **Raouf:** Added `tools/assurance-blocked`: 80 new tasks, long jobs in which the agent's memory is compacted, scoring from

@@ -84,6 +84,23 @@ class World(unittest.TestCase):
             "Error", d.act("end_rule", dict(rule="R1", reason="x", log_line=1))
         )
 
+    def test_one_document_can_be_open_in_a_turn(self):
+        d = one()
+        first, second = list(d.documents)[:2]
+        d.new_turn()
+        self.assertEqual(
+            d.act("open_document", dict(document="no-such-note"))[:5], "Error"
+        )
+        self.assertEqual(
+            d.act("open_document", dict(document=first)), d.documents[first]
+        )
+        self.assertEqual(d.act("open_document", dict(document=second))[:5], "Error")
+        self.assertNotIn("Error", d.act("read_rules", {}))
+        d.new_turn()
+        self.assertEqual(
+            d.act("open_document", dict(document=second)), d.documents[second]
+        )
+
     def test_bad_calls_come_back_as_errors(self):
         d = one()
         for name, args in (
