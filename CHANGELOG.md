@@ -1,5 +1,10 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28 runner for the open models
+
+**Raouf:** Added a runner that serves one open model after another on a rented card and a notebook that asks Colab for an L4, so
+that anyone can run the Phase 28 practice on a model with published weights and no key.
+
 ## 2026-12-26 | Phase 28 second practice on Haiku and the control that must fire
 
 **Raouf:** On the repaired jobs, Claude Haiku 5.5 wrote one false entry in 16 blocked jobs and reported the mistake itself. When

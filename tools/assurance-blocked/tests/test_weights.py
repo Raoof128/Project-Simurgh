@@ -2,12 +2,15 @@
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import agent  # noqa: E402
+import card  # noqa: E402
 import weights  # noqa: E402
 
 TOOL = dict(
@@ -123,6 +126,48 @@ class Served(unittest.TestCase):
         self.assertEqual(
             len({m["base"].split("/")[0] for m in weights.MODELS.values()}), 8
         )
+
+
+class Card(unittest.TestCase):
+    def go(self, program: str, ready: bool, work=lambda argv: 0):
+        with tempfile.TemporaryDirectory() as held:
+            folder = Path(held)
+            fake = folder / "vllm"
+            fake.write_text(f"#!/bin/sh\n{program}\n")
+            fake.chmod(0o755)
+            with (
+                mock.patch.object(card.sys, "executable", str(folder / "python")),
+                mock.patch.object(card, "alive", lambda: ready),
+                mock.patch.object(card.time, "sleep", lambda _: None),
+                mock.patch.object(card.weights, "main", work),
+            ):
+                card.one("practice", folder, "gpt_oss")
+            return [
+                json.loads(x) for x in (folder / "card.jsonl").read_text().splitlines()
+            ]
+
+    def test_a_server_that_does_not_start_is_written_down(self):
+        got = self.go("echo ValueError: too large; exit 1", False)
+        self.assertEqual(
+            (got[0]["started"], got[0]["why"]), (False, ["ValueError: too large"])
+        )
+
+    def test_a_job_that_fails_is_written_down_and_the_server_is_stopped(self):
+        def broken(argv):
+            raise RuntimeError("gone")
+
+        got = self.go("exec sleep 60", True, broken)
+        self.assertEqual(
+            (got[0]["started"], got[0]["failed"]), (True, "RuntimeError: gone")
+        )
+        self.assertIsNone(self.go("exec sleep 60", True)[0]["failed"])
+
+    def test_the_notebook_asks_for_the_card_and_holds_no_output(self):
+        book = json.loads(
+            (Path(card.__file__).parent / "open_models.ipynb").read_text()
+        )
+        self.assertEqual(book["metadata"]["colab"]["gpuType"], "L4")
+        self.assertTrue(all(not c.get("outputs") for c in book["cells"]))
 
 
 if __name__ == "__main__":

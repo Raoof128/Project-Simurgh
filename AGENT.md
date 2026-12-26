@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28 runner for the open models
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/card.py`, `open_models.ipynb`, the open-model list, their tests and both logs.
+- **Summary:** a runner that serves one open model after another on a rented card, does the jobs and writes down a model
+  that does not start. A notebook asks Colab for an NVIDIA L4 and lets an outside reader run the practice without a key.
+- **Decisions:** Muse Glimmer 1.5 uses the 4-bit version that Meta publishes. Qwen3.6-35B-A3B has no version that fits
+  24 GB yet, so practice settles how that company takes part.
+- **Verification:** 58 tests on Python 3.12, three of them for the runner and the notebook.
+- **Follow-ups:** practice on the open models.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 28 second practice on Haiku and the control that must fire
 
 **Raouf:**

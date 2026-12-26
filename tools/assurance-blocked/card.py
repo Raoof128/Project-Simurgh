@@ -1,0 +1,112 @@
+"""Run one part of Phase 28 on a rented card, one open model after another.
+
+    card.py PART FOLDER MODEL [MODEL ...]
+
+For each model it starts the server, waits until it answers, does the jobs and stops the server. A model that does not
+start is written down and the next one follows. ``FOLDER/card.jsonl`` holds the times, the card and the versions.
+"""
+
+from __future__ import annotations
+
+import importlib.metadata
+import json
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+import weights
+
+START_SECONDS = 1500
+CARD = "nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader"
+
+
+def alive() -> bool:
+    try:
+        with urllib.request.urlopen(
+            f"http://127.0.0.1:{weights.PORT}/health", timeout=5
+        ) as r:
+            return r.status == 200
+    except OSError:
+        return False
+
+
+def note(folder: Path, **facts) -> None:
+    with (folder / "card.jsonl").open("a") as sink:
+        sink.write(json.dumps(facts, sort_keys=True) + "\n")
+    print(json.dumps(facts, sort_keys=True), flush=True)
+
+
+def one(part: str, folder: Path, name: str) -> None:
+    began = time.monotonic()
+    log = folder / f"server.{name}.log"
+    with log.open("w") as sink:
+        # The server comes from the same environment as this script.
+        program = Path(sys.executable).with_name("vllm")
+        server = subprocess.Popen(
+            [str(program), *weights.command(name)[1:]],
+            stdout=sink,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            while not alive():
+                if (
+                    server.poll() is not None
+                    or time.monotonic() - began > START_SECONDS
+                ):
+                    last = [
+                        x
+                        for x in log.read_text(errors="replace").splitlines()
+                        if "rror" in x
+                    ]
+                    note(
+                        folder,
+                        model=name,
+                        started=False,
+                        why=[x[-300:] for x in last[-3:]],
+                    )
+                    return
+                time.sleep(3)
+            ready = time.monotonic()
+            failed = None
+            try:
+                weights.main(["run", name, part, str(folder)])
+            except Exception as exc:
+                failed = f"{type(exc).__name__}: {exc}"[:300]
+            note(
+                folder,
+                model=name,
+                started=True,
+                part=part,
+                failed=failed,
+                start_seconds=round(ready - began),
+                job_seconds=round(time.monotonic() - ready),
+            )
+        finally:
+            server.terminate()
+            try:
+                server.wait(60)
+            except subprocess.TimeoutExpired:
+                server.kill()
+                server.wait()
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3 or any(n not in weights.MODELS for n in argv[2:]):
+        print(__doc__)
+        return 2
+    part, folder, names = argv[0], Path(argv[1]), argv[2:]
+    folder.mkdir(parents=True, exist_ok=True)
+    card = subprocess.run(
+        CARD, shell=True, capture_output=True, text=True
+    ).stdout.strip()
+    note(folder, card=card, vllm=importlib.metadata.version("vllm"))
+    for name in names:
+        one(part, folder, name)
+    note(folder, done=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

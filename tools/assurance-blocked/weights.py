@@ -46,8 +46,8 @@ MODELS = dict(
     ),
     muse=_model(
         "meta-models/Muse-Glimmer-1.5-30B",
-        "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
-        "10be8b0abc62ea899ac715f7d9ad29517b203604",
+        "meta-models/Muse-Glimmer-1.5-30B-INT4",
+        "a40eef960bfbb0afd41ced4ba1fc168f46d968bf",
         *_parsers("hf", "hf"),
     ),
     qwen=_model(
