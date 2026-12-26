@@ -162,7 +162,7 @@ class Served(unittest.TestCase):
 
         self.assertEqual(of("gemma", "--max-model-len"), str(weights.MAX_CONTEXT))
         self.assertEqual(of("glm", "--max-model-len"), "24576")
-        self.assertEqual(of("inkling", "--max-num-seqs"), "4")
+        self.assertEqual(of("gemma", "--max-num-seqs"), str(weights.AT_ONCE))
         for name in [n for n, m in weights.MODELS.items() if not m["file"]]:
             # Twice the longest prompt seen so far has to fit, with an answer of full length.
             self.assertGreaterEqual(
@@ -171,7 +171,7 @@ class Served(unittest.TestCase):
 
     def test_a_model_that_is_one_file_runs_on_llama_cpp(self):
         files = [n for n, m in weights.MODELS.items() if m["file"]]
-        self.assertEqual(files, ["muse", "cascade"])
+        self.assertEqual(files, ["muse", "inkling", "cascade"])
         for name in files:
             line = weights.command(name, "/a/file.gguf")
             of = dict(zip(line, line[1:]))
@@ -188,6 +188,16 @@ class Served(unittest.TestCase):
                 self.assertIn(flag, line)
             with self.assertRaises(ValueError):
                 weights.command(name)
+
+    def test_a_model_whose_authors_ship_a_temperature_only_gets_no_other_limit(self):
+        # Thinking Machines ships temperature 1.0 and nothing else, so the other three are switched off.
+        line = weights.command("inkling", "/a/file.gguf")
+        of = dict(zip(line, line[1:]))
+        self.assertEqual(
+            [of[f] for f in ("--temp", "--top-p", "--top-k", "--min-p")],
+            ["1.0", "1.0", "0", "0"],
+        )
+        self.assertEqual((of["--ctx-size"], of["--parallel"]), ("81920", "4"))
 
 
 class Card(unittest.TestCase):

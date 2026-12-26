@@ -20,6 +20,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: Inkling runs on llama.cpp, and GLM's practice
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/weights.py`, its tests, the Phase 28 README and Amendment 10 of the Phase 28 protocol.
+- **Summary:** vLLM 0.36.0 had 2.33 GiB left for a cache that needs 4.44 GiB, so Inkling 2 Mini did not start. It now runs from the pinned file of the makers of llama.cpp, with the length and number of jobs that were planned. GLM did 55% of the ordinary work. No other model of Z.ai that fits the card would give it a better chance, so it is listed as "could not do the job".
+- **Results so far:** 4 false entries in 111 jobs with the present words. GLM's two came without a refusal before them, unlike the two of Amendment 9.
+- **Verification:** two tests were written or changed first and failed; all 99 tests of the phase pass. Ruff, prettier, the prose linter and the link checker are clean.
+- **Follow-ups:** Qwen's last job, Muse, Cascade 3 and Inkling are still to run. The stop rule is applied after them.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: a replacement for NVIDIA's first model
 
 **Raouf:**

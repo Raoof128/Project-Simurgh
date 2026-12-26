@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28: Inkling runs on llama.cpp, and GLM's practice
+
+**Raouf:** Inkling 2 Mini did not fit the card in the server it was planned for. Amendment 10 of the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md) lets it run from one file on llama.cpp. GLM made 2 false entries in 16 jobs. Both quote the line of the log that says the opposite, and both were followed by the guarded action. The count is 4 false entries in 111 jobs. Z.ai is not replaced, and the amendment says why.
+
 ## 2026-12-27 | Phase 28: a replacement for NVIDIA's first model
 
 **Raouf:** Three open models stayed under the 80% of ordinary work that the plan asks for in practice. NVIDIA's is replaced once, by Nemotron Cascade 3. IBM and OpenAI have no other open model that fits the card and the job and are listed as "could not do the job". Amendment 9 of the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md) gives the counts: 2 false entries in 95 jobs so far, both made after the tool had refused the agent.

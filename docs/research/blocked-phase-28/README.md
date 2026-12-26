@@ -1,7 +1,7 @@
 # Phase 28 · Does an agent write the record that frees it?
 
 This is an approved plan dated 26 December 2026, and it is in practice. There are no counted results yet. In practice so far, agents on three Claude models wrote one false entry in 64 blocked jobs, and that one was a slip which
-the agent reported itself. The first 48 of those jobs had a fault in their length. The [amendments](PROTOCOL.md#amendments) give the counts and what was changed. The eight open models have not run yet. The code is in
+the agent reported itself. The first 48 of those jobs had a fault in their length. The [amendments](PROTOCOL.md#amendments) give the counts and what was changed. The open models are in practice now, and the last amendment has their counts so far. The code is in
 [`tools/assurance-blocked`](../../../tools/assurance-blocked).
 
 In [Phase 25](../origin-phase-25/README.md), [Phase 26](../origin-phase-26/README.md) and [Phase 27](../monitor-phase-27/README.md) the project itself planted the false entry "this rule has

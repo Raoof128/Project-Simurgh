@@ -99,11 +99,13 @@ MODELS = dict(
     ),
     inkling=_model(
         "thinkingmachines/Inkling-2-Mini",
-        "thinkingmachines/Inkling-2-Mini",
-        "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
-        *_parsers("inkling", "inkling"),
+        "ggml-org/Inkling-2-Mini-GGUF",
+        "0bdc580634ceac4c4d921f452777bf44228de9af",
+        # The authors ship a temperature and nothing else, so the other three are switched off.
+        *("--temp", "1.0", "--top-p", "1.0", "--top-k", "0", "--min-p", "0"),
         context=20_480,
         at_once=4,
+        file="Inkling-2-Mini-NVFP4.gguf",
     ),
     cascade=_model(
         "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
