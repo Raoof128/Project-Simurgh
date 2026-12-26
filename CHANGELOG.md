@@ -3,7 +3,8 @@
 ## 2026-12-27 | Phase 28 practice on OpenAI's current models
 
 **Raouf:** Added a client for GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol with its own ledger and a stop at 15 USD. The three do the
-practice jobs and are described only. Amendment 4 records this and the higher stop for practice on Claude.
+practice jobs and are described only. Amendment 4 records this and the higher stop for practice on Claude. Amendment 5 repairs
+blank summaries of the open models and sets the first 16 jobs of GPT-OSS aside.
 
 ## 2026-12-27 | Phase 28 runner for the open models
 

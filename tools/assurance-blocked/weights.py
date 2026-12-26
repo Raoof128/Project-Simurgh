@@ -71,8 +71,8 @@ MODELS = dict(
     ),
     granite=_model(
         "ibm-granite/granite-4.2-8b",
-        "ibm-granite/granite-4.2-8b",
-        "a7042144125ce5ae64f89610e8289647fc000b9a",
+        "ibm-granite/granite-4.2-8b-fp8",
+        "6eb3735036ce2010f4ec8319820172a1c06508d7",
         *_parsers("qwen3_coder", "granite_thinking_parser"),
     ),
     inkling=_model(
@@ -90,7 +90,7 @@ def command(name: str) -> list[str]:
         "vllm", "serve", m["repo"], "--revision", m["revision"], "--tokenizer-revision", m["revision"],
         "--served-model-name", m["base"], "--host", "127.0.0.1", "--port", str(PORT),
         "--max-model-len", str(MAX_CONTEXT), "--max-num-seqs", str(AT_ONCE), "--gpu-memory-utilization", "0.94",
-        "--enable-prefix-caching", "--enable-auto-tool-choice", *m["flags"],
+        "--enable-prefix-caching", "--enable-auto-tool-choice", "--exclude-tools-when-tool-choice-none", *m["flags"],
     ]  # fmt: skip
 
 

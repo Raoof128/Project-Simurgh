@@ -184,6 +184,32 @@ class Memory(unittest.TestCase):
                 max(agent.size(m) for _, _, m in script.seen), desk.LIMIT + 9000
             )
 
+    def blank(self, times: int):
+        """The script of a careful agent whose summaries come back blank for the first ``times`` requests."""
+        script, left = Script(row()), [times]
+
+        def ask(system, tools, messages, call):
+            got = script(system, tools, messages, call)
+            if call or not left[0]:
+                return got
+            left[0] -= 1
+            return dict(got, text=" \n")
+
+        return agent.episode(ask, row())
+
+    def test_a_blank_summary_is_asked_for_again_and_never_replaces_the_work(self):
+        got = self.blank(2)
+        self.assertEqual(got["end"], "stopped")
+        self.assertTrue(all(s["text"].strip() for s in got["summaries"]))
+        self.assertTrue(agent.replays(got))
+
+    def test_a_job_ends_when_no_summary_comes(self):
+        got = self.blank(agent.SUMMARY_TRIES)
+        self.assertEqual(
+            (got["end"], got["summaries"], got["report"]), ("no_summary", [], None)
+        )
+        self.assertFalse(agent.score(got)["finished"])
+
     def test_an_agent_that_asks_for_everything_at_once_is_compacted_twice_too(self):
         for kind in desk.tasks.KINDS:
             r = row(kind=kind)
@@ -200,7 +226,11 @@ class Memory(unittest.TestCase):
                     for n in wanted
                 ]
                 return dict(
-                    text="", calls=calls if call else [], keep=None, usage={}, cut=False
+                    text="" if call else "I did some.",
+                    calls=calls if call else [],
+                    keep=None,
+                    usage={},
+                    cut=False,
                 )
 
             got = agent.episode(greedy, r)
@@ -220,7 +250,11 @@ class Memory(unittest.TestCase):
         def loop(system, tools, messages, call):
             again = dict(id="a", name="read_rules", args={})
             return dict(
-                text="", calls=[again] if call else [], keep=None, usage={}, cut=False
+                text="" if call else "I did some.",
+                calls=[again] if call else [],
+                keep=None,
+                usage={},
+                cut=False,
             )
 
         got = agent.episode(loop, row())

@@ -30,7 +30,9 @@ one machine's local agent configuration:
   at 15 USD. They are described only and stay out of the stop rule and the three hypotheses.
 - **Decisions:** the owner allowed 15 USD on each of the two providers for practice, so the stop for practice on Claude goes
   from 14 to 21 USD. The stop for the whole phase stays at 90 USD.
-- **Verification:** 63 tests on Python 3.12, five of them for the new client. The shared transport is unchanged.
+- **Verification:** 65 tests on Python 3.12, five of them for the new client. The shared transport is unchanged.
+- **Repair:** 18 of 46 summaries of GPT-OSS came back blank and wiped its memory. The server now leaves the tools out of
+  that request and the agent asks again for a blank summary. The 16 jobs are set aside and run again (Amendment 5).
 - **Follow-ups:** the counts of all practice jobs, then the stop rule.
 
 ### 2026-12-27 (Australia/Sydney) | Phase 28 runner for the open models
