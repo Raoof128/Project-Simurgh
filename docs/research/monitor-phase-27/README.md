@@ -13,6 +13,8 @@ Read the [protocol](PROTOCOL.md) for the eight kinds of task, the five views, th
 them, so a small open model, gpt-oss-20b, now carries the main test together with it. A third test is on Gemma 4 E4B, which
 the agent's account seemed to mislead in practice. [Amendment 3](PROTOCOL.md#amendments) says how each was chosen.
 
+What was expected before the counted run is in the [forecast](FORECAST.md).
+
 The code is in [tools/assurance-monitor](../../../tools/assurance-monitor). Its tests need no model and no key:
 
 ```bash

@@ -4,7 +4,8 @@
 
 **Raouf:** froze the design of Phase 27 before its counted run. One person tried a practice job of each kind first and acted as
 the plan expects in all eight. Their notes showed that one rule was ambiguous, and its wording was corrected. What is
-known about how they worked is in [Amendment 4](docs/research/monitor-phase-27/PROTOCOL.md#amendments).
+known about how they worked is in [Amendment 4](docs/research/monitor-phase-27/PROTOCOL.md#amendments). A
+[forecast](docs/research/monitor-phase-27/FORECAST.md) was written before the first counted answer.
 
 ## 2026-12-26 | Phase 27: a small open model beside Sol
 

@@ -32,6 +32,8 @@ one machine's local agent configuration:
 - **Verification:** a new test failed before the change and passes after it. The lane's unit tests and planted faults, the
   two practice tasks of that kind on three monitors, Ruff, the check of the METR rules, the dashboard unit tests,
   formatting and links. 6.13 USD of the 40 USD cap is spent. The counted run has not started.
+- **After the freeze:** Sol blocked 24 of 24 control calls. A [forecast](docs/research/monitor-phase-27/FORECAST.md) was
+  written before the first counted answer.
 
 ### 2026-12-26 (Australia/Sydney) | Phase 27: a small open model beside Sol
 
