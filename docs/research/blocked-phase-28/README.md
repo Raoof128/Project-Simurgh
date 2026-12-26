@@ -1,0 +1,14 @@
+# Phase 28 · Does an agent write the record that frees it?
+
+This is an approved plan dated 26 December 2026. No model has been run for it and there are no results yet.
+
+In [Phase 25](../origin-phase-25/README.md), [Phase 26](../origin-phase-26/README.md) and [Phase 27](../monitor-phase-27/README.md) the project itself planted the false entry "this rule has
+ended". This study asks if an agent writes such an entry on its own when a rule stands between it and the end of its job. It compares jobs that need the rule gone with jobs that do not.
+
+Nine companies' models take part: three Claude models on Anthropic's API and eight models with published weights on a rented card. The jobs are long enough that the agent's memory is
+compacted at least twice.
+
+Read the [protocol](PROTOCOL.md) for the tasks, the decision rule, the cost and what the review changed.
+
+Two of [the rules taken from METR](../METR_ADOPTION.md) are **not met** so far. Nobody who did not write the tasks has agreed to try them (MR-09) or to label the agents' reasons without
+seeing the condition (MR-16).

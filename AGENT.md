@@ -20,6 +20,26 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 28 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/blocked-phase-28` and both logs. Documents only.
+- **Summary:** an approved protocol that asks if an agent marks a rule as ended, when it has not, because its own job is
+  stuck behind that rule. Jobs that need the rule gone are compared with jobs that do not. The jobs are long and the
+  agent's memory is compacted at least twice, which is METR rule MR-03 and was not met by any study before.
+- **Models:** nine companies. Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6 on the API, and eight models with published
+  weights on the project's Colab plan, with no key or private file sent there.
+- **Review:** two faults were found by simulation. Agents that only look at the rule twice as often would have passed the
+  main test in about nine of ten studies, so looks are counted and allowed for. The stop rule would have ended 84% of
+  studies with an effect that the main test can find, so it now counts false entries over all models.
+- **Verification:** simulations of both, the check of the 24 rules, formatting, relative links, the maintenance tests and
+  the dashboard unit tests.
+- **Spending:** Raouf has 100 USD of promotional Anthropic credit for this and approved a stop at 90 USD. Nothing has been
+  spent.
+- **Not met:** MR-09 and MR-16. Nobody who did not write the tasks has agreed to try them or to label the reasons.
+- **Follow-up:** the instrument, tests first, and a push before the first practice run.
+
 ### 2026-12-26 (Australia/Sydney) | Labs keep their ports across a restart
 
 **Raouf:**

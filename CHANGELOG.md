@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 28 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md). It asks if an agent
+writes the false entry that frees its own blocked job. Nine companies' models take part, in jobs long enough to compact
+the agent's memory. A hostile review changed the main test and the stop rule first. No code exists for it and no model
+has been run.
+
 ## 2026-12-26 | Labs keep their ports across a restart
 
 **Raouf:** The hosted Phase 23 replay failed once because another lab was given a port while a service restarted. The new
