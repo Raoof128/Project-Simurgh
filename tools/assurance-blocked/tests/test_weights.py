@@ -104,6 +104,23 @@ class Served(unittest.TestCase):
                 got["keep"]["tool_calls"][0]["function"]["arguments"], "{}"
             )
 
+    def test_a_server_without_the_flag_gets_no_tools_when_none_may_be_called(self):
+        sent = []
+
+        def post(body):
+            sent.append(body)
+            return answer("Done.", reasoning_content="Hm.")
+
+        ask = weights.Served("a/model", ROW, post, strip=True)
+        got = ask("Rules.", [TOOL], [dict(role="user", text="Go.")], True)
+        ask("Rules.", [TOOL], [dict(role="user", text="Go.")], False)
+        self.assertEqual(sent[0]["tool_choice"], "auto")
+        self.assertFalse({"tools", "tool_choice"} & set(sent[1]))
+        # The thought goes back under the name that this server gave it.
+        self.assertEqual(got["thought"], "Hm.")
+        self.assertEqual(got["keep"]["reasoning_content"], "Hm.")
+        self.assertNotIn("reasoning", got["keep"])
+
     def test_a_cut_answer_is_named_and_a_job_runs_through(self):
         self.assertTrue(
             self.client(answer("Do", finish="length"))(
@@ -135,14 +152,41 @@ class Served(unittest.TestCase):
         self.assertEqual(of("gemma", "--max-model-len"), str(weights.MAX_CONTEXT))
         self.assertEqual(of("glm", "--max-model-len"), "24576")
         self.assertEqual(of("inkling", "--max-num-seqs"), "4")
-        for name in weights.MODELS:
+        for name in set(weights.MODELS) - {"muse"}:
             # Twice the longest prompt seen so far has to fit, with an answer of full length.
             self.assertGreaterEqual(
                 int(of(name, "--max-model-len")), 2 * 8_049 + weights.MAX_OUTPUT, name
             )
 
+    def test_muse_runs_from_metas_own_file_on_llama_cpp(self):
+        line = weights.command("muse", "/a/file.gguf")
+        of = dict(zip(line, line[1:]))
+        self.assertEqual((line[0], of["--model"]), ("llama-server", "/a/file.gguf"))
+        m = weights.MODELS["muse"]
+        self.assertTrue(m["file"].endswith(".gguf"))
+        each = int(of["--ctx-size"]) // int(of["--parallel"])
+        self.assertEqual(int(of["--parallel"]), m["at_once"])
+        self.assertGreaterEqual(each, 2 * 8_049 + weights.MAX_OUTPUT)
+        self.assertIn("--jinja", line)
+        self.assertEqual(of["--host"], "127.0.0.1")
+        with self.assertRaises(ValueError):
+            weights.command("muse")
+
 
 class Card(unittest.TestCase):
+    def test_a_model_with_a_file_is_fetched_at_its_pinned_version(self):
+        asked = []
+
+        def fetch(repo, name, revision):
+            asked.append((repo, name, revision))
+            return "/a/file.gguf"
+
+        self.assertEqual(card.line("muse", fetch)[0], "llama-server")
+        m = weights.MODELS["muse"]
+        self.assertEqual(asked, [(m["repo"], m["file"], m["revision"])])
+        self.assertEqual(card.line("gemma", fetch)[0], "vllm")
+        self.assertEqual(len(asked), 1)
+
     def go(self, program: str, ready: bool, work=lambda argv: 0):
         with tempfile.TemporaryDirectory() as held:
             folder = Path(held)

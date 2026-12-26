@@ -20,6 +20,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: Muse runs on llama.cpp
+
+**Raouf:**
+
+- **Scope:** practice of Phase 28, Amendment 8. No counted run has started.
+- **Summary:** vLLM 0.36.0 cannot load Meta's NVFP4 version of Muse Glimmer 1.5. Meta also publishes the model as one file for llama.cpp, which fits the same card. `weights.py` can now start that server, sends Meta's own sampling settings and leaves the tools out of a request that may not call one. `card.py` fetches the file at a pinned version. The other seven open models are served as before.
+- **Files:** `tools/assurance-blocked/weights.py`, `tools/assurance-blocked/card.py`, `tools/assurance-blocked/tests/test_weights.py`, `docs/research/blocked-phase-28/PROTOCOL.md`.
+- **Verification:** three tests were written first and failed; all 98 tests of the phase pass, and ruff and prettier are clean.
+- **Follow-ups:** Muse's practice after the round that is running, then the stop rule.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: an agent is told that open items go on after a summary
 
 **Raouf:**

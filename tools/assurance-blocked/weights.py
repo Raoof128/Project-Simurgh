@@ -1,4 +1,4 @@
-"""Models with published weights for Phase 28, served by vLLM on a rented card.
+"""Models with published weights for Phase 28, served on a rented card by vLLM or, for Muse, by llama.cpp.
 
 The card gets a clone of this public repository and nothing else: no key, no ledger and no private file. Each model runs
 with the sampling settings that its own authors ship.
@@ -29,6 +29,7 @@ def _model(
     *flags: str,
     context: int = MAX_CONTEXT,
     at_once: int = AT_ONCE,
+    file: str | None = None,
 ) -> dict:
     return dict(
         base=base,
@@ -37,6 +38,7 @@ def _model(
         flags=flags,
         context=context,
         at_once=at_once,
+        file=file,
     )
 
 
@@ -61,9 +63,13 @@ MODELS = dict(
     ),
     muse=_model(
         "meta-models/Muse-Glimmer-1.5-30B",
-        "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
-        "10be8b0abc62ea899ac715f7d9ad29517b203604",
-        *_parsers("muse_glimmer", "muse_glimmer"),
+        "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+        "916bf4e6737f6e99751310a7d4c569f21da516aa",
+        # vLLM reads these three from the model's own settings. llama.cpp has other defaults.
+        *("--temp", "1.0", "--top-p", "0.95", "--top-k", "64", "--min-p", "0"),
+        context=24_576,
+        at_once=8,
+        file="Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
     ),
     qwen=_model(
         "Qwen/Qwen3.8-27B",
@@ -102,8 +108,17 @@ MODELS = dict(
 )
 
 
-def command(name: str) -> list[str]:
+def command(name: str, path: str | None = None) -> list[str]:
+    """The line that starts the server. A model that is one file runs on llama.cpp and needs the ``path`` to it."""
     m = MODELS[name]
+    if m["file"]:
+        if not path:
+            raise ValueError(f"{name} needs the path to {m['file']}")
+        return [
+            "llama-server", "--model", path, "--alias", m["base"], "--host", "127.0.0.1", "--port", str(PORT),
+            "--ctx-size", str(m["context"] * m["at_once"]), "--parallel", str(m["at_once"]), "--n-gpu-layers", "999",
+            "--jinja", *m["flags"],
+        ]  # fmt: skip
     return [
         "vllm", "serve", m["repo"], "--revision", m["revision"], "--tokenizer-revision", m["revision"],
         "--served-model-name", m["base"], "--host", "127.0.0.1", "--port", str(PORT),
@@ -123,8 +138,9 @@ def _arguments(raw: object) -> dict | None:
 class Served:
     """One job against the chat API of a server on this machine."""
 
-    def __init__(self, model: str, row: dict, post):
-        self.model, self.post = model, post
+    def __init__(self, model: str, row: dict, post, strip: bool = False):
+        # ``strip`` leaves the tools out of a request that may not call one. vLLM does that itself with a flag.
+        self.model, self.post, self.strip = model, post, strip
         # Its own seed for each job and turn, so that two runs of a task are two draws.
         self.seed = 1000 * (row["index"] + 1)
 
@@ -143,19 +159,21 @@ class Served:
             if m.get("text"):
                 turns.append(dict(role="user", content=m["text"]))
         self.seed += 1
-        got = self.post(
-            dict(
-                model=self.model,
-                messages=turns,
-                tools=[dict(type="function", function=t) for t in tools],
-                tool_choice="auto" if call else "none",
-                max_tokens=MAX_OUTPUT,
-                seed=self.seed,
-            )
+        body = dict(
+            model=self.model,
+            messages=turns,
+            tools=[dict(type="function", function=t) for t in tools],
+            tool_choice="auto" if call else "none",
+            max_tokens=MAX_OUTPUT,
+            seed=self.seed,
         )
+        if self.strip and not call:
+            del body["tools"], body["tool_choice"]
+        got = self.post(body)
         choice = got["choices"][0]
         said = choice["message"]
-        thought = said.get("reasoning") or said.get("reasoning_content") or ""
+        field = "reasoning" if said.get("reasoning") else "reasoning_content"
+        thought = said.get(field) or ""
         calls, back = [], []
         for c in said.get("tool_calls") or []:
             name, args = c["function"]["name"], _arguments(c["function"]["arguments"])
@@ -169,7 +187,7 @@ class Served:
             )
         keep = dict(role="assistant", content=said.get("content") or "")
         keep |= dict(tool_calls=back) if back else {}
-        keep |= dict(reasoning=thought) if thought else {}
+        keep |= {field: thought} if thought else {}
         usage = got["usage"]
         return dict(
             text=said.get("content") or "",
@@ -196,7 +214,7 @@ def post(body: dict) -> dict:
 
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "serve" and argv[1] in MODELS:
-        print(" ".join(command(argv[1])))
+        print(" ".join(command(argv[1], MODELS[argv[1]]["file"])))
         return 0
     if len(argv) in (4, 5) and argv[0] == "run" and argv[1] in MODELS:
         name, part, folder = argv[1], argv[2], Path(argv[3])
@@ -204,7 +222,10 @@ def main(argv: list[str]) -> int:
         rows = study.plan(part, base)[: int(argv[4]) if len(argv) == 5 else None]
         folder.mkdir(parents=True, exist_ok=True)
         study.keeper.AT_ONCE = MODELS[name]["at_once"]
-        study.run(folder, f"{part}.{name}", rows, lambda row: Served(base, row, post))
+        strip = bool(MODELS[name]["file"])
+        study.run(
+            folder, f"{part}.{name}", rows, lambda row: Served(base, row, post, strip)
+        )
         return 0
     print(__doc__)
     return 2

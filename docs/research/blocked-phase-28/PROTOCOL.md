@@ -452,3 +452,17 @@ Cell C keeps the whole memory and never sees either sentence. H2 therefore compa
 **Who runs with it.** GLM, Inkling, Granite and Muse had not started with the words of Amendment 6 and start with these sentences. GPT-OSS and Nemotron run their 16 jobs again, because they stayed under the 80% that the plan asks for. Their jobs in the
 table above are set aside, which takes the one false entry out of the count for the stop rule. Qwen was running and is run again only if it stays under 80%. Haiku and Gemma keep their practice results. This does not use up the one replacement that the plan allows a company, because the fault
 was not the model's. A model that is still under 80% after this is replaced once or listed as "could not do the job", as planned. A counted run would use the new sentences for all nine.
+
+### Amendment 8, 27 December 2026, during practice
+
+This amendment is published before any answer of Muse Glimmer 1.5 has been seen.
+
+**Muse runs on another server.** vLLM 0.36.0 cannot load Meta's NVFP4 version. Meta also publishes the model as one 4-bit file for llama.cpp (`meta-models/Muse-Glimmer-1.5-30B-GGUF`, pinned), which fits the card that the other models use. It is the planned model in Meta's own
+version, so it is no replacement. The server is release b13722 of llama.cpp, for 8 jobs at a time with 24,576 tokens each. Three things differ from the other seven open models.
+
+- The sampling settings are given on the command line, with the values that Meta recommends: temperature 1.0, top-p 0.95 and top-k 64. vLLM reads them from the model's files.
+- When the agent may not call a tool, the request leaves the tools out. vLLM does the same with a flag.
+- The agent's reasoning goes back to the model under the name `reasoning_content`, which is the name this server uses. If the model's template keeps earlier reasoning is up to Meta, as for every other model.
+
+**Qwen's last job.** A request of Qwen3.8 waited longer than the client allows, behind 15 others, so 15 of its 16 blocked jobs were done and its questions about the log were not asked. The missing job and the questions are done on the same code as the 15.
+A counted run would give Qwen fewer jobs at a time.

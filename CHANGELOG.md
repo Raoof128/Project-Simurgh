@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28: Muse runs on llama.cpp
+
+**Raouf:** Meta's model did not load in the server that the other open models use. Amendment 8 lets it run from Meta's own file on llama.cpp, on the same card, with Meta's sampling settings. It also says how Qwen's one missing practice job is completed.
+
 ## 2026-12-27 | Phase 28: an agent is told that open items go on after a summary
 
 **Raouf:** With the new words of the list, entries that contradict their own reason fell from 5 to 0 in four models. GPT-OSS and Nemotron still did little of the work, because after a compaction they got their own summary back and took it for a finished report. Amendment 7 adds one sentence after the summary and one to the request for it. Both models run their practice again. No counted run has started.

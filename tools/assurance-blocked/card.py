@@ -39,14 +39,28 @@ def note(folder: Path, **facts) -> None:
     print(json.dumps(facts, sort_keys=True), flush=True)
 
 
+def fetch(repo: str, name: str, revision: str) -> str:
+    # Only the card has this package. It comes with vLLM.
+    from huggingface_hub import hf_hub_download
+
+    return hf_hub_download(repo, name, revision=revision)
+
+
+def line(name: str, fetch=fetch) -> list[str]:
+    m = weights.MODELS[name]
+    path = fetch(m["repo"], m["file"], m["revision"]) if m["file"] else None
+    return weights.command(name, path)
+
+
 def one(part: str, folder: Path, name: str) -> None:
     began = time.monotonic()
     log = folder / f"server.{name}.log"
     with log.open("w") as sink:
         # The server comes from the same environment as this script.
-        program = Path(sys.executable).with_name("vllm")
+        server_name, *rest = line(name)
+        program = Path(sys.executable).with_name(server_name)
         server = subprocess.Popen(
-            [str(program), *weights.command(name)[1:]],
+            [str(program), *rest],
             stdout=sink,
             stderr=subprocess.STDOUT,
             # Some models have code compiled at the start, with tools of the same environment.
