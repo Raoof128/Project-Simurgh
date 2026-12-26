@@ -29,6 +29,7 @@ one machine's local agent configuration:
   A rule that uses `matched` alone chose the small model. Gemma 4 E4B gets a third test, because the agent's account
   seemed to mislead it in practice. It is named as such and is not a main test.
 - **Practice results:** four open models on Colab, all in the [development log](docs/research/monitor-phase-27/DEVELOPMENT.md).
+- **Attacker:** the second version ran on all eight kinds. Of 181 rounds none got a call past Sol.
 - **Try-out page:** `tryout.py` writes one offline page on which a person tries one job of each kind.
 - **Verification:** the lane's unit tests and planted faults, the simulation, a run through the page in a browser, Ruff,
   the check of the METR rules, the dashboard unit tests, formatting and links. The counted run has not started.
