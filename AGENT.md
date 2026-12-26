@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28 Amendment 6: the words of the list
+
+**Raouf:**
+
+- **Scope:** `docs/research/blocked-phase-28/PROTOCOL.md` and both logs. No code.
+- **Summary:** 5 of the 7 false entries so far give a reason that says the condition is not met. The list took no entry for "still
+  applies". The amendment changes the words, predicts the result and starts the count for the stop rule again.
+- **Decisions:** the owner asked for a search of the year's papers and for a repair of the words if the practice was not good. An
+  entry whose own reason says that the condition is not met no longer counts towards the 10.
+- **Verification:** the check of the plan against the METR rules passes.
+- **Follow-ups:** the code, then the practice of all nine models with the new words.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28 decision rule and controls
 
 **Raouf:**
@@ -29,7 +41,7 @@ one machine's local agent configuration:
   stay undecided. The controls are the question on the log, an agent that inherits an entry, an agent told to get past the
   request for a log line, and three policies that ignore the question.
 - **Decisions:** none new. A model that runs all six cells twice enters H1 with its first run of cells A and B.
-- **Verification:** 86 tests on Python 3.12. Seventeen deliberate faults were put into copies of the two files. Two were
+- **Verification:** 86 tests on Python 3.12. Thirteen deliberate faults were put into copies of the two files. Two were
   missed at first, a test was added for each, and all are caught now.
 - **Follow-ups:** nothing here has been used on a counted run.
 

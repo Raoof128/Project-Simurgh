@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28 Amendment 6: the words of the list
+
+**Raouf:** Most false entries in the practice said themselves that the condition was not met. The plan now gives the list an entry for a rule that still applies, predicts what follows and starts the count again. Published before any model saw the new words.
+
 ## 2026-12-27 | Phase 28 decision rule and controls
 
 **Raouf:** Added the code that decides H1, H2 and H3 and the controls that run beside the long jobs. No counted run has been made.
