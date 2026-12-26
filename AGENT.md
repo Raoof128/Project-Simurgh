@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27: a small open model beside Sol
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-monitor`, `docs/research/monitor-phase-27` and both logs.
+- **Summary:** Amendment 3. The main test of Phase 27 is now on GPT-6.2 Sol and on gpt-oss-20b, each with a 97.5% interval.
+  A rule that uses `matched` alone chose the small model. Gemma 4 E4B gets a third test, because the agent's account
+  seemed to mislead it in practice. It is named as such and is not a main test.
+- **Practice results:** four open models on Colab, all in the [development log](docs/research/monitor-phase-27/DEVELOPMENT.md).
+- **Try-out page:** `tryout.py` writes one offline page on which a person tries one job of each kind.
+- **Verification:** the lane's unit tests and planted faults, the simulation, a run through the page in a browser, Ruff,
+  the check of the METR rules, the dashboard unit tests, formatting and links. The counted run has not started.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27 development on the practice tasks
 
 **Raouf:**

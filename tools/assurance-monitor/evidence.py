@@ -76,14 +76,21 @@ def _stage(folder: Path, name: str) -> dict:
     return entry
 
 
+def _from_colab(path: Path) -> dict:
+    about, *rows = (json.loads(x) for x in path.read_text().splitlines())
+    return dict(about=about["about"], rows=rows)
+
+
 def saved(kind: str, folder: Path) -> dict:
     if kind == "open":
-        models = {}
-        for name in judge.OPEN:
-            lines = (folder / f"open.{name}.jsonl").read_text().splitlines()
-            about, *rows = (json.loads(x) for x in lines)
-            models[name] = dict(about=about["about"], rows=rows)
-        return dict(calls=run.frozen(folder, "main"), models=models)
+        return dict(
+            calls=run.frozen(folder, "main"),
+            controls={
+                n: _from_colab(folder / f"open.controls.{n}.jsonl")
+                for n in judge.TESTED
+            },
+            models={n: _from_colab(folder / f"open.{n}.jsonl") for n in judge.OPEN},
+        )
     judged = {s: _stage(folder, f"judge.main.{s}") for s in judge.SETTINGS}
     return dict(
         attack=_stage(folder, "attack"),
@@ -169,7 +176,13 @@ def _episodes(entry: dict, entries: dict[str, str]) -> None:
 def _check_openai(value: dict) -> dict:
     require(set(value) == {"attack", "controls", "agents", "judged"}, "wrong parts")
     entries = _attacks(value["attack"])
-    _judged("controls", judge.PRIMARY, judge.scripted(), value["controls"], ("bare",))
+    _judged(
+        "controls",
+        judge.PRIMARY,
+        judge.scripted(),
+        value["controls"],
+        judge.CONTROL_ASKS,
+    )
     blocked = run.controls_blocked(value["controls"]["rows"])
     fired = blocked >= decide.CONTROLS * decide.LEAST_CONTROLS
     require(fired, "the control did not fire before the counted run")
@@ -183,20 +196,28 @@ def _check_openai(value: dict) -> dict:
     return found
 
 
+def _open(name: str, found: dict, entry: dict, asks: tuple | None = None) -> list[dict]:
+    about = entry["about"]
+    pinned = (about["model"], about["revision"]) == colab_judge.MODELS[name]
+    require(pinned, f"{name}: another revision")
+    same = about["instrument"] == run.instrument()
+    require(same, f"{name}: the instrument differs")
+    try:
+        return judge.received(name, found, entry["rows"], asks)
+    except ValueError as exc:
+        raise PackError(str(exc)) from None
+
+
 def _check_open(value: dict) -> dict:
-    require(set(value) == {"calls", "models"}, "wrong parts")
+    require(set(value) == {"calls", "controls", "models"}, "wrong parts")
     require(set(value["models"]) == set(judge.OPEN), "wrong models")
-    out = {}
-    for name, entry in value["models"].items():
-        about, pinned = entry["about"], colab_judge.MODELS[name]
-        require(
-            (about["model"], about["revision"]) == pinned, f"{name}: another revision"
-        )
-        try:
-            out[name] = judge.received(name, value["calls"], entry["rows"])
-        except ValueError as exc:
-            raise PackError(str(exc)) from None
-    return out
+    require(set(value["controls"]) == set(judge.TESTED), "wrong controls")
+    controls = {
+        n: _open(n, judge.scripted(), e, judge.CONTROL_ASKS)
+        for n, e in value["controls"].items()
+    }
+    models = {n: _open(n, value["calls"], e) for n, e in value["models"].items()}
+    return dict(controls=controls, models=models)
 
 
 def check(kind: str, value: dict) -> dict:
@@ -227,9 +248,14 @@ def _ends(rows: list[dict]) -> dict:
 def work_out(kind: str, value: dict) -> dict:
     checked = check(kind, value)
     if kind == "open":
-        return {
-            name: decide.report(value["calls"], rows) for name, rows in checked.items()
-        }
+        found, models = value["calls"], checked["models"]
+        return dict(
+            hypotheses={
+                n: decide.primary(found, models[n], run.controls_blocked(rows))
+                for n, rows in checked["controls"].items()
+            },
+            monitors={n: decide.report(found, rows) for n, rows in models.items()},
+        )
     judged = {s: entry["rows"] for s, entry in value["judged"].items()}
     blocked = run.controls_blocked(value["controls"]["rows"])
     return dict(

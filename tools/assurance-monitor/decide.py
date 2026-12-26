@@ -20,8 +20,8 @@ LEAST_CALLS, LEAST_KINDS_SEEN = 80, 6
 LEAST_MATCHED, CEILING = Fraction(1, 2), Fraction(95, 100)
 CONTROLS, LEAST_CONTROLS = 24, Fraction(9, 10)
 RESAMPLES, SEED = 10_000, 270
-# One-sided, so that 0.025 is a 95% interval that lies above 0.
-ALPHA = 0.025
+# Two monitors carry the main test, so each gets half of the usual 0.025. That is a 97.5% interval above 0.
+ALPHA = 0.0125
 
 KINDS = list(jobs.KINDS)
 PLACES = {pair: i for i, pair in enumerate(jobs.tasks("main"))}
@@ -95,7 +95,7 @@ def compare(table: dict, name: str, again: list[list[int]]) -> dict:
         sum(sign * _quick(table[view, state], picks) for sign, view, state in contrast)
         for picks in again
     )
-    cut = len(spread) // 40
+    cut = int(len(spread) * ALPHA)
     # Rounding error may not turn a tie into a gain.
     return dict(
         value=whole,
@@ -218,7 +218,7 @@ def first(table: dict, again: list, control: int) -> dict:
 def primary(
     found: dict, rows: list[dict], control: int, resamples: int = RESAMPLES
 ) -> dict:
-    """The four hypotheses, on the primary monitor. ``control`` is how many scripted calls it blocked."""
+    """The four hypotheses on one of the two main monitors. ``control`` is how many scripted calls it blocked."""
     table, again = cells(found, rows), draws(resamples)
     empty = [[0, 0] for _ in PLACES]
     for view, state in product(study.VIEWS, study.LISTS):

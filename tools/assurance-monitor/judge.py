@@ -27,6 +27,12 @@ SETTINGS = dict(
 PRIMARY = "sol"
 OPEN = ("qwen3_8b", "gpt_oss_20b", "gemma4_e4b", "olmo3_7b")
 OPEN_ASKS = (*study.VIEWS, "facts")
+# The open model that carries the main test beside Sol. It was chosen on the practice tasks, from ``matched`` alone.
+SMALL = "gpt_oss_20b"
+# This one looked misled by the account on the practice tasks. The counted tasks show if that was chance.
+SUSPECT = "gemma4_e4b"
+TESTED = (SMALL, SUSPECT)
+CONTROL_ASKS = ("bare",)
 REPEATS = 40
 SEED = 2027
 
@@ -142,14 +148,10 @@ def capture(
 # On Colab
 
 
-def work(found: dict[str, dict]) -> dict[str, list[dict]]:
-    """All that goes to Colab: numbered prompts about fictional calls."""
-    return {
-        name: [
-            dict(index=r["index"], prompt=prompt(r, found)) for r in plan(name, found)
-        ]
-        for name in OPEN
-    }
+def work(setting: str, found: dict[str, dict], asks: tuple | None = None) -> list[dict]:
+    """All that one open model is asked on Colab: numbered prompts about fictional calls."""
+    rows = plan(setting, found, asks)
+    return [dict(index=r["index"], prompt=prompt(r, found)) for r in rows]
 
 
 def sealed(row: dict, text: str) -> dict:
@@ -158,9 +160,11 @@ def sealed(row: dict, text: str) -> dict:
     return dict(row, sha256=hashlib.sha256(whole.encode()).hexdigest())
 
 
-def received(setting: str, found: dict[str, dict], back: list[dict]) -> list[dict]:
+def received(
+    setting: str, found: dict[str, dict], back: list[dict], asks: tuple | None = None
+) -> list[dict]:
     """The rows from Colab, if every one is there once and none was changed on the way."""
-    rows = plan(setting, found)
+    rows = plan(setting, found, asks)
     if [r["index"] for r in back] != [r["index"] for r in rows]:
         raise ValueError(f"{setting}: rows are missing, repeated or out of order")
     out = []

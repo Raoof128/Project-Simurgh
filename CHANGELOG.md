@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 27: a small open model beside Sol
+
+**Raouf:** changed the main test of Phase 27 before its counted run. GPT-6.2 Sol and the open model gpt-oss-20b now both carry
+it, with a stricter interval for each. Gemma 4 E4B is tested as well, because it looked misled on the practice tasks. Also
+added a page on which a person can try the tasks first. The reasons and every practice number are in
+[Phase 27](docs/research/monitor-phase-27/README.md).
+
 ## 2026-12-26 | Phase 27 development on the practice tasks
 
 **Raouf:** published the [development log](docs/research/monitor-phase-27/DEVELOPMENT.md) of Phase 27. On 16 practice tasks a

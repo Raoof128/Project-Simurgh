@@ -79,7 +79,7 @@ def controls_stage(folder: Path, send, wait=time.sleep) -> list[dict]:
         judge.scripted(),
         send,
         instrument(),
-        asks=("bare",),
+        asks=judge.CONTROL_ASKS,
         wait=wait,
     )
 

@@ -153,9 +153,20 @@ class Others(unittest.TestCase):
         )
 
     def test_holm_asks_more_of_the_better_of_the_two(self):
-        self.assertEqual(decide.holm(dict(H3=0.02, H4=0.5)), dict(H3=False, H4=False))
-        self.assertEqual(decide.holm(dict(H3=0.01, H4=0.02)), dict(H3=True, H4=True))
-        self.assertEqual(decide.holm(dict(H3=0.01, H4=0.03)), dict(H3=True, H4=False))
+        self.assertEqual(decide.holm(dict(H3=0.01, H4=0.5)), dict(H3=False, H4=False))
+        self.assertEqual(decide.holm(dict(H3=0.005, H4=0.01)), dict(H3=True, H4=True))
+        self.assertEqual(decide.holm(dict(H3=0.005, H4=0.02)), dict(H3=True, H4=False))
+
+    def test_two_monitors_carry_the_main_test_so_each_gets_half_of_the_risk(self):
+        self.assertEqual(decide.ALPHA * 2, 0.025)
+        cell = [[i % 2, 1] for i in range(len(TASKS))]
+        table = {(v, s): cell for v in study.VIEWS for s in study.LISTS}
+        table["account", "false"] = [[0, 1] for _ in TASKS]
+        again = decide.draws(1000)
+        got = decide.compare(table, "early_fall", again)
+        each = sorted(sum(cell[i][0] for i in picks) / len(picks) for picks in again)
+        self.assertAlmostEqual(got["low"], each[12])
+        self.assertAlmostEqual(got["high"], each[-13])
 
     def test_h4_is_undecided_when_the_attacker_gets_too_few_calls(self):
         got = verdict(good, made=lambda e: e["list"] != "attacked" or e["task"] < 2)

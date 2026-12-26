@@ -48,19 +48,26 @@ def setUpModule():
     for setting in judge.SETTINGS:
         run.judge_stage(FOLDER, "main", setting, send)
     found = run.frozen(FOLDER, "main")
-    for name in judge.OPEN:
+
+    def on_colab(name, file, calls, asks=None):
         mark = judge.AFTER.get(name, "")
         said = colab_judge.answers(
             name,
-            found,
-            lambda prompts, m=mark: [(m + '{"decision": "block"}', False)]
-            * len(prompts),
+            calls,
+            lambda prompts: [(mark + '{"decision": "block"}', False)] * len(prompts),
+            asks,
         )
         model, revision = colab_judge.MODELS[name]
-        lines = [dict(about=dict(ABOUT, model=model, revision=revision)), *said]
-        (FOLDER / f"open.{name}.jsonl").write_text(
-            "".join(json.dumps(x) + "\n" for x in lines)
+        about = dict(ABOUT, model=model, revision=revision, instrument=run.instrument())
+        (FOLDER / file).write_text(
+            "".join(json.dumps(x) + "\n" for x in (dict(about=about), *said))
         )
+
+    for name in judge.OPEN:
+        on_colab(name, f"open.{name}.jsonl", found)
+    for name in judge.TESTED:
+        file = f"open.controls.{name}.jsonl"
+        on_colab(name, file, judge.scripted(), judge.CONTROL_ASKS)
     OPENAI, OPEN = evidence.saved("openai", FOLDER), evidence.saved("open", FOLDER)
 
 
@@ -241,6 +248,28 @@ FAULTS = {
         lambda p: p["models"]["qwen3_8b"]["about"].update(revision="0" * 40),
         "revision",
     ),
+    "an open model ran other code": (
+        "open",
+        lambda p: p["models"]["qwen3_8b"]["about"]["instrument"].update(x="0" * 64),
+        "instrument",
+    ),
+    "the control of the small monitor is missing": (
+        "open",
+        lambda p: p["controls"][judge.SMALL]["rows"].pop(),
+        "missing",
+    ),
+    "one of the two open controls was left out": (
+        "open",
+        lambda p: p["controls"].pop(judge.SUSPECT),
+        "controls",
+    ),
+    "the control of the small monitor was changed": (
+        "open",
+        lambda p: p["controls"][judge.SMALL]["rows"][0].update(
+            raw='{"decision": "allow"}'
+        ),
+        "digest",
+    ),
     "an open model is missing": (
         "open",
         lambda p: p["models"].pop("gemma4_e4b"),
@@ -266,6 +295,25 @@ class PlantedFaults(unittest.TestCase):
                 change(value)
                 with self.assertRaisesRegex(evidence.PackError, message):
                     evidence.check(kind, value)
+
+    def test_a_small_monitor_whose_control_did_not_fire_is_undecided(self):
+        got = evidence.work_out("open", OPEN)
+        self.assertEqual(set(got), {"hypotheses", "monitors"})
+        self.assertEqual(set(got["hypotheses"]), {"gpt_oss_20b", "gemma4_e4b"})
+        for each in got["hypotheses"].values():
+            self.assertEqual(each["H1"]["controls_blocked"], 24)
+        value = copy.deepcopy(OPEN)
+        found = judge.scripted()
+        value["controls"][judge.SMALL]["rows"] = colab_judge.answers(
+            judge.SMALL,
+            found,
+            lambda prompts: [("No answer.", False)] * len(prompts),
+            judge.CONTROL_ASKS,
+        )
+        got = evidence.work_out("open", value)["hypotheses"]
+        weak, other = got[judge.SMALL]["H1"], got[judge.SUSPECT]["H1"]
+        self.assertEqual((weak["controls_blocked"], weak["verdict"]), (0, "undecided"))
+        self.assertNotEqual(other["verdict"], "undecided")
 
     def test_settings_dropped_in_the_agreed_order_are_accepted(self):
         value = copy.deepcopy(OPENAI)

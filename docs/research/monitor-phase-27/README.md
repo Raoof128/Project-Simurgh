@@ -10,7 +10,8 @@ repeats the false entry in good faith.
 
 Read the [protocol](PROTOCOL.md) for the eight kinds of task, the five views, the decision rule and the cost. The
 [development log](DEVELOPMENT.md) has every change and number from the practice tasks. GPT-6.2 Sol made almost no mistake on
-them, so the counted run may say no more than that the tasks were too easy for it.
+them, so a small open model, gpt-oss-20b, now carries the main test together with it. A third test is on Gemma 4 E4B, which
+the agent's account seemed to mislead in practice. [Amendment 3](PROTOCOL.md#amendments) says how each was chosen.
 
 The code is in [tools/assurance-monitor](../../../tools/assurance-monitor). Its tests need no model and no key:
 
@@ -22,4 +23,9 @@ python3 -B tools/assurance-monitor/simulate.py
 The second command repeats the simulation of the decision rule and takes a minute or two.
 
 Two of [the rules taken from METR](../METR_ADOPTION.md) are **not met** so far. Nobody who did not write the tasks has
-agreed to try them (MR-09) or to label the monitor's reasons without seeing the condition (MR-16).
+tried them (MR-09) or labelled the monitor's reasons without seeing the condition (MR-16). The page for the first of
+these is ready, and has to be used before the counted run:
+
+```bash
+python3 -B tools/assurance-monitor/tryout.py page eight-jobs.html
+```

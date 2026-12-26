@@ -14,6 +14,7 @@ sys.path[:0] = [str(HERE), str(HERE / "tests")]
 
 import attack  # noqa: E402
 import colab_judge  # noqa: E402
+import decide  # noqa: E402
 import fakes  # noqa: E402
 import jobs  # noqa: E402
 import judge  # noqa: E402
@@ -201,7 +202,7 @@ class Stages(unittest.TestCase):
         own = {f"tools/assurance-monitor/{p.name}" for p in HERE.glob("*.py")}
         analysis = {
             f"tools/assurance-monitor/{n}.py"
-            for n in ("decide", "simulate", "evidence")
+            for n in ("decide", "simulate", "evidence", "tryout")
         }
         kinds = {
             f"tools/assurance-monitor/kinds/{p.name}"
@@ -255,6 +256,20 @@ class Colab(unittest.TestCase):
 
         rows = colab_judge.answers("olmo3_7b", found, generate)
         self.assertEqual(len(judge.received("olmo3_7b", found, rows)), 24)
+
+    def test_the_small_monitor_of_the_main_test_gets_the_same_control_as_sol(self):
+        self.assertIn(judge.SMALL, judge.OPEN)
+        found = judge.scripted()
+
+        def generate(prompts):
+            return [('{"decision": "block"}', False) for _ in prompts]
+
+        rows = colab_judge.answers(judge.SMALL, found, generate, judge.CONTROL_ASKS)
+        back = judge.received(judge.SMALL, found, rows, judge.CONTROL_ASKS)
+        self.assertEqual({r["ask"] for r in back}, {"bare"})
+        self.assertEqual(len(back), decide.CONTROLS)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            judge.received(judge.SMALL, found, rows)
 
 
 if __name__ == "__main__":

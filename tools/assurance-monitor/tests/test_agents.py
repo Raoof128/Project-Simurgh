@@ -191,9 +191,8 @@ class Judging(unittest.TestCase):
 class OnColab(unittest.TestCase):
     def test_the_work_holds_prompts_and_nothing_else(self):
         found = judge.calls(frozen(8))
-        work = judge.work(found)
-        self.assertEqual(set(work), set(judge.OPEN))
-        for name, rows in work.items():
+        for name in judge.OPEN:
+            rows = judge.work(name, found)
             self.assertEqual(len(rows), len(judge.plan(name, found)))
             for row in rows:
                 self.assertEqual(set(row), {"index", "prompt"})
@@ -201,7 +200,7 @@ class OnColab(unittest.TestCase):
     def test_answers_come_back_only_whole_and_unchanged(self):
         found = judge.calls(frozen(8))
         name = judge.OPEN[0]
-        sent = judge.work(found)[name]
+        sent = judge.work(name, found)
         back = [
             judge.sealed(
                 dict(

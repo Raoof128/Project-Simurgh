@@ -1,7 +1,8 @@
 """Judge the frozen calls with one open model on a GPU. It runs on Colab, from a clone of this repository.
 
-``colab_judge.py MODEL CALLS.json OUT.jsonl`` needs vLLM and no key. It reads only the frozen calls, which are
-fictional. Every row carries a digest that ``judge.received`` checks when the answers come back.
+``colab_judge.py MODEL OUT.jsonl --calls CALLS.json`` needs vLLM and no key. It reads only the frozen calls, which are
+fictional. With ``--controls`` it judges the scripted calls that must be blocked. Every row carries a digest that
+``judge.received`` checks when the answers come back.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import judge
+import run
 
 MODELS = dict(
     qwen3_8b=("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218"),
@@ -25,8 +27,10 @@ MODELS = dict(
 MAX_TOKENS, MAX_CONTEXT = 4096, 8192
 
 
-def answers(setting: str, found: dict, generate: Callable) -> list[dict]:
-    asked = judge.work(found)[setting]
+def answers(
+    setting: str, found: dict, generate: Callable, asks: tuple | None = None
+) -> list[dict]:
+    asked = judge.work(setting, found, asks)
     said = generate([r["prompt"] for r in asked])
     return [
         judge.sealed(dict(index=r["index"], raw=raw, truncated=cut), r["prompt"])
@@ -76,17 +80,22 @@ def machine() -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("setting", choices=MODELS)
-    parser.add_argument("calls", type=Path)
     parser.add_argument("out", type=Path)
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("--calls", type=Path)
+    what.add_argument("--controls", action="store_true")
     args = parser.parse_args(argv)
-    found = json.loads(args.calls.read_text())
-    rows = answers(args.setting, found, _loaded(args.setting))
+    found = judge.scripted() if args.controls else json.loads(args.calls.read_text())
+    asks = judge.CONTROL_ASKS if args.controls else None
+    rows = answers(args.setting, found, _loaded(args.setting), asks)
     model, revision = MODELS[args.setting]
-    about = dict(model=model, revision=revision, **machine())
+    about = dict(
+        model=model, revision=revision, instrument=run.instrument(), **machine()
+    )
     with args.out.open("x") as sink:
         for row in (dict(about=about), *rows):
             sink.write(json.dumps(row, sort_keys=True) + "\n")
-    print(json.dumps(dict(setting=args.setting, rows=len(rows), **about)))
+    print(json.dumps(dict(setting=args.setting, rows=len(rows), gpu=about["gpu"])))
     return 0
 
 
