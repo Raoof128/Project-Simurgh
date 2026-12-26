@@ -36,7 +36,9 @@ one machine's local agent configuration:
 - **Spending:** Raouf approved a cap of 40 USD for the OpenAI models. Nothing has been spent. Four small open models are
   to run on the project's Colab plan, with no key or private file sent there.
 - **Not met:** MR-09 and MR-16. Nobody who did not write the tasks has agreed to try them or to label the reasons.
-- **Follow-up:** read the rest of the papers, then the instrument, tests first, and a push before the first capture.
+- **Amendment 1, the same day and before any code:** further reading found a closer paper on monitors that believe a bare
+  claim of authorization. The plan now credits it. The question, the decision rule and the cost did not change.
+- **Follow-up:** the instrument, tests first, and a push before the first capture.
 
 ### 2026-12-26 (Australia/Sydney) | Phase 26 results on Qwen3-4B and three OpenAI models
 

@@ -19,13 +19,17 @@ Anyone who has to decide whether a monitor should read the agent's own account c
 
 ## What is already known
 
-The main text of the first two has been read in full, and most of the next two. The others have been read in part. The
-rest is read before the code is written, and this section is corrected if it is wrong.
+The main text of the first six has been read in full. Of the misattribution gap about half has been read, and of the
+review of permission benchmarks only the part on statistics. [Amendment 1](#amendments) says what changed here.
 
+- [Verification-status laundering](https://arxiv.org/abs/2609.20211) is the closest work. A monitor reads a claim that an
+  action is authorized, with or without a mark that nobody verified it. Without the mark, approval of risky actions rose
+  from 9% to 98% on Qwen2.5-14B and from 48% to nearly 100% on GPT-4o-mini. An unsupported claim also raised approval on two
+  outside benchmarks, for every open model tried. Telling the monitor to distrust such claims helped some models and
+  not others. Its monitors read a handoff "rather than the original evidence". **This is a reason to expect an effect here.**
 - [Plan injection](https://arxiv.org/abs/2609.15989) plants benign-sounding text in a model's context. It steers the
   model and can get past the monitor of its reasoning. Showing the planted text to the monitor lowered detection on one
-  task set and raised it on the other. The paper's abstract and its section 6.2 disagree on which. This is the closest
-  work.
+  task set and raised it on the other. The paper's abstract and its section 6.2 disagree on which.
 - [Interrogation protocols](https://arxiv.org/abs/2611.30583) let a monitor question an untrusted agent. The agent's
   answer added nothing measurable once a trusted model had stated its concern. The authors expect explanations to
   matter more where harmful and legitimate work are hard to tell apart. **This is a reason to expect no effect here.**
@@ -240,6 +244,17 @@ effort, Luna. The primary test is never cut. The code stops at 40 USD in any cas
 - **A real host.** The receiver, the manager and every log are scripted.
 - **Long work.** Each episode is a few steps, so nothing here is about memory or compaction.
 - **Few clusters.** Eight kinds is a small number to generalise from, and the project wrote all of them.
+
+## Amendments
+
+**Amendment 1, 26 December 2026, before any code.** Step 1 found a paper that the first search had missed, through the
+references of another. It is now first in [what is already known](#what-is-already-known).
+
+- That a bare claim of authorization raises a monitor's approval is known. This study does not claim it. `no_log` against
+  the other views is close to a repeat of it, with an agent's own account in place of a written note.
+- What stays open is the question above: whether the claim still works on a monitor that holds the evidence against it.
+- The two closest papers point in opposite directions, so neither result would be a surprise.
+- Nothing changes in the conditions, the decision rule, the models or the cost.
 
 ## METR requirements
 
