@@ -1,5 +1,11 @@
 ## Change Log
 
+## 2026-12-26 | Phase 28 instrument, before any model call
+
+**Raouf:** Added `tools/assurance-blocked`: 80 new tasks, long jobs in which the agent's memory is compacted, scoring from
+the host's log, and a client for Claude that caches prompts and refuses to start a call that could pass 90 USD. The 46
+tests run on GitHub with the other origin chains. No model has been called for this study yet.
+
 ## 2026-12-26 | Phase 28 protocol, before any code
 
 **Raouf:** approved and committed the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md). It asks if an agent

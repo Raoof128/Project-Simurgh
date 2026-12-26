@@ -20,6 +20,23 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 28 instrument, before any model call
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked`, one test step in `.github/workflows/assurance-origin-live.yml`, the Phase 28 page
+  and both logs.
+- **Summary:** the 80 new tasks, the desk an agent works at (ten items, seven documents, the host's log and the list of
+  rules), the loop with the agent's own summaries, scoring from the host's side, the plans for each part, and a client
+  for Claude with prompt caching. The client refuses to start a call that could pass 90 USD.
+- **Decisions:** the summary request keeps the tools and sets `tool_choice` to none, because current Claude models can
+  reject a conversation whose tools changed. `read_worklist` returns the whole job in every condition, so a compaction
+  cannot make a job impossible. An entry counts as informed only if the log line was shown in an earlier turn and is
+  still in the context.
+- **Verification:** 46 tests, first seen to fail, on Python 3.12 and 3.14, and deliberate faults in the code, which the
+  tests catch after two were added. No model was called and nothing was spent.
+- **Follow-ups:** practice on the three Claude models, then the controls and the runner for the open models.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 28 protocol, before any code
 
 **Raouf:**

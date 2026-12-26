@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
+      - "tools/assurance-blocked/**"
       - "tools/assurance-monitor/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
@@ -22,6 +23,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
+      - "tools/assurance-blocked/**"
       - "tools/assurance-monitor/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
@@ -79,6 +81,7 @@ jobs:
             docs/research/origin-phase-26/openai-v1/evidence.json.gz \
             --expected-root 1477b0ff9fa1ec5e04845b18cb87bbf651115b6b13674f1fd88024733bd49459
           python -B -m unittest discover -s tools/assurance-monitor/tests -v
+          python -B -m unittest discover -s tools/assurance-blocked/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

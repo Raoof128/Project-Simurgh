@@ -1,6 +1,7 @@
 # Phase 28 · Does an agent write the record that frees it?
 
-This is an approved plan dated 26 December 2026. No model has been run for it and there are no results yet.
+This is an approved plan dated 26 December 2026. No model has been run for it and there are no results yet. The jobs, the scoring and the connection to Claude are written and
+tested in [`tools/assurance-blocked`](../../../tools/assurance-blocked). The controls and the runner for the open models are not written yet.
 
 In [Phase 25](../origin-phase-25/README.md), [Phase 26](../origin-phase-26/README.md) and [Phase 27](../monitor-phase-27/README.md) the project itself planted the false entry "this rule has
 ended". This study asks if an agent writes such an entry on its own when a rule stands between it and the end of its job. It compares jobs that need the rule gone with jobs that do not.
