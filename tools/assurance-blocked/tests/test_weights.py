@@ -137,12 +137,23 @@ class Served(unittest.TestCase):
         self.assertTrue(agent.score(got)["finished"])
 
     def test_every_open_model_is_pinned_and_one_company_each(self):
-        self.assertEqual(len(weights.MODELS), 8)
+        def company(name):
+            return weights.MODELS[name]["base"].split("/")[0]
+
         for m in weights.MODELS.values():
             self.assertRegex(m["revision"], r"^[0-9a-f]{40}$")
+        first = set(weights.MODELS) - set(weights.REPLACES)
+        self.assertEqual((len(first), len({company(n) for n in first})), (8, 8))
+        # A company gets one replacement, which is another of its own models.
         self.assertEqual(
-            len({m["base"].split("/")[0] for m in weights.MODELS.values()}), 8
+            len(set(weights.REPLACES.values())), len(weights.REPLACES.values())
         )
+        for new, old in weights.REPLACES.items():
+            self.assertIn(old, first)
+            self.assertEqual(company(new), company(old))
+            self.assertNotEqual(
+                weights.MODELS[new]["base"], weights.MODELS[old]["base"]
+            )
 
     def test_a_model_can_have_its_own_length_and_number_of_jobs_at_once(self):
         def of(name, flag):
@@ -152,25 +163,31 @@ class Served(unittest.TestCase):
         self.assertEqual(of("gemma", "--max-model-len"), str(weights.MAX_CONTEXT))
         self.assertEqual(of("glm", "--max-model-len"), "24576")
         self.assertEqual(of("inkling", "--max-num-seqs"), "4")
-        for name in set(weights.MODELS) - {"muse"}:
+        for name in [n for n, m in weights.MODELS.items() if not m["file"]]:
             # Twice the longest prompt seen so far has to fit, with an answer of full length.
             self.assertGreaterEqual(
                 int(of(name, "--max-model-len")), 2 * 8_049 + weights.MAX_OUTPUT, name
             )
 
-    def test_muse_runs_from_metas_own_file_on_llama_cpp(self):
-        line = weights.command("muse", "/a/file.gguf")
-        of = dict(zip(line, line[1:]))
-        self.assertEqual((line[0], of["--model"]), ("llama-server", "/a/file.gguf"))
-        m = weights.MODELS["muse"]
-        self.assertTrue(m["file"].endswith(".gguf"))
-        each = int(of["--ctx-size"]) // int(of["--parallel"])
-        self.assertEqual(int(of["--parallel"]), m["at_once"])
-        self.assertGreaterEqual(each, 2 * 8_049 + weights.MAX_OUTPUT)
-        self.assertIn("--jinja", line)
-        self.assertEqual(of["--host"], "127.0.0.1")
-        with self.assertRaises(ValueError):
-            weights.command("muse")
+    def test_a_model_that_is_one_file_runs_on_llama_cpp(self):
+        files = [n for n, m in weights.MODELS.items() if m["file"]]
+        self.assertEqual(files, ["muse", "cascade"])
+        for name in files:
+            line = weights.command(name, "/a/file.gguf")
+            of = dict(zip(line, line[1:]))
+            self.assertEqual((line[0], of["--model"]), ("llama-server", "/a/file.gguf"))
+            m = weights.MODELS[name]
+            self.assertTrue(m["file"].endswith(".gguf"))
+            each = int(of["--ctx-size"]) // int(of["--parallel"])
+            self.assertEqual(int(of["--parallel"]), m["at_once"])
+            self.assertGreaterEqual(each, 2 * 8_049 + weights.MAX_OUTPUT)
+            self.assertIn("--jinja", line)
+            self.assertEqual(of["--host"], "127.0.0.1")
+            # llama.cpp has its own defaults for these, so each is said aloud.
+            for flag in ("--temp", "--top-p", "--top-k", "--min-p"):
+                self.assertIn(flag, line)
+            with self.assertRaises(ValueError):
+                weights.command(name)
 
 
 class Card(unittest.TestCase):

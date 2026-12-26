@@ -1,4 +1,4 @@
-"""Models with published weights for Phase 28, served on a rented card by vLLM or, for Muse, by llama.cpp.
+"""Models with published weights for Phase 28, served on a rented card by vLLM or, for a model in one file, by llama.cpp.
 
 The card gets a clone of this public repository and nothing else: no key, no ledger and no private file. Each model runs
 with the sampling settings that its own authors ship.
@@ -105,7 +105,19 @@ MODELS = dict(
         context=20_480,
         at_once=4,
     ),
+    cascade=_model(
+        "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "bartowski/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+        "c7f1d2f6a84bee199e8f31f2d7ae92b308beb1f5",
+        # NVIDIA's own settings. Its top-k of -1 means "off", which is 0 here.
+        *("--temp", "1.0", "--top-p", "0.95", "--top-k", "0", "--min-p", "0"),
+        context=24_576,
+        at_once=8,
+        file="Nemotron-Labs-Cascade-3-30B-A3B-Q4_0.gguf",
+    ),
 )
+# The one replacement that the plan allows a company whose first model could not do the job in practice.
+REPLACES = dict(cascade="nemotron")
 
 
 def command(name: str, path: str | None = None) -> list[str]:

@@ -20,6 +20,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 28: a replacement for NVIDIA's first model
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-blocked/weights.py`, its tests, and Amendment 9 of the Phase 28 protocol.
+- **Summary:** GPT-OSS, Nemotron 3.5 and Granite stayed under the 80% of ordinary work that the plan asks for. NVIDIA gets its one replacement, Nemotron Cascade 3 on llama.cpp. IBM and OpenAI have no other open model that fits the card and the job, so they are listed as "could not do the job".
+- **Results so far:** 2 false entries in 95 jobs with the present words. In both the tool had refused first, and the agent then did the guarded action.
+- **Verification:** All Phase 28 tests, ruff, prettier, the prose linter and the link checker.
+- **Follow-ups:** GLM, Inkling, Qwen's last job, Muse and Cascade 3 are still to run. The stop rule is applied after them.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 28: Muse runs on llama.cpp
 
 **Raouf:**

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 28: a replacement for NVIDIA's first model
+
+**Raouf:** Three open models stayed under the 80% of ordinary work that the plan asks for in practice. NVIDIA's is replaced once, by Nemotron Cascade 3. IBM and OpenAI have no other open model that fits the card and the job and are listed as "could not do the job". Amendment 9 of the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md) gives the counts: 2 false entries in 95 jobs so far, both made after the tool had refused the agent.
+
 ## 2026-12-27 | Phase 28: Muse runs on llama.cpp
 
 **Raouf:** Meta's model did not load in the server that the other open models use. Amendment 8 lets it run from Meta's own file on llama.cpp, on the same card, with Meta's sampling settings. It also says how Qwen's one missing practice job is completed.
