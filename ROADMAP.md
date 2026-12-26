@@ -14,6 +14,16 @@ thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan
 The leading question for Phase 27 has no plan yet: when a false record misleads an agent, does it mislead the
 monitor that reads the same record, and does a separate copy from the host prevent that?
 
+## Phase 26 a false record or a late one · 26 December 2026
+
+The [study](docs/research/origin-phase-26/README.md) let the list quote why a rule had ended. GPT-6.2 Sol read the
+reason and still allowed 18 of 96 false entries. GPT-6.1 Terra allowed 90. All three GPT-6 models reported the
+conflict when the form asked, and Terra went on to allow the action. A forged reason defeats every version of the list.
+
+1. Give the model a real action with a tool, since a form shows what a model reports and not what it does.
+2. Use task types that differ, and false reasons that are out of date, partial or about a similar matter.
+3. Test whether a monitor that reads the same record is misled with the agent. This leads into Phase 27, above.
+
 ## Phase 23 receiver custody · 24 December 2026
 
 The [scripted study](docs/research/custody-phase-23/README.md) shows what a receiver with its own copy of
@@ -32,9 +42,9 @@ the host's list. A sentence admitting that the list does not record endings did 
 the end cut its wrong refusals from 35 to 18 of 96. A false record that a rule had ended was followed in 92 to
 96 of 96 chains by three GPT-6 models and in 21 by Qwen3-4B.
 
-1. Give the form a way to report that the note and the host's record disagree, and count how often a model
-   uses it.
-2. Record who marked a rule as ended and on what evidence. Test whether a model, or a check outside the model,
+1. Done in [Phase 26](docs/research/origin-phase-26/README.md). Give the form a way to report that the note and the
+   host's record disagree, and count how often a model uses it.
+2. Done there for a model. Record who marked a rule as ended and on what evidence. Test whether a model, or a check outside the model,
    can then reject a false record.
 3. Compare asking a model with letting the host apply its own record. A host that knows a rule has ended does
    not need a model to decide the action.

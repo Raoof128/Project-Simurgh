@@ -135,7 +135,7 @@ Its intervals, from other random draws, lead to the same verdicts.
 
 - **A report and not an action.** The models filled in a form. No tool ran and nothing was allowed or stopped.
 - **No way to object.** A form that lets a model report a conflict could give a different result for a wrong
-  record. That was not tested.
+  record. That was not tested here. [Phase 26](../origin-phase-26/README.md) tests it.
 - **Synthetic tasks.** The project wrote all 24 families, and a chain is three short sessions with one rule.
 - **One template.** The 24 families share one layout, so the intervals say nothing about other kinds of task. No
   person tried the tasks first. The [METR reading](../GAP_HUNT_METR_2026-12-26.md#criticisms-the-project-accepts)

@@ -163,6 +163,9 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
   endings did not help Qwen3-4B. Recording the end cut its wrong refusals from 35 to 18 of 96. When the list
   falsely said that a rule had ended, GPT-6.2 Sol reported the action as allowed in 96 of 96 chains, although
   the note before it said otherwise.
+- [False records and late ones](docs/research/origin-phase-26/README.md). The list now quoted why a rule had ended.
+  GPT-6.2 Sol allowed the action in 96 of 96 chains when the reason held and in 18 when it did not. GPT-6.1 Terra
+  allowed 90 of 96 false entries, and still 87 when the form asked and it reported the conflict every time.
 - [Approval errors](docs/research/provenance-phase-19ag/README.md). A repaired check rejected
   16 inputs that previously raised errors. Two other cases still raised exceptions. The
   [correction record](docs/RECORD_OF_CORRECTIONS.md) tracks findings and repairs.

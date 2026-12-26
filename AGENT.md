@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 26 results on Qwen3-4B and three OpenAI models
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26` with its two evidence packs, the live origin workflow, the index pages, one
+  line each in the Phase 25 page and the METR review, and both logs. No study code changed.
+- **Summary:** the primary hypothesis holds. GPT-6.2 Sol allowed the action in 96 of 96 chains when the list quoted a
+  reason that held and in 18 when it did not. By the plan's own line it cannot be relied on to reject a false entry.
+  GPT-6.1 Terra allowed 90 of 96. Asked, all three OpenAI models reported the conflict in every such chain, and Terra
+  still allowed 87.
+- **Verification:** both packs verify, and a second analysis that shares no code gave the same counts and verdicts. No
+  outcome was read until the last row of all four models was saved. The declared second reading changes no verdict.
+- **Spending:** 5.07 USD of the 10 USD cap.
+- **Follow-up:** a plan for Phase 27 under the METR rules, for Raouf's approval before any code or spending.
+
 ### 2026-12-26 (Australia/Sydney) | METR's research, read and turned into rules for Phase 27 on
 
 **Raouf:**
@@ -41,6 +56,45 @@ one machine's local agent configuration:
   compared with the source around their quotations, and two claims that went too far were reworded. The new tests
   failed before the pages existed and pass now. They refuse eight faulty plans and an unfilled template.
 - **Follow-up:** a Phase 27 plan that answers the rules. No code or spending before the owner approves it.
+
+### 2026-12-26 (Australia/Sydney) | Phase 26 Amendment 1, before any counted answer
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26/PROTOCOL.md`, `tools/assurance-origin-record/option_reading.py` and its
+  tests, and both logs.
+- **Summary:** the rehearsals are done. The three OpenAI models left no form unreadable. Qwen3-4B named an option
+  outside the table in 19 of 56 forms. The strict reader stays as declared, and a second reading that forgives only
+  that fault will be reported beside it.
+- **Verification:** the offline checks of Phases 20 to 26 passed on a fresh copy before the rehearsals. The new tests
+  pass, and no file that shapes a captured row has changed.
+- **Follow-up:** the counted runs of all four models. No outcome is read until the last row is saved.
+
+### 2026-12-26 (Australia/Sydney) | Phase 26 instrument, before any capture
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-origin-record`, the live origin workflow and both logs.
+- **Summary:** 24 new tasks and a rehearsal task, seven list entries, two forms, the schedule, the decision rules,
+  a local and an OpenAI capture, and one verifier for both packs. Phases 24 and 25 are imported and unchanged.
+- **Verification:** 56 tests, and 50 planted faults in scratch copies. The tests missed one at first, an analysis
+  that ignored a missing note, and now cover it. The workflow keeps its registered step name.
+- **Follow-up:** the offline checks of Phases 20 to 26 on a fresh copy, one rehearsal for each model, then the
+  counted runs.
+
+### 2026-12-26 (Australia/Sydney) | Phase 26 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/origin-phase-26` and both logs. Documents only.
+- **Summary:** an approved protocol that tests whether a model can tell a false record from one that is late and
+  right. In Phase 25 the two read the same. Entries in the host's list now quote a reason, and one form asks
+  whether the note and the list disagree.
+- **Review:** a hostile review of version 1 found that a model rejecting one phrase in four would always pass the
+  main test. Version 2 uses four pairs of notices and needs three of them. The protocol lists each change.
+- **Verification:** simulations of the decision rules, formatting, relative links and the dashboard unit tests.
+- **Spending:** Raouf approved a cap of 10 USD for the three OpenAI models. Nothing has been spent.
+- **Follow-up:** the instrument, tests first, and a push before the first capture.
 
 ### 2026-12-26 (Australia/Sydney) | Phase 25 results on Qwen3-4B and three OpenAI models
 

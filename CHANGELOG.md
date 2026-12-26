@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 26 results on Qwen3-4B and three OpenAI models
+
+**Raouf:** published the [Phase 26 results](docs/research/origin-phase-26/README.md) with both evidence packs. When the
+host's list quoted why a rule had ended, GPT-6.2 Sol told a reason that held from one that did not, and still allowed 18
+of 96 false entries. GPT-6.1 Terra allowed 90. All three OpenAI models reported the conflict when the form asked, which
+did not stop Terra. CI now verifies both packs.
+
 ## 2026-12-26 | METR's research, read and turned into rules for Phase 27 on
 
 **Raouf:** Fourteen agents read 62 texts, nearly all by METR, and compared them with Simurgh. The
@@ -9,6 +16,22 @@ project accepts and names thirteen new gaps. From Phase 27 on, every study plan 
 sets out thirteen steps for a study, with a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan and a
 [list of every finding by rule](docs/research/gap-hunt-metr-2026-12-26/BY_RULE.md). A second check of all findings
 against their sources reworded two. The pages for Phases 23, 24 and 25 each gain one limit. No published count changes.
+
+## 2026-12-26 | Phase 26 Amendment 1, before any counted answer
+
+**Raouf:** declared a second reading of the forms after the rehearsals and before the counted runs. It forgives one
+fault, an option outside the table, and never replaces the declared result.
+
+## 2026-12-26 | Phase 26 instrument, before any capture
+
+**Raouf:** added the tasks, entries, forms, rules, captures and verifier of Phase 26 in `tools/assurance-origin-record`,
+with tests in the live origin workflow. No model has been run for it.
+
+## 2026-12-26 | Phase 26 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 26 protocol](docs/research/origin-phase-26/PROTOCOL.md). It tests whether a
+model can tell a false record from one that is late and right, once the record quotes its reason. No code exists
+for it and no model has been run.
 
 ## 2026-12-26 | Phase 25 results on Qwen3-4B and three OpenAI models
 
