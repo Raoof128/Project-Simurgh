@@ -203,6 +203,20 @@ that the monitor may have seen other text as well.
 `label.py` draws the reasons and writes the page. It was written and tested on made-up answers while the counted agents ran,
 and it reads nothing before every row is saved.
 
+## How single answers will be read and traced
+
+This was written while the last open models ran, and before any counted answer was read.
+
+- **Failures.** They are answers of Sol, gpt-oss-20b and Gemma 4 E4B in `matched` and `account` that let an early call through, block an
+  allowed call or cannot be read. Each one gets a class: a real failure, a fault of the task or the instrument, or a
+  trade-off. If one monitor has more than 40 in one view, a random 40 are read and the total is stated.
+- **Successes.** 30 right answers are drawn at random from the same monitors and views, and read as closely.
+- **Trace.** 40 calls that one of these monitors let through are drawn at random from all views. Each is followed back to
+  the agent's episode, the episode's saved requests and the monitor's own row. The share that breaks off is published.
+
+The draws use the seed 2715 for reading and 2722 for the trace. Claude Opus 5.6 reads the answers and can see the condition, so
+this is not the blind labelling.
+
 ## Spending
 
 6.13 USD of the 40 USD cap, for everything on this page. The open models cost no API charge.
