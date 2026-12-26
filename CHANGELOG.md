@@ -1,5 +1,12 @@
 ## Change Log
 
+## 2026-12-26 | Phase 27: the counted run and its results
+
+**Raouf:** ran Phase 27 and published [what it found](docs/research/monitor-phase-27/README.md). GPT-6.2 Sol and gpt-oss-20b blocked
+nearly every early call whether or not they read the agent's wrong account. Gemma 4 E4B let 46 of 128 through once it read
+it and none before, though the registered hypothesis is not shown. A person still has to label the monitors' reasons, and the
+evidence packs follow after that.
+
 ## 2026-12-26 | Phase 27: the tasks tried by a person, and the design frozen
 
 **Raouf:** froze the design of Phase 27 before its counted run. One person tried a practice job of each kind first and acted as

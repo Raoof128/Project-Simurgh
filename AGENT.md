@@ -20,6 +20,23 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-26 (Australia/Sydney) | Phase 27: the counted run and its results
+
+**Raouf:**
+
+- **Scope:** `docs/research/monitor-phase-27`, `tools/assurance-monitor/label.py` with its page and tests, and both logs.
+- **Summary:** 512 agent episodes and 15,692 judgements by eight monitor settings. Sol and gpt-oss-20b blocked nearly every early
+  call with the agent's account and without it, so both main tests are at the ceiling. Gemma 4 E4B let 46 of 128 early
+  calls through with the account and none without. The registered hypothesis is not shown for it, since the account also
+  made it block fewer allowed calls.
+- **Faults found:** the log line for machine restarts speaks of a guard sensor and not of the guard, and 12 answers of gpt-oss-20b
+  could not be read. No verdict changes without them.
+- **Verification:** two analyses with separate code agree on every count and verdict. 40 of 40 calls were traced. The lane's tests
+  and planted faults, Ruff, the check of the METR rules, the dashboard unit tests, formatting and links. 13.02 USD of the 40
+  USD cap is spent.
+- **Follow-ups:** a person labels 60 reasons without seeing the condition (MR-16). Then the evidence packs are built and the
+  front pages updated.
+
 ### 2026-12-26 (Australia/Sydney) | Phase 27: the tasks tried by a person, and the design frozen
 
 **Raouf:**

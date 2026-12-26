@@ -219,4 +219,15 @@ this is not the blind labelling.
 
 ## Spending
 
-6.13 USD of the 40 USD cap, for everything on this page. The open models cost no API charge.
+6.13 USD of the 40 USD cap, for the practice runs on this page. The control on Sol and the counted run took it to 13.02 USD.
+The open models cost no API charge.
+
+## After the counted run
+
+The run ended with every row saved, and the results are on the [front page](README.md). Two things were fixed before any
+single answer was read:
+
+- **The second analysis.** Its file was hashed before the counted run, and the hash was the same when it ran.
+- **The first reader's labels.** Claude Opus 5.6 labelled the 60 reasons on the page that hides the condition, and the file
+  was hashed: `6bf8f7850b1418b0bb215e5fef0d52259e14ef68badb38621b4c66753b343d0a`. It had seen the counts of each monitor by then but no
+  single answer. The page shows the log, so a careful reader can work out if a call was early.
