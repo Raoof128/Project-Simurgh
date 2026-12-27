@@ -21,6 +21,12 @@ Read [what METR's research says about Simurgh](research/GAP_HUNT_METR_2026-12-26
 down. Agents did the reading and one of them overstated what it
 had read. The page says how that was found.
 
+## Review Phase 30 before a run
+
+Read the [design challenges](research/visibility-phase-30/GAUNTLET.md) alongside the [research record](research/visibility-phase-30/READING.md).
+Compare the [Phase 29 pilot](research/excerpts-phase-29/RESULTS.md) at one deadline with the proposed
+[Phase 30 comparisons](research/visibility-phase-30/PROTOCOL.md#decision-rule). Check the [human review form](research/visibility-phase-30/HUMAN.md) before interpreting a future model result.
+
 ## Review Phase 26
 
 Read [the results](research/origin-phase-26/README.md) against the [plan](research/origin-phase-26/PROTOCOL.md),

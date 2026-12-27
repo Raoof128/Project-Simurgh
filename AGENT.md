@@ -20,6 +20,10 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 · Phase 30 plan and review
+
+The owner chose source visibility and timeouts and made approval conditional on the design gauntlet. On base `40206aab` the [revised plan](docs/research/visibility-phase-30/PROTOCOL.md) passed two fresh closure reviews after the initial mechanism and reproducibility findings. The [record](docs/research/visibility-phase-30/GAUNTLET.md) distinguishes offline approval from the remaining human, model and evidence requirements. The earlier queue proposal is outside this study. Neither new model calls nor spending are included.
+
 ### 2026-12-27 · November document links
 
 Corrected 15 local references in `docs/research/gap-hunt-zurvan-2026-11-01/READER_BRIEF.md` and seven in `docs/superpowers/specs/2026-11-01-phase-19-gauntlet/design-v1.md` and `design-v2.md`. The original README excerpt points to the current Explorer guide and the October transfer study section of the reviewer guide. Only link destinations changed in the three dated documents. The same 3,086 local references in 1,021 documents passed the repository checker. The audit excluded external URLs.

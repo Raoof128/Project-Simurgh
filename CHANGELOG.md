@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 30 study design
+
+The [source visibility study](docs/research/visibility-phase-30/README.md) separates timely delivery, explicit holds and automatic expiry. The revised protocol passed design review for offline engineering. No new inference or human performance is reported.
+
 ## 2026-12-27 | Repaired 22 local documentation links
 
 The November reader brief and both Phase 19 design drafts now link to the intended research reports, review materials, implementation and replay instructions from their own directories. The historical text is unchanged.

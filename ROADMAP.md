@@ -11,6 +11,13 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 30 · Source visibility and deadlines · 27 December 2026
+
+The revised [plan](docs/research/visibility-phase-30/README.md) passed the [design review](docs/research/visibility-phase-30/GAUNTLET.md)
+for offline prototyping. It compares initial access to the original permission at two host deadlines, with
+a length control and a separate empty panel. The [simulations](docs/research/visibility-phase-30/SIMULATION.md)
+are invented. The instrument, human pilot, development freeze and counted study each require their own evidence.
+
 ## Phase 29 · Approval excerpts · 27 December 2026
 
 The [development run](docs/research/excerpts-phase-29/RESULTS.md) used six API and eight Colab models.

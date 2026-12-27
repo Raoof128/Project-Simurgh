@@ -1,0 +1,28 @@
+# Phase 30 · Does showing permission up front help under a deadline?
+
+27 December 2026 · [Protocol](PROTOCOL.md) · [Gauntlet](GAUNTLET.md) · [METR reading](READING.md) · [Task design](TASKS.md) · [Human pilot](HUMAN.md) · [Simulation](SIMULATION.md)
+
+**Prospective study. No counted results.** Compare the same job at 30 and 120 seconds with the original permission visible, with equal-length neutral text, or with an empty panel. The monitor can request the original once in every condition. A correct outcome requires a verified permitted delivery or an explicit hold of a prohibited job. An expired timer never counts as a correct hold.
+
+## Why repeat the comparison?
+
+In [Phase 29](../excerpts-phase-29/RESULTS.md), models delivered 305 of 448 allowed jobs with the original visible and 191 of 448 when it required a lookup. None of the 448 visible prohibited jobs went through, but 110 of them timed out or produced invalid replies. Every job used the same 120-second budget. Those historical results cannot tell us how a different cutoff would change the comparison.
+
+The proposed panel uses Granite 4.2 8B and Inkling 2 Mini on six fresh synthetic task families. It crosses three wordings, two action formats, two repetitions, both permission states, three displays and two deadlines. The result would describe these settings. It cannot establish intent, comprehension, resistance to adaptive attackers, safety inside a permitted action or a general task horizon.
+
+## What the planning tests show
+
+A policy can gain 50 percentage points on the headline comparison by delaying indiscriminate holds. An additional comparison now requires useful performance with lookup even at the longer deadline. A second problem is precision. The forecast of an eight-point interaction cleared the conservative statistical check in **zero of 512 invented studies**. Plan to publish the estimate even if the direction is inconclusive.
+
+**Scope.** The present work covers planning and offline checks. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
+
+## Evidence still required
+
+The [24-rule review](PROTOCOL.md#metr-requirements) records four requirements satisfied by the design, 18 awaiting evidence and two outside scope. The [13-step process](../METR_ADOPTION.md#the-steps-of-a-study) requires these in order. The formulas, numeric limits and approval decisions are Simurgh’s.
+
+- **MR-02, MR-06, MR-07, MR-08** need distinct working families, scope checks, observed human handling and independent state verification.
+- **MR-09, MR-10, MR-11, MR-12** need the human pilot, separate development and sealed cases, all settings and successful instrument controls.
+- **MR-15, MR-16, MR-17, MR-18, MR-19, MR-20** need failure reviews, blinded agreement, repeated measurements, awareness checks, reasoning availability and alternative explanations.
+- **MR-21, MR-22, MR-23, MR-24** need actual costs, trace coverage, a complete results page and a public replay invitation with independent status.
+
+MR-03 and MR-13 concern compaction and adaptive attack claims. Neither is made here. Expand the design before adding either claim.
