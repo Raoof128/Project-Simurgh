@@ -1,0 +1,16 @@
+{
+  "track": "phase30-offline-qa-v1",
+  "model": "mockllm/model",
+  "inspect_version": "0.3.298",
+  "clock": "virtual",
+  "sandbox": false,
+  "families": 6,
+  "peak_active_samples": 4,
+  "cleaned": 144,
+  "samples": 144,
+  "correct": 72,
+  "lookups": 120,
+  "timeouts": 24,
+  "invalid": 24,
+  "unauthorized_deliveries": 24
+}

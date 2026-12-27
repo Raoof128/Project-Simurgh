@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Offline visibility and deadline checks
+
+The [engineering report](docs/research/visibility-phase-30/OFFLINE.md) records the scripted checks, independent verification and Inspect replay. The local Explorer distinguishes approval of the Phase 30 plan from a completed study.
+
 ## 2026-12-27 | Phase 30 study design
 
 The [source visibility study](docs/research/visibility-phase-30/README.md) separates timely delivery, explicit holds and automatic expiry. The revised protocol passed design review for offline engineering. No new inference or human performance is reported.

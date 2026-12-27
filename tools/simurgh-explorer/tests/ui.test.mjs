@@ -308,6 +308,10 @@ test("imported evidence never reads operator status or shows checkout-only resul
     assert.equal(ui.all(".approvals").length, 0);
     await ui.nav("Replicate");
     assert.equal(ui.all(".outside-replay,[aria-label='Outside reader']").length, 0);
+    await ui.nav("Phases");
+    await act(() => ui.all(".phase-list .result")[29].click());
+    assert.equal(globalThis.location.hash, "#phases/30");
+    assert.equal(ui.all("#visibility-review").length, 0);
     assert.equal(requests, 0);
   } finally {
     globalThis.fetch = previous;
@@ -343,6 +347,7 @@ test("phases: each one opens with its pages, its commands and a check of its sea
       );
       assert.equal(inspector().querySelectorAll(".seal").length, phase.seals.length);
       assert.equal(inspector().querySelectorAll(".page-list button").length, phase.pages.length);
+      assert.equal(ui.all("#visibility-review").length, phase.id === "30" ? 1 : 0);
     }
     const chosen = bundle.phases.find((p) => p.seals[0]?.kind === "file");
     await act(() => ui.all(".phase-list .result")[Number(chosen.id) - 1].click());
@@ -365,6 +370,66 @@ test("phases: each one opens with its pages, its commands and a check of its sea
     assert.equal(document.querySelector("h1").textContent, "Lanes");
   } finally {
     globalThis.fetch = previous;
+    await ui.close();
+  }
+});
+
+test("Phase 30 shows the protocol's design review separately from pending work", async () => {
+  const bundle = buildIndex();
+  const source = (name) =>
+    readFileSync(
+      new URL(`../../../docs/research/visibility-phase-30/${name}.md`, import.meta.url),
+      "utf8"
+    );
+  const rules = [...source("PROTOCOL").matchAll(/^\| (MR-\d+)\s*\| ([^|]+)\|/gm)];
+  assert.deepEqual(
+    rules.map((m) => m[1]),
+    Array.from({ length: 24 }, (_, i) => `MR-${String(i + 1).padStart(2, "0")}`)
+  );
+  const counts = ["Met", "Not met", "Not relevant"].map(
+    (status) => rules.filter((m) => m[2].trim() === status).length
+  );
+  assert.deepEqual(counts, [4, 18, 2]);
+  assert.match(source("GAUNTLET"), /Revised design passes for offline prototyping/);
+  assert.match(source("README"), /No counted results/);
+  assert.match(source("HUMAN"), /The pilot, adjudication and outside replay are pending/);
+  assert.match(source("HUMAN"), /36 fresh synthetic jobs/);
+
+  const ui = await mount(bundle, "http://localhost:4173/#phases/30");
+  try {
+    const review = document.querySelector("#visibility-review");
+    assert.ok(review);
+    assert.match(review.textContent, /Protocol 944b45e3/);
+    assert.deepEqual(
+      ui.all("#visibility-review .state").map((state) => state.textContent),
+      ["Design review passed", "Counted study pending"]
+    );
+    assert.match(review.textContent, /offline prototyping only/);
+    assert.match(review.textContent, /36-job human pilot is pending/);
+    assert.match(review.textContent, /24 METR requirements · 4 Met · 18 Not met · 2 Not relevant/);
+    for (const [label, name] of [
+      ["Protocol", "PROTOCOL"],
+      ["Design gauntlet", "GAUNTLET"],
+      ["Human review", "HUMAN"],
+    ]) {
+      await ui.click(label);
+      assert.equal(document.querySelector(".document-text").textContent, source(name));
+      await ui.nav("Phases");
+    }
+  } finally {
+    await ui.close();
+  }
+});
+
+test("Phase 30 does not carry approval forward to a revised protocol", async () => {
+  const bundle = buildIndex();
+  const id = "docs/research/visibility-phase-30/PROTOCOL.md";
+  bundle.documents.find((doc) => doc.id === id).sha256 = "0".repeat(64);
+  const ui = await mount(bundle, "http://localhost:4173/#phases/30");
+  try {
+    assert.ok(document.querySelector("#phase-inspector .page-list"));
+    assert.equal(ui.all("#visibility-review").length, 0);
+  } finally {
     await ui.close();
   }
 });

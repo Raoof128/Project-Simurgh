@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { OutsideReplay } from "./OutsideReplay.jsx";
 import { HOST_CHECK, queryPhases } from "../phases.mjs";
 import { CheckButtons, CheckResult } from "./PackCheck.jsx";
-import { CopyButton, Empty, formatDate, Rich } from "./ui.jsx";
+import { CopyButton, Empty, formatDate, Rich, State } from "./ui.jsx";
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const evidenceOf = (p) =>
@@ -16,6 +16,55 @@ const evidenceOf = (p) =>
   ]
     .filter(Boolean)
     .join(", ");
+
+// The approval at 944b45e3 applies only to these versions of the plan and review.
+const reviewPages = [
+  {
+    id: "docs/research/visibility-phase-30/PROTOCOL.md",
+    label: "Protocol",
+    sha256: "e88f5bdd9254047efb0226b69f05c99dbe7909b0eebce084b4bb3fd07502972c",
+  },
+  {
+    id: "docs/research/visibility-phase-30/GAUNTLET.md",
+    label: "Design gauntlet",
+    sha256: "d4afcf77bb5d85a2757155d3164ec512f1966216ab058e897343605f86b7c71d",
+  },
+  {
+    id: "docs/research/visibility-phase-30/HUMAN.md",
+    label: "Human review",
+    sha256: "046bcda48ee8c77ec11f84b57bea0af777aaf2e75425ad0fc7ba08edf8e5c980",
+  },
+];
+
+function VisibilityReview({ phase, documents, readPage }) {
+  const matches = reviewPages.every(
+    ({ id, sha256 }) =>
+      phase.pages.includes(id) && documents.find((doc) => doc.id === id)?.sha256 === sha256
+  );
+  if (!matches) return null;
+  return (
+    <section id="visibility-review" aria-labelledby="visibility-title">
+      <h3 id="visibility-title">
+        Protocol <code>944b45e3</code> · Design review
+      </h3>
+      <div className="command-states">
+        <State state="checked">Design review passed</State>
+        <State state="owed">Counted study pending</State>
+      </div>
+      <p className="fine">
+        Approval covers offline prototyping only. The 36-job human pilot is pending.
+      </p>
+      <p className="fine">24 METR requirements · 4 Met · 18 Not met · 2 Not relevant</p>
+      <div className="row-actions">
+        {reviewPages.map(({ id, label }) => (
+          <button key={id} onClick={() => readPage(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Inspector({ phase, local, openPhase, bundle, names, go, readPage, notify, checking }) {
   const titleOf = (id) => bundle.documents.find((d) => d.id === id)?.title;
@@ -48,6 +97,9 @@ function Inspector({ phase, local, openPhase, bundle, names, go, readPage, notif
         </div>
       )}
 
+      {local && phase.id === "30" && (
+        <VisibilityReview phase={phase} documents={bundle.documents} readPage={readPage} />
+      )}
       <OutsideReplay local={local} phaseId={phase.id} openPhase={openPhase} />
       <h3>Sealed files</h3>
       {phase.packs > 0 && (

@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 27 December 2026.** The active track is host-controlled agent authorization
+**Updated 28 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
@@ -16,7 +16,8 @@ thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan
 The revised [plan](docs/research/visibility-phase-30/README.md) passed the [design review](docs/research/visibility-phase-30/GAUNTLET.md)
 for offline prototyping. It compares initial access to the original permission at two host deadlines, with
 a length control and a separate empty panel. The [simulations](docs/research/visibility-phase-30/SIMULATION.md)
-are invented. The instrument, human pilot, development freeze and counted study each require their own evidence.
+are invented. The [first engineering checks](docs/research/visibility-phase-30/OFFLINE.md) used scripted
+decisions and clocks. Isolated execution and real timing remain open before the outside human pilot.
 
 ## Phase 29 · Approval excerpts · 27 December 2026
 

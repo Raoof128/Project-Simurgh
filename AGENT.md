@@ -20,6 +20,10 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 · Phase 30 offline engineering
+
+The plan was pushed and verified at `944b45e3` before implementation. The [offline checks](docs/research/visibility-phase-30/OFFLINE.md) cover six synthetic receivers and a separate state checker, 17,280 scripted replays and 144 Inspect samples. An isolated, hash-locked Inspect 0.3.298 installation passed 46 tests. Earlier Inspect dependency warnings were absent. The dashboard displays the plan status only when its reviewed sources match. The scripted host uses virtual time. No sandbox, live model, human pilot or campaign is approved by these checks.
+
 ### 2026-12-27 · Phase 30 plan and review
 
 The owner chose source visibility and timeouts and made approval conditional on the design gauntlet. On base `40206aab` the [revised plan](docs/research/visibility-phase-30/PROTOCOL.md) passed two fresh closure reviews after the initial mechanism and reproducibility findings. The [record](docs/research/visibility-phase-30/GAUNTLET.md) distinguishes offline approval from the remaining human, model and evidence requirements. The earlier queue proposal is outside this study. Neither new model calls nor spending are included.
