@@ -1,0 +1,208 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* The next panel on Live remains independent of this local development run. */
+.panel.approvals {
+  container: approvals / inline-size;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.approvals progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--held-mark);
+}
+
+.approvals .facts {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+}
+
+.approvals .facts dd {
+  font-size: 18px;
+}
+
+#approval-results:not([hidden]),
+.approval-detail {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+#approval-results:not([hidden]),
+.approval-controls {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
+.approvals .fine {
+  max-width: 95ch;
+}
+
+.approvals table {
+  font-size: 14px;
+}
+
+.approvals th,
+.approvals td {
+  position: static;
+  text-align: right;
+  vertical-align: middle;
+  padding: 8px 6px;
+  white-space: nowrap;
+}
+
+.approvals th:first-child {
+  text-align: left;
+}
+
+.approvals tbody th {
+  background: transparent;
+  color: var(--ink);
+  font-size: inherit;
+  white-space: normal;
+}
+
+.approvals tbody tr:last-child > th {
+  border-bottom: none;
+}
+
+.approvals th small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.approvals .approval-selected {
+  background: var(--selected);
+}
+
+.approvals .approval-expanded > td {
+  padding: 0;
+  white-space: normal;
+  text-align: left;
+}
+
+.approval-detail {
+  padding: 16px;
+  border-left: 3px solid var(--held-mark);
+  background: var(--ground);
+}
+
+.approval-detail table {
+  background: var(--surface);
+}
+
+.approval-unsafe {
+  color: var(--failed-ink);
+  font-weight: 700;
+}
+
+.approval-errors {
+  color: var(--owed-ink);
+  font-weight: 600;
+}
+
+.approval-incident {
+  padding: 0 16px;
+  border-left: 3px solid var(--failed-mark);
+  background: var(--surface);
+}
+
+.approval-incident[open] {
+  padding-bottom: 12px;
+}
+
+.approval-incident p {
+  margin-bottom: 8px;
+  font:
+    17px/1.5 Georgia,
+    serif;
+}
+
+.approval-incident mark {
+  color: var(--failed-ink);
+  background: var(--failed-soft);
+}
+
+/* Keep all four displays together and put the other measures below the model.
+   The same cells and headers remain in the accessibility tree at every width. */
+@container approvals (width < 56rem) {
+  .approvals .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .approvals thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .approvals table,
+  .approvals tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .approvals tbody tr {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    border-top: 1px solid var(--rule);
+    padding: 6px 0;
+  }
+
+  .approvals tbody th,
+  .approvals tbody td {
+    grid-column: 1 / -1;
+    border-bottom: none;
+    padding: 4px;
+  }
+
+  .approvals tr:not(.approval-expanded) > td {
+    grid-column: span 4;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .approvals .approval-matrix > tbody > tr:not(.approval-expanded) > td:nth-child(-n + 5) {
+    grid-column: span 3;
+  }
+
+  .approvals tr:not(.approval-expanded) > td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: 13px;
+  }
+
+  .approvals th small {
+    display: inline-block;
+    margin-left: 8px;
+  }
+}
+
+@container approvals (width < 29rem) {
+  .approvals .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .approval-detail {
+    padding: 10px 8px;
+  }
+
+  .approval-incident {
+    padding-inline: 8px;
+  }
+
+  .approvals .broker-heading {
+    gap: 4px;
+  }
+
+  .approvals .broker-heading .quiet {
+    padding-left: 0;
+  }
+}

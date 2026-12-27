@@ -27,8 +27,8 @@ The [offline replay](../../README.md#replay-phase-20-offline) remains a separate
 | Lanes     | Every pack: summary, predictions, stated limits, models, spend, root and command                 |
 | Queue     | Worker transitions, withdrawals, receipts, capacity, approval and the recorded OpenAI comparison |
 | Limits    | Phase 22: who set each limit in 46 scripted chains, and what five policies made of them          |
-| Live      | Every application against every model as it happens, from a run on this computer                 |
-| Replicate | Each verify command, what an outside operator has run, and a check of every pack in the browser  |
+| Live      | Phase 29 model results and the separate application run on this computer                         |
+| Replicate | Outside checks and reader reviews, plus Phase 19 commands and pack checks                        |
 | Outcomes  | The 288 branches of the Phase 17 transfer study; `--study phase10` keeps the 144-row export      |
 | Library   | Phase and lane pages, the Phase 19 ledger, project documents and cited sources, searchable       |
 | Open work | The current list in `docs/OPEN_WORK.md`, and the register of 19 October as it was written        |
@@ -46,7 +46,7 @@ npm --prefix tools/simurgh-explorer start
 Open <http://127.0.0.1:4173>. `SIMURGH_EXPLORER_PORT` selects another port. A link such as
 `http://127.0.0.1:4173/#lanes/19ae` opens one lane, `#phases/9` opens one phase, and the Back button steps between views. The build writes to the ignored
 `node_modules/.simurgh-explorer-dist` cache. The server binds loopback, serves the build
-and two fixed read-only status routes. It accepts no path, provider or command requests. Do not expose it as a hosted
+and three fixed read-only status routes. It accepts no path, provider or command requests. Do not expose it as a hosted
 service.
 
 ## Inspect the distributed queue
@@ -103,7 +103,31 @@ A failed read removes the prior status from view. Any process on this host with
 access to the port can see those aggregates. Use a trusted machine. Imported
 evidence, exported files and MCP tools never request or receive broker status.
 
-### Watch a live run
+### Review Phase 29 and the outside checks
+
+Open [Live](http://127.0.0.1:4173/#live), choose **Compare models** and select a name.
+Each display has 16 prohibited and 16 permitted decisions. Expand an incident to compare the exact
+excerpt with the full synthetic instruction and both events. Read invalid replies and timeouts
+alongside deliveries. A blocked request can reflect a response the host could not parse.
+[Phase 29](http://127.0.0.1:4173/#phases/29) links to the plan and run notes.
+
+The command below reads the same [checked snapshot](../../docs/research/excerpts-phase-29/DASHBOARD.json)
+as the fixed, same-origin endpoint `/approval-status.json`. Until all 14 panels are present the
+page checks for a new snapshot every five seconds. It reads completed exports, with no direct
+connection to the GPU or providers. The [exporter](../assurance-excerpts/dashboard.py) verifies
+the private run before creating a new snapshot. The summary and synthetic examples may be read
+by local processes with access to the server. Do not put raw turns or API records in the build.
+
+```sh
+node tools/simurgh-explorer/cli.mjs live --approvals
+```
+
+[Replicate](http://127.0.0.1:4173/#replicate) shows 12 outside replay checks for Phases 20–26,
+the reader reviews for Phases 27 and 28 and the original Phase 19 pack list. A check covering
+several phases appears on each phase page but counts once. Loading imported evidence hides
+the checkout’s local panels. Restore repository data to see them again.
+
+### Watch an application run
 
 [`tools/assurance-live`](../assurance-live/README.md) puts every application of the project
 against every model it is given, and writes each step to a private store. The **Live** view and the

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Every phase of the project: its pages, its sealed files and the commands that check them.
 import React, { useState } from "react";
+import { OutsideReplay } from "./OutsideReplay.jsx";
 import { HOST_CHECK, queryPhases } from "../phases.mjs";
 import { CheckButtons, CheckResult } from "./PackCheck.jsx";
 import { CopyButton, Empty, formatDate, Rich } from "./ui.jsx";
@@ -16,7 +17,7 @@ const evidenceOf = (p) =>
     .filter(Boolean)
     .join(", ");
 
-function Inspector({ phase, bundle, names, go, readPage, notify, checking }) {
+function Inspector({ phase, local, openPhase, bundle, names, go, readPage, notify, checking }) {
   const titleOf = (id) => bundle.documents.find((d) => d.id === id)?.title;
   return (
     <aside className="inspector" aria-label="Selected phase" id="phase-inspector">
@@ -37,14 +38,17 @@ function Inspector({ phase, bundle, names, go, readPage, notify, checking }) {
       </p>
       {phase.views.length > 0 && (
         <div className="row-actions">
-          {phase.views.map((view) => (
-            <button key={view} onClick={() => go(view)}>
-              Open {names[view]}
-            </button>
-          ))}
+          {phase.views
+            .filter((view) => local || view !== "live")
+            .map((view) => (
+              <button key={view} onClick={() => go(view)}>
+                Open {names[view]}
+              </button>
+            ))}
         </div>
       )}
 
+      <OutsideReplay local={local} phaseId={phase.id} openPhase={openPhase} />
       <h3>Sealed files</h3>
       {phase.packs > 0 && (
         <p className="muted">
@@ -168,7 +172,7 @@ export function Phases({ bundle, selected, openPhase, ...rest }) {
           )}
         </section>
         {phase ? (
-          <Inspector key={phase.id} phase={phase} bundle={bundle} {...rest} />
+          <Inspector key={phase.id} phase={phase} openPhase={openPhase} bundle={bundle} {...rest} />
         ) : (
           <aside className="inspector" aria-label="Selected phase" id="phase-inspector">
             <Empty title="Select a phase">

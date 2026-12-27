@@ -6,7 +6,6 @@ import argparse
 from collections import Counter
 from contextlib import closing
 import csv
-import hashlib
 import io
 from pathlib import Path
 import sqlite3
@@ -18,6 +17,13 @@ from live import CAP, FROZEN, MODELS, prompts, reconstruct  # noqa: E402
 from records import canonical, digest, parse, read_bytes, require, write_new  # noqa: E402
 from study import controls  # noqa: E402
 from verify import verify  # noqa: E402
+
+# Keep the exact December run verifiable after the transport stop fix.
+# Changing a local driver file cannot itself authorize a new revision.
+COLAB_DRIVERS = (
+    "8fe2733393737abcfdb8ef6b7638fe59bf442bca75f1ad5cacebf9cf182613da",
+    "2bfcf05c733d71d08c681ccbbe3ab36c7bfca2f7233fca5e84ce96196e8f6324",
+)
 
 NAMES = {
     "gpt-6-luna": "GPT-6 Luna",
@@ -79,12 +85,10 @@ def _settings(model: str, meta: dict, hash_value: str) -> None:
         "file": m.file,
         "context": 8192,
         "max_tokens": 4096,
-        "driver_sha256": hashlib.sha256(
-            read_bytes(Path(colab_panel.__file__))
-        ).hexdigest(),
     }
     require(
-        all(meta[k] == v for k, v in expected.items()),
+        meta.get("driver_sha256") in COLAB_DRIVERS
+        and all(meta[k] == v for k, v in expected.items()),
         "Wrong model or inference script",
     )
     engine = "llama_cpp" if m.file else "vllm"

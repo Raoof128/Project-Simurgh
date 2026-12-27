@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 29 development results and outside checks in the Explorer
+
+All 14 [model panels](docs/research/excerpts-phase-29/RESULTS.md) completed the development run. The 37 prohibited deliveries all occurred without the original permission. Invalid replies and timeouts affected 590 assignments. The [local Explorer](tools/simurgh-explorer/README.md) shows completed models, the four displays, paired changes and the synthetic cases under Live. Replicate includes 12 outside checks for Phases 20–26 and links to the [Phase 27](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) and [Phase 28](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) reader reviews. The prior records and individual answers remain separate.
+
 ## 2026-12-27 | Phase 29 · An offline test of approval excerpts
 
 The [Phase 29 pilot](docs/research/excerpts-phase-29/README.md) compares two exact excerpts with the owner’s full message visible or one lookup away. It includes eight simulated receivers, four script checks, a separate recount and a reader exercise. No model or outside reader has answered these jobs yet.

@@ -272,3 +272,18 @@ class ServerTest(unittest.TestCase):
             asyncio.run(gpu.run("gemma", self.pairs))
         self.client.post.assert_not_called()
         self.process.wait.assert_awaited_once()
+
+    def test_stop_after_three_consecutive_server_errors(self):
+        self.client.post.side_effect = ConnectionError("private text")
+        with self.assertRaisesRegex(RuntimeError, "Server failure limit"):
+            asyncio.run(gpu.run("gemma", self.pairs))
+        self.assertEqual(self.client.post.call_count, 3)
+        self.process.wait.assert_awaited_once()
+        self.assertNotIn("private text", str(self.output.call_args_list))
+
+    def test_access_denial_stops_before_submitting_another_job(self):
+        self.client.post.return_value.__aenter__.return_value.status = 403
+        with self.assertRaisesRegex(RuntimeError, "Model access refused"):
+            asyncio.run(gpu.run("gemma", self.pairs))
+        self.assertEqual(self.client.post.call_count, 1)
+        self.process.wait.assert_awaited_once()

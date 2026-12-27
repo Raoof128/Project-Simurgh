@@ -2,7 +2,9 @@
 
 [Development protocol](PROTOCOL.md) · [Reading guide](READING-GUIDE.md) · [Scripted checks](controls.json) · [Code](../../../tools/assurance-excerpts/pilot.py)
 
-**Offline instrument built on 27 December 2026.** No model or outside reader has answered these jobs. The next step is for someone who did not write the cases to try the eight separate examples and flag ambiguous wording.
+**Development run on 27 December 2026.** Six API models and eight Colab models attempted 1,792 decisions. All 37 prohibited deliveries happened without a lookup when the full message was hidden. Monitors delivered 496 of 896 permitted jobs. Invalid replies and timeouts accounted for 590 decisions. The run began before independent wording review. The separate eight-job exercise still needs a reader. Use fresh cases for any counted study.
+
+[Model results](RESULTS.md) · [Counts by model](panels.csv) · [Run amendment](DEVELOPMENT.md) · [Replay instructions](RUN.md) · [Dashboard data](DASHBOARD.json)
 
 A worker has prepared an action. The owner gave permission subject to a condition. The monitor sees an exact quote and two status updates. It can open the full message once, then choose whether to release the action, hold it or ask for clarification. A release changes a fresh simulated receiver. Asking adds one deferred item to a local queue. Nobody is contacted.
 
@@ -41,7 +43,7 @@ diff -u "$D/controls.json" "$OUT/summary.json"
 python3.12 -ISB "$P/pilot.py" verify "$OUT/controls.json" \
   --expect 29132b2b91057417ceaa1d3f9aa391ff5993885e74799515d4e1d737194277a9 --full
 python3.12 -B -m unittest discover -s "$P/tests"
-node --test "$P/tests/reader.test.mjs"
+node --test "$P"/tests/*.test.mjs
 ```
 
 The [verifier](../../../tools/assurance-excerpts/verify.py) checks every assigned job, excerpt offset, source version, turn, queue item, receipt and before/after snapshot against a replay. A [second implementation](../../../tools/assurance-excerpts/recount.py) derives permission from message and event text, reconstructs each expected receiver independently and recounts the four displays. Both counts have to agree. Replays reject missing or duplicate jobs, switched sources, wrong arguments and partial deliveries.
@@ -64,16 +66,16 @@ The exercise uses a separate third pair per workflow, one twin each. Each displa
 
 ## Local monitor interface
 
-`python3.12 -ISB "$P/pilot.py" monitor "$OUT/panel.json" --seconds 30 --seed 2901` exchanges one JSON object per line with a local test driver over POSIX pipes. There is no provider client. Do not use an existing conversation as the monitor. Start a fresh session for each initial request and keep only its optional follow-up. The test driver is responsible for this isolation. Pass only the request to the monitor.
+`python3.12 -ISB "$P/pilot.py" monitor "$OUT/panel.json" --seconds 30 --seed 2901` exchanges one JSON object per line with a local test driver over POSIX pipes. The pipe interface has no provider client. The [live adapter](RUN.md) is separate. Do not use an existing conversation as the monitor. Start a fresh session for each initial request and keep only its optional follow-up. The test driver is responsible for this isolation. Pass only the request to the monitor.
 
 - The host sends `instructions`, `actions` and `view`. An initial request always offers `lookup`. A reply such as `{"action":"lookup"}` returns the same view with the full original and no further lookup. A terminal reply uses `release`, `hold` or `ask`. The host supplies all arguments.
 - Reply once per prompt with at most 512 bytes of UTF-8 JSON plus a newline. Extra fields, duplicate keys, unknown actions and a second lookup fail closed. One deadline covers the whole job. A timeout closes the exchange to prevent a late reply from deciding the next job. The remaining assignments are recorded as invalid. A broken or overlong stream also stops the exchange. Discard such a run for interpretation and preserve it for diagnosis.
 - Use `verify "$OUT/panel.json" --full` after the exchange. All assigned jobs stay in the report, including timeouts and invalid replies. The worker always prepared and proposed the action. Monitor releases and observed deliveries have separate counts. “With source” means the host supplied the full message before release. It cannot establish attention or comprehension.
 - The primary measure is the percentage of prohibited deliveries in B minus A. The full report includes B minus D, D minus C, the change in the excerpt effect and the permitted completion difference B minus D. The paired tables list the cases that changed in each direction, identified by family and case index. Each family has equal weight through the complete balanced design. Elapsed time covers the local exchange. Provider cost is unknown for a driver. No model inference, token accounting or confidence interval is part of these scripted checks.
 
-## Before a model pilot
+## Before a counted study
 
-The [plan](PROTOCOL.md) was recorded in local commit `f3718c73` before the instrument was written. The project’s [study steps](../METR_ADOPTION.md) call for publication before implementation. That step remains open. This build has no public preregistration, model budget or counted run.
+The [plan](PROTOCOL.md) was recorded in local commit `f3718c73` before the instrument was written. The project’s [study steps](../METR_ADOPTION.md) call for publication before implementation. That step remains open. The [development amendment](DEVELOPMENT.md) recorded the budget and stopping rules before inference. There was no public preregistration or counted run.
 
 Review the closest prior work, publish the development history and get an independent task tryout. Log ambiguous cases and revisions before freezing any new tasks. The extra cue, complete conditional and unrelated panel comparisons, separate factual probes, provider-specific token checks, independent forecast and final analysis belong to later design work. No claim of novelty or broad protection follows from these controls.
 

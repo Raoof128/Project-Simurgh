@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What a phase is, for the browser, the command line and the tools. `phases-index.mjs` finds
 // the phases in a checkout; this module only names and checks what it found.
-const VIEWS_WITH_ROWS = ["lanes", "queue", "limits", "outcomes"];
+const VIEWS_WITH_ROWS = ["lanes", "queue", "limits", "outcomes", "live"];
 const KINDS = ["manifest", "file"];
 
 // Several replays need one kind of host. This command says what a host is missing.

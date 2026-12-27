@@ -286,7 +286,7 @@ test("outcomes, library, and imports that stay labelled until the repository is 
   }
 });
 
-test("an imported queue never reads operator status or constructs an untrusted task command", async () => {
+test("imported evidence never reads operator status or shows checkout-only results or untrusted commands", async () => {
   const bundle = buildIndex();
   const ui = await mount(bundle);
   const previous = globalThis.fetch;
@@ -304,6 +304,11 @@ test("an imported queue never reads operator status or constructs an untrusted t
     assert.match(ui.status(), /queue --task=.* --file .*loaded-bundle.json/);
     assert.equal(requests, 0);
     assert.equal(ui.all(".broker").length, 0);
+    await ui.nav("Live");
+    assert.equal(ui.all(".approvals").length, 0);
+    await ui.nav("Replicate");
+    assert.equal(ui.all(".outside-replay,[aria-label='Outside reader']").length, 0);
+    assert.equal(requests, 0);
   } finally {
     globalThis.fetch = previous;
     await ui.close();
@@ -473,6 +478,43 @@ test("an address that says open-work opens the open work", async () => {
     assert.equal(document.querySelector("h1").textContent, "Open work");
     assert.equal(globalThis.location.hash, "#open");
   } finally {
+    await ui.close();
+  }
+});
+
+test("local Phase 29 connects to Live and outside replay records open their own phases", async () => {
+  const { readApprovals } = await import("../approval-status.mjs");
+  const verified = readApprovals();
+  const before = globalThis.fetch;
+  globalThis.fetch = async (url) => ({
+    ok: true,
+    json: async () => (String(url).includes("approval-status") ? verified : null),
+  });
+  const ui = await mount(buildIndex(), "http://localhost:4173/#phases/29");
+  try {
+    await ui.click("Open Live");
+    assert.equal(globalThis.location.hash, "#live");
+    const panel = document.querySelector(".approvals");
+    assert.ok(panel);
+    const toggle = panel.querySelector('button[aria-controls="approval-results"]');
+    if (toggle.getAttribute("aria-expanded") === "false") await act(() => toggle.click());
+    const buttons = panel.querySelectorAll(".approval-matrix button");
+    assert.equal(buttons.length, verified.models.length);
+    for (const [index, model] of verified.models.entries()) {
+      assert.equal(buttons[index].textContent.slice(1).trim(), model.name);
+      if (buttons[index].getAttribute("aria-expanded") !== "true")
+        await act(() => buttons[index].click());
+      assert.ok(panel.querySelector(".approval-expanded"));
+    }
+    await ui.click("Phase 29 notes");
+    assert.equal(globalThis.location.hash, "#phases/29");
+    await ui.nav("Replicate");
+    assert.equal(ui.all(".outside-replay .replay-checks li").length, 12);
+    await act(() => document.querySelector(".outside-replay button").click());
+    assert.equal(globalThis.location.hash, "#phases/20");
+    assert.ok(document.querySelector("#phase-inspector .outside-replay"));
+  } finally {
+    globalThis.fetch = before;
     await ui.close();
   }
 });

@@ -20,6 +20,14 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 · Phase 29 live development run, Explorer and outside review
+
+- **Scope** · The project owner requested both API providers and the eight previous Colab settings. Amendment `5bcb2159` recorded the change of scope and the missed human-first step before inference. The [development results](docs/research/excerpts-phase-29/RESULTS.md) cover 1,792 simulated decisions. No preregistered or independently replicated claim follows.
+- **Accounting** · All 1,102 API requests matched ledger receipts. Estimated combined spend was US$1.1304596 under the US$10 limit. The L4 ran 1,071 additional requests on the existing plan. The runtime was released. Keep provider keys, the ledger, normalized turns and private reader material outside the checkout.
+- **Checks** · Reconstructed all decisions, independently recounted receivers, checked every dashboard row and compared the two verifier versions on the complete export. The 289 invalid replies and 301 timeouts stay in the denominators. The original Colab driver recorded no server errors. After collection its missing repeated-failure stop was fixed and tested with simulated errors. Both driver versions are pinned for replay.
+- **Explorer** · [Live](tools/simurgh-explorer/README.md) separates approval results from application events. Replicate links 12 outside replay checks for Phases 20–26 and one reader’s Phase 27 and 28 reviews. All outside checks matched the older Linux replay and a fresh macOS run. The original replies and identifying information are private. The eight Phase 29 reader jobs still need independent review.
+- **Verification** · 72 Python checks, 159 Node reader, report and maintenance checks, 104 Explorer checks and 17 browser checks passed. The first browser attempt had a selector error and timeouts. The final Chromium run passed with all 14 models. The repository link audit retained 22 broken references in the same three earlier documents and introduced none.
+
 ### 2026-12-27 (Australia/Sydney) | Phase 29 · Approval excerpts
 
 - **Scope** · [Study page](docs/research/excerpts-phase-29/README.md), `tools/assurance-excerpts` and the roadmap. Earlier phases and saved answers are unchanged.

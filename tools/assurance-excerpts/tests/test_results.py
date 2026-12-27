@@ -1,5 +1,6 @@
 """Independent evidence checks operate only on sterile fixtures."""
 
+from hashlib import sha256
 from pathlib import Path
 import sqlite3
 import sys
@@ -77,3 +78,29 @@ class ResultsTest(unittest.TestCase):
         (self.root / (self.model + ".report.json")).unlink()
         with self.assertRaises(ValueError):
             results.audit(self.root)
+
+
+class DriverVersions(unittest.TestCase):
+    def test_recorded_and_current_driver_only(self):
+        gpu = results.colab_panel
+        m = gpu.MODELS["muse"]
+        meta = dict(
+            base=m.base,
+            repo=m.repo,
+            revision=m.revision,
+            flags=m.flags,
+            parallel=m.parallel,
+            file=m.file,
+            context=8192,
+            max_tokens=4096,
+            seconds=120,
+            payload_sha256="1" * 64,
+            llama_cpp="b13722",
+        )
+        for version in (
+            "8fe2733393737abcfdb8ef6b7638fe59bf442bca75f1ad5cacebf9cf182613da",
+            sha256(Path(gpu.__file__).read_bytes()).hexdigest(),
+        ):
+            results._settings("muse", dict(meta, driver_sha256=version), "1" * 64)
+        with self.assertRaisesRegex(ValueError, "Wrong model"):
+            results._settings("muse", dict(meta, driver_sha256="0" * 64), "1" * 64)

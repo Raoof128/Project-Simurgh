@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { readApprovals } from "./approval-status.mjs";
 import { readStatus } from "./queue-status.mjs";
 import { livePath, readLive } from "./live-status.mjs";
 import { createServer } from "node:http";
@@ -49,7 +50,12 @@ export function createExplorerServer({
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       if (pathname.includes("\0") || pathname.split("/").includes("..")) throw new Error("path");
+      if (pathname === "/approval-status.json" && req.url !== pathname) {
+        res.writeHead(400).end();
+        return;
+      }
       const reader = {
+        "/approval-status.json": readApprovals,
         "/queue-status.json": queueDB && (() => readStatus(queueDB)),
         "/live-status.json": liveDB && (() => readLive(liveDB)),
       };

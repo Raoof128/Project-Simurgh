@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.outside-replay details,
+details.outside-replay {
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+}
+.outside-replay .hash {
+  margin: 4px 0;
+}
+.replay-checks li {
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.replay-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.replay-heading .state {
+  margin-right: auto;
+}

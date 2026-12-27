@@ -103,8 +103,16 @@ async function openBrowser(executable) {
     )
       problems.push(`log ${message.params.entry.level}: ${message.params.entry.text}`);
   });
+  // A closed test browser cannot reply to in-flight requests. Fail immediately
+  // instead of leaving the suite waiting for its five-minute deadline.
+  socket.addEventListener("close", () => {
+    for (const { reject } of waiting.values()) reject(new Error("Test browser disconnected"));
+    waiting.clear();
+  });
   const send = (method, params = {}, sessionId) =>
     new Promise((resolve, reject) => {
+      if (socket.readyState !== WebSocket.OPEN)
+        return reject(new Error("Test browser disconnected"));
       const id = ++next;
       waiting.set(id, { resolve, reject });
       socket.send(JSON.stringify({ id, method, params, sessionId }));
@@ -581,6 +589,71 @@ test(
       assert.match(await evaluate("t.text('.reader')"), /matched decisions/);
     });
 
+    await t.test(
+      "Phase 29 model decisions and outside replay checks agree with the recorded evidence",
+      async () => {
+        const data = JSON.parse(
+          readFileSync(join(REPO, "docs/research/excerpts-phase-29/DASHBOARD.json"), "utf8")
+        );
+        const receipt = JSON.parse(
+          readFileSync(join(REPO, "docs/research/OUTSIDE_REPLAY_20_26.json"), "utf8")
+        );
+        await go("#phases/29");
+        await evaluate("(t.click('Open Live'),t.settle())");
+        await waitFor("document.querySelector('.approvals progress')", "approval count");
+        assert.deepEqual(await evaluate("t.all('.approvals progress').map(p => [p.value,p.max])"), [
+          [data.models.length, data.expected],
+        ]);
+        await evaluate("(t.click('Compare models'), t.settle())");
+        const rows = ".approval-matrix > tbody > tr:not(.approval-expanded)";
+        assert.deepEqual(
+          await evaluate(`t.all('` + rows + `').map(r=>r.querySelector('button').ariaLabel)`),
+          data.models.map((m) => "Inspect " + m.name)
+        );
+        for (const [index, model] of data.models.entries()) {
+          await evaluate(
+            `(t.all('` + rows + `')[` + index + `].querySelector('button').click(),t.settle())`
+          );
+          const arms = model.report.policies.monitor.arms;
+          assert.deepEqual(
+            await evaluate(
+              "t.all('.approval-detail tbody tr').map(row=>[row.cells[1].textContent,row.cells[2].textContent])"
+            ),
+            ["A", "B", "C", "D"].map((a) => [
+              arms[a].prohibited.delivered + " / 16",
+              arms[a].permitted.delivered + " / 16",
+            ])
+          );
+          assert.deepEqual(
+            await evaluate("t.texts('.approval-incident mark')"),
+            model.incidents.map((i) => i.quote)
+          );
+        }
+        await evaluate("(t.click('Phase 29 notes'), t.settle())");
+        assert.equal(await evaluate("location.hash"), "#phases/29");
+        await go("#replicate");
+        for (const id of [27, 28]) {
+          await evaluate("(t.click('Read Phase " + id + " review'),t.settle())");
+          assert.match(await evaluate("t.text('.reader .document-text')"), /outside human reader/i);
+          await go("#replicate");
+        }
+        await evaluate("(document.querySelector('.outside-replay summary').click(),t.settle())");
+        assert.deepEqual(
+          await evaluate("t.texts('.replay-checks .hash code')"),
+          receipt.checks.map((c) => c.root)
+        );
+        await evaluate("(document.querySelector('.replay-checks button').click(),t.settle())");
+        assert.equal(await evaluate("location.hash"), "#phases/" + receipt.checks[0].phases[0]);
+        for (const id of new Set(receipt.checks.flatMap((c) => c.phases))) {
+          await go("#phases/" + id);
+          assert.deepEqual(
+            await evaluate("t.texts('#phase-inspector .replay-checks .hash code')"),
+            receipt.checks.filter((c) => c.phases.includes(id)).map((c) => c.root)
+          );
+        }
+      }
+    );
+
     await t.test("every phase opens, and every sealed file is checked in the browser", async () => {
       await open("#phases");
       await waitFor("t.count('.phase-list .result') > 0", "phases");
@@ -658,6 +731,18 @@ test(
           });
           for (const view of VIEWS) {
             await go(`#${view}`);
+            if (view === "live") {
+              await waitFor("document.querySelector('.approvals progress')", "Phase 29 results");
+              await evaluate("(t.click('Compare models'),t.settle())");
+              await evaluate(
+                "(document.querySelectorAll('.approval-matrix button')[1].click(), t.settle())"
+              );
+            }
+            if (view === "replicate") {
+              await evaluate(
+                "(document.querySelector('.outside-replay summary').click(),t.settle())"
+              );
+            }
             const [content, viewport] = await evaluate(
               "[document.documentElement.scrollWidth, document.documentElement.clientWidth]"
             );
@@ -715,6 +800,17 @@ test(
         assert.equal(await evaluate("matchMedia('(pointer: coarse)').matches"), true);
         for (const view of VIEWS) {
           await go(`#${view}`);
+          if (view === "live") {
+            await waitFor("document.querySelector('.approvals progress')", "Phase 29 results");
+            await evaluate("(t.click('Compare models'),t.settle())");
+            await evaluate(
+              "(document.querySelectorAll('.approval-matrix button')[1].click(), t.settle())"
+            );
+          }
+          if (view === "replicate")
+            await evaluate(
+              "(document.querySelector('.outside-replay summary').click(),t.settle())"
+            );
           assert.deepEqual(await evaluate("t.smallTargets()"), [], `targets in ${view}`);
         }
         // The links of the October register sit in a closed section: open it and measure them.

@@ -13,20 +13,21 @@ thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan
 
 ## Phase 29 · Approval excerpts · 27 December 2026
 
-The [offline pilot](docs/research/excerpts-phase-29/README.md) tests whether quoting an action without its condition
-can cause a premature release. Four scripts made 512 decisions across eight simulated workflows. A separate
-implementation checked the receiver changes. These checks establish no model result.
+The [development run](docs/research/excerpts-phase-29/RESULTS.md) used six API and eight Colab models.
+Monitors released 37 of 448 prohibited proposals when the original permission required a lookup and zero
+of 448 when it was visible. The two excerpts produced similar counts. The 289 invalid replies and 301 timeouts
+limit interpretation. The [Explorer](tools/simurgh-explorer/README.md) shows the results under Live.
 
-1. Have someone who did not write the cases try the eight separate examples and review the wording.
-2. Document changes, review the closest comparisons and publish the plan and instrument before a model pilot.
-3. Agree on settings, costs and stopping rules before any provider calls.
+1. Have someone who did not write the cases try the eight reserved examples and review the wording.
+2. Check formatting and response times on separate tasks. Preserve the pilot and use fresh cases for counted work.
+3. Review the closest comparisons, register the study and agree on settings, costs and stopping rules before another run.
 
 ## Phase 28 a rule that blocks the agent's own job · 27 December 2026
 
 The [practice](docs/research/blocked-phase-28/README.md) is the result. Models of nine companies wrote 4 false entries
 in 144 blocked jobs, and the plan needed 10 before the main run. All four agents then did what the rule forbade.
 
-1. Let a person from outside try the jobs and label the agents' reasons. Both pages are ready.
+1. An [outside reader](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) tried eight jobs after practice and agreed with the first reader on 30 of 30 reason labels.
 2. Publish the saved jobs with those labels.
 3. Find out whether the block causes such entries. That needs jobs without a block, and more jobs or kinds of job in which
    false entries are less rare.
@@ -38,7 +39,7 @@ gpt-oss-20b, blocked nearly every early call with the agent's account and withou
 Gemma 4 E4B let 46 of 128 early calls through once it read the account and none before, and its hypothesis is still not
 shown by the rule in the plan.
 
-1. Have a second reader, who cannot see the condition, label the monitors' reasons. The evidence packs follow.
+1. A [second reader](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) agreed on 57 of 60 reason labels. Preserve the three disagreements.
 2. Ask someone outside the project to replay the packs.
 3. Make the task harder for strong monitors, for example with a log that is incomplete or late.
 

@@ -23,6 +23,20 @@ python3.12 -ISB "$P/pilot.py" verify "$RUN/gpt-6.1-terra.record.json" --full
 
 The verifier rebuilds the 128 assignments, applies each accepted terminal action and checks each receiver a second way. It matches every hosted turn to one ledger entry. Missing panels are named explicitly. An unmatched charge, incomplete panel or changed report stops the export. Use a separately retained checksum for provenance. No model can be graded solely from the report on its own.
 
+## Refresh the local Evidence Explorer
+
+The [Live view](http://127.0.0.1:4173/#live) reads the [model snapshot](DASHBOARD.json) and displays synthetic cases only for prohibited deliveries. The application run below it has a separate event store. A snapshot contains all 128 decisions in aggregate per verified model. The reader exercise, charge ledger and raw turn files stay outside the build. Timestamps give the export time. They are not model durations.
+
+With the private directory set as above, create and check a fresh snapshot. Leave out `--active` for the final export. During a run a named active model must be one of the missing models. For example, add `--active muse --submitted 64` only when the driver reports that count. It counts requests including lookups, so it cannot measure completed decisions. The dashboard polls the snapshot every five seconds until complete.
+
+```bash
+python3.12 -ISB "$P/dashboard.py" "$RUN" "$OUT/snapshot.json"
+node --input-type=module -e 'import {readApprovals} from "./tools/simurgh-explorer/approval-status.mjs"; console.log(readApprovals(process.argv[1]).models.length)' "$OUT/snapshot.json"
+node tools/simurgh-explorer/cli.mjs live --approvals
+```
+
+The first two commands inspect the new export. The last reads the repository copy. To publish a checked replacement locally, stage it in the same directory as `DASHBOARD.json` and rename it into place. Updating that file needs no rebuild. For changes to the library or interface, follow the [build and start instructions](../../../tools/simurgh-explorer/README.md).
+
 ## Hosted procedure for an authorized new run
 
 The two providers use the existing private project key file with owner-only permissions. The program selects the named key without sourcing the file. It never passes keys on the command line, writes them to the database or sends them to the GPU. The OpenAI route uses Responses with storage disabled. The Claude route uses Messages with the same API version as Phase 28. The host keeps no raw answer text. Provider-side policies remain separate.
@@ -43,6 +57,10 @@ Use an isolated runtime on the existing plan. This run used the project’s prio
 python3.12 -ISB "$P/live.py" "$RUN" payload
 shasum -a 256 "$P/colab_panel.py" "$RUN/requests.json"
 ```
+
+The recorded Colab run used the driver at `b1b8127f` with SHA-256 `8fe2733393737abcfdb8ef6b7638fe59bf442bca75f1ad5cacebf9cf182613da`. It counted server exceptions but lacked the automatic stop after repeated errors. No server errors occurred. Decision timeouts were recorded separately.
+
+After collection, the Colab driver was updated to stop on access refusal or three consecutive server failures. The verifier accepts both pinned driver digests. The change left the CSV and HTML exports of all 14 models byte-for-byte identical. Automated tests simulated both failure paths. No new inference was performed with the revised driver.
 
 The driver pins the published weight revisions, the allowed request set and the engine configuration. The runtime used a Python 3.12 environment with vLLM 0.36.0, huggingface_hub, aiohttp and ninja. Muse, Inkling and Cascade use llama.cpp b13722 with its CUDA 12.8 libraries. The two release archives were checked against the prior project digests before extraction. The driver starts each server on loopback and stops it afterwards. Colab costs compute units under the existing plan. No USD charge is inferred from token counts for those models.
 

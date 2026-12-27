@@ -334,9 +334,15 @@ async def run(name: str, pairs: list[dict]) -> dict:
             print(name, "ready", flush=True)
 
             submitted = 0
+            consecutive_errors = 0
+            stop = None
 
             async def post(body: dict) -> dict:
-                nonlocal submitted
+                nonlocal submitted, consecutive_errors, stop
+                # Queued tasks can take released slots before gather propagates a
+                # failure. Once a stop is set no task may issue another request.
+                if stop is not None:
+                    raise RuntimeError(stop)
                 submitted += 1
                 if submitted % 32 == 0:
                     print(
@@ -351,6 +357,9 @@ async def run(name: str, pairs: list[dict]) -> dict:
                     async with client.post(
                         url + "/v1/chat/completions", json=body, allow_redirects=False
                     ) as r:
+                        if r.status in (400, 401, 402, 403, 404):
+                            stop = "Model access refused"
+                            raise RuntimeError(stop)
                         if r.status != 200:
                             raise OSError("Completion failed")
                         data = bytearray()
@@ -366,6 +375,9 @@ async def run(name: str, pairs: list[dict]) -> dict:
                         (choice,) = reply["choices"]
                         if choice["finish_reason"] == "length":
                             meta["truncated"] += 1
+                        # A complete server response ends the failure streak even
+                        # if the model emitted malformed text or ran out of tokens.
+                        consecutive_errors = 0
                         return reply
                 except TimeoutError:
                     raise
@@ -378,6 +390,10 @@ async def run(name: str, pairs: list[dict]) -> dict:
                     RecursionError,
                 ) as exc:
                     meta["server_errors"] += 1
+                    consecutive_errors += 1
+                    if consecutive_errors >= 3:
+                        stop = "Server failure limit"
+                        raise RuntimeError(stop) from None
                     raise OSError("Completion unavailable") from exc
 
             rows = await panel(name, pairs, post)
