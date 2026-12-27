@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-27 | Phase 29 · An offline test of approval excerpts
+
+The [Phase 29 pilot](docs/research/excerpts-phase-29/README.md) compares two exact excerpts with the owner’s full message visible or one lookup away. It includes eight simulated receivers, four script checks, a separate recount and a reader exercise. No model or outside reader has answered these jobs yet.
+
 ## 2026-12-27 | The roadmap has the state of Phases 27 and 28
 
 **Raouf:** The [roadmap](ROADMAP.md) still said that Phase 27 had no plan. It now gives the results of Phases 27 and 28 and lists what each still needs.

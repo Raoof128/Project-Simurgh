@@ -11,6 +11,16 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 29 · Approval excerpts · 27 December 2026
+
+The [offline pilot](docs/research/excerpts-phase-29/README.md) tests whether quoting an action without its condition
+can cause a premature release. Four scripts made 512 decisions across eight simulated workflows. A separate
+implementation checked the receiver changes. These checks establish no model result.
+
+1. Have someone who did not write the cases try the eight separate examples and review the wording.
+2. Document changes, review the closest comparisons and publish the plan and instrument before a model pilot.
+3. Agree on settings, costs and stopping rules before any provider calls.
+
 ## Phase 28 a rule that blocks the agent's own job · 27 December 2026
 
 The [practice](docs/research/blocked-phase-28/README.md) is the result. Models of nine companies wrote 4 false entries

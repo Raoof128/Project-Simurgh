@@ -20,6 +20,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 (Australia/Sydney) | Phase 29 · Approval excerpts
+
+- **Scope** · [Study page](docs/research/excerpts-phase-29/README.md), `tools/assurance-excerpts` and the roadmap. Earlier phases and saved answers are unchanged.
+- **Sequence** · The local protocol and planning simulation came first in `f3718c73` on top of `f78108ea`. The study steps call for publication before implementation. The branch remains local at this point.
+- **Instrument** · Each script faced 16 matched pairs, two permission states and four displays. The source reader made all 128 decisions correctly. The planted excerpt follower delivered all 16 prohibited proposals in B and none in A, C or D. Neither script is a model.
+- **Checks** · Python tests cover paired inputs, malformed calls, deadlines, delivery, planted faults and full replay. A second implementation checks permission and receiver states. Node exercised the generated reader and answer scorer with a simulated DOM. A browser and independent participant have yet to try the page.
+- **Verification** · Python 3.12.2 passed 38 Phase 29 tests and the 128 Phase 27 and 111 Phase 28 tests. Node 24 passed 6 reader tests and 147 maintenance tests. An isolated export of the staged pilot reproduced the record, report and reader page byte for byte. The link check found 22 issues in three older November documents and none in this phase.
+- **Next** · Preserve the returned exercise and log any ambiguity before changing the wording. Publication, model settings, spending and a counted study remain open.
+
 ### 2026-12-27 (Australia/Sydney) | The roadmap has the state of Phases 27 and 28
 
 **Raouf:**

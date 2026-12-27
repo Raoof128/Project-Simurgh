@@ -14,7 +14,12 @@ SEED = 2901
 
 def simulate(families: int, pairs: int, delta: float, spread: float) -> float:
     """Return the share of synthetic studies that meet a provisional rule."""
-    if families not in CRITICAL or pairs <= 0 or spread < 0 or abs(delta) + spread > 0.2:
+    if (
+        families not in CRITICAL
+        or pairs <= 0
+        or spread < 0
+        or abs(delta) + spread > 0.2
+    ):
         raise ValueError("Unsupported design or impossible probabilities")
     # One draw per distinct case pair. Assume repeats of that case add no information.
     rng = random.Random(f"{SEED}/{families}/{pairs}/{delta}/{spread}")
