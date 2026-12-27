@@ -20,6 +20,10 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-27 · November document links
+
+Corrected 15 local references in `docs/research/gap-hunt-zurvan-2026-11-01/READER_BRIEF.md` and seven in `docs/superpowers/specs/2026-11-01-phase-19-gauntlet/design-v1.md` and `design-v2.md`. The original README excerpt points to the current Explorer guide and the October transfer study section of the reviewer guide. Only link destinations changed in the three dated documents. The same 3,086 local references in 1,021 documents passed the repository checker. The audit excluded external URLs.
+
 ### 2026-12-27 · Phase 29 live development run, Explorer and outside review
 
 - **Scope** · The project owner requested both API providers and the eight previous Colab settings. Amendment `5bcb2159` recorded the change of scope and the missed human-first step before inference. The [development results](docs/research/excerpts-phase-29/RESULTS.md) cover 1,792 simulated decisions. No preregistered or independently replicated claim follows.

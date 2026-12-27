@@ -1,9 +1,9 @@
 # Phase 19 — Authority Provenance: model-blind authority lanes for the composed gate
 
 **Date:** 1 November 2026 (Australia/Sydney) · **Status:** DRAFT v2 after gauntlet, awaiting owner
-approval · **Baseline:** `main` @ `30fe9e4b` · **Inputs:** [1 Nov gap hunt](../../research/GAP_HUNT_ZURVAN_2026-11-01.md)
-(15 ranked gaps, candidates G28–G33), the read-only [plug-in map](2026-11-01-phase-19-plugin-map.md),
-and three hostile reviews in [`2026-11-01-phase-19-gauntlet/`](2026-11-01-phase-19-gauntlet/)
+approval · **Baseline:** `main` @ `30fe9e4b` · **Inputs:** [1 Nov gap hunt](../../../research/GAP_HUNT_ZURVAN_2026-11-01.md)
+(15 ranked gaps, candidates G28–G33), the read-only [plug-in map](../2026-11-01-phase-19-plugin-map.md),
+and three hostile reviews in [`2026-11-01-phase-19-gauntlet/`](./)
 (novelty, mechanism, reproducibility; v1 of this file is preserved there as `design-v1.md`).
 
 This is a design, not an implementation. Nothing here changes a frozen file. Numbers from lab pages
@@ -331,7 +331,7 @@ to 4.
 
 ## 9. Plug-in points
 
-See the [plug-in map](2026-11-01-phase-19-plugin-map.md). The lines this design leans on were
+See the [plug-in map](../2026-11-01-phase-19-plugin-map.md). The lines this design leans on were
 re-opened during the gauntlet: `composition.py:75-87, 128-131, 222-233`; `context_gate.py:183-201,
 336, 371-384`; `signals.py:147-155, 172-217, 343-357`; `gateway.py:42-44, 111`; `service.py:135-181`;
 `workflow.py:89-93`; `spec.py:101-104`; `core.py:48-57`; `transfer.py:75`; `contract.py:19, 35`;
