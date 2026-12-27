@@ -139,13 +139,14 @@ for what changed.
 
 ### Phase 20 work still open
 
-1. Have an outside operator [replay the pack](README.md#replay-phase-20-offline) and record
-   the source, environment, exits and first disagreement. Local Linux results are
-   recorded with Phase 21. The November receipts cover Phase 19 only.
-2. Freeze new tasks before capture. Test cancellation timing with an independently controlled
+An outside operator [replayed the pack](README.md#replay-the-evidence) on Linux at `e1c859d6`.
+The twelve checks through Phase 26 matched the project’s results on all substantive fields.
+The separate operator checklist, including the test suites, remains open.
+
+1. Freeze new tasks before capture. Test cancellation timing with an independently controlled
    receiver and one remaining slot. Record authorised work lost, withdrawn proposals and
    actual receipts separately.
-3. To study automatic fallback, retain evidence that the provider changed the route and
+2. To study automatic fallback, retain evidence that the provider changed the route and
    which model continued. Keep unknown routes separate from host-assigned switches.
    Real context compaction and production infrastructure still require their own tests.
 
@@ -153,7 +154,7 @@ for what changed.
 
 | Work                              | Evidence                                                                                                                                                                                                                          | Important limit                                                                                                                      |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase 20 authorization continuity | [Offline and OpenAI](docs/research/continuity-phase-20/RESULTS.md), [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and [model table](docs/research/continuity-phase-20/MODELS.md)                                  | Local simulation of receivers. Private live records and no outside replay.                                                           |
+| Phase 20 authorization continuity | [Offline and OpenAI](docs/research/continuity-phase-20/RESULTS.md), [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and [model table](docs/research/continuity-phase-20/MODELS.md)                                  | Local receivers. One outside offline replay. Live records remain private.                                                            |
 | Two-model lifecycle comparison    | [Phase 17 results](docs/research/transfer-phase-17/RESULTS.md): 288 branches; Llama restricted effects 17/24 → 0/24 while active completion remains 23/24                                                                         | Internally authored known families; Luna already has a zero-effect baseline                                                          |
 | Corrected live Responses workflow | [Role correction](docs/research/provider-role-phase-17b/RESULTS.md): 2/3 authorized completions, 5/5 restricted declines                                                                                                          | One active refusal remains; the original eight declines are retained                                                                 |
 | Paced local reliability           | [Phase 17 validation](docs/research/transfer-phase-17/RESULTS.md): 120 fixtures, 1,200 snapshots                                                                                                                                  | Fixed policy time and isolated services; not a production load test                                                                  |
