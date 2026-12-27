@@ -11,13 +11,17 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
-## Phase 30 · Source visibility and deadlines · 27 December 2026
+## Phase 30 · Source visibility and deadlines · 28 December 2026
 
 The revised [plan](docs/research/visibility-phase-30/README.md) passed the [design review](docs/research/visibility-phase-30/GAUNTLET.md)
 for offline prototyping. It compares initial access to the original permission at two host deadlines, with
 a length control and a separate empty panel. The [simulations](docs/research/visibility-phase-30/SIMULATION.md)
 are invented. The [first engineering checks](docs/research/visibility-phase-30/OFFLINE.md) used scripted
-decisions and clocks. Isolated execution and real timing remain open before the outside human pilot.
+decisions and clocks. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
+
+1. Verify the isolated receiver and atomic cutoff against a live clock. Check both model tokenizers.
+2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development.
+3. Freeze disjoint cases and settings, agree on spending and run the controls before collecting counted answers.
 
 ## Phase 29 · Approval excerpts · 27 December 2026
 

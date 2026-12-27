@@ -20,6 +20,12 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 · Phase 29 and 30 verification handover
+
+Codex checked the remote branches, the saved test reports and the [outside replay record](docs/research/OUTSIDE_REPLAY_20_26.json). The Phase 29 branch ends at `40206aab`. The subsequent [Phase 30 design](https://github.com/Raoof128/Project-Simurgh/commit/944b45e361e31833752eec3619aee11939f7a731) preceded the [offline implementation](https://github.com/Raoof128/Project-Simurgh/commit/b4ef3dacbe6c0ad0f9684bc84ad8f508d0e89de1). These commits were verified on their branches. The public notes omit private receipts, reader submissions and machine paths.
+
+Five of 147 maintenance checks initially missed timing limits. All five passed separately and all 147 passed together on rerun. The phase and interface suites passed 22 checks. All 46 Python checks passed in the locked Inspect environment. The [engineering report](docs/research/visibility-phase-30/OFFLINE.md) describes the mock runs and their limits. The [open-work page](docs/OPEN_WORK.md) now distinguishes the twelve completed outside replay checks from independent live replication.
+
 ### 2026-12-28 · Phase 30 offline engineering
 
 The plan was pushed and verified at `944b45e3` before implementation. The [offline checks](docs/research/visibility-phase-30/OFFLINE.md) cover six synthetic receivers and a separate state checker, 17,280 scripted replays and 144 Inspect samples. An isolated, hash-locked Inspect 0.3.298 installation passed 46 tests. Earlier Inspect dependency warnings were absent. The dashboard displays the plan status only when its reviewed sources match. The scripted host uses virtual time. No sandbox, live model, human pilot or campaign is approved by these checks.

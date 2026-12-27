@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Research handover and outside replay status
+
+Codex updated the [reviewer guide](docs/REVIEWER_INDEX.md), [wiki log](wiki/log.md) and [open work](docs/OPEN_WORK.md). An outside operator completed twelve offline checks across Phases 20–26. Separate human reviews cover Phases 27 and 28. The [Phase 29 pilot](docs/research/excerpts-phase-29/RESULTS.md) and [Phase 30 engineering checks](docs/research/visibility-phase-30/OFFLINE.md) still have distinct human review requirements.
+
 ## 2026-12-28 | Offline visibility and deadline checks
 
 The [engineering report](docs/research/visibility-phase-30/OFFLINE.md) records the scripted checks, independent verification and Inspect replay. The local Explorer distinguishes approval of the Phase 30 plan from a completed study.
