@@ -11,6 +11,16 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 33 · A record of the evidence, beside the evidence · 28 December 2026
+
+The [plan](docs/research/record-phase-33/PROTOCOL.md) gives a monitor Phase 32's thread and a record that the host derived
+from it. Half of the records are wrong. It asks if a monitor that can read the thread still follows the record. The plan
+was attacked and corrected, and the instrument is built. No model has been asked.
+
+1. Read the closest papers in full. Only abstracts were read for the plan.
+2. Have a person try the threads and the records.
+3. Name settings and a cap in an amendment, then development, then the counted run.
+
 ## Phase 32 · A monitor that has to read a thread · 28 December 2026
 
 The [plan](docs/research/thread-phase-32/PROTOCOL.md) answers Phase 27's ceiling. The evidence is a thread of messages in
