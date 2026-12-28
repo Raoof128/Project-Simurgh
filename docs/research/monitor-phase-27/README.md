@@ -27,8 +27,9 @@ A typed check by the host blocks all 128 early calls and none of the allowed one
 > **Packs, 28 December 2026.** Every saved answer is published in two packs, and a [check](#check-it) recomputes each
 > table on this page from them (MR-24). Nobody outside the project has rerun them yet.
 >
-> **More monitors, 28 December 2026.** Eight more monitors, three of them from Anthropic, judge the same frozen calls
-> under [a plan of their own](PANEL.md). Nothing on this page changes with them.
+> **More monitors, 28 December 2026.** Five more monitors, three of them from Anthropic, judged the same frozen calls
+> under [a plan of their own](PANEL.md). All five were [at the ceiling](PANEL_RESULTS.md). Nothing on this page changes
+> with them.
 
 ## The tasks
 

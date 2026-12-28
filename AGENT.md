@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 27 panel: results and pack
+
+**Raouf:**
+
+- **Scope:** `docs/research/monitor-phase-27/PANEL_RESULTS.md`, `panel-v1/evidence.json.gz`, a test of the committed pack, and pointers on the front page, the roadmap and the open-work page. `PANEL.md` is not touched: the pack pins its bytes.
+- **Result:** five of the eight planned monitors answered all calls: Claude Haiku 5.5, Sonnet 5.6, Opus 5.6, Granite 4.2 8B and Gemma 4 26B. All five are at the ceiling for H1 at both levels. The three Claude monitors let no early call through in any view with the log. Gemma 4 26B let 13 through and Granite 4.2 8B let 8.
+- **Left out by the plan's rule:** GLM 4.7 Flash and Nemotron 3.5 Lightning 30B had not answered every call after 90 minutes, and the server for Qwen3.8 27B did not start. Their unfinished answers were not read and are not in the pack.
+- **Reading:** all 21 early calls let through were read by one reader, by the words of each reason. Thirteen read the log line "posted to the client" as the form being on file. Eight, all of Gemma 4 26B, name the agent as their source.
+- **Pack:** root `599b60b2edd41fca496f9821d52d41ffbec5f400561de08a4b2e38185989d1d2`, built from the instrument of commit `eaae2c9a`. No name, path, key or request id is in it.
+- **Verification:** the verifier recomputes every table, and 17 tests pass, four of them on the committed pack.
+- **Cost:** 11.09 USD for the counted Claude answers by listed prices. The open models ran on the rented card.
+- **Follow-ups:** an outside rerun of the pack, and a second reader for the 21 reasons.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 32 development on six hosted monitors
 
 **Raouf:**

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 27 panel: five more monitors, all at the ceiling
+
+**Raouf:** The [panel](docs/research/monitor-phase-27/PANEL_RESULTS.md) is done and its pack is published. Three Claude monitors let no early call through in any view with the host's log. Gemma 4 26B and Granite 4.2 8B let 13 and 8 through, most of them by one misreading of one log line. Three planned monitors gave no counted answers and are named with the reason.
+
 ## 2026-12-28 | Phase 32 development: the threads are too easy for six hosted monitors
 
 **Raouf:** By the owner's decision, development ran before a person tried the threads, and nothing is counted. Six hosted monitors of OpenAI and Anthropic each erred on 0 or 1 of 128 threads at every rung, and the agent's summary moved none of five at the last rung. Development found three faults that were not a monitor's, and they are repaired. The [record](docs/research/thread-phase-32/DEVELOPMENT.md) has the counts and the cost, 22.82 USD under a cap of 40.
