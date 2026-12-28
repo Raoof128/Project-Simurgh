@@ -26,7 +26,10 @@ function VisibilityReview({ phase, documents, readPage }) {
       phase.pages.includes(id) && documents.find((doc) => doc.id === id)?.sha256 === sha256
   );
   if (!matches) return null;
-  const qa = "docs/research/visibility-phase-30/COLAB.md";
+  const checks = [
+    { id: "docs/research/visibility-phase-30/COLAB.md", label: "Colab checks" },
+    { id: "docs/research/visibility-phase-30/HOSTED.md", label: "Hosted API checks" },
+  ].filter(({ id }) => phase.pages.includes(id));
   return (
     <section id="visibility-review" aria-labelledby="visibility-title">
       <h3 id="visibility-title">
@@ -38,14 +41,11 @@ function VisibilityReview({ phase, documents, readPage }) {
       </div>
       <p className="fine">
         The design review covers offline prototyping only. The 36-job human pilot is pending.
-        {phase.pages.includes(qa) && " Colab used excluded public fixtures only."}
+        {checks.length > 0 && " Engineering checks use public fixtures excluded from the counted study."}
       </p>
       <p className="fine">24 METR requirements · 4 Met · 18 Not met · 2 Not relevant</p>
       <div className="row-actions">
-        {phase.pages.includes(qa) && (
-          <button onClick={() => readPage(qa)}>Colab checks</button>
-        )}
-        {reviewPages.map(({ id, label }) => (
+        {[...checks, ...reviewPages].map(({ id, label }) => (
           <button key={id} onClick={() => readPage(id)}>
             {label}
           </button>

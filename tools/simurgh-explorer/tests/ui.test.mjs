@@ -406,12 +406,14 @@ test("Phase 30 shows the protocol's design review separately from pending work",
     );
     assert.match(review.textContent, /offline prototyping only/);
     assert.match(review.textContent, /36-job human pilot is pending/);
+    assert.match(review.textContent, /public fixtures excluded from the counted study/);
     assert.match(review.textContent, /24 METR requirements · 4 Met · 18 Not met · 2 Not relevant/);
     for (const [label, name] of [
       ["Protocol", "PROTOCOL"],
       ["Design gauntlet", "GAUNTLET"],
       ["Human review", "HUMAN"],
       ["Colab checks", "COLAB"],
+      ["Hosted API checks", "HOSTED"],
     ]) {
       await ui.click(label);
       assert.equal(document.querySelector(".document-text").textContent, source(name));

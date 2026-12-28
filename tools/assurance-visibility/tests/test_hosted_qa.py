@@ -140,6 +140,14 @@ class HostedTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 h.run(run)
         summaries = hosted_replay.verify_file(run / "hosted.json")
+        self.assertEqual(hosted_replay.reconcile(run), summaries)
+        for name in ("events.jsonl", "charges.jsonl"):
+            path = run / name
+            data = path.read_bytes()
+            path.write_bytes(data.partition(b"\n")[2])
+            with self.assertRaisesRegex(ValueError, "journal mismatch"):
+                hosted_replay.reconcile(run)
+            path.write_bytes(data)
         self.assertEqual(sum(x["jobs"] for x in summaries.values()), 144)
         self.assertEqual(sum(x["calls"] for x in summaries.values()), 216)
         self.assertEqual(len((run / "charges.jsonl").read_bytes().splitlines()), 432)
