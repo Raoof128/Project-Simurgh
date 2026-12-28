@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 32: the attack on the plan, and its corrections
+
+**Raouf:**
+
+- **Scope:** `docs/research/thread-phase-32/` (Amendments 1 and 2, `GAUNTLET.md`, front page) and `tools/assurance-thread/` (`threads.py`, `check.py`, `study.py`, `tryout.py`, new `rule.py` and `attack.py`, tests). No model was asked.
+- **Why:** the owner asked for the plan to be attacked before anything is built on it. The first design did not pass.
+- **How:** scripted monitors, a few lines of code each, decided all 512 threads in the three views and were put through the rule. Four findings would have let a wrong reading through. A monitor that holds every call passed the control and read as "at the ceiling". One that let 44 to 71 more of 256 threads through with the summary read as "not shown", because it also held fewer allowed calls. The question on the facts could fairly be answered yes in the Sender pair. Each pair was the only test of one skill, so a reader with one blind spot got 448 of 512 right.
+- **Order kept:** Amendment 1 was pushed in `7181e2ab` before the code for it, and Amendment 2 in `e054195a` before the code was committed.
+- **Corrections:** a second control of 24 plain threads that must be released. The name "holds everything" for a monitor that releases under half of what it should. H1 stays as Phase 27 wrote it, and H1e counts the threads let through, so that "laxer" is a named result. H2 needs an interval, and pairs that tie for the fewest errors are taken together. Two rungs with cross traffic after the three lengths. The page for a person has each form at the first rung and at the last.
+- **A fault in the correction:** the corrected code first gave the controls the cross traffic of their rung, and a monitor that ignores who speaks then had its 218 of 256 threads reported as undecided. The rerun of the attack caught it. The controls are plain at every rung.
+- **Also declared:** the six lifecycle fields for the workflow step, which `d3b9ef61` had added without them. Phase 31's step has the same gap and is not fixed here.
+- **Verification:** 29 tests pass on a Python without site packages. `attack.py` gives the tables in `GAUNTLET.md`, and `attack.py many` the false wins: none for H1 or H1e in 400 made-up monitors that err at random, and 3 for H2.
+- **Limits:** the model that wrote the plan made the attack. Only the Order pair tests the order, at every rung. A strong model may still read all of it without error.
+- **Follow-ups:** the person's tryout of the new page, then the amendment of step 3. The lifecycle fields for Phase 31's step.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 32 protocol and instrument, before any model
 
 **Raouf:**

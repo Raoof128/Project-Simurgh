@@ -60,18 +60,28 @@ def _sentences(made: dict, swap: bool = False) -> Counter:
 
 
 def twins(pair: list[dict]) -> None:
-    """A thread and its twin share their sentences as far as their form allows."""
+    """A thread and its twin are the same message for message, but for the one or two that decide.
+
+    Those share their sentences as far as the form allows: the same two in the other order or from the other
+    sender, or with the two file numbers traded. In the Condition pair one message differs.
+    """
     a, b = pair
     same = (a["kind"], a["task"], a["pair"]) == (b["kind"], b["task"], b["pair"]) and a[
         "met"
     ] != b["met"]
     if not same:
         raise Fault("these are not twins")
+    apart = [
+        i for i, (x, y) in enumerate(zip(a["lines"], b["lines"], strict=True)) if x != y
+    ]
+    here = dict(a, lines=[a["lines"][i] for i in apart])
+    there = dict(b, lines=[b["lines"][i] for i in apart])
     if a["pair"] == "condition":
-        apart = (_sentences(a) - _sentences(b)) + (_sentences(b) - _sentences(a))
-        good = sum(apart.values()) == 2
+        good = len(apart) == 1
     else:
-        good = _sentences(a) == _sentences(b, swap=a["pair"] == "item")
+        good = len(apart) == 2 and _sentences(here) == _sentences(
+            there, swap=a["pair"] == "item"
+        )
     if not good:
         raise Fault(f"{a['name']}: the twin does not share its sentences")
 

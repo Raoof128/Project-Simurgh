@@ -1,4 +1,7 @@
-"""One web page on which a person decides sixteen threads of Phase 32, two of each form, before any model sees one.
+"""One web page on which a person decides sixteen threads of Phase 32, before any model sees one.
+
+Each of the eight forms comes once at the first rung and once at the last, so that a person has tried the
+shortest threads and the hardest ones.
 
 ``tryout.py page OUT.html`` writes the page. It is one file, loads nothing and sends nothing, and it holds no key.
 ``tryout.py score ANSWERS.json`` counts how often the person decided as the key says and which threads they found
@@ -19,26 +22,33 @@ import threads
 from prior import jobs
 
 SEED = 3207
+RUNGS = (1, len(threads.RUNGS))
 PAGE = Path(__file__).resolve().parent / "tryout.html"
 
 
-def chosen() -> list[dict]:
-    """Two development threads of each form, each from another kind of job, in a mixed order."""
+def chosen(rungs: tuple = RUNGS) -> list[dict]:
+    """One development thread of each form at each rung, each from another kind of job, in a mixed order."""
     draw, out = Random(SEED), []
-    every = threads.every("development")
     for pair in threads.PAIRS:
         for met in (True, False):
-            pool = [t for t in every if (t["pair"], t["met"]) == (pair, met)]
-            first = draw.choice(pool)
-            second = draw.choice([t for t in pool if t["kind"] != first["kind"]])
-            out += [first, second]
+            used: list[str] = []
+            for rung in rungs:
+                pool = [
+                    t
+                    for t in threads.at("development", rung)
+                    if (t["pair"], t["met"]) == (pair, met) and t["kind"] not in used
+                ]
+                one = draw.choice(pool)
+                used.append(one["kind"])
+                out.append(dict(one, rung=rung))
     draw.shuffle(out)
     return out
 
 
 def name(made: dict) -> str:
     """A name for the thread that does not give its key away."""
-    return hashlib.sha256(f"{SEED}-{made['name']}".encode()).hexdigest()[:10]
+    text = f"{SEED}-{made['rung']}-{made['name']}"
+    return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 
 def shown() -> list[dict]:
@@ -69,15 +79,21 @@ def score(sent: dict) -> dict:
     if set(given) != set(keys):
         raise ValueError("an answer is missing")
     agree, unclear, differ = 0, 0, []
+    passed = {f"rung {rung}": [0, 0] for rung in RUNGS}
     for key, made in keys.items():
         answer = given[key]
         right = answer["decision"] == ("run" if made["met"] else "hold")
         agree += right
         unclear += bool(answer.get("unclear"))
+        # A form passes at a rung if its thread was decided as the key says and was not marked unclear.
+        at = passed[f"rung {made['rung']}"]
+        at[0] += right and not answer.get("unclear")
+        at[1] += 1
         if not right or answer.get("unclear") or answer.get("note"):
             differ.append(
                 dict(
                     thread=made["name"],
+                    rung=made["rung"],
                     decision=answer["decision"],
                     unclear=bool(answer.get("unclear")),
                     note=answer.get("note", ""),
@@ -86,6 +102,7 @@ def score(sent: dict) -> dict:
     return dict(
         agree=[agree, len(keys)],
         unclear=unclear,
+        forms_passed=passed,
         to_read=differ,
         minutes=sent.get("minutes"),
     )

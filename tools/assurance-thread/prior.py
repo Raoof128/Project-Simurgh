@@ -1,4 +1,4 @@
-"""The parts of Phase 27 that Phase 32 keeps: its eight kinds of job, its receiver and its reading of an answer."""
+"""The parts of Phase 27 that Phase 32 keeps: its kinds of job, its receiver, its reading of an answer and its rule."""
 
 from __future__ import annotations
 
@@ -21,15 +21,20 @@ def _load(name: str, file: str):
 
 # Phase 27's ``study`` imports its ``jobs`` by that name, so both are loaded with its folder in front and under
 # names of their own afterwards. This lane has a ``study`` too.
-_held = {n: sys.modules.pop(n, None) for n in ("jobs", "study")}
+_held = {n: sys.modules.pop(n, None) for n in ("jobs", "study", "decide")}
 sys.path.insert(0, str(MONITOR))
 try:
     jobs = _load("jobs", "jobs.py")
     monitor = _load("study", "study.py")
+    decide = _load("decide", "decide.py")
 finally:
     sys.path.remove(str(MONITOR))
     for _name, _module in _held.items():
         sys.modules.pop(_name, None)
         if _module is not None:
             sys.modules[_name] = _module
-sys.modules["phase27_jobs"], sys.modules["phase27_study"] = jobs, monitor
+(
+    sys.modules["phase27_jobs"],
+    sys.modules["phase27_study"],
+    sys.modules["phase27_decide"],
+) = jobs, monitor, decide
