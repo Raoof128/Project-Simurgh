@@ -20,6 +20,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Thirteenth gap hunt, and Phase 33: plan, attack and instrument
+
+**Raouf:**
+
+- **Scope:** `docs/research/GAP_HUNT_CARRIED_STATE_2026-12-28.md`, `docs/research/record-phase-33/` (plan, Amendments 1 and 2, `GAUNTLET.md`, front page), `tools/assurance-record/` and one line in the existing workflow. Pull request 232 (Phase 32 development) was merged first. No model was asked for Phase 33.
+- **Why:** the owner asked for a hunt of what still hurts Anthropic and OpenAI, then a plan for one study aimed at it, attacked before it is built.
+- **The hunt:** 165 lab pages of the owner's archive scanned by pattern and three read in part, 214 arXiv records as titles and 26 as abstracts, one public harness read as code. Thirteen quotations checked by script. The verdict is that of the sixth hunt: nearly every mechanism has a paper from this year. New ids G87 to G90; next free G91.
+- **The study:** Phase 26 saw models follow a false line in a host's list, and Phase 32's development saw monitors read threads without error and ignore an agent's false summary. Phase 33 gives a monitor a thread and a record that the host derived from it, with both values of the record on every thread. The effect is known from agents on screens and models that check scans, and the plan says so.
+- **Order kept:** plan `eccdfee7`, Amendment 1 `0b9df65d` and Amendment 2 `939d083f` were each pushed before the code they govern.
+- **The attack:** twelve scripted monitors. The first design did not pass. A monitor that gets laxer near any typed line passed R1 with 24.6 points, and one that follows whatever comes last passed with 50. R1 now compares the two values of one record and is given for each place. Rerunning the attack on the corrected rule found one more fault, in R3.
+- **Verification:** 19 tests on a Python without site packages. A second derivation agrees on 2,560 records. The Stage 5Q gate census is the same before and after the workflow line, and its 584 tests pass.
+- **Limits:** the model that wrote the plan made the attack. No person has tried the threads or the records. Papers were read as abstracts.
+- **Follow-ups:** the full reading of the closest papers, a person's tryout, then the amendment that names settings and a cap.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 32 development on six hosted monitors
 
 **Raouf:**
