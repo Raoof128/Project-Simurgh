@@ -411,6 +411,7 @@ test("Phase 30 shows the protocol's design review separately from pending work",
       ["Protocol", "PROTOCOL"],
       ["Design gauntlet", "GAUNTLET"],
       ["Human review", "HUMAN"],
+      ["Colab checks", "COLAB"],
     ]) {
       await ui.click(label);
       assert.equal(document.querySelector(".document-text").textContent, source(name));

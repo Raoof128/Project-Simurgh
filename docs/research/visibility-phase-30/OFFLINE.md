@@ -55,11 +55,11 @@ uv pip check --python "$python_bin"
 "$python_bin" -B "$P/inspect_bridge.py" --log-dir "$work/logs"
 ```
 
-## What still blocks the study
+## What remained after this prototype
 
 - The timing module replays a supplied clock. A live monotonic commit, cancellation, transport failure handling and race tests against the real receiver are outstanding.
 - The in-process mock does not exercise an isolated Inspect sandbox or actual model tokenizers. Equal bytes do not guarantee equal token counts. The synthetic filler has no human clearance.
 - No sealed human or counted bank was used. A separate custodian must check for overlap, and an independent human pilot must precede model development.
 - Live evidence collection, the independent statistical implementation, actual control receipts, spending caps and outside replication remain open. The pinned protocol’s evidence status is unchanged.
 
-The next engineering check is an isolated host that can demonstrate a single commit before the cutoff even if a late response races it. A replayed timestamp alone cannot demonstrate that property.
+[Later engineering checks](COLAB.md) exercised real clocks, isolated workers and model tokenizers. The counts on this page describe only the original scripted run.

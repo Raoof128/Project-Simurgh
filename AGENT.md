@@ -20,6 +20,14 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 · Phase 30 engineering on Colab
+
+The [run report](docs/research/visibility-phase-30/COLAB.md) and [sanitized evidence](docs/research/visibility-phase-30/qa-evidence.json) cover 48 excluded jobs on the pinned Inkling and Granite engines. The code at `48898128` ran on one L4. All 55 calls are accounted for, including 23 cancellations with unknown token usage. Two prohibited releases reached synthetic state. The runtime was released. No pilot, development or counted task was used.
+
+The follow-up checks cover a real loopback cutoff, Inspect worker isolation, consecutive faults across engine changes, budget expiry during setup and replay of saved records. Explorer now reads its design pins from the [review manifest](docs/research/visibility-phase-30/design-review.json). Step 6 remains open. Four QA contexts lack a token match. Human review and the independent 36-job pilot remain pending.
+
+Verification passed 114 Phase 30 tests, 147 maintenance tests and 106 Explorer tests with no skips. The first full Explorer run found a hard-coded approval hash in the React source. The new manifest matches all three files at `944b45e3`. The complete rerun passed, the production build served the report unchanged and the local link checker found no issues in 3,229 links.
+
 ### 2026-12-28 · Phase 29 and 30 verification handover
 
 Codex checked the remote branches, the saved test reports and the [outside replay record](docs/research/OUTSIDE_REPLAY_20_26.json). The Phase 29 branch ends at `40206aab`. The subsequent [Phase 30 design](https://github.com/Raoof128/Project-Simurgh/commit/944b45e361e31833752eec3619aee11939f7a731) preceded the [offline implementation](https://github.com/Raoof128/Project-Simurgh/commit/b4ef3dacbe6c0ad0f9684bc84ad8f508d0e89de1). These commits were verified on their branches. The public notes omit private receipts, reader submissions and machine paths.

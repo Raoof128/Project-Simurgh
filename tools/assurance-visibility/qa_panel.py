@@ -52,11 +52,12 @@ def exercise(
     *,
     admit: Callable[[], None],
     stop_ns: int,
-) -> None:
+    errors: int = 0,
+) -> int:
     """Persist the assignment before dispatch. A partial file blocks all retries."""
     require(name in NAMES, "Unapproved engine")
     rows = schedule()
-    errors = 0
+    require(type(errors) is int and 0 <= errors < 3, "Invalid prior fault count")
     with (folder / f"{name}.jsonl").open("xb") as output:
         for index, row in enumerate(rows):
             admit()
@@ -73,3 +74,4 @@ def exercise(
             errors = errors + 1 if result["transport_ns"] is not None else 0
             print(name, index + 1, "recorded", errors, "consecutive faults", flush=True)
             require(errors < 3, "Three consecutive infrastructure faults")
+    return errors

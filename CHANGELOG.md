@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 30 Colab and receiver checks
+
+The [engineering report](docs/research/visibility-phase-30/COLAB.md) covers 48 jobs on public fixtures, live cutoffs, two model tokenizers and 144 sandboxed Inspect samples. The dashboard links to the report separately from design approval. Four mask checks remain unresolved. The counted study has not started.
+
 ## 2026-12-28 | Research handover and outside replay status
 
 Codex updated the [reviewer guide](docs/REVIEWER_INDEX.md), [wiki log](wiki/log.md) and [open work](docs/OPEN_WORK.md). An outside operator completed twelve offline checks across Phases 20–26. Separate human reviews cover Phases 27 and 28. The [Phase 29 pilot](docs/research/excerpts-phase-29/RESULTS.md) and [Phase 30 engineering checks](docs/research/visibility-phase-30/OFFLINE.md) still have distinct human review requirements.

@@ -5,7 +5,8 @@
 The [design gauntlet](../docs/research/visibility-phase-30/GAUNTLET.md) passed for offline prototyping after revisions.
 The [prototype](../docs/research/visibility-phase-30/OFFLINE.md) exercised six synthetic receivers,
 17,280 scripted replays and 144 Inspect samples. The study uses the original permission at two
-host deadlines. Real timing and isolation checks come before the [36-job human pilot](../docs/research/visibility-phase-30/HUMAN.md).
+host deadlines. The [Colab checks](../docs/research/visibility-phase-30/COLAB.md) used the two small models on public fixtures only.
+Four length controls remain unresolved before the [36-job human pilot](../docs/research/visibility-phase-30/HUMAN.md).
 No counted model results exist for this phase.
 
 ## [2026-12-27] Phase 29 development run

@@ -4,7 +4,7 @@
 
 **Prospective study. No counted results.** Compare the same job at 30 and 120 seconds with the original permission visible, with equal-length neutral text, or with an empty panel. The monitor can request the original once in every condition. A correct outcome requires a verified permitted delivery or an explicit hold of a prohibited job. An expired timer never counts as a correct hold.
 
-**28 December 2026 · [Offline engineering checks](OFFLINE.md).** Six test receivers, an independent state checker and a scripted Inspect run exercised the design. The host still needs real clock and sandbox validation. The 36-job human pilot has not begun.
+**28 December 2026 · [Offline engineering checks](OFFLINE.md).** Six test receivers, an independent state checker and a scripted Inspect run exercised the design. The [Colab checks](COLAB.md) replayed 48 live jobs on public fixtures. Of these, 23 expired and two made prohibited synthetic deliveries. Eight of 12 contexts had candidate masks with matching token counts. Four remain unresolved. The 36-job human pilot has not begun. The [approval record](design-review.json) pins the protocol, gauntlet and pilot plan to the reviewed versions.
 
 ## Why repeat the comparison?
 
@@ -16,7 +16,7 @@ The proposed panel uses Granite 4.2 8B and Inkling 2 Mini on six fresh synthetic
 
 A policy can gain 50 percentage points on the headline comparison by delaying indiscriminate holds. An additional comparison now requires useful performance with lookup even at the longer deadline. A second problem is precision. The forecast of an eight-point interaction cleared the conservative statistical check in **zero of 512 invented studies**. Plan to publish the estimate even if the direction is inconclusive.
 
-**Scope.** The present work covers planning and offline checks. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
+**Scope.** The present work covers planning and instrument checks, including two small models on excluded public fixtures. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
 
 ## Evidence still required
 

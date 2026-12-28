@@ -47,3 +47,13 @@ class PanelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "allowance"):
                 qa.exercise("granite", 8765, Path(tmp), admit=Mock(), stop_ns=0)
             run.assert_not_called()
+
+    @patch("qa_panel.run_one", return_value={"transport_ns": 9})
+    @patch("builtins.print")
+    def test_stop_if_faults_cross_engine_boundary(self, _, run):
+        with TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "Three consecutive"):
+                qa.exercise(
+                    "granite", 8765, Path(tmp), admit=Mock(), stop_ns=10**20, errors=2
+                )
+            self.assertEqual(run.call_count, 1)

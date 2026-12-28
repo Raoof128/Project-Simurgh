@@ -19,7 +19,7 @@ a length control and a separate empty panel. The [simulations](docs/research/vis
 are invented. The [first engineering checks](docs/research/visibility-phase-30/OFFLINE.md) used scripted
 decisions and clocks. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
 
-1. Verify the isolated receiver and atomic cutoff against a live clock. Check both model tokenizers.
+1. Resolve the four length-control failures from the [Colab checks](docs/research/visibility-phase-30/COLAB.md), then verify the integrated study environment and obtain human clearance for the filler.
 2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development.
 3. Freeze disjoint cases and settings, agree on spending and run the controls before collecting counted answers.
 

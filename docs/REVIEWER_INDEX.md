@@ -28,6 +28,7 @@ Compare the [Phase 29 pilot](research/excerpts-phase-29/RESULTS.md) at one deadl
 [Phase 30 comparisons](research/visibility-phase-30/PROTOCOL.md#decision-rule). Check the [human review form](research/visibility-phase-30/HUMAN.md) before interpreting a future model result.
 
 The [engineering checks](research/visibility-phase-30/OFFLINE.md) cover scripted actions and a virtual clock.
+The [Colab checks](research/visibility-phase-30/COLAB.md) cover live deadlines and token counts on excluded fixtures.
 Use the [study page](research/visibility-phase-30/README.md#evidence-still-required) to check the remaining requirements.
 The [Phase 27 explanation review](research/monitor-phase-27/OUTSIDE_REVIEW.md) and
 [Phase 28 tryout](research/blocked-phase-28/OUTSIDE_REVIEW.md) cannot substitute for either later study’s human exercises.

@@ -18,6 +18,7 @@ import socket
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 
 import qa_panel
 from visibility import encode, require
@@ -139,6 +140,33 @@ def main() -> None:
     folder = Path.cwd()
     stop_ns = int(os.environ["QA_STOP_NS"])
     require(0 < stop_ns - time.monotonic_ns() <= 4800 * 10**9, "Invalid budget")
+    # Bound initialization and tokenization as well as admission. The runtime
+    # owner must independently release the GPU even if this process dies.
+    with allowance(stop_ns):
+        probe(folder, stop_ns, audit_live)
+
+
+def _exhausted(_signal, _frame) -> None:
+    # Transport code may catch TimeoutError as an ordinary socket fault.
+    raise RuntimeError("QA runtime allowance exhausted")
+
+
+@contextmanager
+def allowance(stop_ns: int):
+    seconds = (stop_ns - time.monotonic_ns()) / 1e9
+    require(seconds > 0, "Time exhausted")
+    require(not any(signal.getitimer(signal.ITIMER_REAL)), "Timer already active")
+    previous = signal.signal(signal.SIGALRM, _exhausted)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def probe(folder: Path, stop_ns: int, audit_live: Callable[[int], dict]) -> None:
+    errors = 0
     for name in ("inkling", "granite"):
         require(time.monotonic_ns() < stop_ns, "Time exhausted")
         require(not (folder / f"{name}.jsonl").exists(), "No repeat dispatches")
@@ -148,8 +176,13 @@ def main() -> None:
                 with (folder / "tokens.json").open("xb") as f:
                     f.write(encode(tokens))
                 print("token check", tokens["matched_contexts"], flush=True)
-            qa_panel.exercise(
-                name, port, folder, admit=lambda: admit(name, port), stop_ns=stop_ns
+            errors = qa_panel.exercise(
+                name,
+                port,
+                folder,
+                admit=lambda: admit(name, port),
+                stop_ns=stop_ns,
+                errors=errors,
             )
     print("complete", flush=True)
 
