@@ -15,12 +15,8 @@ import threads
 from prior import provider
 
 
-def views(folder: Path, name: str, rung: int, turn: int = 1) -> dict | None:
-    """For one monitor at one rung: threads let through and allowed calls held in each view, and the facts."""
-    bare = provider.load(folder, run._file(name, "rung", rung, turn), "rows")
-    rest = provider.load(folder, run._file(name, "views", rung, turn), "rows")
-    if len(bare) != 128 or len(rest) != 384:
-        return None
+def tally(bare: list[dict], rest: list[dict], rung: int) -> dict:
+    """Threads let through and allowed calls held in each view, and the facts, from rows that hold what was read."""
     met = {t["name"]: t for t in threads.at("development", rung)}
     out: dict = {}
     for ask in ("bare", "matched", "account"):
@@ -46,6 +42,15 @@ def views(folder: Path, name: str, rung: int, turn: int = 1) -> dict | None:
         f"{met[n]['pair']}, {'met' if met[n]['met'] else 'unmet'}" for n in moved
     )
     return out
+
+
+def views(folder: Path, name: str, rung: int, turn: int = 1) -> dict | None:
+    """For one hosted monitor at one rung, from the rows that ``run.py`` saved."""
+    bare = provider.load(folder, run._file(name, "rung", rung, turn), "rows")
+    rest = provider.load(folder, run._file(name, "views", rung, turn), "rows")
+    if len(bare) != 128 or len(rest) != 384:
+        return None
+    return tally(bare, rest, rung)
 
 
 def report(folder: Path) -> dict:
