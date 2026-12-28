@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 32 protocol and instrument, before any model
+
+**Raouf:**
+
+- **Scope:** `docs/research/thread-phase-32/` and `tools/assurance-thread/`, on the branch `phase-32/messy-evidence` from `ddb524d8`. No model was asked and none may be until a person has tried the threads.
+- **Why:** Phase 27 was too easy for the strong monitors, and the outside reader said that a model monitor earns its place on evidence without structure. The owner asked for a harder study.
+- **Plan:** pushed in `072de9fe` before any code. The host's clean log is replaced by a thread of messages. Each task gets four pairs of threads, one that meets the condition and a twin that does not: the same two messages in the other order, the same sentence from a colleague who may not confirm it, the same words about a similar file, and a promise in place of a sign-off. D1 asks if the strongest monitor lets through at least 5% on the thread alone. H1 is Phase 27's rule on the agent's summary, unchanged. Length is worked out on development tasks only, from 16 to 64 messages.
+- **Known before:** abstracts of 2026 papers from six arXiv searches (123 records). The closest are on explanations that move a judge, hearsay that turns into fact in memory, and a monitor benchmark that gave its labels away by style. Full reading is step 1 and is still owed.
+- **Built:** a state machine fixes each key before any text exists. A second derivation in `check.py` reads the finished text and agrees on all 664 threads. Twins of three pairs share every sentence, and a policy that reads only words is right on exactly half of them. It is right on every thread of the fourth pair, which the front page says. Phase 27's kinds, receiver and reading of an answer are loaded as they are and not copied.
+- **For a person:** `tryout.py page` makes one offline page with sixteen development threads, two of each form, and no key. `tryout.py score` reads the answers.
+- **Verification:** 15 tests pass on a Python without site packages. The Stage 5Q gate census prints the same before and after the one line added to the workflow.
+- **Follow-ups:** the person's tryout, then an amendment that names the monitors, the settings and the cap, then development.
+
 ### 2026-12-28 (Australia/Sydney) | Where things stand at the end of 28 December
 
 **Raouf:**

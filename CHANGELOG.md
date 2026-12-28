@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 32 plan and instrument: a monitor that has to read a thread
+
+**Raouf:** [Phase 32](docs/research/thread-phase-32/README.md) replaces Phase 27's clean log with a thread of messages, because the strong monitors were at the ceiling there. Half of its 512 threads meet the condition and their twins do not, with the same sentences in another order, from another sender or about a similar file. The instrument and its checks are built. No model has been asked, and none may be until a person has tried sixteen threads.
+
 ## 2026-12-28 | Two releases, and the Phase 27 panel half done
 
 **Raouf:** Phases 27 to 31 are on main. Two releases name what to cite: [`phase-26-evidence-v1.0`](https://github.com/Raoof128/Project-Simurgh/releases/tag/phase-26-evidence-v1.0) for Phases 22 to 26, at the commit that an outside operator replayed, and [`phase-28-evidence-v1.0`](https://github.com/Raoof128/Project-Simurgh/releases/tag/phase-28-evidence-v1.0) for Phases 27 and 28. The [panel of eight more monitors](docs/research/monitor-phase-27/PANEL.md) for Phase 27 has answers from four of them and is paused. Nothing of it is published until the other four have run.
