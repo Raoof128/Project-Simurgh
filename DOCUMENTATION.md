@@ -60,6 +60,10 @@ results. The [model tables](docs/research/continuity-phase-20/MODELS.md) summari
 The [Phase 21 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-21-evidence-v1.0) adds the
 [capacity](docs/research/capacity-phase-21/README.md) and [queue](docs/research/queue-phase-21/README.md)
 studies. The Phase 20 pack is the same file in both tags.
+The [Phase 26 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-26-evidence-v1.0) marks the commit at
+which an outside operator replayed Phases 20 to 26. The
+[Phase 28 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-28-evidence-v1.0) adds the packs of
+[Phase 27](docs/research/monitor-phase-27/README.md) and [Phase 28](docs/research/blocked-phase-28/README.md).
 Earlier date-stamped briefs remain historical.
 
 The explorer opens on the Phase 19 lanes; its outcome view defaults to the 288-branch transfer
