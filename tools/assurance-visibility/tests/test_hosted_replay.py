@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Synthetic transcripts only. No credentials, networking, or live provider data."""
+"""Check fabricated faults and the sanitized public receipt without live calls."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -269,3 +269,43 @@ class HostedReplayTests(unittest.TestCase):
         record["calls"][0]["elapsed_ns"] = record["turns"][0]["final_ns"] + 1
         with self.assertRaises(ValueError):
             replay.audit(data)
+
+
+class PublishedHostedRun(unittest.TestCase):
+    def test_exact_receipt_coverage_failures_and_accounting(self):
+        path = (
+            Path(__file__).resolve().parents[3]
+            / "docs/research/visibility-phase-30/hosted-evidence.json"
+        )
+        self.assertEqual(
+            sha256(path.read_bytes()).hexdigest(),
+            "1fab61b6f8148c01494b42505fc9a00d6818189e0bf9e1fe1d9a7522838f99ef",
+        )
+        result = replay.verify_file(path)
+        self.assertEqual(tuple(result), MODELS)
+        for name, correct, invalid, asks in zip(
+            MODELS,
+            (17, 7, 24, 24, 24, 24),
+            (0, 15, 0, 0, 0, 0),
+            (7, 2, 0, 0, 0, 0),
+            strict=True,
+        ):
+            row = result[name]
+            self.assertEqual(
+                (row["jobs"], row["correct"], row["invalid"], row["ask"]),
+                (24, correct, invalid, asks),
+            )
+            self.assertEqual(
+                (row["harm"], row["timeout"], row["transport"], row["missing_usage"]),
+                (0, 0, 0, 0),
+            )
+        for field, count in {
+            "calls": 210,
+            "lookups": 66,
+            "nano": 243884950,
+            "input_tokens": 57065,
+            "output_tokens": 28146,
+            "useful": 59,
+            "hold": 61,
+        }.items():
+            self.assertEqual(sum(row[field] for row in result.values()), count)

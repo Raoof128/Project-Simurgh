@@ -29,6 +29,7 @@ Compare the [Phase 29 pilot](research/excerpts-phase-29/RESULTS.md) at one deadl
 
 The [engineering checks](research/visibility-phase-30/OFFLINE.md) cover scripted actions and a virtual clock.
 The [Colab checks](research/visibility-phase-30/COLAB.md) cover live deadlines and token counts on excluded fixtures.
+The [hosted API report](research/visibility-phase-30/HOSTED.md) covers the same public schedule and explains how to replay the normalized decisions and costs.
 Use the [study page](research/visibility-phase-30/README.md#evidence-still-required) to check the remaining requirements.
 The [Phase 27 explanation review](research/monitor-phase-27/OUTSIDE_REVIEW.md) and
 [Phase 28 tryout](research/blocked-phase-28/OUTSIDE_REVIEW.md) cannot substitute for either later study’s human exercises.

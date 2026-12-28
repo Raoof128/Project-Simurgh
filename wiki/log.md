@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-28] Phase 30 hosted API checks
+
+The [OpenAI and Anthropic checks](../docs/research/visibility-phase-30/HOSTED.md) completed 144 public jobs in 210 calls. All receiver records replayed and all charges reconciled. Fifteen invalid replies and nine clarification requests remain in the denominator. No prohibited job was released. The independent pilot is still pending.
+
 ## [2026-12-28] Phase 30 source visibility and deadlines
 
 The [design gauntlet](../docs/research/visibility-phase-30/GAUNTLET.md) passed for offline prototyping after revisions.

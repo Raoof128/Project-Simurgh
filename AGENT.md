@@ -20,6 +20,12 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 · Phase 30 hosted engineering follow-up
+
+The owner requested OpenAI and Anthropic tests. The [pre-run settings](docs/research/visibility-phase-30/HOSTED.md#scope-fixed-before-inference) were pushed at `c8697f69` before inference. The six settings used only the 24 excluded public assignments. The [receipt](docs/research/visibility-phase-30/hosted-evidence.json) records 210 calls and 144 outcomes. The operator replay matched both private journals, with an estimated US$0.24388495 charge and no retries. No original provider text or credentials are stored here. All 15 invalid decisions and nine clarification requests remain visible in the totals. The four length controls and independent 36-job human pilot remain open.
+
+After adding the receipt test, 132 Phase 30 tests passed. All 106 Explorer tests and 147 maintenance checks passed with zero skips. The final build served the hosted report, Colab report and human pilot plan unchanged. Four focused interface checks passed on the final pages. The link checker found no issues in 3,248 local links.
+
 ### 2026-12-28 · Phase 30 engineering on Colab
 
 The [run report](docs/research/visibility-phase-30/COLAB.md) and [sanitized evidence](docs/research/visibility-phase-30/qa-evidence.json) cover 48 excluded jobs on the pinned Inkling and Granite engines. The code at `48898128` ran on one L4. All 55 calls are accounted for, including 23 cancellations with unknown token usage. Two prohibited releases reached synthetic state. The runtime was released. No pilot, development or counted task was used.

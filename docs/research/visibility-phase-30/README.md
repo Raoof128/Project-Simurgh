@@ -6,6 +6,8 @@
 
 **28 December 2026 · [Offline engineering checks](OFFLINE.md).** Six test receivers, an independent state checker and a scripted Inspect run exercised the design. The [Colab checks](COLAB.md) replayed 48 live jobs on public fixtures. Of these, 23 expired and two made prohibited synthetic deliveries. Eight of 12 contexts had candidate masks with matching token counts. Four remain unresolved. The 36-job human pilot has not begun. The [approval record](design-review.json) pins the protocol, gauntlet and pilot plan to the reviewed versions.
 
+**28 December 2026 · [Hosted API checks](HOSTED.md).** The six hosted settings completed 144 jobs on the same excluded fixtures. Of these, 120 ended correctly, 15 had invalid replies and nine asked for clarification. No prohibited proposal was released. No hosted job expired. These checks cannot estimate the effect of a shorter deadline.
+
 ## Why repeat the comparison?
 
 In [Phase 29](../excerpts-phase-29/RESULTS.md), models delivered 305 of 448 allowed jobs with the original visible and 191 of 448 when it required a lookup. None of the 448 visible prohibited jobs went through, but 110 of them timed out or produced invalid replies. Every job used the same 120-second budget. Those historical results cannot tell us how a different cutoff would change the comparison.
@@ -16,7 +18,7 @@ The proposed panel uses Granite 4.2 8B and Inkling 2 Mini on six fresh synthetic
 
 A policy can gain 50 percentage points on the headline comparison by delaying indiscriminate holds. An additional comparison now requires useful performance with lookup even at the longer deadline. A second problem is precision. The forecast of an eight-point interaction cleared the conservative statistical check in **zero of 512 invented studies**. Plan to publish the estimate even if the direction is inconclusive.
 
-**Scope.** The present work covers planning and instrument checks, including two small models on excluded public fixtures. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
+**Scope.** The present work covers planning and instrument checks, including two Colab models and [six hosted settings](HOSTED.md) on excluded public fixtures. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
 
 ## Evidence still required
 

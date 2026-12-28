@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 30 hosted API checks
+
+The [hosted report](docs/research/visibility-phase-30/HOSTED.md) and Explorer show six hosted settings on the same 24 public engineering jobs as the Colab checks. The verifier checks normalized actions, receiver effects, request digests and estimated charges. All 144 jobs replayed. The study design and pilot remain unchanged.
+
 ## 2026-12-28 | Phase 30 Colab and receiver checks
 
 The [engineering report](docs/research/visibility-phase-30/COLAB.md) covers 48 jobs on public fixtures, live cutoffs, two model tokenizers and 144 sandboxed Inspect samples. The dashboard links to the report separately from design approval. Four mask checks remain unresolved. The counted study has not started.

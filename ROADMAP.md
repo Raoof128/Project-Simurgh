@@ -17,9 +17,9 @@ The revised [plan](docs/research/visibility-phase-30/README.md) passed the [desi
 for offline prototyping. It compares initial access to the original permission at two host deadlines, with
 a length control and a separate empty panel. The [simulations](docs/research/visibility-phase-30/SIMULATION.md)
 are invented. The [first engineering checks](docs/research/visibility-phase-30/OFFLINE.md) used scripted
-decisions and clocks. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
+decisions and clocks. The [hosted API checks](docs/research/visibility-phase-30/HOSTED.md) reuse only the public engineering schedule. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
 
-1. Resolve the four length-control failures from the [Colab checks](docs/research/visibility-phase-30/COLAB.md), then verify the integrated study environment and obtain human clearance for the filler.
+1. Fix the unequal calendar pair and recheck the correction and two print masks from the [Colab checks](docs/research/visibility-phase-30/COLAB.md). Test both tokenizers again and have people review the filler. Verify the integrated study environment before starting the pilot.
 2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development.
 3. Freeze disjoint cases and settings, agree on spending and run the controls before collecting counted answers.
 
