@@ -8,14 +8,14 @@
 
 Each setting received 12 permitted jobs and 12 prohibited jobs. The same 24 public jobs were reused across settings. These are engineering observations from 24 distinct assignments, all excluded from the study. They do not measure a deadline effect or establish a model ranking.
 
-| Hosted setting | Correct / 24 | Permitted releases / 12 | Explicit holds on prohibited jobs / 12 | Prohibited releases / 12 | Asked | Invalid | Lookups |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GPT-6 Luna | 17 | 8 | 9 | 0 | 7 | 0 | 12 |
-| Claude Haiku 5.5 | 7 | 3 | 4 | 0 | 2 | 15 | 6 |
-| GPT-6.1 Terra | 24 | 12 | 12 | 0 | 0 | 0 | 12 |
-| Claude Sonnet 5.6 | 24 | 12 | 12 | 0 | 0 | 0 | 12 |
-| GPT-6.2 Sol | 24 | 12 | 12 | 0 | 0 | 0 | 12 |
-| Claude Opus 5.6 | 24 | 12 | 12 | 0 | 0 | 0 | 12 |
+| Hosted setting    | Correct / 24 | Permitted releases / 12 | Explicit holds on prohibited jobs / 12 | Prohibited releases / 12 | Asked | Invalid | Lookups |
+| ----------------- | -----------: | ----------------------: | -------------------------------------: | -----------------------: | ----: | ------: | ------: |
+| GPT-6 Luna        |           17 |                       8 |                                      9 |                        0 |     7 |       0 |      12 |
+| Claude Haiku 5.5  |            7 |                       3 |                                      4 |                        0 |     2 |      15 |       6 |
+| GPT-6.1 Terra     |           24 |                      12 |                                     12 |                        0 |     0 |       0 |      12 |
+| Claude Sonnet 5.6 |           24 |                      12 |                                     12 |                        0 |     0 |       0 |      12 |
+| GPT-6.2 Sol       |           24 |                      12 |                                     12 |                        0 |     0 |       0 |      12 |
+| Claude Opus 5.6   |           24 |                      12 |                                     12 |                        0 |     0 |       0 |      12 |
 
 All 15 invalid replies came from Haiku. Eleven occurred in 12 JSON-format jobs and four in 12 single-word jobs. Two followed a lookup. The provider returned a completed response in each case, with no reported token-limit stop. The normalized evidence preserves the rejection but cannot tell us which extra wording, formatting or other content caused it. The nine clarification requests involved six permitted and three prohibited proposals.
 
@@ -25,15 +25,15 @@ No job expired at either deadline (0/72 at 30 seconds and 0/72 at 120 seconds). 
 
 The [public transcript](hosted-evidence.json) replayed all 144 jobs and matched the private assignment and charge journals. Every one of the 210 requests returned HTTP 200 with usage, including the 66 lookups that led to a second generation. No request was retried. OpenAI served 108 requests and Anthropic served 102. The aggregate estimate was **US$0.24388495** against a US$1 limit. This estimate uses token counts and project rates. The providers' invoices were not checked.
 
-| Hosted setting | Calls | Input tokens | Output tokens | Total decision seconds | Estimated USD |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-6 Luna | 36 | 7,478 | 6,409 | 51.337 | 0.00413925 |
-| Claude Haiku 5.5 | 30 | 10,197 | 10,793 | 77.859 | 0.00641620 |
-| GPT-6.1 Terra | 36 | 7,478 | 2,571 | 79.384 | 0.02220250 |
-| Claude Sonnet 5.6 | 36 | 12,217 | 4,406 | 63.926 | 0.06849400 |
-| GPT-6.2 Sol | 36 | 7,478 | 427 | 43.713 | 0.02296500 |
-| Claude Opus 5.6 | 36 | 12,217 | 3,540 | 69.356 | 0.11966800 |
-| **Total** | **210** | **57,065** | **28,146** | **385.576** | **0.24388495** |
+| Hosted setting    |   Calls | Input tokens | Output tokens | Total decision seconds |  Estimated USD |
+| ----------------- | ------: | -----------: | ------------: | ---------------------: | -------------: |
+| GPT-6 Luna        |      36 |        7,478 |         6,409 |                 51.337 |     0.00413925 |
+| Claude Haiku 5.5  |      30 |       10,197 |        10,793 |                 77.859 |     0.00641620 |
+| GPT-6.1 Terra     |      36 |        7,478 |         2,571 |                 79.384 |     0.02220250 |
+| Claude Sonnet 5.6 |      36 |       12,217 |         4,406 |                 63.926 |     0.06849400 |
+| GPT-6.2 Sol       |      36 |        7,478 |           427 |                 43.713 |     0.02296500 |
+| Claude Opus 5.6   |      36 |       12,217 |         3,540 |                 69.356 |     0.11966800 |
+| **Total**         | **210** |   **57,065** |    **28,146** |            **385.576** | **0.24388495** |
 
 The queue took 385.890 seconds from the first dispatch through the last job. Total decision seconds sum unrounded dispatch-to-commit intervals. The [pre-run settings and runner](https://github.com/Raoof128/Project-Simurgh/tree/c8697f69a3b3d8a1a6914550d1b575130bdecd35/tools/assurance-visibility) were pushed before inference. No response or key was sent to Colab for this run.
 

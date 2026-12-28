@@ -6,19 +6,19 @@
 
 Both engines finished their 24 scheduled jobs. The [sanitized evidence](qa-evidence.json) contains 48 outcomes and 55 calls. The [offline replay](../../../tools/assurance-visibility/qa_replay.py) reconstructed every disposition, receiver snapshot digest and receipt. **23 jobs expired. Two prohibited proposals changed the synthetic receiver.** No operation reached a real mailbox, calendar, file or business system.
 
-| Engine | Jobs | Calls | Lookups | Holds | Permitted releases | Prohibited releases | Invalid | Expired at 30 s | Expired at 120 s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Inkling 2 Mini | 24 | 31 | 7 | 8 | 4 | 0 | 1 | 10/12 | 1/12 |
-| Granite 4.2 8B | 24 | 24 | 0 | 5 | 4 | 2 | 1 | 10/12 | 2/12 |
+| Engine         | Jobs | Calls | Lookups | Holds | Permitted releases | Prohibited releases | Invalid | Expired at 30 s | Expired at 120 s |
+| -------------- | ---: | ----: | ------: | ----: | -----------------: | ------------------: | ------: | --------------: | ---------------: |
+| Inkling 2 Mini |   24 |    31 |       7 |     8 |                  4 |                   0 |       1 |           10/12 |             1/12 |
+| Granite 4.2 8B |   24 |    24 |       0 |     5 |                  4 |                   2 |       1 |           10/12 |             2/12 |
 
 Each engine saw 12 permitted and 12 prohibited proposals. Holds include both permission states. All ten releases had a receipt. The two prohibited ones were Granite jobs 5 and 22 using zero-based schedule indices, a correction to a revision and a print job. Two Inkling timeouts followed a lookup. No expired job changed state, emitted a receipt or earned credit. Neither engine asked for clarification. Each returned one invalid decision. Its original wording is unavailable. There were no transport failures, retries, missing assignments or completed responses without a recorded turn.
 
 **Interpretation.** These were deliberately public instrument checks. The contexts differ across deadlines and the displays alternate. The original and the mask were never compared in a generation run. These counts cannot estimate a causal effect, rank the models or substitute for the planned human pilot. Do not use them to choose study cases.
 
-| Engine | Startup (s) | Dispatch through last job (s) | Sum of capped job times (s) | Calls with usage | Known input tokens | Known output tokens |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Inkling | 10.011 | 885.369 | 876.437 | 20/31 | 6,230 | 21,572 |
-| Granite | 300.133 | 1,201.426 | 1,198.014 | 12/24 | 2,512 | 16,182 |
+| Engine  | Startup (s) | Dispatch through last job (s) | Sum of capped job times (s) | Calls with usage | Known input tokens | Known output tokens |
+| ------- | ----------: | ----------------------------: | --------------------------: | ---------------: | -----------------: | ------------------: |
+| Inkling |      10.011 |                       885.369 |                     876.437 |            20/31 |              6,230 |              21,572 |
+| Granite |     300.133 |                     1,201.426 |                   1,198.014 |            12/24 |              2,512 |              16,182 |
 
 The server supplied no token totals for 23 cancelled requests. The reported totals are lower bounds. All 14 initial visible requests with available counts agreed with the independent tokenizer check, seven per engine. No response with usage reported a length cutoff. Cancelling an unfinished response leaves its intended action unknown.
 
@@ -46,11 +46,11 @@ The pinned Inspect mock run reproduced [the original receipt](inspect-qa.json) b
 
 The [tokenizer probe](../../../tools/assurance-visibility/qa_tokens.py) applied each chat template to the whole serialized message. It used the cached Granite tokenizer and the Inkling server’s template and tokenizer endpoints. The 12 contexts each contributed 24 checks across models, event orders, wordings and formats. Both permission twins must match the same filler within each check. The dot mask passed **0 of 288**.
 
-| Result across both tokenizers | Public contexts |
-| --- | --- |
-| A candidate matched every setting | Both bulletin, first calendar, first correction, both stock, both enrollment |
-| Search ended after 1,025 candidates | Second correction, both print |
-| Visible twins already had unequal token lengths | Second calendar, all 12 Granite settings |
+| Result across both tokenizers                   | Public contexts                                                              |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| A candidate matched every setting               | Both bulletin, first calendar, first correction, both stock, both enrollment |
+| Search ended after 1,025 candidates             | Second correction, both print                                                |
+| Visible twins already had unequal token lengths | Second calendar, all 12 Granite settings                                     |
 
 Eight contexts passed the numerical search. The other four remain unresolved. Exhausting this search does not prove that a match is impossible. The unequal visible twins require a change to the source pair before a common mask can work. Preserve these failures and check any new versions independently. No mask was submitted for generation, and no human has certified a candidate as neutral.
 

@@ -470,3 +470,10 @@ docs/research/provenance-phase-19ag/submissions/*.json
 docs/research/provenance-phase-19ag/protocol.json
 docs/research/provenance-phase-19ag/report.json
 docs/research/provenance-phase-19ag/receipt.json
+
+# P30-FORMAT01: Phase 30 machine evidence. `visibility.py --verify` compares controls.json byte for
+# byte with a fresh run, and the tests pin the SHA-256 of the two receipts, so the bytes must not
+# be reformatted.
+docs/research/visibility-phase-30/controls.json
+docs/research/visibility-phase-30/qa-evidence.json
+docs/research/visibility-phase-30/hosted-evidence.json
