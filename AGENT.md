@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 31 built and run: two of four statements went against the forecast
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-seat/`, the pack `docs/research/seat-phase-31/v1`, the results page and Amendment 2, on `phase-31/seat-integrity`. The owner said to build it.
+- **Before code:** helper models read three standards and five papers, one pass each, about half of each as the text itself. The plan was attacked. Amendment 2 then froze fourteen kinds of seat, the rules of the six policies with their numbers, and the statements. H4 was withdrawn, because it compared a count of fields with a list that the plan had never fixed. The amendment was pushed in `faa66d73` before the first line of code.
+- **Built:** an Ed25519 signature in plain Python (the first vector of RFC 8032 passes), 112 scripted seats, a host that admits or refuses each request and flags seats for review, one signature for each request that covers the groups of fields a policy is shown and a digest of those it is not, a receipt of what left the device, a pack with its check, and a second count that shares no rule with the first. The tests were written first.
+- **Result:** 7,241 requests, 6,921 of them signed. The key refused all 320 requests that had a token and no key, and admitted all 240 from keys copied out of software. The host's own log linked the farm's eight seats after 420 requests and caught 6 of 8 shared logins, and it flagged all eight accounts of a company's own queue. The bit for a virtual machine caught the gateway and flagged 8 of 8 developers in one. Presence caught the 4 plain relays, missed the 4 that sent made-up input and flagged 4 of 8 developers with agents. The raw report caught nothing more and flagged 8 seats behind a company proxy.
+- **Statements:** H1 does not hold (6 of 8 shared logins, forecast 90%). H2 does not hold (forecast 85%): the relay that fakes input and the honest developer were told apart the wrong way round. H3 and H5 hold. No rule was changed after the first run.
+- **Verification:** 19 tests pass on a Python without site packages in about 45 seconds. The second count gives the same tables. Five planted faults are caught. Two real machines gave the expected environment bits. The Stage 5Q gate census is the same before and after the one line added to the workflow.
+- **Limits:** every seat is the project's script, at a tenth of real traffic, and nobody outside has checked the honest kinds or rerun the pack. A key in hardware is assumed to be safe from copying.
+
 ### 2026-12-28 (Australia/Sydney) | A hunt on farms and resold seats, and Phase 31 Amendment 1
 
 **Raouf:**

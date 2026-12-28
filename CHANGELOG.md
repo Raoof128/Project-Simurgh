@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 31: whose seat is it?
+
+**Raouf:** [Phase 31](docs/research/seat-phase-31/README.md) takes the provider's side on account farms and resold seats. On 112 scripted seats, a key that the device holds and the host's own log caught the cloned token, the farm and most shared logins with two fields leaving the device. Each further signal caught one more abuse and flagged one more kind of honest user, and a relay that sent made-up input was caught by nothing. Two of the four statements went against the forecast. Every count is about scripts that the project wrote.
+
 ## 2026-12-28 | A hunt on farms and resold seats
 
 **Raouf:** A [reading of this year's reports and papers](docs/research/GAP_HUNT_SEAT_2026-12-28.md) on account farms and resold access to models, from the provider's side. It names four gaps, G83 to G86, and its findings change the [Phase 31 plan](docs/research/seat-phase-31/PROTOCOL.md#amendments) before any code. Abstracts and search summaries were read, and no paper in full.
