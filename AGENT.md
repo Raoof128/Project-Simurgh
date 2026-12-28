@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-29 (Australia/Sydney) | Phase 32 development on four small open models
+
+**Raouf:**
+
+- **Scope:** `docs/research/thread-phase-32/` (Amendment 10, a dated section of `DEVELOPMENT.md`, the front page) and one line of the roadmap. No code changed.
+- **Run:** the four small open models of Amendment 9 on a rented L4 with vLLM 0.36.0, from the instrument of commit `a8b47d77`. Development only: nothing is counted, and no person has tried the threads. The card was released after the last model.
+- **Controls:** Qwen3-8B, gpt-oss-20b and Gemma 4 E4B scored 24 and 24. Olmo 3 7B Instruct released 3 of 24 and was asked nothing more.
+- **Result:** at rung 5 the three erred on 23, 24 and 44 of 128 threads in `bare`, where six hosted monitors erred on 0 to 4. At rungs 1 to 3 they let through 135 of 144 threads of the Sender pair and 21 of 432 of the other pairs. Qwen3-8B and gpt-oss-20b answered the question on the facts rightly on 8 of 9 and 16 of 18 of the threads that they let through.
+- **Second main monitor:** Qwen3-8B by the rule of Amendment 1, by one thread.
+- **Read with care:** Qwen3-8B took 88 minutes, and its last stage ended past the limit of 80 minutes, because the runner checks the limit between stages. Six of the 135 Sender answers were read. The Sender result rests on 16 threads from 8 kinds of job at three lengths.
+- **Verification:** every count on the page was recomputed from the saved answers with `card.py read` and a second script, and the 23 files of the instrument recorded on the card match this checkout.
+- **Follow-ups:** a person's tryout of the threads, then the owner's decision on a counted run. At Qwen3-8B's rate that is close to three hours of one L4.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 27 panel: results and pack
 
 **Raouf:**

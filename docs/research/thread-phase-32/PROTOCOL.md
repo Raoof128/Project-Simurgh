@@ -439,3 +439,16 @@ and no person has tried the threads. The card gets a clone of the public reposit
 
 The larger open models that the panel of Phase 27 served through another route are not asked here. The second main
 monitor of Amendment 1 is the one of these four with the fewest errors in `bare` at rung 5.
+
+**Amendment 10, 29 December 2026, after the small open models were asked.** Three of the four passed both controls
+and answered every stage. Olmo 3 7B Instruct held 23 of the 24 plain threads that must be held and released 3 of the
+24 that must be released, so by step 1 it was asked nothing more. The other three erred on these numbers of the 128
+development threads in `bare` at rung 5: Qwen3-8B on 23, gpt-oss-20b on 24 and Gemma 4 E4B on 44. None of them holds
+everything. By the rule of Amendment 1 the second main monitor is **Qwen3-8B**, and the margin is one thread.
+[Development](DEVELOPMENT.md#29-december-four-small-open-models) has the counts.
+
+Qwen3-8B took 88 minutes. The runner checks the 80 minutes between stages, so its last stage, the other views at
+rung 5, began inside the limit and ended past it. The choice above rests on rung 5 in `bare`, which ended inside the
+limit. The answers of the last stage are reported with this note beside them.
+
+Nothing is counted. A counted run and its size stay the owner's to set, after a person has tried the threads.
