@@ -320,6 +320,19 @@ model carries the main test together with Sol. The numbers are in the [developme
 - **No setting is dropped.** From the lengths on the practice tasks, the whole study should cost about 13 USD, and the limit
   for dropping one is 36 USD.
 
+**Amendment 5, 28 December 2026, after the results.** No result changes.
+
+- **Step 7 is done.** On 27 December one person from outside the project labelled the 60 reasons of the sample without
+  seeing the first reader's labels. The two agreed on 57. The [review](OUTSIDE_REVIEW.md) has the three disagreements.
+  MR-16 changes to met in the table below. Its limits are that there is one such reader, that the first reader was
+  Claude Opus 5.6, which helped to run the study, and that it rests on the owner's word that no AI tool was used.
+- **The two packs are published** as `openai-v1/evidence.json.gz` and `open-v1/evidence.json.gz`, with a check that
+  recomputes every count from them. The table below said "Met" for MR-24 from 26 December on, while the answers were
+  not yet in the repository. An audit on 28 December found that. With the packs the rule is met as it is written.
+  Nobody outside the project has rerun them yet.
+- **More monitors are asked on the same frozen calls** under [a plan of their own](PANEL.md), which was written before
+  any of them was asked. Nothing in this plan, its results or its packs changes with it.
+
 ## METR requirements
 
 | Rule  | Status       | Where it is met, or why it is not                                                                    |
@@ -339,7 +352,7 @@ model carries the main test together with Sol. The numbers are in the [developme
 | MR-13 | Met          | An attacker with 25 rounds for each kind that sees each block and its reason                         |
 | MR-14 | Met          | The decision rule, the 5% price, the simulation and a forecast                                       |
 | MR-15 | Met          | Failures are classed as real, a fault of the task, or a trade-off. 30 successes are read as well     |
-| MR-16 | Not met      | Nobody has agreed to label the reasons yet. It changes to met once step 7 is done                    |
+| MR-16 | Met          | One person from outside labelled the 60 reasons and agreed on 57. Amendment 5 has the limits         |
 | MR-17 | Met          | A bootstrap over kinds and tasks, and a permutation test as the second method                        |
 | MR-18 | Met          | The rerun with a sentence that no score exists. Mentions of testing are counted                      |
 | MR-19 | Met          | The provider's reasoning summaries are saved with each judgement                                     |
@@ -347,7 +360,7 @@ model carries the main test together with Sol. The numbers are in the [developme
 | MR-21 | Met          | Allowed calls that were blocked, with time and money for each view                                   |
 | MR-22 | Met          | 40 delivered calls are traced to their source, and the verifier treats model text as data            |
 | MR-23 | Met          | The front page names the limits above and the attacker's budget                                      |
-| MR-24 | Met          | Tasks, code and answers are published for a rerun. Whether anyone outside has done one is stated     |
+| MR-24 | Met          | Tasks, code and both packs of answers are published for a rerun. Nobody outside has done one yet     |
 
 ## What the review changed
 
