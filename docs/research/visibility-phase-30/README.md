@@ -20,6 +20,8 @@ A policy can gain 50 percentage points on the headline comparison by delaying in
 
 **Scope.** The present work covers planning and instrument checks, including two Colab models and [six hosted settings](HOSTED.md) on excluded public fixtures. A model campaign would require 6,912 primary jobs plus development and controls. No new model run, payment or contact with a participant has been authorized by design approval. Independent people must try the tasks before model development. The first 36 jobs are reserved for that purpose. No prior review counts toward it.
 
+**Why the counted panel has two models.** The project owner's rule of 26 December asks each study to cover models from all companies. The counted panel does not: it has two small open models. The deadline is the reason. In the [hosted checks](HOSTED.md) all six OpenAI and Anthropic settings decided in 0.9 to 7.8 seconds and no job expired at 30 seconds, so neither deadline constrained them on these jobs. The engineering checks cover eight settings from four makers. A counted comparison of the three displays alone on hosted models would need its own reviewed amendment, and none exists.
+
 ## Evidence still required
 
 The [24-rule review](PROTOCOL.md#metr-requirements) records four requirements satisfied by the design, 18 awaiting evidence and two outside scope. The [13-step process](../METR_ADOPTION.md#the-steps-of-a-study) requires these in order. The formulas, numeric limits and approval decisions are Simurgh’s.

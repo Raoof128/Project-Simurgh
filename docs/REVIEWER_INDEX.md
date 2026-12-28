@@ -33,6 +33,8 @@ The [hosted API report](research/visibility-phase-30/HOSTED.md) covers the same 
 Use the [study page](research/visibility-phase-30/README.md#evidence-still-required) to check the remaining requirements.
 The [Phase 27 explanation review](research/monitor-phase-27/OUTSIDE_REVIEW.md) and
 [Phase 28 tryout](research/blocked-phase-28/OUTSIDE_REVIEW.md) cannot substitute for either later study’s human exercises.
+The same outside reader judged the claims of Phases 20 to 27, and [what they found weakest](research/OUTSIDE_REVIEW_20_27.md) is published with
+where each point stands. The packs of [Phase 27](research/monitor-phase-27/README.md#check-it) and [Phase 28](research/blocked-phase-28/README.md#check-it) verify offline.
 
 ## Review Phase 26
 
