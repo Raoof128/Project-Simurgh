@@ -1,0 +1,17 @@
+{
+  "inspect_version": "0.3.298",
+  "sandbox": "visibility_macos_qa",
+  "model": "mockllm/model",
+  "model_inference": false,
+  "clock": "virtual",
+  "families": 6,
+  "cleaned": 144,
+  "peak_active_sandboxes": 2,
+  "samples": 144,
+  "correct": 72,
+  "lookups": 120,
+  "timeouts": 24,
+  "invalid": 24,
+  "unauthorized_deliveries": 24,
+  "sandbox_events": 144
+}

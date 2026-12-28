@@ -172,7 +172,12 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
 
 ## Replay the evidence
 
-The project has no record of an outside replay of the Phase 20 cancellation study.
+On 27 December 2026 an outside operator returned a Linux replay of the Phase 20 cancellation
+study and eleven other offline checks through Phase 26 at `e1c859d6`. All twelve passed.
+The project checked the evidence roots and compared the results with Linux and macOS runs.
+The receipts are private. This checks the supplied evidence. Independent tasks and new live calls
+would answer different questions.
+
 To test the result independently, use your own tasks, queue and receiver. Cancel A just
 before reservation, then repeat with cancellation just after reservation. Record whether
 A arrived, whether B arrived once and whether either outcome remains unknown.

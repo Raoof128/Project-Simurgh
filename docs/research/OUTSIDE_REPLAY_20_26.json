@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "commit": "e1c859d6b2cc6869cae66edc864fbef92e590b3d",
+  "date": "2026-12-27",
+  "system": "Linux x86_64",
+  "checks": [
+    {
+      "id": "phase-20",
+      "label": "Cancellation and delivery",
+      "phases": [20],
+      "root": "101f4907fd659d2203601e0c46fd7fe78e2ac2cc1a7b1042fa3f22bf07a1233b",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-21-capacity",
+      "label": "Capacity and recovery",
+      "phases": [21],
+      "root": "6d00b8d8cddd3d6bfe1b9059755b8b4a0de11d17e9975f769a6996577a1c05b8",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-21-queue",
+      "label": "Distributed queue",
+      "phases": [21],
+      "root": "2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-21-openai",
+      "label": "Queue model records",
+      "phases": [21],
+      "root": "03a8d656b27318eaaad42afbe5204861334cef14601a95a59447d657507e5d53",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-22",
+      "label": "Origin of limits",
+      "phases": [22],
+      "root": "4908cb5f383dbaf0c46514ecd56b89b6fa2de197589315b422889fc9c831d829",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-23",
+      "label": "Receiver custody",
+      "phases": [23],
+      "root": "1bcd801529324c8e4335f3a62609a2fdf9b0d5b3a756f116f7dffd3d40c40d91",
+      "verified": true,
+      "service_log_lines": 6
+    },
+    {
+      "id": "phase-24",
+      "label": "Live origin cases",
+      "phases": [24],
+      "root": "3f0fdaa222ca2a5f43024351ef2d21eb51edb88ff653d183bc9dfa86b66c5628",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phases-22-to-24-openai",
+      "label": "Origin model records",
+      "phases": [22, 23, 24],
+      "root": "c1474d0c719215c72bef6adb8ef12a60e9ab5866a1b93523b231a2aae2a4c56b",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-25-local",
+      "label": "Ended rules, local",
+      "phases": [25],
+      "root": "3280ff59a4ef1247ac04b64115222d4c61ff92c704ecb3d45b2bfaccdc4a596b",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-25-openai",
+      "label": "Ended rules, hosted",
+      "phases": [25],
+      "root": "08fc20339abc584e10571af68e413b057542a5b4162a241ab596757006f7760c",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-26-local",
+      "label": "Records, local",
+      "phases": [26],
+      "root": "0abbc09c10f325b4bb6cc169c8022a94e60d7827df945080086672037e9c4f12",
+      "verified": true,
+      "service_log_lines": 0
+    },
+    {
+      "id": "phase-26-openai",
+      "label": "Records, hosted",
+      "phases": [26],
+      "root": "1477b0ff9fa1ec5e04845b18cb87bbf651115b6b13674f1fd88024733bd49459",
+      "verified": true,
+      "service_log_lines": 0
+    }
+  ]
+}

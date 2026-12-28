@@ -1,9 +1,9 @@
 # Phase 19 — Authority Provenance: the model-blind authorization runtime
 
 **Date:** 1 November 2026 (Australia/Sydney) · **Status:** DRAFT, awaiting owner approval ·
-**Baseline:** `main` @ `30fe9e4b` · **Inputs:** [1 Nov gap hunt](../../research/GAP_HUNT_ZURVAN_2026-11-01.md)
-(15 ranked gaps, candidates G28–G33), [31 Oct gap hunt](../../research/GAP_HUNT_ZURVAN_2026-10-31.md),
-the plug-in map in §9 (full read-only map: [2026-11-01-phase-19-plugin-map.md](2026-11-01-phase-19-plugin-map.md)), Zurvan index rev 2982.
+**Baseline:** `main` @ `30fe9e4b` · **Inputs:** [1 Nov gap hunt](../../../research/GAP_HUNT_ZURVAN_2026-11-01.md)
+(15 ranked gaps, candidates G28–G33), [31 Oct gap hunt](../../../research/GAP_HUNT_ZURVAN_2026-10-31.md),
+the plug-in map in §9 (full read-only map: [2026-11-01-phase-19-plugin-map.md](../2026-11-01-phase-19-plugin-map.md)), Zurvan index rev 2982.
 
 This is a design, not an implementation. Nothing here changes a frozen file. Every number quoted
 from a lab page is anchored in a Zurvan claim (ledger 2962–2977) or a cluster report row.

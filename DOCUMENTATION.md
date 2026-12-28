@@ -12,6 +12,8 @@ Start with [README](README.md) for the research question and runnable demonstrat
 | Find the live results for a model                        | [All tested IDs](docs/research/continuity-phase-20/MODELS.md), [Claude brief](docs/research/continuity-phase-20/ANTHROPIC_BRIEF.md), [OpenAI brief](docs/openai/OPENAI_BRIEF.md)                                                  |
 | Replay Phase 20 locally without a key                    | [README command](README.md#replay-phase-20-offline), [controls and expected receipt](docs/research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)                                                                   |
 | See what METR's research asks of the next studies        | [24 rules and 13 steps from Phase 27 on](docs/research/METR_ADOPTION.md), [every finding by rule](docs/research/gap-hunt-metr-2026-12-26/BY_RULE.md), [the reading and its criticisms](docs/research/GAP_HUNT_METR_2026-12-26.md) |
+| Review the source visibility and deadline study          | [Phase 30 protocol](docs/research/visibility-phase-30/PROTOCOL.md), [offline engineering](docs/research/visibility-phase-30/OFFLINE.md), [human pilot](docs/research/visibility-phase-30/HUMAN.md)                                |
+| Check the approval excerpt pilot                         | [Phase 29 results](docs/research/excerpts-phase-29/RESULTS.md), [replay instructions](docs/research/excerpts-phase-29/RUN.md)                                                                                                     |
 | Check whether a model spots a false record               | [Phase 26 results and verifiers](docs/research/origin-phase-26/README.md), [plan](docs/research/origin-phase-26/PROTOCOL.md)                                                                                                      |
 | Check whether a list should say that a rule has ended    | [Phase 25 results and verifiers](docs/research/origin-phase-25/README.md), [plan](docs/research/origin-phase-25/PROTOCOL.md)                                                                                                      |
 | Check whether a host list helps a small local model      | [Phase 24 results and verifier](docs/research/origin-phase-24/README.md), [plan](docs/research/origin-phase-24/PROTOCOL.md)                                                                                                       |
@@ -58,6 +60,10 @@ results. The [model tables](docs/research/continuity-phase-20/MODELS.md) summari
 The [Phase 21 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-21-evidence-v1.0) adds the
 [capacity](docs/research/capacity-phase-21/README.md) and [queue](docs/research/queue-phase-21/README.md)
 studies. The Phase 20 pack is the same file in both tags.
+The [Phase 26 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-26-evidence-v1.0) marks the commit at
+which an outside operator replayed Phases 20 to 26. The
+[Phase 28 tag](https://github.com/Raoof128/Project-Simurgh/tree/phase-28-evidence-v1.0) adds the packs of
+[Phase 27](docs/research/monitor-phase-27/README.md) and [Phase 28](docs/research/blocked-phase-28/README.md).
 Earlier date-stamped briefs remain historical.
 
 The explorer opens on the Phase 19 lanes; its outcome view defaults to the 288-branch transfer

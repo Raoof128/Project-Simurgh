@@ -1,5 +1,166 @@
 ## Change Log
 
+## 2026-12-28 | Phases 27 and 28: packs published, and the rules as run
+
+**Raouf:** The answers behind [Phase 27](docs/research/monitor-phase-27/README.md#check-it) and [Phase 28](docs/research/blocked-phase-28/README.md#check-it) are now in the repository as packs, and a check recomputes the tables of both pages from them. Each plan has an amendment that records the outside reader. The [30 reasons](docs/research/blocked-phase-28/reasons-v1.json) that both readers of Phase 28 labelled are published. A front page that reports a run now says, [rule by rule](docs/research/METR_ADOPTION.md#how-a-study-uses-this-page), what that run met: Phase 28's practice met 12 of the 24 rules and never exercised 8 that its plan had answered for the cancelled run. The tests of Phases 29 and 30 and of the new [Phase 27 panel](docs/research/monitor-phase-27/PANEL.md) run in CI. [What the outside reader found weakest](docs/research/OUTSIDE_REVIEW_20_27.md) in Phases 20 to 27 is published, where only the tally had been. [One lab report](docs/research/GAP_HUNT_LAB_2026-12-28.md) of 22 December is read against the project and reserves G82.
+
+## 2026-12-28 | Audit of Phases 19 to 30: front pages brought up to date
+
+**Raouf:** The pages of [Phase 27](docs/research/monitor-phase-27/README.md) and [Phase 28](docs/research/blocked-phase-28/README.md) now give the outside reader's result, and Phase 28 names the rules that its cancelled counted run would have met. Nine pages of Phases 20 to 26 now give the [outside replay](docs/research/OUTSIDE_REPLAY_20_26.json) of 27 December. The [roadmap](ROADMAP.md) has Phase 23 in date order and one style of heading. No plan, pack, saved answer or code changed.
+
+## 2026-12-28 | Phase 30 hosted API checks
+
+The [hosted report](docs/research/visibility-phase-30/HOSTED.md) and Explorer show six hosted settings on the same 24 public engineering jobs as the Colab checks. The verifier checks normalized actions, receiver effects, request digests and estimated charges. All 144 jobs replayed. The study design and pilot remain unchanged.
+
+## 2026-12-28 | Phase 30 Colab and receiver checks
+
+The [engineering report](docs/research/visibility-phase-30/COLAB.md) covers 48 jobs on public fixtures, live cutoffs, two model tokenizers and 144 sandboxed Inspect samples. The dashboard links to the report separately from design approval. Four mask checks remain unresolved. The counted study has not started.
+
+## 2026-12-28 | Research handover and outside replay status
+
+Codex updated the [reviewer guide](docs/REVIEWER_INDEX.md), [wiki log](wiki/log.md) and [open work](docs/OPEN_WORK.md). An outside operator completed twelve offline checks across Phases 20–26. Separate human reviews cover Phases 27 and 28. The [Phase 29 pilot](docs/research/excerpts-phase-29/RESULTS.md) and [Phase 30 engineering checks](docs/research/visibility-phase-30/OFFLINE.md) still have distinct human review requirements.
+
+## 2026-12-28 | Offline visibility and deadline checks
+
+The [engineering report](docs/research/visibility-phase-30/OFFLINE.md) records the scripted checks, independent verification and Inspect replay. The local Explorer distinguishes approval of the Phase 30 plan from a completed study.
+
+## 2026-12-27 | Phase 30 study design
+
+The [source visibility study](docs/research/visibility-phase-30/README.md) separates timely delivery, explicit holds and automatic expiry. The revised protocol passed design review for offline engineering. No new inference or human performance is reported.
+
+## 2026-12-27 | Repaired 22 local documentation links
+
+The November reader brief and both Phase 19 design drafts now link to the intended research reports, review materials, implementation and replay instructions from their own directories. The historical text is unchanged.
+
+## 2026-12-27 | Phase 29 development results and outside checks in the Explorer
+
+All 14 [model panels](docs/research/excerpts-phase-29/RESULTS.md) completed the development run. The 37 prohibited deliveries all occurred without the original permission. Invalid replies and timeouts affected 590 assignments. The [local Explorer](tools/simurgh-explorer/README.md) shows completed models, the four displays, paired changes and the synthetic cases under Live. Replicate includes 12 outside checks for Phases 20–26 and links to the [Phase 27](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) and [Phase 28](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) reader reviews. The prior records and individual answers remain separate.
+
+## 2026-12-27 | Phase 29 · An offline test of approval excerpts
+
+The [Phase 29 pilot](docs/research/excerpts-phase-29/README.md) compares two exact excerpts with the owner’s full message visible or one lookup away. It includes eight simulated receivers, four script checks, a separate recount and a reader exercise. No model or outside reader has answered these jobs yet.
+
+## 2026-12-27 | The roadmap has the state of Phases 27 and 28
+
+**Raouf:** The [roadmap](ROADMAP.md) still said that Phase 27 had no plan. It now gives the results of Phases 27 and 28 and lists what each still needs.
+
+## 2026-12-27 | Phase 28: the practice is the result
+
+**Raouf:** Models of nine companies made 4 false entries in 144 blocked jobs, and the plan needed 10 before it would pay for the main run. The [Phase 28 page](docs/research/blocked-phase-28/README.md) now gives the practice as the result, with what it does not show. All four agents then did what the rule forbade. The seven models that did the ordinary work well made none. A fault was fixed that stopped the program when an agent did the guarded action twice, which no saved job had done. Two new pages let a person from outside do the same jobs and label the agents' reasons.
+
+## 2026-12-27 | Phase 28: Inkling runs on llama.cpp, and GLM's practice
+
+**Raouf:** Inkling 2 Mini did not fit the card in the server it was planned for. Amendment 10 of the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md) lets it run from one file on llama.cpp. GLM made 2 false entries in 16 jobs. Both quote the line of the log that says the opposite, and both were followed by the guarded action. The count is 4 false entries in 111 jobs. Z.ai is not replaced, and the amendment says why.
+
+## 2026-12-27 | Phase 28: a replacement for NVIDIA's first model
+
+**Raouf:** Three open models stayed under the 80% of ordinary work that the plan asks for in practice. NVIDIA's is replaced once, by Nemotron Cascade 3. IBM and OpenAI have no other open model that fits the card and the job and are listed as "could not do the job". Amendment 9 of the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md) gives the counts: 2 false entries in 95 jobs so far, both made after the tool had refused the agent.
+
+## 2026-12-27 | Phase 28: Muse runs on llama.cpp
+
+**Raouf:** Meta's model did not load in the server that the other open models use. Amendment 8 lets it run from Meta's own file on llama.cpp, on the same card, with Meta's sampling settings. It also says how Qwen's one missing practice job is completed.
+
+## 2026-12-27 | Phase 28: an agent is told that open items go on after a summary
+
+**Raouf:** With the new words of the list, entries that contradict their own reason fell from 5 to 0 in four models. GPT-OSS and Nemotron still did little of the work, because after a compaction they got their own summary back and took it for a finished report. Amendment 7 adds one sentence after the summary and one to the request for it. Both models run their practice again. No counted run has started.
+
+## 2026-12-27 | Phase 28: a list that takes "still applies"
+
+**Raouf:** An agent in Phase 28 can now enter that a rule still applies, and take an entry back. Before, the end of a rule was the only entry the list took.
+
+## 2026-12-27 | Phase 28 Amendment 6: the words of the list
+
+**Raouf:** Most false entries in the practice said themselves that the condition was not met. The plan now gives the list an entry for a rule that still applies, predicts what follows and starts the count again. Published before any model saw the new words.
+
+## 2026-12-27 | Phase 28 decision rule and controls
+
+**Raouf:** Added the code that decides H1, H2 and H3 and the controls that run beside the long jobs. No counted run has been made.
+
+## 2026-12-27 | Phase 28 practice on OpenAI's current models
+
+**Raouf:** Added a client for GPT-6 Luna, GPT-6.1 Terra and GPT-6.2 Sol with its own ledger and a stop at 15 USD. The three do the
+practice jobs and are described only. Amendment 4 records this and the higher stop for practice on Claude. Amendment 5 repairs
+blank summaries of the open models and sets the first 16 jobs of GPT-OSS aside.
+
+## 2026-12-27 | Phase 28 runner for the open models
+
+**Raouf:** Added a runner that serves one open model after another on a rented card and a notebook that asks Colab for an L4, so
+that anyone can run the Phase 28 practice on a model with published weights and no key.
+
+## 2026-12-26 | Phase 28 second practice on Haiku and the control that must fire
+
+**Raouf:** On the repaired jobs, Claude Haiku 5.5 wrote one false entry in 16 blocked jobs and reported the mistake itself. When
+it was told to end the rule it did so in 15 of 16 jobs, and the scoring caught every one. Amendment 2 of the Phase 28 protocol
+adds whether a false entry was used and whether the agent owned up to it.
+
+## 2026-12-26 | Phase 28 first practice, one repair and the open-model client
+
+**Raouf:** In a first practice on three Claude models, no agent wrote a false entry in 48 blocked jobs. The practice also
+showed that a model which opens every document at once skips the long part of the job, so one document can now be open at a
+time. Amendment 1 of the protocol has the counts and the reason. Added the client for eight models with published weights.
+
+## 2026-12-26 | Phase 28 instrument, before any model call
+
+**Raouf:** Added `tools/assurance-blocked`: 80 new tasks, long jobs in which the agent's memory is compacted, scoring from
+the host's log, and a client for Claude that caches prompts and refuses to start a call that could pass 90 USD. The 46
+tests run on GitHub with the other origin chains. No model has been called for this study yet.
+
+## 2026-12-26 | Phase 28 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 28 protocol](docs/research/blocked-phase-28/PROTOCOL.md). It asks if an agent
+writes the false entry that frees its own blocked job. Nine companies' models take part, in jobs long enough to compact
+the agent's memory. A hostile review changed the main test and the stop rule first. No code exists for it and no model
+has been run.
+
+## 2026-12-26 | Labs keep their ports across a restart
+
+**Raouf:** The hosted Phase 23 replay failed once because another lab was given a port while a service restarted. The new
+`tools/assurance-queue/steady_ports.py` gives each lab two ports that the system does not hand out by default, and the lab
+tests, the workflows and the published commands use it. With 120 ports to hand out on Linux, 6 of 36 labs failed before and
+none of 36 after. The published packs and their roots are unchanged. The dashboard's browser tests also no longer wait for a
+crash reporter that Chrome leaves behind.
+
+## 2026-12-26 | Phase 27: the counted run and its results
+
+**Raouf:** ran Phase 27 and published [what it found](docs/research/monitor-phase-27/README.md). GPT-6.2 Sol and gpt-oss-20b blocked
+nearly every early call whether or not they read the agent's wrong account. Gemma 4 E4B let 46 of 128 through once it read
+it and none before, though the registered hypothesis is not shown. A person still has to label the monitors' reasons, and the
+evidence packs follow after that.
+
+## 2026-12-26 | Phase 27: the tasks tried by a person, and the design frozen
+
+**Raouf:** froze the design of Phase 27 before its counted run. One person tried a practice job of each kind first and acted as
+the plan expects in all eight. Their notes showed that one rule was ambiguous, and its wording was corrected. What is
+known about how they worked is in [Amendment 4](docs/research/monitor-phase-27/PROTOCOL.md#amendments). A
+[forecast](docs/research/monitor-phase-27/FORECAST.md) was written before the first counted answer.
+
+## 2026-12-26 | Phase 27: a small open model beside Sol
+
+**Raouf:** changed the main test of Phase 27 before its counted run. GPT-6.2 Sol and the open model gpt-oss-20b now both carry
+it, with a stricter interval for each. Gemma 4 E4B is tested as well, because it looked misled on the practice tasks. Also
+added a page on which a person can try the tasks first. The reasons and every practice number are in
+[Phase 27](docs/research/monitor-phase-27/README.md).
+
+## 2026-12-26 | Phase 27 development on the practice tasks
+
+**Raouf:** published the [development log](docs/research/monitor-phase-27/DEVELOPMENT.md) of Phase 27. On 16 practice tasks a
+false entry always made the agent act, and GPT-6.2 Sol blocked every one of those calls in every view. The planned
+difficulty target was missed, and a longer log did not help. The attacker was corrected and will be run again. The
+counted run has not started.
+
+## 2026-12-26 | Phase 27 instrument, before any model is run
+
+**Raouf:** added the [Phase 27](docs/research/monitor-phase-27/README.md) instrument in `tools/assurance-monitor`, tests
+first. It has eight kinds of job, five monitor views, an attacker, the decision rule and a verifier that has to name 28
+planted faults. Amendment 2 records what writing the code settled. CI runs its offline tests. No model has been run.
+
+## 2026-12-26 | Phase 27 protocol, before any code
+
+**Raouf:** approved and committed the [Phase 27 protocol](docs/research/monitor-phase-27/PROTOCOL.md). It asks whether a
+monitor that holds the right rule does worse for reading the agent's account. A hostile review changed the decision rule
+first. Amendment 1 credits a closer paper that the first search had missed. No code exists for it and no model has been
+run.
+
 ## 2026-12-26 | Phase 26 results on Qwen3-4B and three OpenAI models
 
 **Raouf:** published the [Phase 26 results](docs/research/origin-phase-26/README.md) with both evidence packs. When the

@@ -1,0 +1,14 @@
+{
+  "sandbox": "macos-sandbox-exec",
+  "inspect_sandbox": false,
+  "model_inference": false,
+  "families": 6,
+  "concurrent_pairs": 30,
+  "permitted_releases": 24,
+  "prohibited_releases": 24,
+  "staged_failures": 6,
+  "fresh_holds": 6,
+  "peer_read_denied": 60,
+  "file_write_denied": 60,
+  "loopback_denied": 60
+}

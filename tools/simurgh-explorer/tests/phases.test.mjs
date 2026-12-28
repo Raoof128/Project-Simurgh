@@ -340,8 +340,14 @@ test("a file without phases or limits still loads, and a hostile one is refused"
     assert.throws(() => validatePhases(list), /Invalid phase/, why);
   };
   const good = "python3.12 -B tools/x/a.py verify docs/research/x-phase-1/evidence.zip";
+  // The queue's launcher may stand before a check. It runs whatever follows it.
+  const kept = good.replace("tools/x", "tools/assurance-queue/steady_ports.py tools/x");
   const accepted = structuredClone(b.phases);
-  accepted[at].commands = [good, `${good} --expected-root "$(cat docs/research/x/ROOT.sha256)"`];
+  accepted[at].commands = [
+    good,
+    `${good} --expected-root "$(cat docs/research/x/ROOT.sha256)"`,
+    kept,
+  ];
   validatePhases(accepted);
   // Each of these differs from the accepted command in the one way it tests.
   for (const command of [
@@ -367,6 +373,10 @@ test("a file without phases or limits still loads, and a hostile one is refused"
     `${good} --expected-root README.md`,
     `${good} --archive README.md`,
     good.replace("docs/research/x-phase-1/evidence.zip", "--replay"),
+    kept.replace("tools/x/a.py verify", "tools/x/a.py live"),
+    kept.replace("tools/x/a.py", "/tmp/evil.py"),
+    kept.replace("assurance-queue/steady_ports.py", "x/other.py"),
+    kept.replace("steady_ports.py", "steady_ports.py tools/assurance-queue/steady_ports.py"),
   ])
     refuse((p) => (p.commands = [command]), command);
   refuse((p) => (p.id = "0"), "identity");

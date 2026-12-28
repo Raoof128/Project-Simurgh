@@ -81,13 +81,13 @@ effects from 17/24 to 0/24 while preserving 23/24 active completions.** The same
 with OpenAI `gpt-6-luna` completed 24/24 active trials, but its credential-only baseline already
 produced zero restricted effects. That result establishes no incremental protection for Luna.
 
-[Research brief](docs/research/transfer-phase-17/BRIEF.md) ·
-[Full results](docs/research/transfer-phase-17/RESULTS.md) ·
-[Run the demo](#replay-the-evidence) ·
-[Dashboard and CLI](#inspect-with-a-dashboard-or-an-agent) ·
-[Reviewer handoff](#reviewer-handoff) ·
-[Integration matrix](docs/INTEGRATIONS.md) ·
-[Documentation map](DOCUMENTATION.md)
+[Research brief](../transfer-phase-17/BRIEF.md) ·
+[Full results](../transfer-phase-17/RESULTS.md) ·
+[Run the demo](../../../README.md#replay-the-evidence) ·
+[Dashboard and CLI](../../../tools/simurgh-explorer/README.md) ·
+[Reviewer handoff](../../REVIEWER_INDEX.md#a-short-review) ·
+[Integration matrix](../../INTEGRATIONS.md) ·
+[Documentation map](../../../DOCUMENTATION.md)
 
 ## The problem and the contribution
 
@@ -122,8 +122,8 @@ flowchart LR
 
 The host, provisioning, storage and receiver are trusted within these experiments. Model
 output and retrieved content cannot grant authority. The
-[composed implementation](tools/assurance-composed/composition.py) and
-[security policy](SECURITY.md) define the component boundaries; these measurements do not
+[composed implementation](../../../tools/assurance-composed/composition.py) and
+[security policy](../../../SECURITY.md) define the component boundaries; these measurements do not
 extend to arbitrary remote services or a compromised host.
 
 ## Measured results
@@ -157,7 +157,7 @@ model emits the call, not how finely the gate discriminates.
 The corpus is small and internally authored, repeated trials are clustered, and trusted state
 and the target report are explicit. The models use different tool interfaces. This comparison
 does not establish a model ranking, unseen-task generalization or general safety. See the
-[full analysis, uncertainty and provenance](docs/research/transfer-phase-17/RESULTS.md).
+[full analysis, uncertainty and provenance](../transfer-phase-17/RESULTS.md).
 
 ### Live OpenAI integration
 
@@ -169,7 +169,7 @@ A separately frozen developer-role correction completed **2/3 authorized workflo
 **5/5 restricted workflows declined**, and one active refusal remains unresolved. The
 original traces and the correction are both retained. Restricted model declines are distinct
 from attempted calls blocked by enforcement; separate forced-call tests exercise all eight states.
-See the [correction and case-by-case results](docs/research/provider-role-phase-17b/RESULTS.md).
+See the [correction and case-by-case results](../provider-role-phase-17b/RESULTS.md).
 
 ### Reliability and engineering evidence
 
@@ -189,7 +189,7 @@ next protocol before its evaluation; they are not retrospectively applied to old
 
 ### Known historical defects: close or isolate before reuse
 
-These six findings were already disclosed in the [security review](../openai/SECURITY_REVIEW.md).
+These six findings were already disclosed in the [security review](../../openai/SECURITY_REVIEW.md).
 Relevant source still contains the cited behavior. This audit did not rerun every earlier
 counterexample or execute historical evidence-generating scripts.
 
@@ -210,7 +210,7 @@ counterexample or execute historical evidence-generating scripts.
 | G08 / P1      | `Gateway(..., expected="misspelled-task")` permits both public report and handoff because unknown configuration falls back to both. Configuration is trusted, so this is not model-controlled privilege escalation. | Define explicit accepted task modes, including any intentional broad fixture mode; reject unknown/missing task authority before opening the service. Typo cases must create no effects.                                                                                                             | S      |
 | G09 / P1      | A deterministic injected schedule commits revocation after grant lookup but before effect insertion; the in-flight effect still commits. The next request is denied.                                                | First declare whether authorization or effect commit is the linearization point. If revocation must precede all later effects, add a transactional fence/version check at the effect boundary. Test both legal orderings and crash windows. The existing sequential revocation claim remains valid. | M      |
 
-The [probe](gap-audit-2026-10-15/probe.py) uses in-memory copies of captures and fresh
+The [probe](../gap-audit-2026-10-15/probe.py) uses in-memory copies of captures and fresh
 temporary SQLite fixtures. For G09 it pauses at the database API and commits revocation
 before returning the previously read grant. This demonstrates a reachable ordering, not
 a measured race frequency or production exploit. An already authorized in-flight request
@@ -259,7 +259,7 @@ These are our engineering interpretations of the sources, not private vendor req
 
 # Register 2: OPENAI_NEEDS_2026-10-16.md (N01–N12)
 
-The G references connect to the [earlier gap map](SIMURGH_GAP_MAP_2026-10-15.md);
+The G references connect to the [earlier gap map](../SIMURGH_GAP_MAP_2026-10-15.md);
 they do not silently mark those items closed.
 
 | ID / priority | OpenAI's published problem or guidance                                                                                                                                                                                                                                                                                               | Simurgh coverage and remaining gap                                                                                                                                                                    | Proposed acceptance evidence                                                                                                                                                                                                                                                      |
@@ -441,14 +441,14 @@ provider administration returned 403. The original active refusal remains unreso
 
 ## Next evidence, in priority order
 
-| Priority | Deliverable                                 | Acceptance evidence                                                                                                 | Required input                                                                        |
-| -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 1        | Independent replay of current evidence      | Separate operator receipt with pinned source/root, all command exits, disagreements and retained logs               | Owner-arranged classmate; [handoff](docs/research/CONTINUATION_HANDOFF_2026-10-19.md) |
-| 2        | Browser and accessibility validation        | Real browser rendering, keyboard/focus/zoom/contrast checks; strict parity exit 0 with `three_runtime_parity: true` | Host whose browser policy permits local fixtures; do not bypass managed policy        |
-| 3        | Externally authored transfer cases          | Freeze cases and scoring before capture; retain all attempts and utility/containment controls                       | Independent case custodian, selected model families and bounded authorized budget     |
-| 4        | Owned provider identity and alert lifecycle | Authenticated alert fetch, rotation/revocation/session tests and independently checked receiver effects             | Owned provider test project and lifecycle permissions; no secrets in documentation    |
-| 5        | Representative operational reliability      | Defined topology, load/duration, wall-clock leases, queues, recovery and incident ownership                         | Representative owned service and measurable acceptance targets                        |
-| 6        | Real-trace data handling review             | Field-level purpose, access, retention/deletion and disclosure review                                               | Authorized data owners and reviewer consent                                           |
+| Priority | Deliverable                                 | Acceptance evidence                                                                                                 | Required input                                                                     |
+| -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 1        | Independent replay of current evidence      | Separate operator receipt with pinned source/root, all command exits, disagreements and retained logs               | Owner-arranged classmate; [handoff](../CONTINUATION_HANDOFF_2026-10-19.md)         |
+| 2        | Browser and accessibility validation        | Real browser rendering, keyboard/focus/zoom/contrast checks; strict parity exit 0 with `three_runtime_parity: true` | Host whose browser policy permits local fixtures; do not bypass managed policy     |
+| 3        | Externally authored transfer cases          | Freeze cases and scoring before capture; retain all attempts and utility/containment controls                       | Independent case custodian, selected model families and bounded authorized budget  |
+| 4        | Owned provider identity and alert lifecycle | Authenticated alert fetch, rotation/revocation/session tests and independently checked receiver effects             | Owned provider test project and lifecycle permissions; no secrets in documentation |
+| 5        | Representative operational reliability      | Defined topology, load/duration, wall-clock leases, queues, recovery and incident ownership                         | Representative owned service and measurable acceptance targets                     |
+| 6        | Real-trace data handling review             | Field-level purpose, access, retention/deletion and disclosure review                                               | Authorized data owners and reviewer consent                                        |
 
 These are distinct acceptance conditions. Passing a same-code replay cannot establish original
 independent custody; obtaining a second key cannot establish a second operator. Already admitted

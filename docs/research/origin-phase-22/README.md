@@ -131,4 +131,6 @@ names the system that wrote it.
 - **One trusted host.** The register trusts its operator and its private file. A process running as
   the same user could open that file. This is no sandbox.
 - **No people.** Nothing here tests whether a person reads the question or answers it well.
-- **No outside replay.** The project ran these checks itself.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed this pack on Linux
+  at `e1c859d6`, and it passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.

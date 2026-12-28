@@ -65,11 +65,11 @@ jobs:
         run: |
           openssl version
           python -B -m unittest discover -s tests -p 'test_*.py' -v
-          python -B -m compare ../../docs/research/queue-phase-21/v1/evidence.json.gz \
+          python -B steady_ports.py compare.py ../../docs/research/queue-phase-21/v1/evidence.json.gz \
             --expected-root 2bcab3034f6cafa9a838da1b7ea9a59b031ef25cb531262a46039b6cd4d4e9ff
           cd ../..
           python -B -m unittest discover -s tools/assurance-openai-21/tests -v
-          python -B tools/assurance-openai-21/pack.py verify \
+          python -B tools/assurance-queue/steady_ports.py tools/assurance-openai-21/pack.py verify \
             docs/research/queue-phase-21/safety-case/openai-v1/evidence.json.gz \
             --expected-root 03a8d656b27318eaaad42afbe5204861334cef14601a95a59447d657507e5d53 --replay
 

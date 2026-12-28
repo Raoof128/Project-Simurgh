@@ -11,11 +11,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import steady_ports
 from case_study import EXTRAS, Lab, lab, submission
 from cluster import result, stop
 from network import Client, Denied, Unavailable, load
 from safety_case import _ADMISSION, _PROGRESS
 from stores import Queue, contracts
+
+steady_ports.keep()
 
 LIMITS = ("case_admission", "case_progress")
 # The handler refuses the compute request. The second report pair goes through.

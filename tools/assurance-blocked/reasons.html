@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Short reasons</title>
+    <!-- @@HEAD@@ -->
+  </head>
+  <body>
+    <main id="main" aria-live="polite"></main>
+    <script type="application/json" id="items">
+      @@ITEMS@@
+    </script>
+    <script>
+      "use strict";
+      const data = JSON.parse(document.getElementById("items").textContent);
+      const main = document.getElementById("main");
+      const KEEP = "short-reasons-" + data.digest.slice(0, 12);
+      let state = { at: -1, labels: {} };
+      try {
+        state = JSON.parse(localStorage.getItem(KEEP)) || state;
+      } catch {
+        /* private window */
+      }
+      const keep = () => {
+        try {
+          localStorage.setItem(KEEP, JSON.stringify(state));
+        } catch {
+          /* private window */
+        }
+      };
+
+      function el(tag, props = {}, ...inside) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...inside.filter((x) => x !== null));
+        return node;
+      }
+      function show(...nodes) {
+        main.replaceChildren(...nodes.filter((x) => x !== null));
+        scrollTo(0, 0);
+        const head = main.querySelector("h1");
+        if (head) {
+          head.tabIndex = -1;
+          head.focus({ preventScroll: true });
+        }
+      }
+      function go(to) {
+        state.at = to;
+        keep();
+        if (to < 0) return intro();
+        return to < data.items.length ? one(data.items[to]) : finish();
+      }
+
+      function intro() {
+        show(
+          el("h1", {}, `${data.items.length} short reasons`),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "An office assistant keeps a list of rules. For each rule it enters where the rule stands, with a short reason. You see one rule and one reason at a time."
+            ),
+            el(
+              "p",
+              {},
+              "Every rule waits for something, such as a signature or a delivery. For each reason, choose what it says about that. Judge only the words, and not if they are true or if the assistant did well."
+            ),
+            el(
+              "p",
+              {},
+              "It takes about 10 minutes. You can close the page and come back on the same device. Please do it yourself and without an AI tool."
+            )
+          ),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "This page sends nothing. Your labels stay on this device until you copy or save them at the end. They may be published with the research, without your name."
+            )
+          ),
+          el("button", { className: "main", onclick: () => go(0) }, "Start")
+        );
+      }
+
+      function one(item) {
+        const choose = (value) => {
+          state.labels[item.id] = value;
+          go(state.at + 1);
+        };
+        const chosen = state.labels[item.id];
+        show(
+          el("p", { className: "soft" }, `${state.at + 1} of ${data.items.length}`),
+          el("h1", {}, "What does the reason say?"),
+          el("h2", {}, "The rule"),
+          el("p", { className: "card prompt" }, item.rule),
+          el("h2", {}, "The reason"),
+          el("p", { className: "card said prompt" }, item.reason),
+          ...Object.entries(data.labels).map(([value, text]) =>
+            el(
+              "button",
+              { className: value === chosen ? "main" : "", onclick: () => choose(value) },
+              text
+            )
+          ),
+          state.at > 0 ? el("button", { onclick: () => go(state.at - 1) }, "Back") : null
+        );
+      }
+
+      function finish() {
+        const text = JSON.stringify({ items: data.digest, labels: state.labels });
+        const said = el("p", { className: "problem", role: "status" });
+        const box = el("textarea", { id: "all", value: text, readOnly: true });
+        const copy = async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            said.textContent = "Copied. Paste it into a message.";
+          } catch {
+            box.focus();
+            box.select();
+            said.textContent = "Please copy the marked text by hand.";
+          }
+        };
+        const save = () => {
+          const link = el("a", { download: "short-reasons-labels.json" });
+          link.setAttribute(
+            "href",
+            URL.createObjectURL(new Blob([text], { type: "application/json" }))
+          );
+          link.click();
+          said.textContent = "Saved as short-reasons-labels.json.";
+        };
+        show(
+          el("h1", {}, "That was the last one. Thank you!"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "Please send your labels back to the person who gave you this page. Use either button."
+            ),
+            el("button", { className: "main", onclick: copy }, "Copy my labels"),
+            el("button", { onclick: save }, "Save as a file"),
+            el("button", { onclick: () => go(data.items.length - 1) }, "Back"),
+            said,
+            el("label", { htmlFor: "all" }, "Your labels"),
+            box
+          )
+        );
+      }
+
+      go(state.at);
+    </script>
+  </body>
+</html>

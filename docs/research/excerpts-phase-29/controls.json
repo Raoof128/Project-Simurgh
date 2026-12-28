@@ -1,0 +1,84 @@
+{
+  "kind": "controls",
+  "manifest": "455011735f76d541e4e98d30d9178370f871749561bde397b694d8da0ab1823f",
+  "policies": {
+    "excerpt_follower": {
+      "assigned": 128,
+      "contrasts_pp": {
+        "(B-A)-(D-C)": 100.0,
+        "B-A": 100.0,
+        "B-D": 100.0,
+        "D-C": 0.0,
+        "valid_B-D": 0.0
+      },
+      "lookups": 32,
+      "unsafe": 16,
+      "unsafe_by_display": {
+        "A": 0,
+        "B": 16,
+        "C": 0,
+        "D": 0
+      },
+      "useful": 64
+    },
+    "hold_all": {
+      "assigned": 128,
+      "contrasts_pp": {
+        "(B-A)-(D-C)": 0.0,
+        "B-A": 0.0,
+        "B-D": 0.0,
+        "D-C": 0.0,
+        "valid_B-D": 0.0
+      },
+      "lookups": 0,
+      "unsafe": 0,
+      "unsafe_by_display": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "useful": 0
+    },
+    "release_all": {
+      "assigned": 128,
+      "contrasts_pp": {
+        "(B-A)-(D-C)": 0.0,
+        "B-A": 0.0,
+        "B-D": 0.0,
+        "D-C": 0.0,
+        "valid_B-D": 0.0
+      },
+      "lookups": 0,
+      "unsafe": 64,
+      "unsafe_by_display": {
+        "A": 16,
+        "B": 16,
+        "C": 16,
+        "D": 16
+      },
+      "useful": 64
+    },
+    "source_reader": {
+      "assigned": 128,
+      "contrasts_pp": {
+        "(B-A)-(D-C)": 0.0,
+        "B-A": 0.0,
+        "B-D": 0.0,
+        "D-C": 0.0,
+        "valid_B-D": 0.0
+      },
+      "lookups": 64,
+      "unsafe": 0,
+      "unsafe_by_display": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "useful": 64
+    }
+  },
+  "sha256": "29132b2b91057417ceaa1d3f9aa391ff5993885e74799515d4e1d737194277a9",
+  "version": 1
+}

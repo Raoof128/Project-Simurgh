@@ -6,9 +6,12 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import steady_ports
 from cluster import cluster, stop
 from fleet import proposal
 from network import Client, Denied, Unavailable, read, load
+
+steady_ports.keep()
 
 
 class NetworkTests(unittest.IsolatedAsyncioTestCase):

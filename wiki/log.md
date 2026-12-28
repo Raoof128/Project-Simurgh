@@ -1,5 +1,33 @@
 # Log
 
+## [2026-12-28] Phase 30 hosted API checks
+
+The [OpenAI and Anthropic checks](../docs/research/visibility-phase-30/HOSTED.md) completed 144 public jobs in 210 calls. All receiver records replayed and all charges reconciled. Fifteen invalid replies and nine clarification requests remain in the denominator. No prohibited job was released. The independent pilot is still pending.
+
+## [2026-12-28] Phase 30 source visibility and deadlines
+
+The [design gauntlet](../docs/research/visibility-phase-30/GAUNTLET.md) passed for offline prototyping after revisions.
+The [prototype](../docs/research/visibility-phase-30/OFFLINE.md) exercised six synthetic receivers,
+17,280 scripted replays and 144 Inspect samples. The study uses the original permission at two
+host deadlines. The [Colab checks](../docs/research/visibility-phase-30/COLAB.md) used the two small models on public fixtures only.
+Four length controls remain unresolved before the [36-job human pilot](../docs/research/visibility-phase-30/HUMAN.md).
+No counted model results exist for this phase.
+
+## [2026-12-27] Phase 29 development run
+
+The [approval excerpt pilot](../docs/research/excerpts-phase-29/RESULTS.md) used six hosted settings
+and eight Colab settings. The 37 prohibited deliveries all occurred without a lookup when the
+original was hidden. The 289 invalid replies and 301 timeouts remain in the 1,792 assigned jobs.
+The separate eight-job reader exercise still needs independent review.
+
+## [2026-12-27] Outside checks and human reviews
+
+An outside operator returned [twelve successful Linux checks](../docs/research/OUTSIDE_REPLAY_20_26.json)
+across Phases 20–26 at `e1c859d6`. A human reader also reviewed
+[Phase 27 explanations](../docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) and completed the
+[Phase 28 tryout and reason review](../docs/research/blocked-phase-28/OUTSIDE_REVIEW.md).
+These exercises cover the supplied material only.
+
 ## [2026-12-21] Phase 20 release verified
 
 The [tagged study](https://github.com/Raoof128/Project-Simurgh/tree/phase-20-evidence-v1.0/docs/research/continuity-phase-20)

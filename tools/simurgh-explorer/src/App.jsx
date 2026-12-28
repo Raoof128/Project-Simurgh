@@ -14,6 +14,8 @@ import { Lanes, OpenWork, Record, Replicate } from "./Phase19.jsx";
 import { Phases } from "./Phases.jsx";
 import { Queue } from "./Queue.jsx";
 import { Limits } from "./Limits.jsx";
+import { Approvals } from "./Approvals.jsx";
+import { OutsideReplay } from "./OutsideReplay.jsx";
 import { Live } from "./Live.jsx";
 import { Outcomes } from "./Outcomes.jsx";
 import { Empty } from "./ui.jsx";
@@ -213,7 +215,12 @@ export function App({ initial }) {
       inspector.scrollIntoView?.({ block: "start" });
   }
   function openPhase(id) {
-    setPhaseId(id);
+    setPhaseId(String(id));
+    if (page !== "phases") {
+      go("phases");
+      setLinked((n) => n + 1);
+      return;
+    }
     setNotice("");
     const inspector = globalThis.document?.getElementById(PANELS.phases);
     if (inspector?.getBoundingClientRect?.().top > (globalThis.innerHeight ?? Infinity))
@@ -317,14 +324,11 @@ export function App({ initial }) {
       "Who set this limit?",
       "Phase 22: whether a limit an agent added can still be told from the person's own.",
     ],
-    live: [
-      "Live run",
-      "Every application against every model, as it happens. Read from this computer each second.",
-    ],
+    live: ["Live run", "Phase 29 results and the separate application run on this computer."],
     lanes: ["Lanes", "One lane is one question, one pack and one verify command."],
     replicate: [
       "Replicate",
-      "The command that verifies each pack, and which ones an outside operator has run.",
+      "Outside replay checks and the commands for verifying each Phase 19 pack.",
     ],
     outcomes: [
       "Outcomes",
@@ -422,9 +426,16 @@ export function App({ initial }) {
               this repository.
             </div>
           )}
+          {page === "record" && bundle === initial && (
+            <div className="row-actions">
+              <button onClick={() => go("live")}>Phase 29 results</button>
+              <button onClick={() => go("replicate")}>Outside replay</button>
+            </div>
+          )}
           {page === "record" && <Record bundle={bundle} openLane={openLane} go={go} />}
           {page === "phases" && (
             <Phases
+              local={bundle === initial}
               bundle={bundle}
               selected={phaseId}
               openPhase={openPhase}
@@ -438,7 +449,13 @@ export function App({ initial }) {
           {page === "limits" && (
             <Limits key={imported || "repository"} bundle={bundle} readPage={readPage} />
           )}
-          {page === "live" && <Live local={bundle === initial} />}
+          {page === "live" && (
+            <>
+              <Approvals local={bundle === initial} openPhase={openPhase} />
+              {bundle === initial && <h2>Application run</h2>}
+              <Live local={bundle === initial} />
+            </>
+          )}
           {page === "queue" && (
             <Queue
               key={imported || "repository"}
@@ -459,7 +476,38 @@ export function App({ initial }) {
             />
           )}
           {page === "replicate" && (
-            <Replicate bundle={bundle} openLane={openLane} notify={setNotice} checking={checking} />
+            <>
+              <OutsideReplay local={bundle === initial} openPhase={openPhase} />
+              {bundle === initial && (
+                <section className="panel" aria-label="Outside reader">
+                  <h2>Outside reader · Phases 27 and 28</h2>
+                  <p>
+                    One person reviewed the explanations after the studies. The human and model
+                    readers agreed on 57 of 60 Phase 27 labels and all 30 Phase 28 labels. The
+                    person made the planned decision on all eight Phase 28 jobs and matched all 56
+                    inventory counts.
+                  </p>
+                  <div className="row-actions">
+                    {["monitor-phase-27", "blocked-phase-28"].map((folder) => {
+                      const path = "docs/research/" + folder + "/OUTSIDE_REVIEW.md";
+                      return (
+                        bundle.documents.some((doc) => doc.id === path) && (
+                          <button key={path} onClick={() => readPage(path)}>
+                            Read Phase {folder.slice(-2)} review
+                          </button>
+                        )
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+              <Replicate
+                bundle={bundle}
+                openLane={openLane}
+                notify={setNotice}
+                checking={checking}
+              />
+            </>
           )}
           {page === "outcomes" && (
             <Outcomes

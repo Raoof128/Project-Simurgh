@@ -1,0 +1,22 @@
+{
+  "scope": "scripted-loopback-only",
+  "model_inference": false,
+  "probes": [
+    {
+      "seconds": 30,
+      "source_ns": 1001208,
+      "expiry_ns": 30005365250,
+      "peer_eof_ns": 30015687583,
+      "decision": "timeout",
+      "changed": false
+    },
+    {
+      "seconds": 120,
+      "source_ns": 597750,
+      "expiry_ns": 120005183167,
+      "peer_eof_ns": 120014515083,
+      "decision": "timeout",
+      "changed": false
+    }
+  ]
+}

@@ -8,18 +8,22 @@ abstract: >-
   host's current state and records the effects at the receiver. Phase 20 tests selective
   cancellation across model and worker changes. Phase 21 tests recovery of a cancelled
   reservation, a durable queue with leased workers and a host limit above the task owner.
-  Both include replayable offline packs and use simulated receivers. Summaries of separate
-  live OpenAI and Claude studies are included. The live captures are private.
+  Both include replayable offline packs and use simulated receivers. Phases 22 to 26 test where a
+  limit comes from, a receiver that checks for itself, and rules that have ended. Phase 27 asks
+  if a monitor that holds the right rule still believes the agent's wrong record, on 364 frozen
+  tool calls. Phase 28 asks if an agent writes the record that frees it. Their answers are
+  published as packs that a check recomputes offline. Phases 29 and 30 hold a development run
+  and a design, and no counted result. The live captures of Phases 20 and 21 are private.
 authors:
   - family-names: Abedini
     given-names: Mohammad Raouf
     orcid: "https://orcid.org/0009-0000-6214-258X"
     affiliation: Macquarie University
 repository-code: "https://github.com/Raoof128/Project-Simurgh"
-url: "https://github.com/Raoof128/Project-Simurgh/tree/phase-21-evidence-v1.0"
+url: "https://github.com/Raoof128/Project-Simurgh/tree/phase-28-evidence-v1.0"
 license: AGPL-3.0-or-later
-version: phase-21-evidence-v1.0
-date-released: "2026-12-23"
+version: phase-28-evidence-v1.0
+date-released: "2026-12-28"
 keywords:
   - AI agents
   - authorization

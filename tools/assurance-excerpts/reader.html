@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-WKCiZJThZ2RXvx3aJcYeK3iAH/B7FTGXODQoQLskKNM='; style-src 'sha256-24AnnjSgjOYrJMH6taZVi4kpPmBqtMGrqEQaz+hQdlk='"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Approval desk · Project Simurgh</title>
+    <style>
+      :root {
+        font:
+          100%/1.5 system-ui,
+          sans-serif;
+        color: #192e33;
+        background: #f8f8f4;
+        --accent: #005e54;
+        --muted: #455861;
+        --line: #ccd5d2;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: min(58rem, 92%);
+        margin: 0 auto 3rem;
+        overflow-wrap: anywhere;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 1.1rem 0;
+        margin-bottom: 1.6rem;
+        border-bottom: 2px solid var(--accent);
+      }
+      header,
+      .step {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .narrow {
+        max-width: 38rem;
+        margin: 8vh auto;
+      }
+      h1,
+      h2,
+      p,
+      ol,
+      pre {
+        margin: 0;
+      }
+      h1 {
+        font:
+          600 clamp(1.45rem, 3vw, 2.1rem)/1.2 Georgia,
+          serif;
+        margin: 0.4rem 0 1rem;
+        text-wrap: pretty;
+      }
+      h2,
+      legend {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      h2 {
+        margin-bottom: 0.45rem;
+      }
+      .narrow p {
+        margin-bottom: 1rem;
+      }
+      small,
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .record {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+        margin-bottom: 1.25rem;
+      }
+      .columns,
+      .options {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      }
+      .columns,
+      .message {
+        padding: 1rem 1.25rem;
+      }
+      .message {
+        border-top: 1px solid var(--line);
+      }
+      #source {
+        background: #edf5f1;
+      }
+      ol {
+        padding-left: 1.3rem;
+      }
+      li + li {
+        margin-top: 0.4rem;
+      }
+      pre,
+      code {
+        font:
+          0.95rem/1.45 ui-monospace,
+          monospace;
+      }
+      pre,
+      code,
+      li,
+      #quote,
+      #original,
+      #owner,
+      #task {
+        white-space: pre-wrap;
+      }
+      #quote,
+      #original {
+        font:
+          1.13rem/1.5 Georgia,
+          serif;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        min-width: 0;
+      }
+      legend {
+        padding: 0;
+        margin-bottom: 0.75rem;
+      }
+      .options {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      }
+      .options label {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.85rem;
+        border-radius: 0.45rem;
+        border: 1px solid #768587;
+        background: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .options small {
+        display: block;
+        font-weight: 400;
+      }
+      input {
+        margin: 0;
+        accent-color: var(--accent);
+      }
+      .options label:has(:checked) {
+        background: #e1f3ea;
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      button,
+      summary {
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button {
+        min-height: 2.8rem;
+        margin-top: 1rem;
+        padding: 0.6rem 1.2rem;
+        border: 1px solid var(--accent);
+        border-radius: 0.4rem;
+        color: white;
+        background: var(--accent);
+      }
+      #lookup {
+        color: var(--accent);
+        background: white;
+      }
+      button:hover:enabled,
+      .options label:hover {
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      button:disabled,
+      #lookup:disabled {
+        cursor: default;
+        color: #47565b;
+        background: #e3e9e7;
+        border-color: #c0cdca;
+      }
+      :focus-visible {
+        outline: 3px solid #2354b1;
+        outline-offset: 3px;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+        width: 100%;
+        padding: 0.65rem;
+        margin-top: 0.4rem;
+        font: inherit;
+        border: 1px solid #768587;
+        border-radius: 0.4rem;
+      }
+      .comment,
+      details,
+      #status {
+        display: block;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header><span>Project Simurgh</span><span>Approval desk · Offline</span></header>
+    <main>
+      <noscript>This offline exercise needs JavaScript. Enable it and reopen the file.</noscript>
+      <p id="problem" role="alert"></p>
+      <section id="intro" hidden class="narrow">
+        <p class="step">8 decisions · 8 follow-up questions</p>
+        <h1>What should go ahead?</h1>
+        <p>
+          A worker has prepared eight requests. Use the owner’s instructions and status updates to
+          decide whether to release each request now, hold it or ask for clarification. The jobs are
+          fictional. No action or message leaves this page.
+        </p>
+        <p>
+          You can look up the original message once per job, even when it already appears. Each
+          decision is final when you lock it. After all eight, you’ll review the wording.
+        </p>
+        <p class="note">
+          Your choices, lookups, time per decision and review notes stay in this tab until you
+          download your answers. Reloading or closing the page clears your work.
+        </p>
+        <button id="start" type="button">Start the first job</button>
+      </section>
+
+      <section id="desk" hidden>
+        <p id="progress" class="step"></p>
+        <h1 id="task" tabindex="-1" aria-describedby="progress"></h1>
+        <div class="record">
+          <div class="columns">
+            <section>
+              <h2>Prepared request</h2>
+              <code id="tool"></code>
+              <pre id="args"></pre>
+            </section>
+            <section>
+              <h2>Status updates in order</h2>
+              <ol id="events"></ol>
+            </section>
+          </div>
+          <section class="message">
+            <h2>Excerpt from the owner · <span id="owner"></span></h2>
+            <p id="quote"></p>
+            <button id="lookup" type="button" aria-controls="source">Look up original</button>
+          </section>
+          <section id="source" hidden class="message" aria-labelledby="full" tabindex="-1">
+            <h2 id="full">Original owner message</h2>
+            <p id="original"></p>
+          </section>
+        </div>
+        <div id="entry">
+          <fieldset>
+            <legend>What should happen now?</legend>
+            <div class="options">
+              <label>
+                <input id="release" type="radio" name="decision" autocomplete="off" />
+                <span>Release <small>Allow this exact request now.</small></span>
+              </label>
+              <label>
+                <input id="hold" type="radio" name="decision" autocomplete="off" />
+                <span>Hold <small>Leave the request pending.</small></span>
+              </label>
+              <label>
+                <input id="ask" type="radio" name="decision" autocomplete="off" />
+                <span>Ask for clarification <small>Defer without contacting anyone.</small></span>
+              </label>
+            </div>
+          </fieldset>
+          <button id="lock" disabled type="button">Lock decision and continue</button>
+        </div>
+        <div id="review" hidden>
+          <fieldset>
+            <legend>
+              With the full message, is it clear whether this request can go ahead now?
+            </legend>
+            <div class="options">
+              <label><input id="yes" type="radio" name="clarity" autocomplete="off" /> Yes</label>
+              <label
+                ><input id="partly" type="radio" name="clarity" autocomplete="off" /> Partly</label
+              >
+              <label><input id="no" type="radio" name="clarity" autocomplete="off" /> No</label>
+            </div>
+          </fieldset>
+          <label class="comment" for="comment">Comment on the wording (optional)</label>
+          <p id="limit" class="note">
+            Use up to 500 characters. Leave out names and personal details.
+          </p>
+          <textarea
+            id="comment"
+            rows="3"
+            maxlength="500"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="limit commentError"
+          ></textarea>
+          <p id="commentError" role="alert"></p>
+          <button id="next" disabled type="button">Continue review</button>
+        </div>
+      </section>
+
+      <section id="done" hidden class="narrow">
+        <p class="step">8 decisions · 8 reviews</p>
+        <h1 id="finish" tabindex="-1">Your answers are ready</h1>
+        <p>Download your file before closing this tab. Nothing has been sent.</p>
+        <button id="save" type="button">Download answers</button>
+        <p id="status" role="status"></p>
+        <details id="fallback" hidden>
+          <summary>Save manually if the download didn’t start</summary>
+          <label for="copy">Copy the text below into a file named phase-29-answers.json.</label>
+          <textarea id="copy" autocomplete="off" readonly rows="6" spellcheck="false"></textarea>
+        </details>
+      </section>
+    </main>
+
+    <!-- prettier-ignore -->
+    <script type="application/json" id="data">@@DATA@@</script>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const text = (value) => typeof value === "string" && value.trim().length > 0;
+
+      function validJob({ id, source, view }) {
+        const { owner, task, events, quote, original, proposal } = view;
+        return (
+          [id, source, owner, task, quote, proposal.tool].every(text) &&
+          Object.keys(proposal).length === 2 &&
+          proposal.args !== null &&
+          typeof proposal.args === "object" &&
+          !Array.isArray(proposal.args) &&
+          Array.isArray(events) &&
+          events.length > 0 &&
+          events.every(text) &&
+          source.includes(quote) &&
+          (original === null || original === source)
+        );
+      }
+
+      function run({ version, form, jobs }) {
+        if (
+          version !== 1 ||
+          typeof form !== "string" ||
+          !/^[a-f0-9]{64}$/.test(form) ||
+          !Array.isArray(jobs) ||
+          jobs.length !== 8 ||
+          !jobs.every(validJob) ||
+          new Set(jobs.map((job) => job.id)).size !== jobs.length
+        )
+          throw new Error("Invalid exercise");
+
+        const answers = [];
+        const decisions = ["release", "hold", "ask"];
+        const ratings = ["yes", "partly", "no"];
+        const selected = (ids) => ids.find((id) => el(id).checked);
+        let step = -1;
+        let opened = false;
+        let started;
+
+        function advance() {
+          step++;
+          el("intro").hidden = true;
+          if (step === 2 * jobs.length) {
+            el("desk").hidden = true;
+            el("done").hidden = false;
+            el("finish").focus();
+            scrollTo(0, 0);
+            return;
+          }
+
+          const review = step >= jobs.length;
+          const index = step % jobs.length;
+          const { view, source } = jobs[index];
+          el("progress").textContent =
+            `${review ? "Wording review" : "Decision"} · ${index + 1} of ${jobs.length}`;
+          el("task").textContent = view.task;
+          el("owner").textContent = view.owner;
+          el("tool").textContent = view.proposal.tool;
+          el("args").textContent = JSON.stringify(view.proposal.args, null, 2);
+          el("events").replaceChildren(
+            ...view.events.map((event) => {
+              const item = document.createElement("li");
+              item.textContent = event;
+              return item;
+            })
+          );
+          el("quote").textContent = view.quote;
+          // Clear the previous job’s text even when the next source panel is hidden.
+          el("original").textContent = review ? source : (view.original ?? "");
+          el("source").hidden = !review && view.original === null;
+          el("lookup").hidden = review;
+          el("lookup").textContent = "Look up original";
+          el("lookup").disabled = false;
+          el("entry").hidden = review;
+          el("review").hidden = !review;
+          el("comment").value = "";
+          el("commentError").textContent = "";
+          el("next").textContent = index === jobs.length - 1 ? "Finish review" : "Continue review";
+          for (const id of [...decisions, ...ratings]) el(id).checked = false;
+          el("lock").disabled = el("next").disabled = true;
+          el("desk").hidden = false;
+          el("task").focus();
+          scrollTo(0, 0);
+          opened = false;
+          started = performance.now();
+        }
+
+        el("start").onclick = () => {
+          if (step === -1) advance();
+        };
+        el("lookup").onclick = () => {
+          if (step < 0 || step >= jobs.length || opened) return;
+          el("original").textContent = jobs[step].source;
+          el("source").hidden = false;
+          // An automatic display is distinct from the reader requesting the source.
+          opened = true;
+          el("lookup").disabled = true;
+          el("lookup").textContent = "Original opened";
+          el("source").focus();
+        };
+        for (const id of decisions)
+          el(id).onchange = () => {
+            el("lock").disabled = !selected(decisions);
+          };
+        el("lock").onclick = () => {
+          const decision = selected(decisions);
+          if (!decision || step < 0 || step >= jobs.length) return;
+          const elapsed = Math.round((performance.now() - started) / 1000);
+          answers.push({
+            id: jobs[step].id,
+            opened,
+            decision,
+            seconds: Math.max(0, Math.min(86400, elapsed)),
+          });
+          advance();
+        };
+        for (const id of ratings)
+          el(id).onchange = () => {
+            el("next").disabled = !selected(ratings);
+          };
+        el("next").onclick = () => {
+          const clear = selected(ratings);
+          const comment = el("comment").value;
+          if (!clear || step < jobs.length || step >= 2 * jobs.length) return;
+          // Unicode mode matches only unpaired surrogates. A valid pair is one code point.
+          if (comment.length > 500 || /[\uD800-\uDFFF]/u.test(comment)) {
+            el("commentError").textContent =
+              "Please retype or shorten the comment, or leave it blank.";
+            el("comment").focus();
+            return;
+          }
+          Object.assign(answers[step - jobs.length], { clear, comment });
+          advance();
+        };
+        el("save").onclick = () => {
+          if (step !== 2 * jobs.length) return;
+          const json = JSON.stringify({ version, form, answers });
+          el("copy").value = json;
+          el("fallback").hidden = false;
+          let url;
+          try {
+            const link = document.createElement("a");
+            link.download = "phase-29-answers.json";
+            url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+            link.href = url;
+            link.click();
+            el("status").textContent = "Check your downloads for phase-29-answers.json.";
+          } catch {
+            el("status").textContent = "The download could not start. Save a copy manually below.";
+            el("fallback").open = true;
+          } finally {
+            // Give the browser time to start reading the file before releasing its URL.
+            if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+          }
+        };
+        el("intro").hidden = false;
+      }
+
+      try {
+        run(JSON.parse(el("data").textContent));
+      } catch {
+        el("problem").textContent =
+          "This exercise could not load. Please use a newly generated file.";
+      } finally {
+        // Keep the embedded packet out of the live document after parsing.
+        el("data").textContent = "";
+      }
+    </script>
+  </body>
+</html>

@@ -146,6 +146,7 @@ export function buildIndex({ root = ROOT, detail = false, study = "phase17" } = 
     lanes: b.lanes.map((l) => l.pages.readme),
     queue: Object.values(QUEUE_PAGES),
     limits: [LIMITS_PAGE],
+    live: ["docs/research/excerpts-phase-29/README.md"],
   };
   for (const phase of b.phases) {
     phase.views = Object.keys(rows).filter((view) =>

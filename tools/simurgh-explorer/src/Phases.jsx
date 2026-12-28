@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Every phase of the project: its pages, its sealed files and the commands that check them.
 import React, { useState } from "react";
+import designReview from "../../../docs/research/visibility-phase-30/design-review.json";
+import { OutsideReplay } from "./OutsideReplay.jsx";
 import { HOST_CHECK, queryPhases } from "../phases.mjs";
 import { CheckButtons, CheckResult } from "./PackCheck.jsx";
-import { CopyButton, Empty, formatDate, Rich } from "./ui.jsx";
+import { CopyButton, Empty, formatDate, Rich, State } from "./ui.jsx";
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const evidenceOf = (p) =>
@@ -16,7 +18,45 @@ const evidenceOf = (p) =>
     .filter(Boolean)
     .join(", ");
 
-function Inspector({ phase, bundle, names, go, readPage, notify, checking }) {
+const reviewPages = designReview.pages;
+
+function VisibilityReview({ phase, documents, readPage }) {
+  const matches = reviewPages.every(
+    ({ id, sha256 }) =>
+      phase.pages.includes(id) && documents.find((doc) => doc.id === id)?.sha256 === sha256
+  );
+  if (!matches) return null;
+  const checks = [
+    { id: "docs/research/visibility-phase-30/COLAB.md", label: "Colab checks" },
+    { id: "docs/research/visibility-phase-30/HOSTED.md", label: "Hosted API checks" },
+  ].filter(({ id }) => phase.pages.includes(id));
+  return (
+    <section id="visibility-review" aria-labelledby="visibility-title">
+      <h3 id="visibility-title">
+        Protocol <code>{designReview.commit.slice(0, 8)}</code> · Design review
+      </h3>
+      <div className="command-states">
+        <State state="checked">Design review passed</State>
+        <State state="owed">Counted study pending</State>
+      </div>
+      <p className="fine">
+        The design review covers offline prototyping only. The 36-job human pilot is pending.
+        {checks.length > 0 &&
+          " Engineering checks use public fixtures excluded from the counted study."}
+      </p>
+      <p className="fine">24 METR requirements · 4 Met · 18 Not met · 2 Not relevant</p>
+      <div className="row-actions">
+        {[...checks, ...reviewPages].map(({ id, label }) => (
+          <button key={id} onClick={() => readPage(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Inspector({ phase, local, openPhase, bundle, names, go, readPage, notify, checking }) {
   const titleOf = (id) => bundle.documents.find((d) => d.id === id)?.title;
   return (
     <aside className="inspector" aria-label="Selected phase" id="phase-inspector">
@@ -37,14 +77,20 @@ function Inspector({ phase, bundle, names, go, readPage, notify, checking }) {
       </p>
       {phase.views.length > 0 && (
         <div className="row-actions">
-          {phase.views.map((view) => (
-            <button key={view} onClick={() => go(view)}>
-              Open {names[view]}
-            </button>
-          ))}
+          {phase.views
+            .filter((view) => local || view !== "live")
+            .map((view) => (
+              <button key={view} onClick={() => go(view)}>
+                Open {names[view]}
+              </button>
+            ))}
         </div>
       )}
 
+      {local && phase.id === "30" && (
+        <VisibilityReview phase={phase} documents={bundle.documents} readPage={readPage} />
+      )}
+      <OutsideReplay local={local} phaseId={phase.id} openPhase={openPhase} />
       <h3>Sealed files</h3>
       {phase.packs > 0 && (
         <p className="muted">
@@ -168,7 +214,7 @@ export function Phases({ bundle, selected, openPhase, ...rest }) {
           )}
         </section>
         {phase ? (
-          <Inspector key={phase.id} phase={phase} bundle={bundle} {...rest} />
+          <Inspector key={phase.id} phase={phase} openPhase={openPhase} bundle={bundle} {...rest} />
         ) : (
           <aside className="inspector" aria-label="Selected phase" id="phase-inspector">
             <Empty title="Select a phase">

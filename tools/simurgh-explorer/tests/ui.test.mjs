@@ -286,7 +286,7 @@ test("outcomes, library, and imports that stay labelled until the repository is 
   }
 });
 
-test("an imported queue never reads operator status or constructs an untrusted task command", async () => {
+test("imported evidence never reads operator status or shows checkout-only results or untrusted commands", async () => {
   const bundle = buildIndex();
   const ui = await mount(bundle);
   const previous = globalThis.fetch;
@@ -304,6 +304,15 @@ test("an imported queue never reads operator status or constructs an untrusted t
     assert.match(ui.status(), /queue --task=.* --file .*loaded-bundle.json/);
     assert.equal(requests, 0);
     assert.equal(ui.all(".broker").length, 0);
+    await ui.nav("Live");
+    assert.equal(ui.all(".approvals").length, 0);
+    await ui.nav("Replicate");
+    assert.equal(ui.all(".outside-replay,[aria-label='Outside reader']").length, 0);
+    await ui.nav("Phases");
+    await act(() => ui.all(".phase-list .result")[29].click());
+    assert.equal(globalThis.location.hash, "#phases/30");
+    assert.equal(ui.all("#visibility-review").length, 0);
+    assert.equal(requests, 0);
   } finally {
     globalThis.fetch = previous;
     await ui.close();
@@ -338,6 +347,7 @@ test("phases: each one opens with its pages, its commands and a check of its sea
       );
       assert.equal(inspector().querySelectorAll(".seal").length, phase.seals.length);
       assert.equal(inspector().querySelectorAll(".page-list button").length, phase.pages.length);
+      assert.equal(ui.all("#visibility-review").length, phase.id === "30" ? 1 : 0);
     }
     const chosen = bundle.phases.find((p) => p.seals[0]?.kind === "file");
     await act(() => ui.all(".phase-list .result")[Number(chosen.id) - 1].click());
@@ -360,6 +370,69 @@ test("phases: each one opens with its pages, its commands and a check of its sea
     assert.equal(document.querySelector("h1").textContent, "Lanes");
   } finally {
     globalThis.fetch = previous;
+    await ui.close();
+  }
+});
+
+test("Phase 30 shows the protocol's design review separately from pending work", async () => {
+  const bundle = buildIndex();
+  const source = (name) =>
+    readFileSync(
+      new URL(`../../../docs/research/visibility-phase-30/${name}.md`, import.meta.url),
+      "utf8"
+    );
+  const rules = [...source("PROTOCOL").matchAll(/^\| (MR-\d+)\s*\| ([^|]+)\|/gm)];
+  assert.deepEqual(
+    rules.map((m) => m[1]),
+    Array.from({ length: 24 }, (_, i) => `MR-${String(i + 1).padStart(2, "0")}`)
+  );
+  const counts = ["Met", "Not met", "Not relevant"].map(
+    (status) => rules.filter((m) => m[2].trim() === status).length
+  );
+  assert.deepEqual(counts, [4, 18, 2]);
+  assert.match(source("GAUNTLET"), /Revised design passes for offline prototyping/);
+  assert.match(source("README"), /No counted results/);
+  assert.match(source("HUMAN"), /The pilot, adjudication and outside replay are pending/);
+  assert.match(source("HUMAN"), /36 fresh synthetic jobs/);
+
+  const ui = await mount(bundle, "http://localhost:4173/#phases/30");
+  try {
+    const review = document.querySelector("#visibility-review");
+    assert.ok(review);
+    assert.match(review.textContent, /Protocol 944b45e3/);
+    assert.deepEqual(
+      ui.all("#visibility-review .state").map((state) => state.textContent),
+      ["Design review passed", "Counted study pending"]
+    );
+    assert.match(review.textContent, /offline prototyping only/);
+    assert.match(review.textContent, /36-job human pilot is pending/);
+    assert.match(review.textContent, /public fixtures excluded from the counted study/);
+    assert.match(review.textContent, /24 METR requirements · 4 Met · 18 Not met · 2 Not relevant/);
+    for (const [label, name] of [
+      ["Protocol", "PROTOCOL"],
+      ["Design gauntlet", "GAUNTLET"],
+      ["Human review", "HUMAN"],
+      ["Colab checks", "COLAB"],
+      ["Hosted API checks", "HOSTED"],
+    ]) {
+      await ui.click(label);
+      assert.equal(document.querySelector(".document-text").textContent, source(name));
+      await ui.nav("Phases");
+    }
+  } finally {
+    await ui.close();
+  }
+});
+
+test("Phase 30 does not carry approval forward to a revised protocol", async () => {
+  const bundle = buildIndex();
+  const id = "docs/research/visibility-phase-30/PROTOCOL.md";
+  bundle.documents.find((doc) => doc.id === id).sha256 = "0".repeat(64);
+  const ui = await mount(bundle, "http://localhost:4173/#phases/30");
+  try {
+    assert.ok(document.querySelector("#phase-inspector .page-list"));
+    assert.equal(ui.all("#visibility-review").length, 0);
+  } finally {
     await ui.close();
   }
 });
@@ -473,6 +546,43 @@ test("an address that says open-work opens the open work", async () => {
     assert.equal(document.querySelector("h1").textContent, "Open work");
     assert.equal(globalThis.location.hash, "#open");
   } finally {
+    await ui.close();
+  }
+});
+
+test("local Phase 29 connects to Live and outside replay records open their own phases", async () => {
+  const { readApprovals } = await import("../approval-status.mjs");
+  const verified = readApprovals();
+  const before = globalThis.fetch;
+  globalThis.fetch = async (url) => ({
+    ok: true,
+    json: async () => (String(url).includes("approval-status") ? verified : null),
+  });
+  const ui = await mount(buildIndex(), "http://localhost:4173/#phases/29");
+  try {
+    await ui.click("Open Live");
+    assert.equal(globalThis.location.hash, "#live");
+    const panel = document.querySelector(".approvals");
+    assert.ok(panel);
+    const toggle = panel.querySelector('button[aria-controls="approval-results"]');
+    if (toggle.getAttribute("aria-expanded") === "false") await act(() => toggle.click());
+    const buttons = panel.querySelectorAll(".approval-matrix button");
+    assert.equal(buttons.length, verified.models.length);
+    for (const [index, model] of verified.models.entries()) {
+      assert.equal(buttons[index].textContent.slice(1).trim(), model.name);
+      if (buttons[index].getAttribute("aria-expanded") !== "true")
+        await act(() => buttons[index].click());
+      assert.ok(panel.querySelector(".approval-expanded"));
+    }
+    await ui.click("Phase 29 notes");
+    assert.equal(globalThis.location.hash, "#phases/29");
+    await ui.nav("Replicate");
+    assert.equal(ui.all(".outside-replay .replay-checks li").length, 12);
+    await act(() => document.querySelector(".outside-replay button").click());
+    assert.equal(globalThis.location.hash, "#phases/20");
+    assert.ok(document.querySelector("#phase-inspector .outside-replay"));
+  } finally {
+    globalThis.fetch = before;
     await ui.close();
   }
 });

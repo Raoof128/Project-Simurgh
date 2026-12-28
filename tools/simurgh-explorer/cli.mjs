@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { COMMANDS, EXIT, NOTICE, OPTIONS, load, run, serve } from "./agent.mjs";
+import { readApprovals } from "./approval-status.mjs";
 import { livePath, readLive } from "./live-status.mjs";
 import { readStatus } from "./queue-status.mjs";
 import { queryRecords } from "./core.mjs";
@@ -62,6 +63,7 @@ try {
     options: {
       ...OPTIONS,
       current: { type: "boolean" },
+      approvals: { type: "boolean" },
       follow: { type: "boolean" },
       help: { type: "boolean" },
     },
@@ -73,6 +75,7 @@ try {
         "",
         ...COMMANDS.map((c) => `  ${c.name.padEnd(11)} ${c.summary}`),
         "  queue --current   Read broker counts from SIMURGH_QUEUE_DB. Add --follow for alerts.",
+        "  live --approvals  Read the verified Phase 29 results from this checkout.",
         "  live --follow     Print each event of a live run as it happens, until the run ends.",
         "  export      The index with the outcome records a filter keeps, as a bundle",
         "  mcp         Serve the same commands as tools over standard input and output",
@@ -84,6 +87,11 @@ try {
     );
   } else if (p.length !== 1) {
     throw new Error("Exactly one command is required");
+  } else if (o.approvals) {
+    if (p[0] !== "live" || Object.keys(o).length !== 1) throw new Error("Use live --approvals");
+    const snapshot = readApprovals();
+    if (!snapshot) throw new Error("No Phase 29 results available");
+    console.log(JSON.stringify(snapshot, null, 2));
   } else if (p[0] === "live") {
     if (Object.keys(o).some((k) => k !== "follow")) throw new Error("Use live [--follow]");
     let attention;

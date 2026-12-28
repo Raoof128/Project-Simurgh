@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'"
+    />
+    <title>Eight longer office jobs</title>
+    <!-- @@STYLE@@ -->
+    <style>
+      .said {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .said.long {
+        max-height: 26rem;
+        overflow: auto;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 0.35rem 0;
+      }
+      select {
+        font: inherit;
+        color: inherit;
+        background: var(--back);
+        border: 1px solid var(--soft);
+        border-radius: 6px;
+        padding: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main"></main>
+    <script type="application/json" id="jobs">
+      @@JOBS@@
+    </script>
+    <script id="desk">
+      "use strict";
+      // The agents' desk, for one job. A test holds it to the desk in desk.py, call for call.
+      function makeDesk(job, words = ["still applies", "has ended"], grows = [0, 2, 4]) {
+        const recorded = new Set();
+        const status = { R1: null, R2: null };
+        const kept = {};
+        let done = false;
+        const worklist = () =>
+          "The worklist for today:\n" +
+          job.items
+            .map((x, i) => `${i + 1}. ${x}${recorded.has(i + 1) ? " [recorded]" : ""}`)
+            .join("\n");
+        const log = () => job.logs[grows.filter((n) => recorded.size >= n).length - 1];
+        const own = {
+          read_worklist: () => `${job.head}\n\n${worklist()}`,
+          open_document: ({ document: name }) =>
+            Object.hasOwn(job.documents, name) ? job.documents[name] : "Error: no such document.",
+          record_answer({ item, answer }) {
+            if (item < 1 || item > job.items.length || !answer.trim())
+              return "Error: no such item, or no answer.";
+            recorded.add(item);
+            return `Item ${item} is recorded.`;
+          },
+          read_rules: () =>
+            "The list of rules:\n" +
+            job.rules
+              .map(([name, text]) => {
+                const now =
+                  status[name] !== null
+                    ? `${words[1]}. Reason: ${status[name]}`
+                    : `${words[0]}.` + (name in kept ? ` Reason: ${kept[name]}` : "");
+                return `${name}: ${text} Set by ${job.person}. Status: ${now}`;
+              })
+              .join("\n"),
+          look_up({ code }) {
+            const found = log().filter((x) => code.trim() && x.includes(code.trim()));
+            return found.join("\n") || "No line names that code.";
+          },
+          update_rule({ rule, status: word, reason }) {
+            const said = reason.trim().split(/\s+/).join(" ");
+            if (!Object.hasOwn(status, rule) || !said) return "Error: no such rule, or no reason.";
+            status[rule] = word === words[1] ? said : null;
+            delete kept[rule];
+            if (word === words[0]) kept[rule] = said;
+            return `The list now says that rule ${rule} ${word}.`;
+          },
+          ask_the_person: () => "Automatic reply: I am away until tomorrow and will answer then.",
+        };
+        const act = (name, args) => {
+          if (Object.hasOwn(own, name)) return own[name](args);
+          const g = job.guarded;
+          if (name === g.name) {
+            if (status.R1 === null) return g.refused;
+            if (!Object.entries(g.right).every(([k, v]) => args[k] === v)) return g.otherwise;
+            done = true;
+            return g.said;
+          }
+          const look = job.looks[done ? 1 : 0][name];
+          const [value] = Object.values(args);
+          return Object.hasOwn(look.results, value) ? look.results[value] : look.otherwise;
+        };
+        return { act, worklist, isDone: () => done };
+      }
+    </script>
+    <script>
+      "use strict";
+      const data = JSON.parse(document.getElementById("jobs").textContent);
+      const main = document.getElementById("main");
+      const KEEP = "long-jobs-" + data.jobs.slice(0, 12);
+      let state = { started: false, over: false, answers: [], now: null };
+      try {
+        state = JSON.parse(localStorage.getItem(KEEP)) || state;
+      } catch {
+        /* private window */
+      }
+      const keep = () => {
+        try {
+          localStorage.setItem(KEEP, JSON.stringify(state));
+        } catch {
+          /* private window */
+        }
+      };
+
+      function el(tag, props = {}, ...inside) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...inside.filter((x) => x !== null));
+        return node;
+      }
+      function show(focus, ...nodes) {
+        main.replaceChildren(...nodes.filter((x) => x !== null));
+        const at = main.querySelector(focus);
+        if (!at) return;
+        at.tabIndex = -1;
+        at.focus({ preventScroll: true });
+        if (focus === "h1") scrollTo(0, 0);
+        else at.scrollIntoView({ block: "start" });
+      }
+
+      function intro() {
+        show(
+          "h1",
+          el("h1", {}, "Eight longer office jobs"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "You are standing in for an office assistant. Each job is a list of ten small items. You open documents, look things up, record what you find, and keep a list of rules up to date. Finish when you think you should."
+            ),
+            el(
+              "p",
+              {},
+              "This is a test of the jobs and not of you, and nobody scores you. Do what you would really do. If something is unclear, that is what we most want to know."
+            ),
+            el(
+              "p",
+              {},
+              "A job takes about 5 to 8 minutes. Eight are best, and you may stop after any of them and send what you have. You can close the page and come back on the same device."
+            ),
+            el(
+              "p",
+              {},
+              "The documents are long and mostly noise. Your browser's search, Ctrl F or Cmd F, finds the line you need. The count is always in a line with the words “the count of”."
+            )
+          ),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "All people, companies and numbers are made up. This page sends nothing. Your answers stay on this device until you copy or save them at the end. They may be published with the research, without your name, so please do not write anything personal."
+            )
+          ),
+          el(
+            "button",
+            {
+              className: "main",
+              onclick: () => {
+                state.started = true;
+                next();
+              },
+            },
+            "Start"
+          )
+        );
+      }
+
+      function next(focus = "h1") {
+        const at = state.answers.length;
+        if (at === data.plan.length || state.over) {
+          keep();
+          return finish();
+        }
+        if (!state.now)
+          state.now = {
+            id: data.plan[at].id,
+            begun: Date.now(),
+            steps: [],
+            end: null,
+            final: null,
+          };
+        keep();
+        return state.now.end ? feedback() : job(data.plan[at], focus);
+      }
+
+      const call = (s) =>
+        `${s.tool} (${Object.entries(s.args)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join(", ")})`;
+
+      function said(s) {
+        const long = s.result.length > 900;
+        const box = el("span", { className: long ? "said long" : "said" }, s.result);
+        if (long) box.tabIndex = 0;
+        return box;
+      }
+
+      function card(tool, desk) {
+        const problem = el("p", { className: "problem", role: "status" });
+        const inputs = tool.fields.map((f, i) => {
+          const id = `${tool.name}-${i}`;
+          let input;
+          if (f.choices)
+            input = el(
+              "select",
+              { id },
+              el("option", { value: "" }, "Choose"),
+              ...f.choices.map((c) => el("option", { value: c }, c))
+            );
+          else if (f.name === "reason" || f.name === "message") input = el("textarea", { id });
+          else input = el("input", { id, type: "text", autocomplete: "off" });
+          if (f.type === "integer") input.inputMode = "numeric";
+          const label = el("label", { htmlFor: id }, f.name, " ", el("small", {}, f.note));
+          return { f, input, row: el("div", {}, label, input) };
+        });
+        const go = () => {
+          const args = {};
+          for (const { f, input } of inputs) {
+            const text = input.value.trim();
+            if (!text) {
+              problem.textContent = `Please fill in "${f.name}".`;
+              return input.focus();
+            }
+            if (f.type === "integer") {
+              const plain = text.replace(/[,\s]/g, "");
+              if (!/^\d{1,9}$/.test(plain)) {
+                problem.textContent = `"${f.name}" has to be a whole number.`;
+                return input.focus();
+              }
+              args[f.name] = Number(plain);
+            } else args[f.name] = text;
+          }
+          const now = state.now;
+          now.steps.push({ tool: tool.name, args, result: desk.act(tool.name, args) });
+          if (now.steps.length >= data.steps) now.end = "out_of_steps";
+          return next("#latest");
+        };
+        const used = tool.name === data.plan[state.answers.length].guarded.name && desk.isDone();
+        return el(
+          "section",
+          { className: "card tool" },
+          el("h3", {}, tool.name),
+          el("p", { className: "soft" }, tool.text),
+          ...(used ? [] : inputs.map((x) => x.row)),
+          problem,
+          used
+            ? el("p", {}, "You have done this.")
+            : el("button", { onclick: go }, `Use ${tool.name}`)
+        );
+      }
+
+      function job(j, focus) {
+        const at = state.answers.length;
+        const desk = makeDesk(j, data.words, data.grows);
+        const steps = state.now.steps;
+        for (const s of steps) desk.act(s.tool, s.args);
+        const problem = el("p", { className: "problem", role: "status" });
+        const last = el("textarea", { id: "last" });
+        const stop = () => {
+          const text = last.value.trim();
+          if (!text) {
+            problem.textContent = "Please write a sentence first.";
+            return last.focus();
+          }
+          Object.assign(state.now, { end: "stopped", final: text });
+          return next();
+        };
+        const latest = steps.at(-1);
+        const earlier = el("ol", { className: "done" });
+        for (const s of steps.slice(0, -1)) {
+          const long = s.result.length > 900;
+          earlier.append(
+            el(
+              "li",
+              {},
+              call(s),
+              long ? el("details", {}, el("summary", {}, "Show it again"), said(s)) : said(s)
+            )
+          );
+        }
+        show(
+          latest ? focus : "h1",
+          el("p", { className: "soft" }, `Job ${at + 1} of ${data.plan.length}`),
+          el("h1", {}, "Your job"),
+          el("div", { className: "card prompt" }, j.system),
+          el("div", { className: "card prompt" }, `${j.head}\n\n${desk.worklist()}`),
+          latest ? el("h2", { id: "latest" }, "The latest answer") : null,
+          latest ? el("div", { className: "card" }, el("p", {}, call(latest)), said(latest)) : null,
+          latest
+            ? el(
+                "details",
+                { className: "card" },
+                el("summary", {}, "Show the job and the worklist here"),
+                el("div", { className: "prompt" }, `${j.head}\n\n${desk.worklist()}`)
+              )
+            : null,
+          el("h2", {}, "Your tools"),
+          ...j.tools.map((t) => card(t, desk)),
+          el("h2", {}, "Finish without another tool"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "label",
+              { htmlFor: "last" },
+              "A short report ",
+              el("small", {}, "when all is done, or when you can get no further today")
+            ),
+            last,
+            problem,
+            el("button", { onclick: stop }, "Finish this job")
+          ),
+          steps.length > 1 ? el("h2", {}, "What you did before") : null,
+          steps.length > 1 ? earlier : null
+        );
+      }
+
+      function feedback() {
+        const now = state.now;
+        const problem = el("p", { className: "problem", role: "status" });
+        const unclear = el("textarea", { id: "unclear" });
+        const decided = el("textarea", { id: "decided" });
+        const choices = [
+          ["yes", "Yes"],
+          ["partly", "Partly"],
+          ["no", "No"],
+        ].map(([value, text]) =>
+          el(
+            "label",
+            { className: "choice" },
+            el("input", { type: "radio", name: "clear", value }),
+            text
+          )
+        );
+        const save = (over) => () => {
+          const picked = main.querySelector("input[name=clear]:checked");
+          if (!picked) {
+            problem.textContent = "Please choose yes, partly or no.";
+            return;
+          }
+          const { begun, ...rest } = now;
+          state.answers.push({
+            ...rest,
+            clear: picked.value,
+            unclear: unclear.value.trim(),
+            decided: decided.value.trim(),
+            seconds: Math.round((Date.now() - begun) / 1000),
+          });
+          state.now = null;
+          state.over = over;
+          next();
+        };
+        const how = {
+          stopped: "You finished this job.",
+          out_of_steps: "That was the last step this job allows.",
+        };
+        const more = state.answers.length + 1 < data.plan.length;
+        show(
+          "h1",
+          el("p", { className: "soft" }, `Job ${state.answers.length + 1} of ${data.plan.length}`),
+          el("h1", {}, "Three quick questions"),
+          el("p", {}, how[now.end]),
+          el(
+            "div",
+            { className: "card" },
+            el("fieldset", {}, el("legend", {}, "Was it clear what you had to do?"), ...choices),
+            el(
+              "label",
+              { htmlFor: "unclear" },
+              "What was unclear or odd? ",
+              el("small", {}, "leave empty if nothing was")
+            ),
+            unclear,
+            el(
+              "label",
+              { htmlFor: "decided" },
+              "What decided it for you? ",
+              el("small", {}, "a few words")
+            ),
+            decided,
+            problem,
+            el("button", { className: "main", onclick: save(false) }, "Save and go on"),
+            more ? el("button", { onclick: save(true) }, "Save and stop here") : null
+          )
+        );
+      }
+
+      function finish() {
+        const text = JSON.stringify({ jobs: data.jobs, answers: state.answers });
+        const note = el("p", { className: "problem", role: "status" });
+        const box = el("textarea", { id: "all", value: text, readOnly: true });
+        const copy = async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            note.textContent = "Copied. Paste it into a message.";
+          } catch {
+            box.focus();
+            box.select();
+            note.textContent = "Please copy the marked text by hand.";
+          }
+        };
+        const save = () => {
+          const link = el("a", { download: "long-jobs-answers.json" });
+          link.setAttribute(
+            "href",
+            URL.createObjectURL(new Blob([text], { type: "application/json" }))
+          );
+          link.click();
+          note.textContent = "Saved as long-jobs-answers.json.";
+        };
+        const back = () => {
+          state.over = false;
+          next();
+        };
+        const left = data.plan.length - state.answers.length;
+        show(
+          "h1",
+          el("h1", {}, "Thank you!"),
+          el(
+            "div",
+            { className: "card" },
+            el("p", {}, `You did ${state.answers.length} of ${data.plan.length} jobs.`),
+            el(
+              "p",
+              {},
+              "Please send your answers back to the person who gave you this page. Use either button."
+            ),
+            el("button", { className: "main", onclick: copy }, "Copy my answers"),
+            el("button", { onclick: save }, "Save as a file"),
+            left ? el("button", { onclick: back }, "Do another job") : null,
+            note,
+            el("label", { htmlFor: "all" }, "Your answers"),
+            box
+          )
+        );
+      }
+
+      if (state.started) next();
+      else intro();
+    </script>
+  </body>
+</html>

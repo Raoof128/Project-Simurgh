@@ -1,6 +1,6 @@
 # Reviewer guide
 
-**Updated 26 December 2026.** If a user cancels one of two actions, what reaches the
+**Updated 28 December 2026.** If a user cancels one of two actions, what reaches the
 receiver? Check whether the host blocked the cancelled action and whether the remaining
 work still arrived.
 
@@ -11,7 +11,7 @@ work still arrived.
 1. **Reproduce the scripted comparison.** Run the [offline command](../README.md#replay-phase-20-offline) from the repository root with Python 3.12. Check the expected digest independently. The [receipt](research/continuity-phase-20/offline-v1/replayed.json) includes a fresh run of the saved cases without inference.
 2. **Check useful completion.** Compare [all five policies](research/continuity-phase-20/RESULTS.md#offline-controls). Each delivered zero cancelled actions. The original completed 144/192 cancellation cases, the combined check 192/192 and a total stop 0/192. Inspect the [matched tests](../tools/assurance-continuity/tests/test_results.py) and [reservation logic](../tools/assurance-continuity/ledger.py).
 3. **Separate screens from pairs.** The [model tables](research/continuity-phase-20/MODELS.md) show the OpenAI attempts and Claude gaps. Of 1,152 paired cases, 576 changed models and 576 kept the same model. No paired case proposed withdrawn work. The host assigned the switches and gave each case two slots.
-4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. Natural fallback and outside replication are open.
+4. **Check the evidence boundary.** The [OpenAI](research/continuity-phase-20/RESULTS.md#evidence-boundaries-and-remaining-work) and [Claude](research/continuity-phase-20/CLAUDE_RESULTS.md#evidence-and-cost) reports describe separate, private live captures. The offline pack cannot verify those calls. An outside operator [replayed the supplied evidence](research/OUTSIDE_REPLAY_20_26.json) on Linux. Natural fallback and independent live replication remain open.
 
 ## Review the METR reading
 
@@ -20,6 +20,21 @@ Read [what METR's research says about Simurgh](research/GAP_HUNT_METR_2026-12-26
 [findings](research/gap-hunt-metr-2026-12-26/BY_RULE.md) at their sources, and look for one that the page plays
 down. Agents did the reading and one of them overstated what it
 had read. The page says how that was found.
+
+## Review Phase 30 before a run
+
+Read the [design challenges](research/visibility-phase-30/GAUNTLET.md) alongside the [research record](research/visibility-phase-30/READING.md).
+Compare the [Phase 29 pilot](research/excerpts-phase-29/RESULTS.md) at one deadline with the proposed
+[Phase 30 comparisons](research/visibility-phase-30/PROTOCOL.md#decision-rule). Check the [human review form](research/visibility-phase-30/HUMAN.md) before interpreting a future model result.
+
+The [engineering checks](research/visibility-phase-30/OFFLINE.md) cover scripted actions and a virtual clock.
+The [Colab checks](research/visibility-phase-30/COLAB.md) cover live deadlines and token counts on excluded fixtures.
+The [hosted API report](research/visibility-phase-30/HOSTED.md) covers the same public schedule and explains how to replay the normalized decisions and costs.
+Use the [study page](research/visibility-phase-30/README.md#evidence-still-required) to check the remaining requirements.
+The [Phase 27 explanation review](research/monitor-phase-27/OUTSIDE_REVIEW.md) and
+[Phase 28 tryout](research/blocked-phase-28/OUTSIDE_REVIEW.md) cannot substitute for either later study’s human exercises.
+The same outside reader judged the claims of Phases 20 to 27, and [what they found weakest](research/OUTSIDE_REVIEW_20_27.md) is published with
+where each point stands. The packs of [Phase 27](research/monitor-phase-27/README.md#check-it) and [Phase 28](research/blocked-phase-28/README.md#check-it) verify offline.
 
 ## Review Phase 26
 

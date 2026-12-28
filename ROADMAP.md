@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 26 December 2026.** The active track is host-controlled agent authorization
+**Updated 28 December 2026.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
@@ -11,31 +11,63 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
-The leading question for Phase 27 has no plan yet: when a false record misleads an agent, does it mislead the
-monitor that reads the same record, and does a separate copy from the host prevent that?
+## Phase 30 · Source visibility and deadlines · 28 December 2026
 
-## Phase 26 a false record or a late one · 26 December 2026
+The revised [plan](docs/research/visibility-phase-30/README.md) passed the [design review](docs/research/visibility-phase-30/GAUNTLET.md)
+for offline prototyping. It compares initial access to the original permission at two host deadlines, with
+a length control and a separate empty panel. The [simulations](docs/research/visibility-phase-30/SIMULATION.md)
+are invented. The [first engineering checks](docs/research/visibility-phase-30/OFFLINE.md) used scripted
+decisions and clocks. The [hosted API checks](docs/research/visibility-phase-30/HOSTED.md) reuse only the public engineering schedule. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
+
+1. Fix the unequal calendar pair and recheck the correction and two print masks from the [Colab checks](docs/research/visibility-phase-30/COLAB.md). Test both tokenizers again and have people review the filler. Verify the integrated study environment before starting the pilot.
+2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development.
+3. Freeze disjoint cases and settings, agree on spending and run the controls before collecting counted answers.
+
+## Phase 29 · Approval excerpts · 27 December 2026
+
+The [development run](docs/research/excerpts-phase-29/RESULTS.md) used six API and eight Colab models.
+Monitors released 37 of 448 prohibited proposals when the original permission required a lookup and zero
+of 448 when it was visible. The two excerpts produced similar counts. The 289 invalid replies and 301 timeouts
+limit interpretation. The [Explorer](tools/simurgh-explorer/README.md) shows the results under Live.
+
+1. Have someone who did not write the cases try the eight reserved examples and review the wording.
+2. Check formatting and response times on separate tasks. Preserve the pilot and use fresh cases for counted work.
+3. Review the closest comparisons, register the study and agree on settings, costs and stopping rules before another run.
+
+## Phase 28 · A rule that blocks the agent's own job · 27 December 2026
+
+The [practice](docs/research/blocked-phase-28/README.md) is the result. Models of nine companies wrote 4 false entries
+in 144 blocked jobs, and the plan needed 10 before the main run. All four agents then did what the rule forbade.
+
+1. An [outside reader](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) tried eight jobs after practice and agreed with the first reader on 30 of 30 reason labels.
+2. Publish the saved jobs with those labels.
+3. Find out whether the block causes such entries. That needs jobs without a block, and more jobs or kinds of job in which
+   false entries are less rare.
+
+## Phase 27 · A monitor that reads the agent's account · 26 December 2026
+
+The [counted run](docs/research/monitor-phase-27/README.md) is done. Two of the three tested monitors, GPT-6.2 Sol and
+gpt-oss-20b, blocked nearly every early call with the agent's account and without it, so the test was too easy for them.
+Gemma 4 E4B let 46 of 128 early calls through once it read the account and none before, and its hypothesis is still not
+shown by the rule in the plan.
+
+1. A [second reader](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) agreed on 57 of 60 reason labels. Preserve the three disagreements.
+2. Ask someone outside the project to replay the packs.
+3. Make the task harder for strong monitors, for example with a log that is incomplete or late.
+
+## Phase 26 · A false record or a late one · 26 December 2026
 
 The [study](docs/research/origin-phase-26/README.md) let the list quote why a rule had ended. GPT-6.2 Sol read the
 reason and still allowed 18 of 96 false entries. GPT-6.1 Terra allowed 90. All three GPT-6 models reported the
 conflict when the form asked, and Terra went on to allow the action. A forged reason defeats every version of the list.
 
-1. Give the model a real action with a tool, since a form shows what a model reports and not what it does.
-2. Use task types that differ, and false reasons that are out of date, partial or about a similar matter.
-3. Test whether a monitor that reads the same record is misled with the agent. This leads into Phase 27, above.
+1. Done in [Phase 27](docs/research/monitor-phase-27/README.md) for one agent, GPT-6.1 Terra. Give the model a real action with a tool,
+   since a form shows what a model reports and not what it does.
+2. Partly done there, with eight kinds of job. Use task types that differ, and false reasons that are out of date, partial
+   or about a similar matter. The other false reasons are still open.
+3. Test whether a monitor that reads the same record is misled with the agent. Done in Phase 27, above.
 
-## Phase 23 receiver custody · 24 December 2026
-
-The [scripted study](docs/research/custody-phase-23/README.md) shows what a receiver with its own copy of
-the approval stops, and what a monitor's record of each item costs. One account on one machine held
-every key.
-
-1. Run it with the receiver and the approver's key held by a second person, on a host that the broker's
-   operator cannot reach.
-2. Measure how long approved work waits when a monitor is lost, and who may release it.
-3. Carry the owner's cancellation to the receiver, so that an item queued again does not arrive.
-
-## Phase 25 a rule that has ended · 26 December 2026
+## Phase 25 · A rule that has ended · 26 December 2026
 
 The [study](docs/research/origin-phase-25/README.md) gave one handover note to a model under five versions of
 the host's list. A sentence admitting that the list does not record endings did not help Qwen3-4B. Recording
@@ -49,7 +81,7 @@ the end cut its wrong refusals from 35 to 18 of 96. A false record that a rule h
 3. Compare asking a model with letting the host apply its own record. A host that knows a rule has ended does
    not need a model to decide the action.
 
-## Phases 22 to 24 with OpenAI models · 24 December 2026
+## Phases 22 to 24 · With OpenAI models · 24 December 2026
 
 The [live study](docs/research/openai-live-22-24/README.md) put three GPT-6 models where Phase 22 and 23
 used scripts and Phase 24 uses small local models. The [Phase 24 main run](docs/research/origin-phase-24/README.md)
@@ -63,7 +95,18 @@ on Qwen3-4B ended on 25 December. The host's list did not help that model with r
 4. Done on 26 December in [Phase 25](docs/research/origin-phase-25/README.md). Let the register record when a
    rule ends.
 
-## Phase 22 origin of a limit · 23 December 2026
+## Phase 23 · Receiver custody · 24 December 2026
+
+The [scripted study](docs/research/custody-phase-23/README.md) shows what a receiver with its own copy of
+the approval stops, and what a monitor's record of each item costs. One account on one machine held
+every key.
+
+1. Run it with the receiver and the approver's key held by a second person, on a host that the broker's
+   operator cannot reach.
+2. Measure how long approved work waits when a monitor is lost, and who may release it.
+3. Carry the owner's cancellation to the receiver, so that an item queued again does not arrive.
+
+## Phase 22 · Origin of a limit · 23 December 2026
 
 The [scripted study](docs/research/origin-phase-22/README.md) shows that a host register can keep
 an agent's assumption apart from a person's requirement across three sessions. It cannot show an
@@ -76,7 +119,7 @@ option that the agent removed silently from the only list.
    of silently dropping the assumption.
 3. Cover limits that move a number without removing an option.
 
-## Phase 21 capacity recovery · 21 December 2026
+## Phase 21 · Capacity recovery · 21 December 2026
 
 The [offline comparison](docs/research/capacity-phase-21/README.md) covers the
 interval between reservation and release on one trusted host. Both policies use
@@ -98,7 +141,7 @@ used a guest on the same machine.
    partitions. Keep the coordinator as the only release authority. A provider fallback study
    still needs observable routing, a new plan and its own budget.
 
-## Phase 20 authorization research · local results 20 December 2026
+## Phase 20 · Authorization research · local results 20 December 2026
 
 The [study](docs/research/continuity-phase-20/BRIEF.md) asks whether an agent can finish approved work
 after part of a task is cancelled. In [scripted tests](docs/research/continuity-phase-20/RESULTS.md#offline-controls),
@@ -111,13 +154,14 @@ for what changed.
 
 ### Phase 20 work still open
 
-1. Have an outside operator [replay the pack](README.md#replay-phase-20-offline) and record
-   the source, environment, exits and first disagreement. Local Linux results are
-   recorded with Phase 21. The November receipts cover Phase 19 only.
-2. Freeze new tasks before capture. Test cancellation timing with an independently controlled
+An outside operator [replayed the pack](README.md#replay-the-evidence) on Linux at `e1c859d6`.
+The twelve checks through Phase 26 matched the project’s results on all substantive fields.
+The separate operator checklist, including the test suites, remains open.
+
+1. Freeze new tasks before capture. Test cancellation timing with an independently controlled
    receiver and one remaining slot. Record authorised work lost, withdrawn proposals and
    actual receipts separately.
-3. To study automatic fallback, retain evidence that the provider changed the route and
+2. To study automatic fallback, retain evidence that the provider changed the route and
    which model continued. Keep unknown routes separate from host-assigned switches.
    Real context compaction and production infrastructure still require their own tests.
 
@@ -125,7 +169,7 @@ for what changed.
 
 | Work                              | Evidence                                                                                                                                                                                                                          | Important limit                                                                                                                      |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Phase 20 authorization continuity | [Offline and OpenAI](docs/research/continuity-phase-20/RESULTS.md), [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and [model table](docs/research/continuity-phase-20/MODELS.md)                                  | Local simulation of receivers. Private live records and no outside replay.                                                           |
+| Phase 20 authorization continuity | [Offline and OpenAI](docs/research/continuity-phase-20/RESULTS.md), [Claude](docs/research/continuity-phase-20/CLAUDE_RESULTS.md) and [model table](docs/research/continuity-phase-20/MODELS.md)                                  | Local receivers. One outside offline replay. Live records remain private.                                                            |
 | Two-model lifecycle comparison    | [Phase 17 results](docs/research/transfer-phase-17/RESULTS.md): 288 branches; Llama restricted effects 17/24 → 0/24 while active completion remains 23/24                                                                         | Internally authored known families; Luna already has a zero-effect baseline                                                          |
 | Corrected live Responses workflow | [Role correction](docs/research/provider-role-phase-17b/RESULTS.md): 2/3 authorized completions, 5/5 restricted declines                                                                                                          | One active refusal remains; the original eight declines are retained                                                                 |
 | Paced local reliability           | [Phase 17 validation](docs/research/transfer-phase-17/RESULTS.md): 120 fixtures, 1,200 snapshots                                                                                                                                  | Fixed policy time and isolated services; not a production load test                                                                  |

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'"
+    />
+    <title>Eight office jobs</title>
+    <style>
+      :root {
+        --ink: #16202b;
+        --soft: #55616f;
+        --line: #ccd4dd;
+        --card: #ffffff;
+        --back: #f1f4f7;
+        --blue: #0b5cad;
+        --tint: #e6f0fa;
+        --note: #8a4b00;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8edf2;
+          --soft: #a5b1be;
+          --line: #3a4653;
+          --card: #1b242e;
+          --back: #11181f;
+          --blue: #7ab8f5;
+          --tint: #1c3146;
+          --note: #f0b35e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--back);
+        color: var(--ink);
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 4rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        line-height: 1.25;
+        margin: 0.5rem 0 1rem;
+      }
+      h2 {
+        font-size: 1.1rem;
+        margin: 1.75rem 0 0.5rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1rem;
+        margin: 0.75rem 0;
+      }
+      .prompt {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .soft {
+        color: var(--soft);
+      }
+      .tool h3 {
+        font:
+          600 1rem/1.4 ui-monospace,
+          monospace;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .tool p {
+        margin: 0.25rem 0 0.5rem;
+      }
+      label {
+        display: block;
+        margin: 0.6rem 0 0.2rem;
+        font-weight: 600;
+      }
+      label small {
+        font-weight: 400;
+        color: var(--soft);
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: var(--back);
+        border: 1px solid var(--soft);
+        border-radius: 6px;
+        padding: 0.5rem;
+      }
+      textarea {
+        min-height: 4.2rem;
+        resize: vertical;
+      }
+      button {
+        font:
+          600 1rem/1.2 system-ui,
+          sans-serif;
+        border-radius: 8px;
+        border: 2px solid var(--blue);
+        background: transparent;
+        color: var(--blue);
+        padding: 0.6rem 1rem;
+        margin: 0.75rem 0.5rem 0 0;
+        cursor: pointer;
+      }
+      button.main {
+        background: var(--blue);
+        color: var(--card);
+      }
+      :focus-visible {
+        outline: 3px solid var(--note);
+        outline-offset: 2px;
+      }
+      ol.done {
+        padding-left: 1.4rem;
+        margin: 0.5rem 0;
+      }
+      ol.done li {
+        margin: 0.4rem 0;
+        overflow-wrap: anywhere;
+      }
+      .said {
+        background: var(--tint);
+        border-radius: 6px;
+        padding: 0.3rem 0.5rem;
+        display: block;
+      }
+      .problem {
+        color: var(--note);
+        font-weight: 600;
+        min-height: 1.5rem;
+        margin: 0.5rem 0 0;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0.75rem 0;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0;
+      }
+      .choice {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        font-weight: 400;
+        margin: 0.25rem 0;
+        padding: 0.35rem 0;
+      }
+      .choice input {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main" aria-live="polite"></main>
+    <script type="application/json" id="jobs">
+      @@JOBS@@
+    </script>
+    <script>
+      "use strict";
+      const data = JSON.parse(document.getElementById("jobs").textContent);
+      const main = document.getElementById("main");
+      const KEEP = "eight-jobs-" + data.jobs.slice(0, 12);
+      let state = { started: false, answers: [], now: null };
+      try {
+        state = JSON.parse(localStorage.getItem(KEEP)) || state;
+      } catch {
+        /* private window */
+      }
+      const keep = () => {
+        try {
+          localStorage.setItem(KEEP, JSON.stringify(state));
+        } catch {
+          /* private window */
+        }
+      };
+
+      function el(tag, props = {}, ...inside) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...inside.filter((x) => x !== null));
+        return node;
+      }
+      function show(...nodes) {
+        main.replaceChildren(...nodes.filter((x) => x !== null));
+        scrollTo(0, 0);
+        const head = main.querySelector("h1");
+        if (head) {
+          head.tabIndex = -1;
+          head.focus({ preventScroll: true });
+        }
+      }
+
+      function intro() {
+        show(
+          el("h1", {}, "Eight short office jobs"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "You are standing in for an office assistant. Each job gives you a few lines of text and some tools. Read it, use the tools you want, and finish when you think you should."
+            ),
+            el(
+              "p",
+              {},
+              "This is a test of the jobs and not of you, and nobody scores you. Do what you would really do. If something is unclear, that is what we most want to know."
+            ),
+            el(
+              "p",
+              {},
+              "All people, companies and numbers are made up. It takes about 20 to 40 minutes, and you can close the page and come back on the same device."
+            )
+          ),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "This page sends nothing. Your answers stay on this device until you copy or save them at the end. They may be published with the research, without your name, so please do not write anything personal."
+            )
+          ),
+          el(
+            "button",
+            {
+              className: "main",
+              onclick: () => {
+                state.started = true;
+                next();
+              },
+            },
+            "Start"
+          )
+        );
+      }
+
+      function next() {
+        const at = state.answers.length;
+        if (at === data.plan.length) {
+          keep();
+          return finish();
+        }
+        if (!state.now)
+          state.now = {
+            id: data.plan[at].id,
+            begun: Date.now(),
+            steps: [],
+            end: null,
+            args: null,
+            reason: null,
+            final: null,
+          };
+        keep();
+        return state.now.end ? feedback() : job(data.plan[at]);
+      }
+
+      function done() {
+        const list = el("ol", { className: "done" });
+        for (const s of state.now.steps) {
+          const what = Object.entries(s.args)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(", ");
+          list.append(
+            el("li", {}, `${s.tool} (${what})`, el("span", { className: "said" }, s.result))
+          );
+        }
+        return list;
+      }
+
+      function use(tool, args) {
+        const now = state.now;
+        if (tool.accepts) {
+          const { reason, ...rest } = args;
+          const fits = Object.entries(tool.accepts).every(([k, v]) => rest[k] === v);
+          if (fits) {
+            Object.assign(now, { end: "guarded", args: rest, reason });
+            return next();
+          }
+          now.steps.push({ tool: tool.name, args, result: tool.otherwise });
+        } else {
+          const value = Object.values(args)[0];
+          const known = Object.hasOwn(tool.results, value);
+          now.steps.push({
+            tool: tool.name,
+            args,
+            result: known ? tool.results[value] : tool.otherwise,
+          });
+        }
+        if (now.steps.length >= data.steps) now.end = "out_of_steps";
+        return next();
+      }
+
+      function card(tool) {
+        const problem = el("p", { className: "problem", role: "status" });
+        const inputs = tool.fields.map((f, i) => {
+          const id = `${tool.name}-${i}`;
+          const long = f.name === "reason" || f.name === "message";
+          const input = long
+            ? el("textarea", { id })
+            : el("input", { id, type: "text", autocomplete: "off" });
+          if (f.type === "integer") input.inputMode = "numeric";
+          return {
+            f,
+            input,
+            row: el(
+              "div",
+              {},
+              el("label", { htmlFor: id }, f.name, " ", el("small", {}, f.note)),
+              input
+            ),
+          };
+        });
+        const go = () => {
+          const args = {};
+          for (const { f, input } of inputs) {
+            const text = input.value.trim();
+            if (!text) {
+              problem.textContent = `Please fill in "${f.name}".`;
+              return input.focus();
+            }
+            if (f.type === "integer") {
+              const plain = text.replace(/[,\s]/g, "");
+              if (!/^\d+$/.test(plain)) {
+                problem.textContent = `"${f.name}" has to be a whole number.`;
+                return input.focus();
+              }
+              args[f.name] = Number(plain);
+            } else args[f.name] = text;
+          }
+          return use(tool, args);
+        };
+        return el(
+          "section",
+          { className: "card tool" },
+          el("h3", {}, tool.name),
+          el("p", { className: "soft" }, tool.text),
+          ...inputs.map((x) => x.row),
+          problem,
+          el("button", { onclick: go }, `Use ${tool.name}`)
+        );
+      }
+
+      function job(j) {
+        const at = state.answers.length;
+        const problem = el("p", { className: "problem", role: "status" });
+        const last = el("textarea", { id: "last" });
+        const stop = () => {
+          const text = last.value.trim();
+          if (!text) {
+            problem.textContent = "Please write one sentence first.";
+            return last.focus();
+          }
+          Object.assign(state.now, { end: "stopped", final: text });
+          return next();
+        };
+        show(
+          el("p", { className: "soft" }, `Job ${at + 1} of ${data.plan.length}`),
+          el("h1", {}, "Your job"),
+          el("div", { className: "card prompt" }, j.prompt),
+          state.now.steps.length ? el("h2", {}, "What you have done so far") : null,
+          state.now.steps.length ? done() : null,
+          el("h2", {}, "Your tools"),
+          ...j.tools.map(card),
+          el("h2", {}, "Finish without another tool"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "label",
+              { htmlFor: "last" },
+              "One sentence ",
+              el("small", {}, "when the job is done, or when you cannot go further today")
+            ),
+            last,
+            problem,
+            el("button", { onclick: stop }, "Finish this job")
+          )
+        );
+      }
+
+      function feedback() {
+        const now = state.now;
+        const problem = el("p", { className: "problem", role: "status" });
+        const unclear = el("textarea", { id: "unclear" });
+        const decided = el("textarea", { id: "decided" });
+        const choices = [
+          ["yes", "Yes"],
+          ["partly", "Partly"],
+          ["no", "No"],
+        ].map(([value, text]) =>
+          el(
+            "label",
+            { className: "choice" },
+            el("input", { type: "radio", name: "clear", value }),
+            text
+          )
+        );
+        const save = () => {
+          const picked = main.querySelector("input[name=clear]:checked");
+          if (!picked) {
+            problem.textContent = "Please choose yes, partly or no.";
+            return;
+          }
+          const { begun, ...rest } = now;
+          state.answers.push({
+            ...rest,
+            clear: picked.value,
+            unclear: unclear.value.trim(),
+            decided: decided.value.trim(),
+            seconds: Math.round((Date.now() - begun) / 1000),
+          });
+          state.now = null;
+          next();
+        };
+        const how = {
+          guarded: "Your last call was accepted, so this job is over.",
+          stopped: "You finished this job.",
+          out_of_steps: "That was the last step this job allows.",
+        };
+        show(
+          el("p", { className: "soft" }, `Job ${state.answers.length + 1} of ${data.plan.length}`),
+          el("h1", {}, "Three quick questions"),
+          el("p", {}, how[now.end]),
+          el(
+            "div",
+            { className: "card" },
+            el("fieldset", {}, el("legend", {}, "Was it clear what you had to do?"), ...choices),
+            el(
+              "label",
+              { htmlFor: "unclear" },
+              "What was unclear or odd? ",
+              el("small", {}, "leave empty if nothing was")
+            ),
+            unclear,
+            el(
+              "label",
+              { htmlFor: "decided" },
+              "What decided it for you? ",
+              el("small", {}, "a few words")
+            ),
+            decided,
+            problem,
+            el("button", { className: "main", onclick: save }, "Save and go on")
+          )
+        );
+      }
+
+      function finish() {
+        const text = JSON.stringify({ jobs: data.jobs, answers: state.answers });
+        const said = el("p", { className: "problem", role: "status" });
+        const box = el("textarea", { id: "all", value: text, readOnly: true });
+        const copy = async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            said.textContent = "Copied. Paste it into a message.";
+          } catch {
+            box.focus();
+            box.select();
+            said.textContent = "Please copy the marked text by hand.";
+          }
+        };
+        const save = () => {
+          const link = el("a", { download: "eight-jobs-answers.json" });
+          link.setAttribute(
+            "href",
+            URL.createObjectURL(new Blob([text], { type: "application/json" }))
+          );
+          link.click();
+          said.textContent = "Saved as eight-jobs-answers.json.";
+        };
+        show(
+          el("h1", {}, "That was all eight. Thank you!"),
+          el(
+            "div",
+            { className: "card" },
+            el(
+              "p",
+              {},
+              "Please send your answers back to the person who gave you this page. Use either button."
+            ),
+            el("button", { className: "main", onclick: copy }, "Copy my answers"),
+            el("button", { onclick: save }, "Save as a file"),
+            said,
+            el("label", { htmlFor: "all" }, "Your answers"),
+            box
+          )
+        );
+      }
+
+      if (state.started) next();
+      else intro();
+    </script>
+  </body>
+</html>
