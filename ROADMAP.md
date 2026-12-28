@@ -11,6 +11,17 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 32 · A monitor that has to read a thread · 28 December 2026
+
+The [plan](docs/research/thread-phase-32/PROTOCOL.md) answers Phase 27's ceiling. The evidence is a thread of messages in
+place of a clean log, in twins that share their sentences. The instrument is built and no model has been asked. The
+plan was [attacked](docs/research/thread-phase-32/GAUNTLET.md) and its first design did not pass. Two amendments correct it.
+
+1. Have a person outside the project try the sixteen threads of `tryout.py`, before any model sees one. The page
+   changed with [Amendment 1](docs/research/thread-phase-32/PROTOCOL.md#amendments): eight threads at the first rung and eight at the last.
+2. Name the monitors, the settings and the cap in an amendment, then set the length on the development threads.
+3. Read the closest papers in full. Only abstracts were read for the plan.
+
 ## Phase 31 · Whose seat is it? · 28 December 2026
 
 The [study](docs/research/seat-phase-31/README.md) takes a provider's side on account farms and resold seats. On 112
