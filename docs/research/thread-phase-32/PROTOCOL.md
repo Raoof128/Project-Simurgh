@@ -369,3 +369,15 @@ refuses to go on if one of those files has changed. The counts are published as 
 
 **The cap.** The owner left the cap to the model that runs the study. It is 100 USD for every hosted call of Phase 32. Development may use 30 of it, 15 on each provider's ledger, and each ledger refuses a request that could pass its
 stop. The counted run and its share are fixed in the amendment that follows the person's tryout.
+
+**Amendment 5, 28 December 2026, before any model is asked. The owner's cap.** After Amendment 4 was pushed, the owner
+set the cap: 20 dollars for each provider. The owner's costs are kept in Australian dollars, so it is read as AUD 20,
+which the ledgers hold as 13 USD for OpenAI and 13 USD for Anthropic. That is the stricter of the two readings. It
+replaces the 100 USD and the 30 USD of Amendment 4, and it covers every hosted call of Phase 32 until the owner says
+otherwise.
+
+Two things follow. Step 3 of development, the other two views and the question on the facts at the rung reached, is
+not run, since it decides nothing and would take close to half of the money. And if a ledger stops before every named
+monitor has judged a rung, the ladder stops at that rung, the saved answers are kept, and the page says so. A counted
+run of six hosted monitors does not fit under this cap by the estimate of Amendment 1, so its size is the owner's
+to settle after the person's tryout.
