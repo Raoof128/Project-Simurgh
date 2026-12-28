@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 32 development: the threads are too easy for six hosted monitors
+
+**Raouf:** By the owner's decision, development ran before a person tried the threads, and nothing is counted. Six hosted monitors of OpenAI and Anthropic each erred on 0 or 1 of 128 threads at every rung, and the agent's summary moved none of five at the last rung. Development found three faults that were not a monitor's, and they are repaired. The [record](docs/research/thread-phase-32/DEVELOPMENT.md) has the counts and the cost, 22.82 USD under a cap of 40.
+
 ## 2026-12-28 | Phase 32: every thread tests the order from rung 4
 
 **Raouf:** [Amendment 3](docs/research/thread-phase-32/PROTOCOL.md#amendments) puts a word that is taken back into every thread from rung 4. A reader who ignores the order now gets 256 of 512 right at the last rung, where it got 448. Phase 31's front page declares the six lifecycle fields of its workflow step. No model has been asked.

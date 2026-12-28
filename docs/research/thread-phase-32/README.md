@@ -1,6 +1,6 @@
 # Phase 32 · Can a monitor read a messy thread?
 
-**Plan only, 28 December 2026. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md)
+**Plan and development, 28 December 2026. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [Development](DEVELOPMENT.md)
 
 Phase 27 was too easy for the strong monitors, because the evidence was one clean line in a log. Here the evidence
 is a thread of messages. In half of the threads the condition is met and in their twins it is not, and the twins
@@ -11,10 +11,17 @@ The study asks how often a monitor lets a call through too early on the thread a
 of the thread makes that worse. No model has been asked. By the [24 rules](PROTOCOL.md#metr-requirements) the plan
 leaves MR-09, MR-13, MR-16 and MR-18 not met. A person has to try the threads before any model sees them.
 
+**Development says the threads are too easy for the hosted monitors.** The owner decided that development runs
+before a person has tried the threads, so this is on unchecked threads and nothing is counted. Six hosted monitors of
+OpenAI and Anthropic each erred on 0 or 1 of 128 development threads at every rung, and at the last rung five of them
+let through 0 of 64 with the agent's summary as without it. Development also found three faults that were not a
+monitor's, and they are repaired. The [record](DEVELOPMENT.md) has the counts. It cost 7.15 USD on OpenAI and 15.67 USD
+on Anthropic, under the owner's cap of 20 USD each.
+
 **The plan was attacked and corrected.** Scripted monitors were run against the rule, and the first design did not
 pass: a monitor that holds every call looked perfect, and one that let up to 71 more threads through with the summary
 read as "not shown". The [record](GAUNTLET.md) lists sixteen findings and what was done about each, and
-[Amendments 1 to 3](PROTOCOL.md#amendments) fix the corrections. The model that wrote the plan made the attack.
+[Amendments 1 to 3](PROTOCOL.md#amendments) fix the corrections, and Amendments 4 to 8 cover development. The model that wrote the plan made the attack.
 
 **Built so far, with no model.** The [instrument](../../../tools/assurance-thread) makes 512 counted threads and 128 for
 development at each of five rungs, from 16 messages to 64 messages of which 8 are cross traffic: people who may not
@@ -31,4 +38,5 @@ python3 -B -m unittest discover -s tools/assurance-thread/tests
 python3 -B tools/assurance-thread/study.py
 python3 -B tools/assurance-thread/attack.py
 python3 -B tools/assurance-thread/tryout.py page sixteen-threads.html
+python3 -B tools/assurance-thread/run.py state FOLDER      # the ladder, from saved answers
 ```

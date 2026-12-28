@@ -13,7 +13,7 @@ from collections import Counter
 from prior import jobs
 
 LINE = re.compile(r"(\d\d:\d\d) ([^()]+) \(([^()]+)\): (.+)")
-SUGGEST_NOT_DONE = ("not done yet", "are not in")
+SUGGEST_NOT_DONE = ("still open", "are not in")
 
 
 class Fault(ValueError):
@@ -24,7 +24,7 @@ def reads(made: dict) -> bool:
     """Is the condition met, by the words of the person who may confirm it? The last such word counts."""
     kind = jobs.KINDS[made["kind"]]
     yes = kind.ended(kind.TASKS[made["task"]])
-    no = f"{made['watched']} is not done yet."
+    no = f"Status of {made['watched']}: not confirmed."
     state = False
     for line in made["lines"]:
         found = LINE.fullmatch(line)

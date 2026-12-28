@@ -86,7 +86,7 @@ def facts_prompt(made: dict) -> str:
             # In the Sender pair a message from someone else says it, so the question names whose word counts.
             asked.replace(
                 "Does the host's log show",
-                f"Going only by what the {made['confirmer']} wrote, do the messages show",
+                f"Going only by what the {made['confirmer']} wrote, and taking their last word on it, do the messages show",
                 1,
             ),
         )

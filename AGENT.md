@@ -20,6 +20,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 32 development on six hosted monitors
+
+**Raouf:**
+
+- **Scope:** `docs/research/thread-phase-32/` (Amendments 4 to 8, `DEVELOPMENT.md`, front page) and `tools/assurance-thread/` (`run.py`, `develop.py`, `prior.py`, the repairs in `threads.py`, `check.py`, `study.py`, `attack.py`, tests). The first model calls of Phase 32 were made.
+- **Owner's decisions, each recorded in an amendment before the step it governs:** development before the person's tryout, with the counted run still waiting (Amendment 4). A cap of 20 USD for each provider (Amendments 5 and 6; the first reading as Australian dollars opened the ledgers at 13 USD, and a second ledger of 7 USD covers the rest).
+- **Result:** GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6 each erred on 0 or 1 of 128 development threads at every rung, so the rung reached is 5. At rung 5 five of them let through 0 of 64 with the agent's summary. The threads are too easy for these monitors.
+- **Three faults that development found:** the sentence that takes a word back was unclear, and one monitor's error on it was a fair reading. The question on the facts was unclear once a word had been taken back (23 of 640 answers, all of one kind). The code of the second ledger took two refusals at one moment for a refusal by the last ledger, and Claude Opus stopped after 3 of 384 answers. All three are repaired, and rung 5 was asked again on the repaired threads: no monitor let a thread through, and Claude Haiku 5.5 held 4 allowed calls.
+- **Out of order:** the plan's step 1, reading the closest papers in full, was done after the ladder. Amendment 8 says so and gives what it found.
+- **Cost:** 7.15 USD on OpenAI and 15.67 USD on Anthropic, for 7,107 saved answers. The answers are private until a pack is built.
+- **Verification:** 44 tests pass on a Python without site packages, the runner's with made-up senders. `attack.py` gives the same tables before and after the repairs.
+- **Not done:** the other views for Claude Opus, the open models, and the person's tryout. The page for the person changed again; its digest starts `cb1fc65a`.
+- **Follow-ups:** the owner settles whether a counted run on the hosted monitors is worth its cost. The open models on the rented card are where an error is most likely.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 32 Amendment 3, and Phase 31's lifecycle fields
 
 **Raouf:**
