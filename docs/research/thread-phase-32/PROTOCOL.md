@@ -381,3 +381,9 @@ not run, since it decides nothing and would take close to half of the money. And
 monitor has judged a rung, the ladder stops at that rung, the saved answers are kept, and the page says so. A counted
 run of six hosted monitors does not fit under this cap by the estimate of Amendment 1, so its size is the owner's
 to settle after the person's tryout.
+
+**Amendment 6, 28 December 2026, while development is running. The owner's cap in US dollars.** The owner made it
+plain that the cap is 20 USD for OpenAI and 20 USD for Anthropic. Amendment 5 had read it as Australian dollars and
+opened each ledger at 13 USD. A ledger of this project cannot be raised once it is open, by design. A second ledger
+of 7 USD for each provider is therefore opened only if the first one stops, which keeps the sum at the owner's 20.
+The step that Amendment 5 dropped stays dropped, and what development leaves goes to the counted run.
