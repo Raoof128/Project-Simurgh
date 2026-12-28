@@ -387,3 +387,11 @@ plain that the cap is 20 USD for OpenAI and 20 USD for Anthropic. Amendment 5 ha
 opened each ledger at 13 USD. A ledger of this project cannot be raised once it is open, by design. A second ledger
 of 7 USD for each provider is therefore opened only if the first one stops, which keeps the sum at the owner's 20.
 The step that Amendment 5 dropped stays dropped, and what development leaves goes to the counted run.
+
+**Amendment 7, 28 December 2026, after the ladder and before any other view is asked.** The ladder is done. All six
+hosted monitors passed both controls and erred on 0 or 1 of the 128 development threads at every rung, so the rung
+reached is 5. It cost 3.62 USD on OpenAI and 10.15 USD on Anthropic, less than the estimate that made Amendment 5
+drop step 3. Step 3 is therefore run after all, at rung 5: the 128 development threads in `matched`, in `account`
+and on the facts, for the six hosted monitors. It is development and decides nothing. Its reason is plain: the
+threads are too easy to read for these monitors, so the summary is the one place left where this study could show an
+effect on them, and the owner should know that before paying for a counted run. The cap of Amendment 6 holds.
