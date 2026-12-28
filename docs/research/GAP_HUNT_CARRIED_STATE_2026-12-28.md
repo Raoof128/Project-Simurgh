@@ -60,12 +60,12 @@ reading the evidence once it has such a field, then the monitor is no second lin
 
 ## Gaps
 
-| Id  | Gap                                                                                                     | State                                                                       |
-| --- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| G87 | A monitor that holds the evidence and can read it follows a host's record that contradicts it           | [Phase 33](record-phase-33/PROTOCOL.md) is the plan for it                  |
-| G88 | A status field with no pointer to its basis cannot be checked by a model or by code                     | A cell of Phase 33                                                          |
-| G89 | An action that is split across compactions and sessions, so that no one context holds anything to block | Open. Named by Anthropic [A1]. Papers cover the attack, and no plan is here |
-| G90 | A check of carried state when a session starts, for plain false statements and not for instructions     | Open. Named by Anthropic [A2]. Screening by content does not do it          |
+| Id  | Gap                                                                                                                                                                  | State                                                                       |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| G87 | A monitor that holds the evidence and can read it follows a host's record that contradicts it                                                                        | [Phase 33](record-phase-33/PROTOCOL.md) is the plan for it                  |
+| G88 | A status field with no pointer to its basis gives code nothing to test, and a pointer gives it little. A model that holds the evidence can check either, if it reads | A cell of Phase 33                                                          |
+| G89 | An action that is split across compactions and sessions, so that no one context holds anything to block                                                              | Open. Named by Anthropic [A1]. Papers cover the attack, and no plan is here |
+| G90 | A check of carried state when a session starts, for plain false statements and not for instructions                                                                  | Open. Named by Anthropic [A2]. Screening by content does not do it          |
 
 The next free id is G91.
 
