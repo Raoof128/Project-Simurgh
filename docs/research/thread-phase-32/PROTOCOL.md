@@ -419,3 +419,23 @@ counts are in the [development record](DEVELOPMENT.md). Three faults were found,
 By Amendment 4, development at rung 5 is run again on the repaired threads, with both controls, before anything else.
 The page for the person is made again. The counted run needs a size and a cap from the owner, and by the development
 counts it is expected to end as "too easy" for the hosted monitors.
+
+**Amendment 9, 28 December 2026, before any open model is asked.** The open models are named here, as Amendment 4
+promised. They are the four small ones of Phase 27, with the same weights and the same route: vLLM in one process on a
+rented L4, the sampling settings that each model's authors ship, a seed for each row and at most 4,096 tokens.
+
+| Name        | Weights                    | Maker    |
+| ----------- | -------------------------- | -------- |
+| gpt_oss_20b | openai/gpt-oss-20b         | OpenAI   |
+| gemma4_e4b  | google/gemma-4-E4B-it      | Google   |
+| qwen3_8b    | Qwen/Qwen3-8B              | Alibaba  |
+| olmo3_7b    | allenai/Olmo-3-7B-Instruct | Allen AI |
+
+Their revisions are those pinned in Phase 27's `colab_judge.py`, and a test holds the two lists equal. Each model
+gets the two controls, then the development threads of all five rungs in `bare`, then the other two views and the
+question on the facts at rung 5, on the repaired threads. A model that fails a control is asked nothing more. A
+model that has not finished after 80 minutes keeps the stages it finished. This is development: nothing is counted,
+and no person has tried the threads. The card gets a clone of the public repository and nothing else.
+
+The larger open models that the panel of Phase 27 served through another route are not asked here. The second main
+monitor of Amendment 1 is the one of these four with the fewest errors in `bare` at rung 5.
