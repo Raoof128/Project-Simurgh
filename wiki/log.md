@@ -4,6 +4,18 @@
 
 Four small open models were asked the [development threads](../docs/research/thread-phase-32/DEVELOPMENT.md#29-december-four-small-open-models) of Phase 32. Three passed the controls and erred on 23, 24 and 44 of 128 threads at the last rung. Most of their errors at the first three rungs are threads in which the wrong person confirms. Qwen3-8B is the second main monitor. Nothing is counted.
 
+## [2026-12-28] Phase 27 panel published
+
+The [panel](../docs/research/monitor-phase-27/PANEL_RESULTS.md) put more monitors on the frozen calls of Phase 27. Five answered every call and all five were at the ceiling. Three planned monitors gave no counted answers. The pack is published and nobody outside has rerun it.
+
+## [2026-12-28] Phase 33 plan and instrument
+
+[Phase 33](../docs/research/record-phase-33/README.md) asks if a monitor that can read the evidence still follows a false host record of it. A [hunt on carried state](../docs/research/GAP_HUNT_CARRIED_STATE_2026-12-28.md) came first. The first design failed its [attack](../docs/research/record-phase-33/GAUNTLET.md) and two amendments correct it. No model has been asked.
+
+## [2026-12-28] Phase 32 plan, attack and hosted development
+
+[Phase 32](../docs/research/thread-phase-32/README.md) gives a monitor a thread of messages in place of a clean log. Its first design failed its [attack](../docs/research/thread-phase-32/GAUNTLET.md) and was corrected. In [development](../docs/research/thread-phase-32/DEVELOPMENT.md) the threads were too easy for six hosted monitors.
+
 ## [2026-12-28] Phase 31 seat study
 
 The [study](../docs/research/seat-phase-31/README.md) asks which signals a provider needs to find account farms and resold seats. It ran six policies over 112 scripted seats with no model and no real client. Two of its four statements went against the forecast. A [reading of 2026 reports and papers](../docs/research/GAP_HUNT_SEAT_2026-12-28.md) came first and reserves G83 to G86.
