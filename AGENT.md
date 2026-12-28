@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | A hunt on farms and resold seats, and Phase 31 Amendment 1
+
+**Raouf:**
+
+- **Scope:** `docs/research/GAP_HUNT_SEAT_2026-12-28.md` and Amendment 1 of the Phase 31 plan, on `phase-31/seat-integrity`. No code.
+- **Why:** the owner asked for a hunt through this year's documents and papers on the subject of Phase 31.
+- **Read:** the parts on access and defences of three Anthropic reports of 2026, from the owner's research archive. Titles of 259 arXiv records from twelve keyword searches and abstracts of 22. Search summaries for five standards and vendor pages. No paper and no standard was read in full, and the page says so.
+- **Found:** the labs document the abuse themselves, at up to hundreds of thousands of fraudulent accounts. Research has measured the market from the buyer's side and found coordinated accounts from timing alone. Nothing in the reading compares a provider's signals by what each catches, whom it wrongly flags and how much of the device it reads. One measurement says that most of this abuse copies the client's protocol and never runs the client.
+- **Gaps:** G83 whose seat it is, G84 the real client as a boundary, G85 replacement of banned accounts, G86 the cost to honest heavy users. The next free id is G87.
+- **Amendment 1:** two more kinds of seat (a copied protocol, and a subscription shared by people who know each other), which makes 104 seats. The device key follows the IETF's draft on attested clients. A fifth statement and one more outcome are added. Two changes stay open until the papers are read in full.
+- **Verification:** a script checked each of the ten quotations on the page as an exact run of words in its saved source. The METR check passes, prettier is clean and the links resolve.
+- **Follow-ups:** read the closest papers and the standards in full, then attack the plan.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 31 protocol, before any code
 
 **Raouf:**

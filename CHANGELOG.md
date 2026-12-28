@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | A hunt on farms and resold seats
+
+**Raouf:** A [reading of this year's reports and papers](docs/research/GAP_HUNT_SEAT_2026-12-28.md) on account farms and resold access to models, from the provider's side. It names four gaps, G83 to G86, and its findings change the [Phase 31 plan](docs/research/seat-phase-31/PROTOCOL.md#amendments) before any code. Abstracts and search summaries were read, and no paper in full.
+
 ## 2026-12-28 | Phase 31 protocol: whose seat is it?
 
 **Raouf:** A [plan](docs/research/seat-phase-31/PROTOCOL.md) for a study on the defender's side of account farms and resold seats: which signals does a provider need to find them, and which can stay on the device? Six policies will read 88 scripted seats. No code exists yet, and no model is run.

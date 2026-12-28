@@ -201,6 +201,25 @@ No model acts in this study, so the rules that are about a model's behaviour do 
 
 No review has been made yet. Step 2 above is the first, and its findings go here.
 
+## Amendments
+
+**Amendment 1, 28 December 2026, before any code.** A [hunt through this year's reports and papers](../GAP_HUNT_SEAT_2026-12-28.md)
+was made the same day. It read abstracts and not papers, so step 1 is still owed and may bring a second amendment.
+
+- **A twelfth kind, A6, a copy of the protocol.** A script sends the product's own requests with a valid token and never
+  runs the client. One measurement of 513 projects found this route on 83.2% of paths. Eight seats.
+- **A thirteenth kind, H7, a shared subscription.** Two to four people who know each other use one seat. Most terms
+  forbid it, and it is not resale. A check should tell it from A4, where strangers pay. Eight seats, which makes 104.
+- **P1 follows a standard.** The device key is an attested client that proves possession, as in the IETF's draft on
+  attestation-based client authentication. The plan claims no new mechanism.
+- **A fifth statement, H5, secondary.** P1 refuses every request of a copied protocol and flags no seat of H1. It holds
+  with 8 of 8 seats of A6 refused and 0 of 8 of H1 flagged.
+- **One more outcome.** For the farm, the study counts how many seats the operator opens before the host links them, since
+  a provider's own reports say that a banned account is replaced.
+- **Left open until the papers are read:** a public made-up dataset of sessions in place of scripted seats for the
+  host's log, and the timing of requests as a signal in P2.
+- **The forecast for H5**, by the same forecaster: holds, 90%.
+
 ## Delivery
 
 Code goes to `tools/assurance-seat/` and the evidence to `docs/research/seat-phase-31/`. Nothing is private, because
