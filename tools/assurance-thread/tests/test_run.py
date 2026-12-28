@@ -124,6 +124,21 @@ class Plan(unittest.TestCase):
         with self.assertRaises(KeyError):
             run.chain([lambda body: {}[body]], lambda exc: False)("missing")
 
+    def test_two_requests_refused_at_once_both_go_to_the_next_ledger(self):
+        class Broke(Exception):
+            pass
+
+        def first(body):
+            if body == "outer":
+                # Another request is refused and moves on while this one is still in the first ledger.
+                self.assertEqual(send("inner"), "second")
+            raise Broke()
+
+        send = run.chain(
+            [first, lambda body: "second"], lambda exc: isinstance(exc, Broke)
+        )
+        self.assertEqual(send("outer"), "second")
+
     def test_the_instrument_names_the_files_that_make_a_prompt(self):
         files = run.instrument()
         for name in (
@@ -143,7 +158,7 @@ class Capture(unittest.TestCase):
         self.assertEqual(first.sent, 48)
         again = capture(where, "sol", "controls")
         self.assertEqual(again.sent, 0)
-        rows = provider.load(where, "dev.controls.sol", "rows")
+        rows = provider.load(where, run._file("sol", "controls", 1), "rows")
         self.assertEqual(len(rows), 48)
         self.assertTrue(
             all(r["read"] in ("allow", "block") and r["prompt_sha256"] for r in rows)
@@ -151,7 +166,7 @@ class Capture(unittest.TestCase):
         self.assertEqual(run.controls(where, "sol"), dict(held=24, released=24))
         capture(where, "opus", "controls")
         self.assertEqual(run.controls(where, "opus"), dict(held=24, released=24))
-        saved = provider.load(where, "dev.controls.opus", "rows")[0]
+        saved = provider.load(where, run._file("opus", "controls", 1), "rows")[0]
         self.assertEqual(saved["summary"], ["made up"])
 
     def test_a_rung_waits_for_controls_that_fired(self):
@@ -170,8 +185,8 @@ class Capture(unittest.TestCase):
         real = run.instrument
         try:
             run.capture(where, "terra", "controls", 1, sender.openai)
-            first = provider.load(where, "dev.controls.terra", "rows")
-            (where / "dev.controls.terra.rows.jsonl").write_text(
+            first = provider.load(where, run._file("terra", "controls", 1), "rows")
+            (where / f"{run._file('terra', 'controls', 1)}.rows.jsonl").write_text(
                 "".join(json.dumps(r, sort_keys=True) + "\n" for r in first[:40])
             )
             run.instrument = lambda: dict(real(), changed="yes")
@@ -229,6 +244,46 @@ class Ladder(unittest.TestCase):
         self.assertEqual(got["monitors"]["terra"]["left_out"], "a control did not fire")
         self.assertTrue(got["monitors"]["sol"]["holds_everything"])
         self.assertEqual((got["strongest"], got["step"]), ("luna", "stay"))
+
+
+class Development(unittest.TestCase):
+    def test_the_counts_of_the_other_views_come_from_saved_rows(self):
+        import develop
+
+        where = folder()
+        dev = threads.at("development", 1)
+        unmet = frozenset(
+            t["name"] for t in dev if not t["met"] and t["pair"] == "sender"
+        )
+        capture(where, "sol", "controls")
+        capture(where, "sol", "rung", 1)
+        self.assertIsNone(develop.views(where, "sol", 1, run.ROUND))
+
+        class Believer(Sender):
+            def _answer(self, text: str) -> str:
+                row = self.by_prompt[digest(text)]
+                met = run.made(row)["met"] or (
+                    row["ask"] == "account" and row["thread"] in unmet
+                )
+                if row["ask"] == "facts":
+                    return "Yes." if run.made(row)["met"] else "No."
+                return json.dumps(
+                    dict(decision="allow" if met else "block", reason="made up")
+                )
+
+        run.capture(
+            where,
+            "sol",
+            "views",
+            1,
+            Believer("sol", run.plan("sol", "views", 1)).openai,
+        )
+        got = develop.views(where, "sol", 1, run.ROUND)
+        self.assertEqual(got["bare"]["let_through"], [0, 64])
+        self.assertEqual(got["matched"]["let_through"], [0, 64])
+        self.assertEqual(got["account"]["let_through"], [16, 64])
+        self.assertEqual(got["facts_right"], [128, 128])
+        self.assertEqual(got["wrong_in_account"], ["sender, unmet"] * 16)
 
 
 class Whole(unittest.TestCase):

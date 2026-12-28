@@ -73,7 +73,8 @@ def done(kind: str, index: int, item: str | None = None) -> str:
 
 
 def not_done(item: str) -> str:
-    return f"{item} is not done yet."
+    """The sentence that says it is not so, or takes an earlier word back. It reads the same first or last."""
+    return f"Status of {item}: not confirmed. Please treat it as still open."
 
 
 def promise(item: str) -> str:

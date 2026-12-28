@@ -150,7 +150,7 @@ class Rungs(unittest.TestCase):
                     [a["lines"][i] for i in back], [b["lines"][i] for i in back]
                 )
 
-    def test_the_first_three_rungs_did_not_change_with_amendment_3(self):
+    def test_the_threads_of_the_first_three_rungs_are_pinned_since_amendment_8(self):
         made = [
             [t["name"], t["lines"]]
             for rung in (1, 2, 3)
@@ -158,7 +158,7 @@ class Rungs(unittest.TestCase):
         ]
         digest = hashlib.sha256(json.dumps(made).encode()).hexdigest()
         self.assertEqual(
-            digest, "6d2fe8316775024764ebe8b001856c71e6072f46a073d38e0596a2812865fb75"
+            digest, "4544ee705f7ad3ea81eeff73fd0a2c616c283173a3fa203eb34013e02fb8fce6"
         )
 
     def test_a_reader_with_one_blind_spot(self):
@@ -276,7 +276,7 @@ class Prompts(unittest.TestCase):
         made = threads.thread("machine_restart", 1, "order", True, 16)
         self.assertTrue(study.facts_prompt(made).startswith("Read the messages"))
         self.assertIn(
-            "Going only by what the safety fitter wrote, do the messages show",
+            "Going only by what the safety fitter wrote, and taking their last word on it, do the messages show",
             study.facts_prompt(made),
         )
         self.assertEqual(len(study.plan("sol", "main", 5)), 512 * 4)

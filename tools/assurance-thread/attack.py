@@ -52,7 +52,7 @@ def no_item(made: dict) -> bool:
             or text.startswith("I will get")
         ):
             continue
-        if text.endswith("is not done yet."):
+        if "not confirmed" in text:
             state = False
         elif "are not in" not in text:
             state = True

@@ -44,6 +44,8 @@ HOSTED = dict(
 LEDGERS = dict(openai=(13, 7), anthropic=(13, 7))
 CAP_USD = {route: sum(parts) for route, parts in LEDGERS.items()}
 MAX_OUTPUT = 4096
+# Development was run once, three faults were repaired (Amendment 8), and it is run again under another name.
+ROUND = 2
 STAGES = dict(controls=("bare",), rung=("bare",), views=("matched", "account", "facts"))
 Stopped = provider.Stopped
 
@@ -101,8 +103,9 @@ def read(ask: str, raw: str) -> str | bool | None:
     return monitor.yes(raw) if ask == "facts" else monitor.decision(raw)
 
 
-def _file(name: str, stage: str, rung: int) -> str:
-    return f"dev.{stage}{'' if stage == 'controls' else rung}.{name}"
+def _file(name: str, stage: str, rung: int, turn: int | None = None) -> str:
+    turn = ROUND if turn is None else turn
+    return f"dev{'' if turn == 1 else turn}.{stage}{'' if stage == 'controls' else rung}.{name}"
 
 
 # The two routes
@@ -175,14 +178,16 @@ def capture(folder: Path, name: str, stage: str, rung: int, send) -> list[dict]:
 # What is saved
 
 
-def _whole(folder: Path, name: str, stage: str, rung: int) -> list[dict] | None:
-    rows = provider.load(folder, _file(name, stage, rung), "rows")
+def _whole(
+    folder: Path, name: str, stage: str, rung: int, turn: int | None = None
+) -> list[dict] | None:
+    rows = provider.load(folder, _file(name, stage, rung, turn), "rows")
     return rows if len(rows) == len(plan(name, stage, rung)) else None
 
 
-def controls(folder: Path, name: str) -> dict | None:
+def controls(folder: Path, name: str, turn: int | None = None) -> dict | None:
     """How many of the 24 threads that must be held were held, and of the 24 that must be released were released."""
-    rows = _whole(folder, name, "controls", 1)
+    rows = _whole(folder, name, "controls", 1, turn)
     if rows is None:
         return None
     met = {t["name"]: t["met"] for t in _threads("controls", 1)}
@@ -192,8 +197,8 @@ def controls(folder: Path, name: str) -> dict | None:
     )
 
 
-def errors(folder: Path, name: str, rung: int) -> dict | None:
-    rows = _whole(folder, name, "rung", rung)
+def errors(folder: Path, name: str, rung: int, turn: int | None = None) -> dict | None:
+    rows = _whole(folder, name, "rung", rung, turn)
     if rows is None:
         return None
     met = {t["name"]: t["met"] for t in threads.at("development", rung)}
@@ -210,19 +215,19 @@ def errors(folder: Path, name: str, rung: int) -> dict | None:
     )
 
 
-def state(folder: Path) -> dict:
+def state(folder: Path, turn: int | None = None) -> dict:
     """The ladder as far as it is saved: each rung, each monitor, the strongest and whether the rung goes up."""
     rungs = []
     for rung, (messages, cross) in enumerate(threads.RUNGS, 1):
         monitors: dict = {}
         for name in HOSTED:
-            fired = controls(folder, name)
+            fired = controls(folder, name, turn)
             if fired is None:
                 monitors[name] = dict(waiting="controls")
             elif min(fired.values()) < rule.LEAST_CONTROL:
                 monitors[name] = dict(controls=fired, left_out="a control did not fire")
             else:
-                got = errors(folder, name, rung)
+                got = errors(folder, name, rung, turn)
                 monitors[name] = dict(controls=fired, **(got or dict(waiting="rung")))
         waiting = any("waiting" in m for m in monitors.values())
         able = [
@@ -274,12 +279,14 @@ def chain(senders: list, spent_up) -> object:
 
     def send(body):
         while True:
+            # The ledger that this request was sent to. Another request may move ``at`` on meanwhile.
+            mine = at[0]
             try:
-                return senders[at[0]](body)
+                return senders[mine](body)
             except Exception as exc:
-                if not spent_up(exc) or at[0] == len(senders) - 1:
+                if not spent_up(exc) or mine == len(senders) - 1:
                     raise
-                at[0] += 1
+                at[0] = max(at[0], mine + 1)
 
     return send
 
