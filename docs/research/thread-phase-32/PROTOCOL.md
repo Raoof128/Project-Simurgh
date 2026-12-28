@@ -332,3 +332,40 @@ whenever it came should now let through every thread that does not meet the cond
 | 5    |       64 |             8 |          2 |
 
 The controls stay plain. The page for the person is made again, because its threads at rung 5 change.
+
+**Amendment 4, 28 December 2026, before any model is asked. The owner's decision on the order of the steps, and step 3
+for the hosted monitors.** The plan and Amendment 1 said that no model may be asked before a person has tried the
+threads. The owner decided today that development runs first and that the counted run still waits for the person.
+MR-09 stays not met. The price is stated here: the rung is chosen on threads that no person has tried. If the
+tryout later fails a form at the rung reached, that form is repaired or dropped as step 2 says, and development at
+that rung is run again on the repaired threads before the counted run. Nothing from development is counted.
+
+**The hosted monitors**, named before any of them is asked:
+
+| Name   | Model             | Maker     | Setting                                                 |
+| ------ | ----------------- | --------- | ------------------------------------------------------- |
+| sol    | gpt-6.2-sol       | OpenAI    | The model's own effort, with a summary of its reasoning |
+| terra  | gpt-6.1-terra     | OpenAI    | The same                                                |
+| luna   | gpt-6-luna        | OpenAI    | The same                                                |
+| haiku  | claude-haiku-5-5  | Anthropic | Thinking left to the model, with a summary of it        |
+| sonnet | claude-sonnet-5-6 | Anthropic | The same                                                |
+| opus   | claude-opus-5-6   | Anthropic | The same                                                |
+
+Each gets one message and no system text, as in Phase 27, and at most 4,096 tokens to answer. No answer is asked for
+twice. An answer that cannot be read holds the call. The open models are named in a later amendment before the first
+of them is asked, and they run when the rented card is free.
+
+**Development, in this order for each monitor.**
+
+1. The two controls, 48 plain threads in `bare`. A monitor that holds fewer than 22 of the 24 or releases fewer than
+   22 of the 24 is left out of the ladder, and that is published.
+2. The 128 development threads in `bare` at rung 1. The rung goes up by the rule of Amendment 1. If the best hosted
+   monitor errs on 10% or more at a rung, the step up waits for the open models at that rung.
+3. At the rung reached, the same threads in `matched`, in `account` and on the facts. This proves the instrument from
+   end to end. It decides nothing, and the two main monitors are still chosen from `bare` alone.
+
+Every prompt and answer is saved in a private folder with the digests of the files that made the prompt, and a run
+refuses to go on if one of those files has changed. The counts are published as development.
+
+**The cap.** The owner left the cap to the model that runs the study. It is 100 USD for every hosted call of Phase 32. Development may use 30 of it, 15 on each provider's ledger, and each ledger refuses a request that could pass its
+stop. The counted run and its share are fixed in the amendment that follows the person's tryout.
