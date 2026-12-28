@@ -87,7 +87,7 @@ shown by the rule in the plan.
 1. A [second reader](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) agreed on 57 of 60 reason labels. Preserve the three disagreements.
 2. The [packs](docs/research/monitor-phase-27/README.md#check-it) are published since 28 December. Ask someone outside the project to replay them.
 3. Make the task harder for strong monitors, for example with a log that is incomplete or late.
-4. Finish the [panel of eight more monitors](docs/research/monitor-phase-27/PANEL.md). Three from Anthropic and one open model have answered every call. Four open models have not run, and nothing is published until they have.
+4. Done on 28 December: the [panel](docs/research/monitor-phase-27/PANEL_RESULTS.md). Five of eight monitors answered every call and all five were at the ceiling. Two open models ran out of time and one did not start.
 
 ## Phase 26 · A false record or a late one · 26 December 2026
 

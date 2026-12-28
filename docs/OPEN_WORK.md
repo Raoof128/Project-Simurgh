@@ -11,8 +11,8 @@ leaves independent tasks and fresh live calls open. The separate [Phase 29 reade
 and [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md) remain pending. The
 [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
 The packs of [Phase 27](research/monitor-phase-27/README.md#check-it), [Phase 28](research/blocked-phase-28/README.md#check-it) and
-[Phase 31](research/seat-phase-31/README.md#check-it) are published, and nobody outside the project has rerun them. Four of the eight
-monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL.md) have not run. [Three defects](research/OUTSIDE_REVIEW_20_27.md) that the
+[Phase 31](research/seat-phase-31/README.md#check-it) are published, and nobody outside the project has rerun them. Three of the eight
+monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers, and its pack has not been rerun outside. [Three defects](research/OUTSIDE_REVIEW_20_27.md) that the
 outside reader named are not fixed.
 
 ## Open work

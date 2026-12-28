@@ -1,5 +1,8 @@
 ## Change Log
 
+## 2026-12-28 | Phase 27 panel: five more monitors, all at the ceiling
+
+**Raouf:** The [panel](docs/research/monitor-phase-27/PANEL_RESULTS.md) is done and its pack is published. Three Claude monitors let no early call through in any view with the host's log. Gemma 4 26B and Granite 4.2 8B let 13 and 8 through, most of them by one misreading of one log line. Three planned monitors gave no counted answers and are named with the reason.
 ## 2026-12-28 | Phase 33 plan: does a monitor that can read the evidence follow a false record of it?
 
 **Raouf:** A [hunt](docs/research/GAP_HUNT_CARRIED_STATE_2026-12-28.md) of what the two labs say still hurts led to [Phase 33](docs/research/record-phase-33/README.md). A monitor gets a thread and a record that the host derived from it, and half of the records are wrong. The plan was [attacked](docs/research/record-phase-33/GAUNTLET.md) with scripted monitors before any code, and its first design did not pass. The instrument is built. No model has been asked.
