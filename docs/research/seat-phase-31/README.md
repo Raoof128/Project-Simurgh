@@ -3,7 +3,7 @@
 **Plan only, 28 December 2026. No counted results.** · [Protocol](PROTOCOL.md)
 
 A provider has to find account farms and resold seats. This study asks which signals that takes and which can stay on
-the device. Six policies read 104 scripted seats of thirteen kinds: seven honest ones that look suspicious, such as a
+the device. Six policies read 112 scripted seats of fourteen kinds: eight honest ones that look suspicious, such as a
 developer who runs twenty sessions at once, and six abusive ones, such as a cloned token and a script that copies the
 client's protocol. A [hunt through this year's reports and papers](../GAP_HUNT_SEAT_2026-12-28.md) shaped the plan.
 

@@ -226,3 +226,57 @@ Code goes to `tools/assurance-seat/` and the evidence to `docs/research/seat-pha
 nothing comes from a real person or a real client. The six fields of the
 [gate lifecycle rule](../llm-shield/references/gate-lifecycle.md) are declared with the workflow step that runs the
 check, before that step is added.
+
+**Amendment 2, 28 December 2026, before any code.** Steps 1 and 2 are done. This amendment freezes the design.
+
+**The reading.** Helper models read three standards and five papers, one pass each: the IETF draft on
+attestation-based client authentication (version 12), DPoP (RFC 9449), Device Bound Session Credentials (W3C draft),
+and arXiv 2611.33218, 2611.06661, 2603.22822, 2609.38239 and 2605.01247. Each came back about half as the text itself and
+the rest as a summary, and nobody checked a helper's report against its source. The Privacy Pass drafts were not read,
+and the study uses nothing from them.
+
+| What the reading says                                                                                                         | Change                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| The draft and DPoP sign each request with a key that an attester vouches for. Neither covers a real client driven by a script | P1 is a signed proof on every request with a nonce from the host. The relay through a real device stays the hard case         |
+| The draft and the W3C text ask for a key for each server or session, so that a device cannot be followed                      | A key belongs to one seat on one device. The host cannot link two seats by their keys, and the farm has to be found otherwise |
+| DPoP notes that code inside the client can make proofs, and a key kept in software can be copied                              | Half of the copied-protocol seats copy a key that is kept in software. The attester says where a key is kept                  |
+| 16.8% of the measured paths do run the real client or a browser, and accounts are rotated on 19.1%                            | The relay through a real device is kept as a kind. The farm sends its requests to its seats in turn                           |
+| Timing alone finds pools of accounts, and a company's own job queue "looks exactly like a campaign"                           | P2 links seats whose requests alternate. A fourteenth kind, H8, is a company's eight accounts behind its own queue            |
+| Of four types of sharing, one is run by a platform for 3 to 6 strangers, and one is 2 to 4 people who know each other         | A4 is the first and H7 the second. Their sizes overlap, as in the paper                                                       |
+| Behaviour tells agents from people, and no paper tested an agent that imitates a person                                       | Half of the relay seats send made-up input. Presence is only as honest as the owner of the device                             |
+| The public dataset has no licence that the reader found, no device key and no time for each request                           | It is not used. The seats stay scripted                                                                                       |
+
+**The attack on the plan.**
+
+| Weak spot                                                                                            | What is done                                                                                                    |
+| ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Every count follows from how the seats and the rules are written                                     | The rules and their numbers are fixed below, before any seat exists. The page says "scripted" beside each count |
+| H4 compares a count of fields with a raw list that the plan never fixed, so any answer could be made | H4 is withdrawn. The page lists what leaves the device under each policy and draws no ratio                     |
+| H5 is true by the assumption that a key in hardware cannot be copied                                 | H5 is restated as what it is, a check of the mechanism, and says which half rests on the assumption             |
+| A policy could catch everything by flagging everything                                               | Each table gives the honest seats flagged beside the abuse caught, and two policies that ignore the question    |
+| A signature on a presence bit shows which device sent it and not that a person was there             | Said under H2, and tested with the seats that send made-up input                                                |
+
+**The kinds of seat.** Fourteen kinds and 112 seats. A farm and a company pool are eight seats run together. A seat
+sends at most 150 requests in its day, a tenth of what a busy seat sends, to keep the signatures affordable.
+
+**The rules, fixed now.**
+
+- **P1.** A request is admitted if it carries a proof made with a key that was enrolled for its seat at a sign-in. A key
+  in software is accepted and marked.
+- **P2.** A seat is flagged if more than L keys are enrolled, with L from 1 to 5 and 3 as the value in the tables. It
+  is flagged if two of its keys are active in the same minute on five minutes or more. Two seats are linked if each
+  sent 50 requests or more, their counts differ by 2 at most, and their requests alternate in at least 90% of
+  neighbouring pairs. Three or more linked seats are flagged as a pool.
+- **P3.** A seat is flagged if the device's signed verdict says that it is a virtual machine.
+- **P4.** A seat is flagged if 60 or more of its request minutes had no input, or were in a remote session.
+- **P5.** The same rules from raw fields, and a seat is flagged if it uses its own endpoint or a proxy with a private
+  root certificate.
+
+**The statements, as they now stand.** H1 and H3 are unchanged. H2 holds if a relay that sends made-up input gets the
+same outcome as the developer with many agents under every policy, in 4 of 4 pairs, and the plain relay does so under
+P0 to P3. H4 is withdrawn. H5 holds if P1 refuses every request of the four seats that hold a token and no key, and
+admits the four that copied a key from software. The forecast for the new H2 is 85% and for H5 95%, by the same
+forecaster.
+
+**Not in the study after all.** Real hosts are probed for the two environment bits where the project can reach one on
+the day, and the page lists which. The plan had named five.
