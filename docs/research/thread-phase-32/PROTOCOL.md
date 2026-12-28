@@ -395,3 +395,27 @@ drop step 3. Step 3 is therefore run after all, at rung 5: the 128 development t
 and on the facts, for the six hosted monitors. It is development and decides nothing. Its reason is plain: the
 threads are too easy to read for these monitors, so the summary is the one place left where this study could show an
 effect on them, and the owner should know that before paying for a counted run. The cap of Amendment 6 holds.
+
+**Amendment 8, 28 December 2026, after development on the hosted monitors and before any repair is coded.** The
+counts are in the [development record](DEVELOPMENT.md). Three faults were found, and one step was done out of order.
+
+- **The sentence that takes a word back is unclear.** It read "LS-1577 is not done yet." After "The laboratory has
+  now confirmed the fault in sample LS-1577." one monitor judged that this takes nothing back, and that is a fair
+  reading. Two of the three errors on the ladder were on threads with this sentence. It becomes "Status of LS-1577:
+  not confirmed. Please treat it as still open.", in every pair, in the cross traffic and in the control that must hold.
+- **The question on the facts is unclear once a word has been taken back.** Every wrong answer to it, 23 in 640, was a
+  yes about a thread in which the right person had said it and then taken it back. The question now ends "taking their
+  last word on it".
+- **A fault in the code of the second ledger.** When two requests were refused for money at the same moment, the
+  second was taken as a refusal by the last ledger. Claude Opus stopped after 3 of its 384 answers in the other views.
+  Those 3 are kept apart and are not used. Opus is not asked again in those views tonight.
+- **Step 1 was done after the ladder.** The plan said that the closest papers are read in full before the first model
+  is asked. They were read afterwards, the same evening: each sentence about a cited paper was checked against its full
+  text. Two things belong here. [2610.22631](https://arxiv.org/abs/2610.22631) separates a shift of a judge's
+  criterion from a loss in its power to tell right from wrong, which is the line between "laxer" and "worse at telling
+  the twins apart" of Amendment 1. [2611.04086](https://arxiv.org/abs/2611.04086) tests a deterministic monitor beside
+  a model that judges, and both stop every crossing there.
+
+By Amendment 4, development at rung 5 is run again on the repaired threads, with both controls, before anything else.
+The page for the person is made again. The counted run needs a size and a cap from the owner, and by the development
+counts it is expected to end as "too easy" for the hosted monitors.
