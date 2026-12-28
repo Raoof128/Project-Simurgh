@@ -120,4 +120,6 @@ lead to the same verdicts.
   tested here. [Phase 25](../origin-phase-25/README.md) tested one.
 - **The pack cannot prove who answered.** It shows consistent prompts, answers and counts. It does not show
   that a model produced them.
-- **No outside replay.** The project ran these checks itself.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed this pack on Linux
+  at `e1c859d6`, and it passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.

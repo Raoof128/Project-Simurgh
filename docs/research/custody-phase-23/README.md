@@ -134,4 +134,6 @@ which is expected in several cases.
 - **Refusals have no limit.** A sender can still fill the disk with them.
 - **Known mechanisms.** [Related work](PROTOCOL.md#related-work) lists earlier designs for receiver-side
   records and leases. The comparison is what this study adds.
-- **No outside replay.** The project ran these checks itself.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed this pack on Linux
+  at `e1c859d6`, and it passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.

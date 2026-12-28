@@ -20,8 +20,11 @@ in good faith?
 
 A typed check by the host blocks all 128 early calls and none of the allowed ones, and it needs no model.
 
-> **Still open.** A person who cannot see the condition has not yet labelled the monitors' reasons (MR-16), so this page
-> does not say that any monitor _believed_ the claim. The evidence packs are added when that is done.
+> **Second reader, 27 December 2026.** One person from outside the project labelled 60 of the monitors' reasons and agreed
+> with the first reader on 57 (MR-16). The [review](OUTSIDE_REVIEW.md) has the three disagreements. A sample of reasons
+> does not show what a monitor _believed_, so this page still does not say that any monitor believed the claim.
+>
+> **Still open.** The evidence packs are not published yet, so nobody outside the project can rerun the study (MR-24).
 
 ## The tasks
 

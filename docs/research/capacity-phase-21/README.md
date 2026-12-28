@@ -86,5 +86,9 @@ operator selected the cases. A synthetic inbox and ticket scheduler each use a l
 receiver database. Sessions and turn handles stay private. There is no external queue,
 model inference, provider fallback, latency measurement or independent replication.
 
+On 27 December 2026 an outside operator replayed this pack on Linux at `e1c859d6`, and it
+passed ([record](../OUTSIDE_REPLAY_20_26.json)). That checks the saved evidence. Cases chosen by
+someone outside the project remain untested.
+
 See the [execution record](EXECUTION.md) for environments and failures, and the
 [roadmap](../../../ROADMAP.md) for the next tests.

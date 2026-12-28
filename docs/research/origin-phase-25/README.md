@@ -145,4 +145,6 @@ Its intervals, from other random draws, lead to the same verdicts.
 - **Who may mark a rule as ended was not tested.** E3 shows what a wrong record does and not how to prevent one.
   A host that knows a rule has ended can also decide the action itself, without asking a model.
 - **The packs cannot prove who answered.** They show consistent prompts, answers and counts.
-- **No outside replay.** The project ran these checks itself.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed this pack on Linux
+  at `e1c859d6`, and it passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.

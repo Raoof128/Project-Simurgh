@@ -20,6 +20,16 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Audit of Phases 19 to 30: front pages brought up to date
+
+**Raouf:**
+
+- **Scope:** the study pages of Phases 20 to 28 and `ROADMAP.md`, on the local branch `audit/phases-19-30` from `4c5b5c66`. No plan, pack, saved answer or code changed. Phases 29 and 30 were read and not edited, because another session was working on Phase 30 at the time.
+- **Checked:** all 12 replays of Phases 20 to 26 pass at `4c5b5c66` on macOS. Of the 32 Phase 19 packs, 31 verify there and 19d refuses off Linux, as its page says. The tests of Phases 27 to 30 pass (128, 111, 72 and 12, and 114 with 5 skipped for the optional Inspect install), with 147 maintenance tests and 106 Explorer tests.
+- **Fixed:** the Phase 27 page still said that nobody had labelled the reasons, and the Phase 28 page that nobody from outside had tried the jobs or labelled. Both now give the outside reader's result and what is still open. The Phase 28 page now names the rules that only the cancelled counted run could have met, and the control that fired in 14 of 16 jobs where the plan asks for 90%. Nine pages of Phases 20 to 26 said that nobody outside had replayed them. They now give the replay of 27 December and say that new tasks and new model calls are still open. The Phase 20 page gives the denominator of its 48 cases. The roadmap has Phase 23 in date order, one style of heading, and Phase 26's first next step marked as done in Phase 27.
+- **Verification:** prettier and the prose linter are clean on the changed pages, 200 local links resolve, and the tests of Phases 22, 23, 27 and 28 that read these pages pass with the maintenance and Explorer tests.
+- **Follow-ups:** publish the Phase 27 packs and the Phase 28 saved jobs. Three Phase 30 files fail the prettier check that the quality gate runs. Phases 29 and 30 have no workflow of their own, and Phases 27 to 30 have no pull request, so the quality gate has not run on them. An amendment should record the second reader in the Phase 27 and 28 plans.
+
 ### 2026-12-28 · Phase 30 hosted engineering follow-up
 
 The owner requested OpenAI and Anthropic tests. The [pre-run settings](docs/research/visibility-phase-30/HOSTED.md#scope-fixed-before-inference) were pushed at `c8697f69` before inference. The six settings used only the 24 excluded public assignments. The [receipt](docs/research/visibility-phase-30/hosted-evidence.json) records 210 calls and 144 outcomes. The operator replay matched both private journals, with an estimated US$0.24388495 charge and no retries. No original provider text or credentials are stored here. All 15 invalid decisions and nine clarification requests remain visible in the totals. The four length controls and independent 36-job human pilot remain open.

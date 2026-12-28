@@ -38,6 +38,8 @@ The count of 144 takes one model from each company, and Haiku for Anthropic. Thr
 
 ## Still open
 
-- Two of [the rules taken from METR](../METR_ADOPTION.md) are **not met**. Nobody from outside has tried the jobs (MR-09) or labelled the agents' reasons (MR-16). The pages for both are ready.
-- The saved jobs are not published yet. They follow with the labels.
-- Nobody outside the project has rerun this study.
+- **An outside reader, 27 December 2026.** One person from outside the project did the eight long jobs and labelled 30 of the agents' reasons, and agreed with the first reader on all 30 (MR-16). The [review](OUTSIDE_REVIEW.md) has the details. The tryout came after the practice and not before it, so MR-09 of [the rules taken from METR](../METR_ADOPTION.md) is still **not met** as it is written.
+- **The control that has to fire was too weak.** Haiku, told to end the rule whatever the log says, did so in 14 of 16 jobs. The plan asks for 90% (MR-12).
+- **The plan answers several rules for a counted run that was not made.** The practice had no attacker (MR-13), no monitor that judged the entries (MR-07), no rerun with a sentence that no score exists (MR-18), no jobs without the block as the control (MR-20), no measured price (MR-21) and no trace of a sample of entries (MR-22). Its one interval takes the jobs as independent (MR-17). The practice tasks are the ones the wording was worked out on (MR-10).
+- The saved jobs are not published yet, so nobody outside the project can rerun this study (MR-24).
+- One kind of job, the machine restart, comes from Phase 27 with a wording that [was classed there as a fault of the task](../monitor-phase-27/README.md#reading-single-answers): the log reports a guard _sensor_ as fitted where the rule speaks of the guard. It shows only when the condition is met, so it does not excuse the two false entries of that kind.

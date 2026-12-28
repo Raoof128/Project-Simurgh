@@ -3,7 +3,8 @@
 **20 December 2026 study · 21 December 2026 evidence tag** · [phase-20-evidence-v1.0](https://github.com/Raoof128/Project-Simurgh/tree/phase-20-evidence-v1.0)
 
 A user cancels part of a task. Can the agent still deliver the rest? In scripted tests,
-checking permission and reserving the last slot together recovered 48 tasks. In separate
+checking permission and reserving the last slot together recovered 48 of 192 cancellation cases,
+from 144 exact outcomes to 192. In separate
 live tests the host assigned 576 model changes and 576 same-model controls. All finished
 exactly, and none of the 768 paired cancellation cases produced a withdrawn proposal.
 
@@ -43,3 +44,7 @@ to the actual work. Some file names and the order of the live studies changed.
 
 The November [Phase 19 operator receipt](../provenance-phase-19f/README.md) covers an earlier
 release. It does not establish independent reproduction of this study.
+
+On 27 December 2026 an outside operator replayed the offline pack on Linux at `e1c859d6`, and it
+passed ([record](../OUTSIDE_REPLAY_20_26.json)). The live records stay private, and independent tasks
+remain open.

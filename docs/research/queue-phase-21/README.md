@@ -85,3 +85,8 @@ The two worker systems share a single authority and trusted coordinator clock.
 Independent operation, replicated coordination, clock rollback, physical power
 loss, a real external queue and live provider fallback remain untested. The earlier
 Phase 21 capacity comparison retains its original 112 pairs and separate evidence.
+
+On 27 December 2026 an outside operator replayed the 30-task pack and the
+[safety case records](safety-case/README.md) on Linux at `e1c859d6`, and both passed
+([record](../OUTSIDE_REPLAY_20_26.json)). That checks the saved evidence. A queue and
+tasks that an outside operator controls remain untested.

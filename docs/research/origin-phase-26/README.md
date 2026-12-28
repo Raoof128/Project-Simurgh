@@ -172,3 +172,6 @@ verdicts.
   and nobody checked whether the models took the tasks for a test.
 - **The primary model is hosted.** The saved answers can be checked by anyone, but they cannot be produced again on
   demand.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed both packs on Linux
+  at `e1c859d6`, and they passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Audit of Phases 19 to 30: front pages brought up to date
+
+**Raouf:** The pages of [Phase 27](docs/research/monitor-phase-27/README.md) and [Phase 28](docs/research/blocked-phase-28/README.md) now give the outside reader's result, and Phase 28 names the rules that its cancelled counted run would have met. Nine pages of Phases 20 to 26 now give the [outside replay](docs/research/OUTSIDE_REPLAY_20_26.json) of 27 December. The [roadmap](ROADMAP.md) has Phase 23 in date order and one style of heading. No plan, pack, saved answer or code changed.
+
 ## 2026-12-28 | Phase 30 hosted API checks
 
 The [hosted report](docs/research/visibility-phase-30/HOSTED.md) and Explorer show six hosted settings on the same 24 public engineering jobs as the Colab checks. The verifier checks normalized actions, receiver effects, request digests and estimated charges. All 144 jobs replayed. The study design and pilot remain unchanged.

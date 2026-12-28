@@ -149,4 +149,6 @@ python3.12 -B -m unittest discover -s tools/assurance-openai-live/tests -v
   default sampling.
 - **The pack cannot prove who answered.** It shows the model name that the provider returned. Response
   identifiers and the ledger are private.
-- **No outside replay.** The project ran these checks itself.
+- **One outside replay of the saved evidence.** On 27 December 2026 an outside operator replayed this pack on Linux
+  at `e1c859d6`, and it passed ([record](../OUTSIDE_REPLAY_20_26.json)). Nobody outside the project has run new
+  tasks or new model calls.
