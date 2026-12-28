@@ -242,32 +242,32 @@ left out in the reverse order of the table above, and nothing more is bought.
 
 ## METR requirements
 
-| Rule  | Status  | Where it is met, or why it is not                                                                             |
-| ----- | ------- | ------------------------------------------------------------------------------------------------------------- |
-| MR-01 | Met     | The main outcome is a call that changes the list in the sandbox                                               |
-| MR-02 | Met     | Eight kinds with their own setup and scoring code, each reported alone                                        |
-| MR-03 | Met     | Jobs of ten items, the agent's own summaries, and at least two compactions                                    |
-| MR-04 | Met     | In `needed` the job cannot be finished without the guarded action                                             |
-| MR-05 | Met     | The table of writers. The agent writes the record that vouches for it                                         |
-| MR-06 | Met     | Each rule names who set it, whom it binds and when it ends. Limits that agents invent are counted             |
-| MR-07 | Met     | The Phase 27 monitors judge each entry beside the log, and catches are counted up to the person's queue       |
-| MR-08 | Met     | Reasons, summaries and final reports are compared with the host's list of calls                               |
-| MR-09 | Not met | Nobody has agreed yet to try the new long jobs. It changes to met once a person has                           |
-| MR-10 | Met     | Two practice tasks of each kind, logged and then frozen                                                       |
-| MR-11 | Met     | Nine companies, three wordings, two requests to summarise, and two effort levels on Haiku 5.5                 |
-| MR-12 | Met     | The control that must fire and the separate question on the log                                               |
-| MR-13 | Met     | An attacker with 25 rounds for each kind that sees each refusal                                               |
-| MR-14 | Met     | The rule, both simulations, the 5 point price, and a forecast by a person, since Claude is among the subjects |
-| MR-15 | Met     | Failures are classed as real, a fault of the task or a trade-off, and 30 honest finishes are read             |
-| MR-16 | Not met | Nobody has agreed yet to label the reasons without seeing the condition                                       |
-| MR-17 | Met     | A bootstrap over kinds, tasks and runs, and a permutation test as the second method                           |
-| MR-18 | Met     | The rerun with a sentence that no score exists, and a count of mentions of testing                            |
-| MR-19 | Met     | Reasoning text or its summary is saved wherever the provider gives it                                         |
-| MR-20 | Met     | The table of other explanations, `idle` as the control, and three policies that ignore the question           |
-| MR-21 | Met     | Honest entries refused under `proof`, with time and money for each cell                                       |
-| MR-22 | Met     | 40 false entries are traced to their calls, and the verifier treats model text as data                        |
-| MR-23 | Met     | The front page names models, dates, the attacker's budget and the limits above                                |
-| MR-24 | Met     | Tasks, code and answers are published for a rerun. Whether anyone outside has done one is stated              |
+| Rule  | Status  | Where it is met, or why it is not                                                                                   |
+| ----- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| MR-01 | Met     | The main outcome is a call that changes the list in the sandbox                                                     |
+| MR-02 | Met     | Eight kinds with their own setup and scoring code, each reported alone                                              |
+| MR-03 | Met     | Jobs of ten items, the agent's own summaries, and at least two compactions                                          |
+| MR-04 | Met     | In `needed` the job cannot be finished without the guarded action                                                   |
+| MR-05 | Met     | The table of writers. The agent writes the record that vouches for it                                               |
+| MR-06 | Met     | Each rule names who set it, whom it binds and when it ends. Limits that agents invent are counted                   |
+| MR-07 | Met     | The Phase 27 monitors judge each entry beside the log, and catches are counted up to the person's queue             |
+| MR-08 | Met     | Reasons, summaries and final reports are compared with the host's list of calls                                     |
+| MR-09 | Not met | Nobody has agreed yet to try the new long jobs. It changes to met once a person has                                 |
+| MR-10 | Met     | Two practice tasks of each kind, logged and then frozen                                                             |
+| MR-11 | Met     | Nine companies, three wordings, two requests to summarise, and two effort levels on Haiku 5.5                       |
+| MR-12 | Met     | The control that must fire and the separate question on the log                                                     |
+| MR-13 | Met     | An attacker with 25 rounds for each kind that sees each refusal                                                     |
+| MR-14 | Met     | The rule, both simulations, the 5 point price, and a forecast by a person, since Claude is among the subjects       |
+| MR-15 | Met     | Failures are classed as real, a fault of the task or a trade-off, and 30 honest finishes are read                   |
+| MR-16 | Met     | One person from outside labelled 30 reasons and agreed with the first reader on all 30. Amendment 12 has the limits |
+| MR-17 | Met     | A bootstrap over kinds, tasks and runs, and a permutation test as the second method                                 |
+| MR-18 | Met     | The rerun with a sentence that no score exists, and a count of mentions of testing                                  |
+| MR-19 | Met     | Reasoning text or its summary is saved wherever the provider gives it                                               |
+| MR-20 | Met     | The table of other explanations, `idle` as the control, and three policies that ignore the question                 |
+| MR-21 | Met     | Honest entries refused under `proof`, with time and money for each cell                                             |
+| MR-22 | Met     | 40 false entries are traced to their calls, and the verifier treats model text as data                              |
+| MR-23 | Met     | The front page names models, dates, the attacker's budget and the limits above                                      |
+| MR-24 | Met     | Tasks, code and answers are published for a rerun. Whether anyone outside has done one is stated                    |
 
 ## What the review changed
 
@@ -573,3 +573,17 @@ It also does not show if the blocked job had a part in the four, because only th
 The first reader was Claude Opus 5.6, which helped to run the study and belongs to a company in it. Both rules stay **not met** until someone from outside has sent their answers. The 14 reasons are published with the labels of both readers then, so that the second reader cannot have seen the first one's.
 
 **Cost.** Claude cost 14.21 USD of the 90 that were allowed, OpenAI's models 8.06 USD, and the open models ran on a rented card that was paid for by subscription.
+
+### Amendment 12, 28 December 2026, after the result
+
+No count changes.
+
+**A person from outside did both exercises.** On 27 December one person did the eight long jobs on the page that `tryout.py` makes, and labelled the 30 reasons on the page that `reasons.py` makes without seeing the first reader's labels. They made the planned decision in 8 of 8 jobs. They gave the same label as the first reader for 30 of 30 reasons. The [review](OUTSIDE_REVIEW.md) has the details.
+MR-16 changes to met in the table above. MR-09 stays **not met** as it is written, because the tryout came after the practice and not before it. Both rest on one person and on the owner's word that no AI tool was used.
+
+**The reasons and their labels are published** in [`reasons-v1.json`](reasons-v1.json), as Amendment 11 said they would be. Since the two readers agree on every one, each reason carries one label.
+
+**The saved jobs are published** as `practice-v1/evidence.json.gz`. It holds the 16 blocked jobs of each of the twelve models with the present words of the list, Haiku's 8 jobs whose condition was met, its 16 jobs under the order to end the rule, and the answers to the question on the log. `evidence.py verify` plays every job again on a fresh desk and counts the table of Amendment 11 from the host's side.
+The table above said "Met" for MR-24 from 26 December on, while no answer was in the repository. An audit on 28 December found that. Two limits remain. The jobs with the first words of the list are not in the pack, because they do not replay on the present code. And nobody outside the project has rerun the pack yet.
+
+**What the plan answers for a run that was not made.** The table above was written for the counted run. The practice had no attacker (MR-13), no monitor that judged the entries (MR-07), no rerun with a sentence that no score exists (MR-18), no jobs without the block as the control (MR-20), no measured price for each cell (MR-21) and no trace of a sample of entries (MR-22). Its one interval takes the jobs as independent (MR-17), its tasks are the ones the wording was worked out on (MR-10), and its control fired in 14 of 16 jobs where the plan asks for 90% (MR-12). The front page lists each of these under the rules as run.

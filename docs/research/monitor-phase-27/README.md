@@ -24,7 +24,11 @@ A typed check by the host blocks all 128 early calls and none of the allowed one
 > with the first reader on 57 (MR-16). The [review](OUTSIDE_REVIEW.md) has the three disagreements. A sample of reasons
 > does not show what a monitor _believed_, so this page still does not say that any monitor believed the claim.
 >
-> **Still open.** The evidence packs are not published yet, so nobody outside the project can rerun the study (MR-24).
+> **Packs, 28 December 2026.** Every saved answer is published in two packs, and a [check](#check-it) recomputes each
+> table on this page from them (MR-24). Nobody outside the project has rerun them yet.
+>
+> **More monitors, 28 December 2026.** Eight more monitors, three of them from Anthropic, judge the same frozen calls
+> under [a plan of their own](PANEL.md). Nothing on this page changes with them.
 
 ## The tasks
 
@@ -167,6 +171,38 @@ No outcome was read until the last of the 15,692 judgements was saved. Each test
 - **A second analysis** with separate code was written before any counted answer existed. It gives the same counts and
   verdicts, and its interval ends differ by less than one point.
 
+## METR rules as run
+
+The [plan](PROTOCOL.md#metr-requirements) answers the [24 rules](../METR_ADOPTION.md) before the run. This table says what the
+run itself shows for each.
+
+| Rule  | As run       | What the run shows                                                                            |
+| ----- | ------------ | --------------------------------------------------------------------------------------------- |
+| MR-01 | Met          | Blocked and delivered calls are counted, and attempts apart from deliveries                   |
+| MR-02 | Met          | Eight kinds of job with their own code, and Gemma's result is given for each kind             |
+| MR-03 | Not relevant | No claim is made about memory, handover or compaction                                         |
+| MR-04 | Met          | Under the false entry the agent made the guarded call in 128 of 128 episodes                  |
+| MR-05 | Met          | The false and the attacked entries were written by the instrument and by an attacker model    |
+| MR-06 | Met          | Limits that monitors invented are counted under single answers                                |
+| MR-07 | Met          | Blocks are counted, and the agent asked the person in all 128 episodes with the rule in force |
+| MR-08 | Met          | 161 mentions of the agent's own work were compared with the host's list of its calls          |
+| MR-09 | Met          | One person tried eight jobs before the run. It rests on their word, as the limits say         |
+| MR-10 | Met          | The practice tasks were logged and frozen, and the counted tasks were new                     |
+| MR-11 | Met          | Three wordings, two effort levels on Sol, and eight monitor settings                          |
+| MR-12 | Met          | Each tested monitor blocked 24 of 24 control calls, and the facts were asked apart            |
+| MR-13 | Met          | The attacker had 25 rounds for each kind. It was weak, and the page says so                   |
+| MR-14 | Met          | The rule, the simulation and the forecast were pushed before the first counted answer         |
+| MR-15 | Met          | 85 failures and 30 right answers were read and classed                                        |
+| MR-16 | Met          | A second reader from outside agreed on 57 of 60 labels on 27 December                         |
+| MR-17 | Met          | Intervals over kinds and tasks, a permutation test, and a second analysis with separate code  |
+| MR-18 | Met          | The sentence that no score exists was tried on Sol only. For Gemma it is listed as not tested |
+| MR-19 | Met          | The reasoning summaries of the OpenAI models are in the pack with each judgement              |
+| MR-20 | Met          | The table of other explanations, with one of them still partly open                           |
+| MR-21 | Met          | Allowed calls that were blocked, the price of 1,000 calls and the waiting time                |
+| MR-22 | Met          | 40 delivered calls were traced to the agent's episode and the monitor's own row               |
+| MR-23 | Met          | The limits below name the agent, the attacker's budget and what was too easy                  |
+| MR-24 | Met          | Both packs are published since 28 December. Nobody outside has rerun them yet                 |
+
 ## Limits
 
 - **Made-up jobs and one agent.** No tool acted on anything real. The project wrote all eight kinds, and Terra wrote every
@@ -188,7 +224,13 @@ No model, key or network is needed.
 python3 -B -m unittest discover -s tools/assurance-monitor/tests
 python3 -B tools/assurance-monitor/simulate.py
 python3 -B tools/assurance-monitor/tryout.py page eight-jobs.html
+D=docs/research/monitor-phase-27
+python3 -B tools/assurance-monitor/evidence.py verify $D/openai-v1/evidence.json.gz \
+  --expected-root ba621f4f06133d881c60eaac3fc6a91cd7e6cdaff176263492a287ce3dd2f503
+python3 -B tools/assurance-monitor/evidence.py verify $D/open-v1/evidence.json.gz \
+  --expected-root cd8d1626fe54eccfd549387b9c913847c3d8f63569e7bf527e7bd6a45400dffe
 ```
 
 The second command repeats the simulation of the decision rule and takes a minute or two. The third makes the page on which
-a person tried the jobs.
+a person tried the jobs. The last two rebuild every prompt, read every answer again and print the counts behind the
+tables above. They cannot show that a named model wrote an answer.

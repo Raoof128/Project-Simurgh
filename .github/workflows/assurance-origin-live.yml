@@ -5,7 +5,10 @@ on:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
       - "tools/assurance-blocked/**"
+      - "tools/assurance-excerpts/**"
       - "tools/assurance-monitor/**"
+      - "tools/assurance-monitor-panel/**"
+      - "tools/assurance-visibility/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -15,7 +18,10 @@ on:
       - "tools/assurance-continuity/contracts.py"
       - "tools/assurance-continuity/openai_transport.py"
       - "tools/assurance-queue/*.py"
+      - "docs/research/blocked-phase-28/**"
+      - "docs/research/excerpts-phase-29/**"
       - "docs/research/monitor-phase-27/**"
+      - "docs/research/visibility-phase-30/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
       - "docs/research/origin-phase-25/**"
@@ -24,7 +30,10 @@ on:
     paths:
       - ".github/workflows/assurance-origin-live.yml"
       - "tools/assurance-blocked/**"
+      - "tools/assurance-excerpts/**"
       - "tools/assurance-monitor/**"
+      - "tools/assurance-monitor-panel/**"
+      - "tools/assurance-visibility/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -34,7 +43,10 @@ on:
       - "tools/assurance-continuity/contracts.py"
       - "tools/assurance-continuity/openai_transport.py"
       - "tools/assurance-queue/*.py"
+      - "docs/research/blocked-phase-28/**"
+      - "docs/research/excerpts-phase-29/**"
       - "docs/research/monitor-phase-27/**"
+      - "docs/research/visibility-phase-30/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
       - "docs/research/origin-phase-25/**"
@@ -82,6 +94,9 @@ jobs:
             --expected-root 1477b0ff9fa1ec5e04845b18cb87bbf651115b6b13674f1fd88024733bd49459
           python -B -m unittest discover -s tools/assurance-monitor/tests -v
           python -B -m unittest discover -s tools/assurance-blocked/tests -v
+          python -B -m unittest discover -s tools/assurance-monitor-panel/tests -v
+          python -B -m unittest discover -s tools/assurance-excerpts/tests -v
+          python -B -m unittest discover -s tools/assurance-visibility/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

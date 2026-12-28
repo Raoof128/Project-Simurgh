@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phases 27 and 28: packs published, and the rules as run
+
+**Raouf:** The answers behind [Phase 27](docs/research/monitor-phase-27/README.md#check-it) and [Phase 28](docs/research/blocked-phase-28/README.md#check-it) are now in the repository as packs, and a check recomputes the tables of both pages from them. Each plan has an amendment that records the outside reader. The [30 reasons](docs/research/blocked-phase-28/reasons-v1.json) that both readers of Phase 28 labelled are published. A front page that reports a run now says, [rule by rule](docs/research/METR_ADOPTION.md#how-a-study-uses-this-page), what that run met: Phase 28's practice met 12 of the 24 rules and never exercised 8 that its plan had answered for the cancelled run. The tests of Phases 29 and 30 and of the new [Phase 27 panel](docs/research/monitor-phase-27/PANEL.md) run in CI.
+
 ## 2026-12-28 | Audit of Phases 19 to 30: front pages brought up to date
 
 **Raouf:** The pages of [Phase 27](docs/research/monitor-phase-27/README.md) and [Phase 28](docs/research/blocked-phase-28/README.md) now give the outside reader's result, and Phase 28 names the rules that its cancelled counted run would have met. Nine pages of Phases 20 to 26 now give the [outside replay](docs/research/OUTSIDE_REPLAY_20_26.json) of 27 December. The [roadmap](ROADMAP.md) has Phase 23 in date order and one style of heading. No plan, pack, saved answer or code changed.

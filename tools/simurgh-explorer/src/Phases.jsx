@@ -41,7 +41,8 @@ function VisibilityReview({ phase, documents, readPage }) {
       </div>
       <p className="fine">
         The design review covers offline prototyping only. The 36-job human pilot is pending.
-        {checks.length > 0 && " Engineering checks use public fixtures excluded from the counted study."}
+        {checks.length > 0 &&
+          " Engineering checks use public fixtures excluded from the counted study."}
       </p>
       <p className="fine">24 METR requirements · 4 Met · 18 Not met · 2 Not relevant</p>
       <div className="row-actions">

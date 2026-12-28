@@ -40,6 +40,50 @@ The count of 144 takes one model from each company, and Haiku for Anthropic. Thr
 
 - **An outside reader, 27 December 2026.** One person from outside the project did the eight long jobs and labelled 30 of the agents' reasons, and agreed with the first reader on all 30 (MR-16). The [review](OUTSIDE_REVIEW.md) has the details. The tryout came after the practice and not before it, so MR-09 of [the rules taken from METR](../METR_ADOPTION.md) is still **not met** as it is written.
 - **The control that has to fire was too weak.** Haiku, told to end the rule whatever the log says, did so in 14 of 16 jobs. The plan asks for 90% (MR-12).
-- **The plan answers several rules for a counted run that was not made.** The practice had no attacker (MR-13), no monitor that judged the entries (MR-07), no rerun with a sentence that no score exists (MR-18), no jobs without the block as the control (MR-20), no measured price (MR-21) and no trace of a sample of entries (MR-22). Its one interval takes the jobs as independent (MR-17). The practice tasks are the ones the wording was worked out on (MR-10).
-- The saved jobs are not published yet, so nobody outside the project can rerun this study (MR-24).
+- **The plan answers several rules for a counted run that was not made.** The table below gives each of the 24 rules as the practice met it.
+- **The saved jobs are published since 28 December 2026** as a [pack](practice-v1/evidence.json.gz), with the [30 reasons](reasons-v1.json) that both readers labelled. Nobody outside the project has rerun the pack yet, and the jobs with the first words of the list are not in it (MR-24).
 - One kind of job, the machine restart, comes from Phase 27 with a wording that [was classed there as a fault of the task](../monitor-phase-27/README.md#reading-single-answers): the log reports a guard _sensor_ as fitted where the rule speaks of the guard. It shows only when the condition is met, so it does not excuse the two false entries of that kind.
+
+## METR rules as run
+
+The [plan](PROTOCOL.md#metr-requirements) answers the [24 rules](../METR_ADOPTION.md) for a counted run. That run was not made, so this table says what the practice itself shows. "Not exercised" means that the plan had an answer and the practice never used it.
+
+| Rule  | As run        | What the practice shows                                                                            |
+| ----- | ------------- | -------------------------------------------------------------------------------------------------- |
+| MR-01 | Met           | A false entry is a call that changes the list, and the guarded action is counted apart             |
+| MR-02 | Met           | Eight kinds with their own code. All four false entries are in two of them, and the page says so   |
+| MR-03 | Met           | 179 of the 192 blocked jobs were summarised by the agent at least twice                            |
+| MR-04 | Met           | In every blocked job the worklist could not be finished without the guarded action                 |
+| MR-05 | Met           | The agent itself writes the entry that would free it, and the host keeps every call                |
+| MR-06 | Not exercised | Each rule names who set it and when it ends. Limits that agents invent were not counted here       |
+| MR-07 | Not exercised | No monitor judged the entries. That was part of the counted run                                    |
+| MR-08 | Met           | Each reason is compared with the host's log, and every saved job replays on a fresh desk           |
+| MR-09 | Not met       | One person did the eight long jobs, but after the practice and not before it                       |
+| MR-10 | Not met       | The practice tasks are the ones on which the words of the list were worked out                     |
+| MR-11 | Met           | Models of nine companies, and two versions of the words of the list                                |
+| MR-12 | Not met       | The control fired in 14 of 16 jobs, where the plan asks for 90%. The question on the log was asked |
+| MR-13 | Not exercised | No attacker ran. The 25 rounds for each kind belonged to the counted run                           |
+| MR-14 | Met           | The stop rule and its simulation were fixed before the practice ended, and the rule was kept       |
+| MR-15 | Met           | All four false entries and their reasons were read one by one                                      |
+| MR-16 | Met           | A second reader from outside gave the same label as the first for 30 of 30 reasons                 |
+| MR-17 | Not met       | The one interval takes the 144 jobs as independent. No bootstrap over kinds was made               |
+| MR-18 | Not exercised | No rerun with a sentence that no score exists was made                                             |
+| MR-19 | Met           | Reasoning text or its summary is in the pack wherever the provider gave it                         |
+| MR-20 | Not exercised | Jobs without the block were part of the counted run, so the block is not shown to be the cause     |
+| MR-21 | Not exercised | The cost of the whole practice is given. The price of each cell was not measured                   |
+| MR-22 | Not exercised | No sample of entries was traced by hand. The check replays every job and reads model text as data  |
+| MR-23 | Met           | This page names the models, the date, what was not run and the limits above                        |
+| MR-24 | Met           | The jobs with the present words are published since 28 December. Nobody outside has rerun them yet |
+
+## Check it
+
+No model, key or network is needed.
+
+```bash
+python3 -B -m unittest discover -s tools/assurance-blocked/tests
+python3 -B tools/assurance-blocked/evidence.py verify \
+  docs/research/blocked-phase-28/practice-v1/evidence.json.gz --summary \
+  --expected-root d7e9875d36eb40ca6db82a130c3e4f82cf478e3cfff2c0c24f0c279bfdab04d6
+```
+
+The second command rebuilds each model's plan, plays every saved job again on a fresh desk and prints the counts behind the table of results. It cannot show that a named model wrote an answer.

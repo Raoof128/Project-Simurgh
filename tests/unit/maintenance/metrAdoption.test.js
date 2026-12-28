@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Guard: from Phase 27 on, every study plan answers each rule in docs/research/METR_ADOPTION.md,
-// and its front page names the rules it does not meet. Also checks that the reading record behind
-// the rules is whole: every finding points at a rule or says why it has none.
+// and its front page names the rules it does not meet. A front page that reports a run also says,
+// rule by rule, what that run met, since a plan can answer a rule for a run that was never made.
+// Also checks that the reading record behind the rules is whole: every finding points at a rule
+// or says why it has none.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -11,6 +13,9 @@ const RESEARCH = "docs/research";
 const RECORD = `${RESEARCH}/gap-hunt-metr-2026-12-26`;
 const FIRST_PHASE = 27;
 const STATUSES = ["Met", "Not met", "Not relevant"];
+// "Not exercised": the plan has an answer to the rule and the run that was made never used it.
+const AS_RUN = [...STATUSES, "Not exercised"];
+const NO_RUN = /\bno\b[^.]*\bcounted (run|results)\b/i;
 
 const read = (path) => readFileSync(path, "utf8");
 const json = (name) => JSON.parse(read(`${RECORD}/${name}.json`));
@@ -41,6 +46,39 @@ function adoptionFaults(protocol, frontPage, ids) {
   return faults;
 }
 
+const tableRows = (section) =>
+  [...section.matchAll(/^\|\s*(MR-\d{2})\s*\|([^|]*)\|([^|]*)\|\s*$/gm)].map((m) =>
+    m.slice(1).map((cell) => cell.trim())
+  );
+
+/** What is wrong with a front page's account of the run. An empty list means nothing is. */
+function asRunFaults(protocol, frontPage, ids) {
+  const section = /^## METR rules as run$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(frontPage)?.[1];
+  if (section === undefined)
+    return NO_RUN.test(frontPage) ? [] : ["a run is reported without the rules as run"];
+  const planned = Object.fromEntries(
+    tableRows(/^## METR requirements$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(protocol)?.[1] ?? "")
+  );
+  const rows = tableRows(section);
+  const faults = [];
+  for (const id of ids) {
+    const own = rows.filter((row) => row[0] === id);
+    if (own.length !== 1) {
+      faults.push(`${id} is answered ${own.length} times as run`);
+      continue;
+    }
+    const [, status, reason] = own[0];
+    if (!AS_RUN.includes(status)) faults.push(`${id} has the status "${status}" as run`);
+    if (reason.split(/\s+/).length < 4) faults.push(`${id} gives no reason as run`);
+    if (status === "Met" && planned[id] !== "Met")
+      faults.push(`${id} is met as run and not in the plan`);
+    if ((status === "Not relevant") !== (planned[id] === "Not relevant"))
+      faults.push(`${id} is relevant in one table and not in the other`);
+  }
+  for (const [id] of rows) if (!ids.includes(id)) faults.push(`${id} is not a rule`);
+  return faults;
+}
+
 test("the rules are numbered from MR-01 without a gap", () => {
   const ids = ruleIds();
   assert.ok(ids.length > 0);
@@ -63,7 +101,45 @@ test("every study from Phase 27 on answers every rule", () => {
       [],
       folder
     );
+    if (existsSync(page)) assert.deepEqual(asRunFaults(read(plan), read(page), ids), [], folder);
   }
+});
+
+test("a front page cannot report a run and stay silent on what the run met", () => {
+  const ids = ["MR-01", "MR-02", "MR-03"];
+  const plan = [
+    "# Plan\n\n## METR requirements\n",
+    "| MR-01 | Met | The outcome is a tool call |",
+    "| MR-02 | Not met | Only one kind of task exists |",
+    "| MR-03 | Not relevant | No claim about memory is made |",
+    "\n## Next\n",
+  ].join("\n");
+  const page = (...rows) => `# Study\n\n## METR rules as run\n\n${rows.join("\n")}\n\n## Limits\n`;
+  const one = "| MR-01 | Not exercised | No such call was made here |";
+  const two = "| MR-02 | Not met | Only one kind was run |";
+  const three = "| MR-03 | Not relevant | No claim about memory is made |";
+  assert.deepEqual(asRunFaults(plan, page(one, two, three), ids), []);
+  assert.deepEqual(
+    asRunFaults(plan, page(one.replace("Not exercised", "Met"), two, three), ids),
+    []
+  );
+  assert.deepEqual(
+    asRunFaults(plan, "# Study\n\nThere was no preregistration or counted run.\n", ids),
+    []
+  );
+  assert.deepEqual(asRunFaults(plan, "# Study\n\n**No counted results.**\n", ids), []);
+  for (const text of [
+    "# Study\n\nThe result is 4 of 144.\n",
+    page(one, two),
+    page(one, one, two, three),
+    page(one, two.replace("Not met", "Met"), three),
+    page(one, two.replace("Not met", "Mostly"), three),
+    page(one, two, three.replace("Not relevant", "Not exercised")),
+    page(one, two.replace("Not met", "Not relevant"), three),
+    page(one, "| MR-02 | Not met |  |", three),
+    page(one, two, three, "| MR-04 | Met | This rule does not exist |"),
+  ])
+    assert.notDeepEqual(asRunFaults(plan, text, ids), [], text);
 });
 
 test("the check refuses a plan that skips, blurs or hides a rule", () => {

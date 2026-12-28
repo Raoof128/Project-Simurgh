@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phases 27 and 28: packs published, the second reader recorded, and the rules as run
+
+**Raouf:**
+
+- **Scope:** the follow-ups of the audit below, on `audit/phases-19-30`. The owner asked for all of them to be done.
+- **Phase 27:** Amendment 5 records the second reader (57 of 60) and that the plan said "Met" for MR-24 while no answer was in the repository. The two packs are now in `docs/research/monitor-phase-27/openai-v1` and `open-v1` (roots `ba621f4f…` and `cd8d1626…`), built from the saved run without any change to the instrument. `tests/test_committed.py` verifies both and recomputes every cell and verdict of the front page from them.
+- **Phase 28:** `tools/assurance-blocked/evidence.py` is new. It builds and checks a pack of the practice with the present words: 16 blocked jobs for each of twelve models, Haiku's 8 jobs with the condition met, its 16 jobs under the order to end the rule, and the answers on the log. The check plays every job again on a fresh desk. The pack (`practice-v1`, root `d7e9875d…`) gives the table of Amendment 11 exactly: 4 false entries in 144, 4 in 176, 14 of 16 for the control. Amendment 12 records the outside reader (8 of 8 jobs, 30 of 30 labels), and `reasons-v1.json` publishes the 30 reasons with the label that both readers gave, as Amendment 11 had promised. The jobs with the first words of the list do not replay on the present code and are not in the pack.
+- **The rules as run:** `metrAdoption.test.js` read the plan only, so Phase 28 passed with 22 rules marked as met for a counted run that was cancelled. A front page that reports a run now needs a table `METR rules as run`, with the status "Not exercised" for a rule that the plan answered and the run never used. A rule can be met as run only if the plan marks it as met. A page that says that no counted run has been made needs no table (Phases 29 and 30). Phase 27 has 23 met and one not relevant as run. Phase 28 has 12 met, 4 not met and 8 not exercised.
+- **Phase 30 formatting:** `COLAB.md` and `HOSTED.md` are formatted. `controls.json` is compared byte for byte with a fresh run, and tests pin the SHA-256 of `qa-evidence.json` and `hosted-evidence.json`, so the three are exempt under `P30-FORMAT01`.
+- **CI:** the job in `assurance-origin-live.yml` now also runs the tests of the Phase 27 panel and of Phases 29 and 30, and starts when their files change. The Stage 5Q gate census prints the same before and after, and its 584 tests pass.
+- **Verification:** the suites of Phases 27 (132), 28 (115), 29 (72) and 30 (132, 5 skipped) pass on a Python without site packages, with the 148 maintenance tests. No private name, path, key or request identifier is in any pack (searched).
+- **Follow-ups:** the panel of eight more monitors for Phase 27 is running under `docs/research/monitor-phase-27/PANEL.md`, which was pushed before its first request.
+
 ### 2026-12-28 (Australia/Sydney) | Audit of Phases 19 to 30: front pages brought up to date
 
 **Raouf:**

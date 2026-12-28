@@ -30,6 +30,13 @@ Each `PROTOCOL.md` from Phase 27 on has a section called `METR requirements` wit
 The rows are pushed with the plan, before the first counted answer. A unit test fails when a row is
 missing, has no reason or hides an unmet rule. The test cannot tell whether a reason is good. A reader has to.
 
+**After the run.** A plan can answer a rule for a run that is never made. Phase 28's plan marked 22 rules as met,
+its counted run was cancelled, and its practice had exercised about half of them. So a front page that reports a
+run has a second table, `METR rules as run`, with one row for each rule and the same three statuses plus
+**Not exercised**: the plan had an answer and the run that was made never used it. A rule can be met as run only if the
+plan marks it as met. A front page that states that no counted run has been made needs no such table. The same unit
+test checks this.
+
 A rule changes only through a dated entry at the end of this page. Studies finished before Phase 27 are not
 rewritten. [What the reading says about them](GAP_HUNT_METR_2026-12-26.md#what-it-says-about-earlier-phases)
 is recorded instead.
@@ -265,3 +272,5 @@ groups could run them.
 ## Changes
 
 - **26 December 2026.** First version, before any Phase 27 plan existed.
+- **28 December 2026.** A front page that reports a run says, rule by rule, what the run met. An audit of Phases 19 to
+  30 found that the check read the plan only. No rule changes.
