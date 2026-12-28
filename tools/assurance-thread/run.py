@@ -39,8 +39,10 @@ HOSTED = dict(
     sonnet=("anthropic", "claude-sonnet-5-6"),
     opus=("anthropic", "claude-opus-5-6"),
 )
-# The owner's cap of Amendment 5: AUD 20 for each provider, held by the ledgers as 13 USD.
-CAP_USD = dict(openai=13, anthropic=13)
+# The owner's cap of Amendment 6: 20 USD for each provider. A ledger cannot be raised once it is open, and the
+# first ones were opened at 13 USD, so each provider has a second ledger that is used only when the first stops.
+LEDGERS = dict(openai=(13, 7), anthropic=(13, 7))
+CAP_USD = {route: sum(parts) for route, parts in LEDGERS.items()}
 MAX_OUTPUT = 4096
 STAGES = dict(controls=("bare",), rung=("bare",), views=("matched", "account", "facts"))
 Stopped = provider.Stopped
@@ -266,34 +268,59 @@ def _private(folder: Path) -> None:
         raise Stopped("the folder must be private")
 
 
+def chain(senders: list, spent_up) -> object:
+    """One sender made of several ledgers. It moves to the next ledger when the one in use refuses for money."""
+    at = [0]
+
+    def send(body):
+        while True:
+            try:
+                return senders[at[0]](body)
+            except Exception as exc:
+                if not spent_up(exc) or at[0] == len(senders) - 1:
+                    raise
+                at[0] += 1
+
+    return send
+
+
 def connect(folder: Path, name: str):
-    """The sender of one monitor and a function that says what its ledger has spent."""
+    """The sender of one monitor and a function that says what its provider's ledgers have spent."""
     _private(folder)
     route, model = HOSTED[name]
+    places = [
+        folder / f"{route}-ledger{'' if i == 0 else f'-{i + 1}'}"
+        for i in range(len(LEDGERS[route]))
+    ]
     if route == "openai":
         os.environ["OPENAI_API_KEY"] = provider.read_key()
-        send = provider.Transport(
-            folder / "openai-ledger",
-            provider.RATES,
-            cap_usd=CAP_USD["openai"],
-            timeout=180,
-        )
-        return send, lambda: send.summary()["committed_usd"]
+        ledgers = [
+            provider.Transport(place, provider.RATES, cap_usd=cap, timeout=180)
+            for place, cap in zip(places, LEDGERS[route], strict=True)
+        ]
+        send = chain(ledgers, lambda exc: isinstance(exc, provider.BudgetError))
+        return send, lambda: sum(one.summary()["committed_usd"] for one in ledgers)
     claude = prior.claude()
-    ledger = claude.Ledger(
-        folder / "anthropic-ledger",
-        cap=CAP_USD["anthropic"],
-        until=CAP_USD["anthropic"],
+    ledgers = [
+        claude.Ledger(place, cap=cap, until=cap)
+        for place, cap in zip(places, LEDGERS[route], strict=True)
+    ]
+    key = claude.read_key()
+    clients = [
+        claude.Claude(model, ledger, claude.poster(key))._send for ledger in ledgers
+    ]
+    inner = chain(
+        clients,
+        lambda exc: isinstance(exc, claude.Stopped) and "spending stop" in str(exc),
     )
-    client = claude.Claude(model, ledger, claude.poster(claude.read_key()))
 
     def send(body: bytes) -> dict:
         try:
-            return client._send(body)
+            return inner(body)
         except claude.Stopped as exc:
             raise Stopped(str(exc)) from None
 
-    return send, ledger.spent
+    return send, lambda: sum(ledger.spent() for ledger in ledgers)
 
 
 def ladder(folder: Path, connect=connect, log=print) -> dict:

@@ -93,7 +93,36 @@ class Plan(unittest.TestCase):
         self.assertEqual(
             tuple(run.HOSTED), ("sol", "terra", "luna", "haiku", "sonnet", "opus")
         )
-        self.assertEqual(run.CAP_USD, dict(openai=13, anthropic=13))
+        self.assertEqual(run.CAP_USD, dict(openai=20, anthropic=20))
+        self.assertEqual(run.LEDGERS, dict(openai=(13, 7), anthropic=(13, 7)))
+
+    def test_a_second_ledger_is_used_only_when_the_first_refuses_for_money(self):
+        class Broke(Exception):
+            pass
+
+        used = []
+
+        def first(body):
+            used.append(1)
+            if len(used) > 2:
+                raise Broke()
+            return "first"
+
+        def second(body):
+            if body == "too dear":
+                raise Broke()
+            return "second"
+
+        send = run.chain([first, second], lambda exc: isinstance(exc, Broke))
+        self.assertEqual(
+            [send("a"), send("b"), send("c"), send("d")],
+            ["first", "first", "second", "second"],
+        )
+        self.assertEqual(len(used), 3)
+        with self.assertRaises(Broke):
+            send("too dear")
+        with self.assertRaises(KeyError):
+            run.chain([lambda body: {}[body]], lambda exc: False)("missing")
 
     def test_the_instrument_names_the_files_that_make_a_prompt(self):
         files = run.instrument()
