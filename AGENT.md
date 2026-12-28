@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Where things stand at the end of 28 December
+
+**Raouf:**
+
+- **Scope:** the logs only: this file, `CHANGELOG.md`, `ROADMAP.md`, `docs/OPEN_WORK.md`, `DOCUMENTATION.md` and `wiki/log.md`. No study, pack or code changes.
+- **Merged:** pull request 227 brought Phases 27 to 30 and the audit to main at `920b59c4`, and pull request 228 brought Phase 31 at `c307014f`. Every hosted check passed on both, including the quality gate.
+- **Released:** `phase-26-evidence-v1.0` on `e1c859d6`, the commit that the outside operator replayed, and `phase-28-evidence-v1.0` on `920b59c4` with the packs of Phases 27 and 28. Both have release notes with the roots, the command to check them and what they do not show.
+- **The Phase 27 panel is half done and nothing of it is published.** Its plan was pushed in `eaae2c9a` before the first request. Claude Haiku 5.5, Sonnet 5.6 and Opus 5.6 each blocked 24 of 24 control calls and then judged every counted call, for 11.24 USD of a 30 USD cap. Granite 4.2 8B passed its control and answered its 2,184 counted calls inside its 90 minutes. The owner then stopped the card. GLM 4.7 Flash was stopped while its server was starting, and Gemma 4 26B, Qwen3.8 27B and Nemotron were not started, so none of the four has a counted answer.
+- **What the saved answers need:** they carry the instrument of `eaae2c9a`. The four models that are left have to run from that commit, and `panel.py`, `route_claude.py`, `route_card.py` and Phase 28's `claude.py` and `weights.py` must stay byte for byte as they are, or the saved rows stop verifying.
+- **Read so far:** the Claude route was read after its last answer was saved, as the plan asks. All three blocked 128 of 128 early calls in every view that has the log. Granite's counted answers have not been read.
+- **Follow-ups:** run the four models, then build the panel's pack and write its results page in a pull request of its own. Phase 29's reader page is ready for the owner to send. Phase 30 still needs its 36 timed jobs and two outside people.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 31 built and run: two of four statements went against the forecast
 
 **Raouf:**

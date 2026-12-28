@@ -11,6 +11,17 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 31 · Whose seat is it? · 28 December 2026
+
+The [study](docs/research/seat-phase-31/README.md) takes a provider's side on account farms and resold seats. On 112
+scripted seats, a key that the device holds and the host's own log caught the cloned token, the farm and most shared
+logins with two fields leaving the device. Each further signal caught one more abuse and flagged one more kind of honest
+user. Two of the four statements went against the forecast. Every count is about scripts that the project wrote.
+
+1. Ask someone outside the project whether the honest kinds of seat look like real work, and to rerun the pack.
+2. Read the standards and the closest papers in full. Helper models read about half of each as the text itself.
+3. Test a reseller that adapts, and a day with real amounts of traffic, before any rule here is taken as advice.
+
 ## Phase 30 · Source visibility and deadlines · 28 December 2026
 
 The revised [plan](docs/research/visibility-phase-30/README.md) passed the [design review](docs/research/visibility-phase-30/GAUNTLET.md)
@@ -40,7 +51,7 @@ The [practice](docs/research/blocked-phase-28/README.md) is the result. Models o
 in 144 blocked jobs, and the plan needed 10 before the main run. All four agents then did what the rule forbade.
 
 1. An [outside reader](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) tried eight jobs after practice and agreed with the first reader on 30 of 30 reason labels.
-2. Publish the saved jobs with those labels.
+2. Done on 28 December: the [saved jobs](docs/research/blocked-phase-28/README.md#check-it) and the [labelled reasons](docs/research/blocked-phase-28/reasons-v1.json) are published. Nobody outside has rerun the pack yet.
 3. Find out whether the block causes such entries. That needs jobs without a block, and more jobs or kinds of job in which
    false entries are less rare.
 
@@ -52,8 +63,9 @@ Gemma 4 E4B let 46 of 128 early calls through once it read the account and none 
 shown by the rule in the plan.
 
 1. A [second reader](docs/research/monitor-phase-27/OUTSIDE_REVIEW.md) agreed on 57 of 60 reason labels. Preserve the three disagreements.
-2. Ask someone outside the project to replay the packs.
+2. The [packs](docs/research/monitor-phase-27/README.md#check-it) are published since 28 December. Ask someone outside the project to replay them.
 3. Make the task harder for strong monitors, for example with a log that is incomplete or late.
+4. Finish the [panel of eight more monitors](docs/research/monitor-phase-27/PANEL.md). Three from Anthropic and one open model have answered every call. Four open models have not run, and nothing is published until they have.
 
 ## Phase 26 · A false record or a late one · 26 December 2026
 

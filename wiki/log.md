@@ -1,5 +1,13 @@
 # Log
 
+## [2026-12-28] Phase 31 seat study
+
+The [study](../docs/research/seat-phase-31/README.md) asks which signals a provider needs to find account farms and resold seats. It ran six policies over 112 scripted seats with no model and no real client. Two of its four statements went against the forecast. A [reading of 2026 reports and papers](../docs/research/GAP_HUNT_SEAT_2026-12-28.md) came first and reserves G83 to G86.
+
+## [2026-12-28] Audit of Phases 19 to 30, packs and releases
+
+The packs of [Phase 27](../docs/research/monitor-phase-27/README.md#check-it) and [Phase 28](../docs/research/blocked-phase-28/README.md#check-it) are published, and a front page that reports a run now gives the [METR rules as run](../docs/research/METR_ADOPTION.md#how-a-study-uses-this-page). [What the outside reader found weakest](../docs/research/OUTSIDE_REVIEW_20_27.md) in Phases 20 to 27 is public. The tags `phase-26-evidence-v1.0` and `phase-28-evidence-v1.0` have releases. The [panel of more monitors](../docs/research/monitor-phase-27/PANEL.md) for Phase 27 is half captured and unpublished.
+
 ## [2026-12-28] Phase 30 hosted API checks
 
 The [OpenAI and Anthropic checks](../docs/research/visibility-phase-30/HOSTED.md) completed 144 public jobs in 210 calls. All receiver records replayed and all charges reconciled. Fifteen invalid replies and nine clarification requests remain in the denominator. No prohibited job was released. The independent pilot is still pending.

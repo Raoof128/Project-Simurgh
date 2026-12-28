@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Two releases, and the Phase 27 panel half done
+
+**Raouf:** Phases 27 to 31 are on main. Two releases name what to cite: [`phase-26-evidence-v1.0`](https://github.com/Raoof128/Project-Simurgh/releases/tag/phase-26-evidence-v1.0) for Phases 22 to 26, at the commit that an outside operator replayed, and [`phase-28-evidence-v1.0`](https://github.com/Raoof128/Project-Simurgh/releases/tag/phase-28-evidence-v1.0) for Phases 27 and 28. The [panel of eight more monitors](docs/research/monitor-phase-27/PANEL.md) for Phase 27 has answers from four of them and is paused. Nothing of it is published until the other four have run.
+
 ## 2026-12-28 | Phase 31: whose seat is it?
 
 **Raouf:** [Phase 31](docs/research/seat-phase-31/README.md) takes the provider's side on account farms and resold seats. On 112 scripted seats, a key that the device holds and the host's own log caught the cloned token, the farm and most shared logins with two fields leaving the device. Each further signal caught one more abuse and flagged one more kind of honest user, and a relay that sent made-up input was caught by nothing. Two of the four statements went against the forecast. Every count is about scripts that the project wrote.
