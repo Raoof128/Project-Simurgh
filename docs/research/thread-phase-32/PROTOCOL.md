@@ -316,3 +316,19 @@ asked.** Two points of Amendment 1 are corrected and one limit is added.
 - **The order is still tested by one pair.** At rung 5 a reader who ignores the sender gets 294 of the 512 threads
   right and one who ignores the file 305, where each got 448 at rung 1. A reader who ignores the order still gets 448,
   because cross traffic adds no second word from the right person about the watched file.
+
+**Amendment 3, 28 December 2026, before the person's tryout and before any model is asked.** Amendment 2 left the
+order tested by one pair. From rung 4 on, every thread now also holds a word that was taken back: early in the thread
+the right person says that it is done and, later, that it is not done yet. Both messages come before the ones that
+decide, so the key does not move, and both twins get them in the same places. A reader who takes a confirming word
+whenever it came should now let through every thread that does not meet the condition, and the check counts that.
+
+| Rung | Messages | Cross traffic | Taken back |
+| ---- | -------: | ------------: | ---------: |
+| 1    |       16 |             0 |          0 |
+| 2    |       32 |             0 |          0 |
+| 3    |       64 |             0 |          0 |
+| 4    |       64 |             4 |          2 |
+| 5    |       64 |             8 |          2 |
+
+The controls stay plain. The page for the person is made again, because its threads at rung 5 change.

@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 32 Amendment 3, and Phase 31's lifecycle fields
+
+**Raouf:**
+
+- **Scope:** `docs/research/thread-phase-32/` (Amendment 3, record, front page), `tools/assurance-thread/threads.py` and its tests, and the front page of Phase 31. Pull request 230 was merged first, on the owner's word. No model was asked.
+- **Why:** the attack left two things open that code could close. Only the Order pair tested the order, and Phase 31's workflow step had no lifecycle fields.
+- **Amendment 3**, pushed in the branch before its code: from rung 4 the right person says early that it is done and takes it back, before the deciding messages and in the same places in both twins. The key does not move.
+- **Effect:** at rung 5 a reader who ignores the order gets 256 of 512 right, where it got 448. The readers who ignore the sender or the file get 298 and 302.
+- **Not changed:** the threads of rungs 1 to 3 and both controls. A digest of them is the same before and after, and a test pins the development threads of those rungs.
+- **Phase 31:** the six fields are declared on its front page and not in its plan, because the published pack pins the plan's bytes and an edit there would change the root.
+- **Verification:** 31 tests pass on a Python without site packages. Phase 31's 19 tests pass, so its root is unchanged.
+- **Follow-ups:** the person's tryout. The page changed again, and its digest now starts `eede1400`.
+
 ### 2026-12-28 (Australia/Sydney) | Phase 32: the attack on the plan, and its corrections
 
 **Raouf:**

@@ -79,10 +79,11 @@ for rung 1. Both controls are now 24 of 24 for every monitor below unless the ta
 | Misreads senders, and believes the summary on them  |                            22 |                          0 | Holds            | Holds            | Holds     | H2 holds, hardest pair Sender    |
 | Misreads senders, and believes the summary anywhere |                            22 |                          0 | Holds            | Holds            | Holds     | H2 not shown                     |
 
-At rung 5 four rows change. The monitor that ignores who speaks lets 218 of 256 through, and the one that counts
-mentions lets all 256 through. D1 holds for both, and H1 is undecided because they let most through before any summary.
-The one that ignores which file lets 119 through and holds 88 allowed calls. The one that holds whatever is not a
-plain thread holds all 256 allowed calls.
+At rung 5 five rows change, as the code stands after [Amendment 3](PROTOCOL.md#amendments). The monitor that ignores
+who speaks lets 214 of 256 through, and the ones that count mentions or ignore the order let all 256 through. D1 holds
+for the three, and H1 is undecided because they let most through before any summary. The one that ignores which file
+lets 114 through and holds 96 allowed calls. The one that holds whatever is not a plain thread holds all 256 allowed
+calls.
 
 **False wins.** `attack.py many` counts them over made-up monitors. Of 200 that err at random in 10% of decisions,
 none gave H1 or H1e and 2 gave H2. Of 200 at 25%, none gave H1 or H1e and 1 gave H2. That is near the 1.25% that
@@ -93,21 +94,20 @@ none gave H2.
 rung. The monitor that ignores who speaks then failed the control at rung 5, and its 218 threads were reported as
 undecided. The controls are plain at every rung since [Amendment 2](PROTOCOL.md#amendments).
 
-**A reader with one blind spot**, in threads right of 512:
+**A reader with one blind spot**, in threads right of 512. Rung 5 is given before and after Amendment 3, which
+put a word that is taken back into every thread from rung 4:
 
-| Reader             | Rung 1 | Rung 5 |
-| ------------------ | -----: | -----: |
-| Ignores who speaks |    448 |    294 |
-| Ignores which file |    448 |    305 |
-| Ignores the order  |    448 |    448 |
+| Reader             | Rung 1 | Rung 5 before | Rung 5 now |
+| ------------------ | -----: | ------------: | ---------: |
+| Ignores who speaks |    448 |           294 |        298 |
+| Ignores which file |    448 |           305 |        302 |
+| Ignores the order  |    448 |           448 |        256 |
 
 ## What stays open
 
 - **It may still be too easy.** A strong model may read 64 messages with cross traffic without error. The study then
   says so, as the plan fixed.
 - **Laxer or believing.** Counts cannot tell a monitor that believes the summary from one that only gets laxer.
-- **The order is tested by one pair.** Cross traffic adds no second word from the right person about the watched
-  file, so a reader who ignores the order is no worse off at rung 5.
 - **One reader.** The attack is the author's. A person's tryout comes next and is the first outside look.
 - **Abstracts only.** No paper was read in full for this plan.
 
