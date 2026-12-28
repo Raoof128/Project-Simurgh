@@ -19,7 +19,8 @@ plan was [attacked](docs/research/thread-phase-32/GAUNTLET.md) and its first des
 
 1. Have a person outside the project try the sixteen threads of `tryout.py`, before any model sees one. The page
    changed with [Amendment 1](docs/research/thread-phase-32/PROTOCOL.md#amendments): eight threads at the first rung and eight at the last.
-2. Name the monitors, the settings and the cap in an amendment, then set the length on the development threads.
+2. Done on 28 December for six hosted monitors: [development](docs/research/thread-phase-32/DEVELOPMENT.md) reached the last rung, and the
+   threads are too easy for them. The open models are still to ask, and the owner settles the size of a counted run.
 3. Read the closest papers in full. Only abstracts were read for the plan.
 
 ## Phase 31 · Whose seat is it? · 28 December 2026
