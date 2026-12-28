@@ -1,0 +1,12 @@
+{
+  "note": "The two environment bits of Phase 31, read by tools/assurance-seat/probe.py on the machines the project could reach on 28 December 2026. No identifier of a machine is read or kept.",
+  "hosts": [
+    { "host": "The owner's laptop", "system": "Darwin", "virtual": false, "cloud": false },
+    {
+      "host": "A rented Colab machine with an NVIDIA L4",
+      "system": "Linux",
+      "virtual": true,
+      "cloud": true
+    }
+  ]
+}

@@ -20,6 +20,42 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 31 built and run: two of four statements went against the forecast
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-seat/`, the pack `docs/research/seat-phase-31/v1`, the results page and Amendment 2, on `phase-31/seat-integrity`. The owner said to build it.
+- **Before code:** helper models read three standards and five papers, one pass each, about half of each as the text itself. The plan was attacked. Amendment 2 then froze fourteen kinds of seat, the rules of the six policies with their numbers, and the statements. H4 was withdrawn, because it compared a count of fields with a list that the plan had never fixed. The amendment was pushed in `faa66d73` before the first line of code.
+- **Built:** an Ed25519 signature in plain Python (the first vector of RFC 8032 passes), 112 scripted seats, a host that admits or refuses each request and flags seats for review, one signature for each request that covers the groups of fields a policy is shown and a digest of those it is not, a receipt of what left the device, a pack with its check, and a second count that shares no rule with the first. The tests were written first.
+- **Result:** 7,241 requests, 6,921 of them signed. The key refused all 320 requests that had a token and no key, and admitted all 240 from keys copied out of software. The host's own log linked the farm's eight seats after 420 requests and caught 6 of 8 shared logins, and it flagged all eight accounts of a company's own queue. The bit for a virtual machine caught the gateway and flagged 8 of 8 developers in one. Presence caught the 4 plain relays, missed the 4 that sent made-up input and flagged 4 of 8 developers with agents. The raw report caught nothing more and flagged 8 seats behind a company proxy.
+- **Statements:** H1 does not hold (6 of 8 shared logins, forecast 90%). H2 does not hold (forecast 85%): the relay that fakes input and the honest developer were told apart the wrong way round. H3 and H5 hold. No rule was changed after the first run.
+- **Verification:** 19 tests pass on a Python without site packages in about 45 seconds. The second count gives the same tables. Five planted faults are caught. Two real machines gave the expected environment bits. The Stage 5Q gate census is the same before and after the one line added to the workflow.
+- **Limits:** every seat is the project's script, at a tenth of real traffic, and nobody outside has checked the honest kinds or rerun the pack. A key in hardware is assumed to be safe from copying.
+
+### 2026-12-28 (Australia/Sydney) | A hunt on farms and resold seats, and Phase 31 Amendment 1
+
+**Raouf:**
+
+- **Scope:** `docs/research/GAP_HUNT_SEAT_2026-12-28.md` and Amendment 1 of the Phase 31 plan, on `phase-31/seat-integrity`. No code.
+- **Why:** the owner asked for a hunt through this year's documents and papers on the subject of Phase 31.
+- **Read:** the parts on access and defences of three Anthropic reports of 2026, from the owner's research archive. Titles of 259 arXiv records from twelve keyword searches and abstracts of 22. Search summaries for five standards and vendor pages. No paper and no standard was read in full, and the page says so.
+- **Found:** the labs document the abuse themselves, at up to hundreds of thousands of fraudulent accounts. Research has measured the market from the buyer's side and found coordinated accounts from timing alone. Nothing in the reading compares a provider's signals by what each catches, whom it wrongly flags and how much of the device it reads. One measurement says that most of this abuse copies the client's protocol and never runs the client.
+- **Gaps:** G83 whose seat it is, G84 the real client as a boundary, G85 replacement of banned accounts, G86 the cost to honest heavy users. The next free id is G87.
+- **Amendment 1:** two more kinds of seat (a copied protocol, and a subscription shared by people who know each other), which makes 104 seats. The device key follows the IETF's draft on attested clients. A fifth statement and one more outcome are added. Two changes stay open until the papers are read in full.
+- **Verification:** a script checked each of the ten quotations on the page as an exact run of words in its saved source. The METR check passes, prettier is clean and the links resolve.
+- **Follow-ups:** read the closest papers and the standards in full, then attack the plan.
+
+### 2026-12-28 (Australia/Sydney) | Phase 31 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/seat-phase-31/PROTOCOL.md` and a short front page, on the branch `phase-31/seat-integrity` from `4a48c3f1`. No code and no model run.
+- **Why:** the owner asked for something in Simurgh that helps a provider catch account farms and resold seats, after Anthropic said in public on 28 December that a device check for this had been tested and switched off. The owner's instruction was to take the defender's side.
+- **Plan:** six policies read 88 scripted seats of eleven kinds, six honest and five abusive. Each policy adds one family of signal, from a token alone to a raw report of every field. The count that matters is the fields that leave the device. Four statements and a forecast are fixed before any code. The plan says that the scripted part follows from how the seats are written, and that nothing here opens a vendor's client or describes a way around a real check.
+- **Known before:** DPoP, hardware attestation and Privacy Pass are listed from general knowledge and are to be read in full as step 1. One search found no case-by-case comparison of signal families for this abuse, which is one search and no claim of novelty.
+- **Verification:** the METR check passes with 15 rules met, 6 not relevant and 3 not met (MR-09, MR-10, MR-13), which the front page names. Prettier is clean and the links resolve.
+- **Follow-ups:** read the sources, attack the plan, then build the instrument with tests first.
+
 ### 2026-12-28 (Australia/Sydney) | Phases 27 and 28: packs published, the second reader recorded, and the rules as run
 
 **Raouf:**

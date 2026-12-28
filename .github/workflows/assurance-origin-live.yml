@@ -8,6 +8,7 @@ on:
       - "tools/assurance-excerpts/**"
       - "tools/assurance-monitor/**"
       - "tools/assurance-monitor-panel/**"
+      - "tools/assurance-seat/**"
       - "tools/assurance-visibility/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
@@ -21,6 +22,7 @@ on:
       - "docs/research/blocked-phase-28/**"
       - "docs/research/excerpts-phase-29/**"
       - "docs/research/monitor-phase-27/**"
+      - "docs/research/seat-phase-31/**"
       - "docs/research/visibility-phase-30/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
@@ -33,6 +35,7 @@ on:
       - "tools/assurance-excerpts/**"
       - "tools/assurance-monitor/**"
       - "tools/assurance-monitor-panel/**"
+      - "tools/assurance-seat/**"
       - "tools/assurance-visibility/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
@@ -46,6 +49,7 @@ on:
       - "docs/research/blocked-phase-28/**"
       - "docs/research/excerpts-phase-29/**"
       - "docs/research/monitor-phase-27/**"
+      - "docs/research/seat-phase-31/**"
       - "docs/research/visibility-phase-30/**"
       - "docs/research/openai-live-22-24/**"
       - "docs/research/origin-phase-24/**"
@@ -97,6 +101,7 @@ jobs:
           python -B -m unittest discover -s tools/assurance-monitor-panel/tests -v
           python -B -m unittest discover -s tools/assurance-excerpts/tests -v
           python -B -m unittest discover -s tools/assurance-visibility/tests -v
+          python -B -m unittest discover -s tools/assurance-seat/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

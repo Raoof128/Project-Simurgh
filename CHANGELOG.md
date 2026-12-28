@@ -1,5 +1,17 @@
 ## Change Log
 
+## 2026-12-28 | Phase 31: whose seat is it?
+
+**Raouf:** [Phase 31](docs/research/seat-phase-31/README.md) takes the provider's side on account farms and resold seats. On 112 scripted seats, a key that the device holds and the host's own log caught the cloned token, the farm and most shared logins with two fields leaving the device. Each further signal caught one more abuse and flagged one more kind of honest user, and a relay that sent made-up input was caught by nothing. Two of the four statements went against the forecast. Every count is about scripts that the project wrote.
+
+## 2026-12-28 | A hunt on farms and resold seats
+
+**Raouf:** A [reading of this year's reports and papers](docs/research/GAP_HUNT_SEAT_2026-12-28.md) on account farms and resold access to models, from the provider's side. It names four gaps, G83 to G86, and its findings change the [Phase 31 plan](docs/research/seat-phase-31/PROTOCOL.md#amendments) before any code. Abstracts and search summaries were read, and no paper in full.
+
+## 2026-12-28 | Phase 31 protocol: whose seat is it?
+
+**Raouf:** A [plan](docs/research/seat-phase-31/PROTOCOL.md) for a study on the defender's side of account farms and resold seats: which signals does a provider need to find them, and which can stay on the device? Six policies will read 88 scripted seats. No code exists yet, and no model is run.
+
 ## 2026-12-28 | Phases 27 and 28: packs published, and the rules as run
 
 **Raouf:** The answers behind [Phase 27](docs/research/monitor-phase-27/README.md#check-it) and [Phase 28](docs/research/blocked-phase-28/README.md#check-it) are now in the repository as packs, and a check recomputes the tables of both pages from them. Each plan has an amendment that records the outside reader. The [30 reasons](docs/research/blocked-phase-28/reasons-v1.json) that both readers of Phase 28 labelled are published. A front page that reports a run now says, [rule by rule](docs/research/METR_ADOPTION.md#how-a-study-uses-this-page), what that run met: Phase 28's practice met 12 of the 24 rules and never exercised 8 that its plan had answered for the cancelled run. The tests of Phases 29 and 30 and of the new [Phase 27 panel](docs/research/monitor-phase-27/PANEL.md) run in CI. [What the outside reader found weakest](docs/research/OUTSIDE_REVIEW_20_27.md) in Phases 20 to 27 is published, where only the tally had been. [One lab report](docs/research/GAP_HUNT_LAB_2026-12-28.md) of 22 December is read against the project and reserves G82.
