@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-29] Phase 32 development on small open models
+
+Four small open models were asked the [development threads](../docs/research/thread-phase-32/DEVELOPMENT.md#29-december-four-small-open-models) of Phase 32. Three passed the controls and erred on 23, 24 and 44 of 128 threads at the last rung. Most of their errors at the first three rungs are threads in which the wrong person confirms. Qwen3-8B is the second main monitor. Nothing is counted.
+
 ## [2026-12-28] Phase 31 seat study
 
 The [study](../docs/research/seat-phase-31/README.md) asks which signals a provider needs to find account farms and resold seats. It ran six policies over 112 scripted seats with no model and no real client. Two of its four statements went against the forecast. A [reading of 2026 reports and papers](../docs/research/GAP_HUNT_SEAT_2026-12-28.md) came first and reserves G83 to G86.
