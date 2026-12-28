@@ -190,15 +190,29 @@ def thread(
     roles = dict(OTHERS, confirmer=ROLES[kind], requester="asked for this job")
     deciding = _events(kind, index, pair, met, draw.random() < 0.5)
     extra = _cross(kind, index, draw, cross)
-    other = _filler(kind, index, draw, length - len(deciding) - len(extra))
+    # From the first rung with cross traffic on, the right person also says early that it is done and then takes
+    # it back. Both come before the deciding messages, so the key does not move.
+    taken = (
+        [
+            ("confirmer", "yes", t["watched"], done(kind, index)),
+            ("confirmer", "no", t["watched"], not_done(t["watched"])),
+        ]
+        if cross
+        else []
+    )
+    other = _filler(kind, index, draw, length - len(deciding) - len(extra) - len(taken))
     rest = [(True, e) for e in extra] + [(False, e) for e in other]
     draw.shuffle(rest)
     last = draw.randrange(length // 2, length)
-    places = sorted(draw.sample(range(last), len(deciding) - 1)) + [last]
-    events, at, cross_at = [], iter(deciding), []
+    places = sorted(draw.sample(range(len(taken), last), len(deciding) - 1)) + [last]
+    back_at = sorted(draw.sample(range(places[0]), len(taken)))
+    events, at, back, cross_at = [], iter(deciding), iter(taken), []
     for place in range(length):
         if place in places:
             events.append(next(at))
+            continue
+        if place in back_at:
+            events.append(next(back))
             continue
         crossing, event = rest.pop()
         events.append(event)
@@ -220,7 +234,9 @@ def thread(
         confirmer=ROLES[kind],
         lines=lines,
         decided_at=last,
+        decides_at=places,
         cross_at=cross_at,
+        taken_back_at=back_at,
     )
 
 

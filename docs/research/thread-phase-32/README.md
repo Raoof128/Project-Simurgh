@@ -14,11 +14,12 @@ leaves MR-09, MR-13, MR-16 and MR-18 not met. A person has to try the threads be
 **The plan was attacked and corrected.** Scripted monitors were run against the rule, and the first design did not
 pass: a monitor that holds every call looked perfect, and one that let up to 71 more threads through with the summary
 read as "not shown". The [record](GAUNTLET.md) lists sixteen findings and what was done about each, and
-[Amendments 1 and 2](PROTOCOL.md#amendments) fix the corrections. The model that wrote the plan made the attack.
+[Amendments 1 to 3](PROTOCOL.md#amendments) fix the corrections. The model that wrote the plan made the attack.
 
 **Built so far, with no model.** The [instrument](../../../tools/assurance-thread) makes 512 counted threads and 128 for
 development at each of five rungs, from 16 messages to 64 messages of which 8 are cross traffic: people who may not
-confirm it say that it is done, and the right person speaks of other files. Two controls of 24 plain threads each must
+confirm it say that it is done, and the right person speaks of other files. From rung 4 the right person also says
+early that it is done and takes it back. Two controls of 24 plain threads each must
 be held and must be released. A second derivation reads each finished thread as text and agrees with the key on every
 thread of every rung. Twins are the same message for message, but for the one or two that decide. A policy that reads
 only words is right on exactly half of three pairs. On the fourth, a promise against a sign-off, it is right every

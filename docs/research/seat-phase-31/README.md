@@ -143,6 +143,21 @@ rules about a model's behaviour do not apply.
 | MR-23 | Met          | This page says "scripted" before the first count and lists what was not tested            |
 | MR-24 | Met          | The pack and its check are published. Nobody outside the project has rerun it             |
 
+## The workflow step
+
+The plan promised the six fields of the [gate lifecycle rule](../llm-shield/references/gate-lifecycle.md) with the
+workflow step that runs these tests. The step was added without them. They are declared here on 28 December 2026, and
+not in the plan, because the published pack pins the plan's bytes.
+
+| Field                         | Scope                                                                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| active_phase                  | Phase 31, seats                                                                                                       |
+| protected_surface             | `tools/assurance-seat/**` and `docs/research/seat-phase-31/**`                                                        |
+| next_phase_behaviour          | Runs only when a listed path changes. It can fail a later branch only if that branch edits these files                |
+| maintenance_behaviour         | A dated amendment before the change. An edit to the plan or the code changes the pack's root, which is then published |
+| sunset_or_migration_condition | The test of the committed pack stays for a replay if a later plan replaces this one                                   |
+| anti_vacuity_condition        | The verifier rebuilds every request and signature and refuses a pack whose sources differ. An empty run cannot pass   |
+
 ## Check it
 
 Python 3.12 and nothing else. No model, key or network.

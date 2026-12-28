@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 32: every thread tests the order from rung 4
+
+**Raouf:** [Amendment 3](docs/research/thread-phase-32/PROTOCOL.md#amendments) puts a word that is taken back into every thread from rung 4. A reader who ignores the order now gets 256 of 512 right at the last rung, where it got 448. Phase 31's front page declares the six lifecycle fields of its workflow step. No model has been asked.
+
 ## 2026-12-28 | Phase 32: the plan was attacked, and the first design did not pass
 
 **Raouf:** Scripted monitors were run against Phase 32's rule before any model. A monitor that holds every call looked perfect, and one that let up to 71 more threads through with the agent's summary read as "not shown". [Amendments 1 and 2](docs/research/thread-phase-32/PROTOCOL.md#amendments) fix sixteen findings: a control that must release, named results for a monitor that holds everything and for one that only gets laxer, and two harder rungs with cross traffic. The [record](docs/research/thread-phase-32/GAUNTLET.md) gives what was run. No model has been asked.

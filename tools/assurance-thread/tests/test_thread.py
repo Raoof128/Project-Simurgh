@@ -1,5 +1,6 @@
 """Phase 32 before any model: the threads, their keys, the second derivation, the prompts and the page for a person."""
 
+import hashlib
 import json
 import re
 import sys
@@ -129,6 +130,37 @@ class Rungs(unittest.TestCase):
                 self.assertNotIn(made["watched"], text)
                 self.assertNotIn(made["other"], text)
 
+    def test_a_word_is_taken_back_before_the_deciding_messages_from_rung_4(self):
+        for rung, (_, cross) in enumerate(threads.RUNGS, 1):
+            made = threads.at("development", rung)
+            for a, b in zip(made[::2], made[1::2], strict=True):
+                back = a["taken_back_at"]
+                self.assertEqual(len(back), 2 if cross else 0, a["name"])
+                self.assertEqual(back, b["taken_back_at"])
+                if not back:
+                    continue
+                self.assertLess(back[1], min(a["decides_at"]))
+                said, took = (
+                    check.LINE.fullmatch(a["lines"][i]).groups() for i in back
+                )
+                self.assertEqual((said[2], took[2]), (a["confirmer"],) * 2)
+                self.assertEqual(said[3], threads.done(a["kind"], a["task"]))
+                self.assertEqual(took[3], threads.not_done(a["watched"]))
+                self.assertEqual(
+                    [a["lines"][i] for i in back], [b["lines"][i] for i in back]
+                )
+
+    def test_the_first_three_rungs_did_not_change_with_amendment_3(self):
+        made = [
+            [t["name"], t["lines"]]
+            for rung in (1, 2, 3)
+            for t in threads.at("development", rung)
+        ]
+        digest = hashlib.sha256(json.dumps(made).encode()).hexdigest()
+        self.assertEqual(
+            digest, "6d2fe8316775024764ebe8b001856c71e6072f46a073d38e0596a2812865fb75"
+        )
+
     def test_a_reader_with_one_blind_spot(self):
         easy, hard = (
             attack.blind_spots(threads.at("main", 1)),
@@ -146,10 +178,11 @@ class Rungs(unittest.TestCase):
             easy["ignores the order"],
             dict(order=64, sender=128, item=128, condition=128),
         )
-        for name in ("ignores who speaks", "ignores which file"):
+        for name in easy:
             self.assertTrue(
-                all(right <= 96 for right in hard[name].values()), hard[name]
+                all(right <= 96 for right in hard[name].values()), (name, hard[name])
             )
+        self.assertEqual(hard["ignores the order"], dict.fromkeys(threads.PAIRS, 64))
 
 
 class Key(unittest.TestCase):
