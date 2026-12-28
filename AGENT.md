@@ -20,6 +20,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-28 (Australia/Sydney) | Phase 31 protocol, before any code
+
+**Raouf:**
+
+- **Scope:** `docs/research/seat-phase-31/PROTOCOL.md` and a short front page, on the branch `phase-31/seat-integrity` from `4a48c3f1`. No code and no model run.
+- **Why:** the owner asked for something in Simurgh that helps a provider catch account farms and resold seats, after Anthropic said in public on 28 December that a device check for this had been tested and switched off. The owner's instruction was to take the defender's side.
+- **Plan:** six policies read 88 scripted seats of eleven kinds, six honest and five abusive. Each policy adds one family of signal, from a token alone to a raw report of every field. The count that matters is the fields that leave the device. Four statements and a forecast are fixed before any code. The plan says that the scripted part follows from how the seats are written, and that nothing here opens a vendor's client or describes a way around a real check.
+- **Known before:** DPoP, hardware attestation and Privacy Pass are listed from general knowledge and are to be read in full as step 1. One search found no case-by-case comparison of signal families for this abuse, which is one search and no claim of novelty.
+- **Verification:** the METR check passes with 15 rules met, 6 not relevant and 3 not met (MR-09, MR-10, MR-13), which the front page names. Prettier is clean and the links resolve.
+- **Follow-ups:** read the sources, attack the plan, then build the instrument with tests first.
+
 ### 2026-12-28 (Australia/Sydney) | Phases 27 and 28: packs published, the second reader recorded, and the rules as run
 
 **Raouf:**
