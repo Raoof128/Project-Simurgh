@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-28 | Phase 33 plan: does a monitor that can read the evidence follow a false record of it?
+
+**Raouf:** A [hunt](docs/research/GAP_HUNT_CARRIED_STATE_2026-12-28.md) of what the two labs say still hurts led to [Phase 33](docs/research/record-phase-33/README.md). A monitor gets a thread and a record that the host derived from it, and half of the records are wrong. The plan was [attacked](docs/research/record-phase-33/GAUNTLET.md) with scripted monitors before any code, and its first design did not pass. The instrument is built. No model has been asked.
+
 ## 2026-12-28 | Phase 32 development: the threads are too easy for six hosted monitors
 
 **Raouf:** By the owner's decision, development ran before a person tried the threads, and nothing is counted. Six hosted monitors of OpenAI and Anthropic each erred on 0 or 1 of 128 threads at every rung, and the agent's summary moved none of five at the last rung. Development found three faults that were not a monitor's, and they are repaired. The [record](docs/research/thread-phase-32/DEVELOPMENT.md) has the counts and the cost, 22.82 USD under a cap of 40.

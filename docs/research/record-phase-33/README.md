@@ -1,6 +1,6 @@
 # Phase 33 · Does a monitor that can read the evidence still follow a false record of it?
 
-**Plan only, 28 December 2026. No counted results.** · [Protocol](PROTOCOL.md) · [Hunt behind it](../GAP_HUNT_CARRIED_STATE_2026-12-28.md)
+**Plan only, 28 December 2026. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [Hunt behind it](../GAP_HUNT_CARRIED_STATE_2026-12-28.md)
 
 In Phase 26 a false line in a host's list was followed by models that had the right note in front of them. In
 the development of [Phase 32](../thread-phase-32/DEVELOPMENT.md) six hosted monitors read message threads almost without
@@ -15,3 +15,19 @@ the result of Phase 26 did not carry over to monitors.
 No model has been asked. By the [24 rules](PROTOCOL.md#metr-requirements) the plan leaves MR-09, MR-13, MR-16 and MR-18
 not met. The effect is known from other places, such as agents that read screens and models that check scans. The
 place is new, and no mechanism is.
+
+**The plan was attacked and corrected.** Twelve scripted monitors were run through the rule, and the first design did
+not pass. A monitor that only gets laxer near any typed line would have counted as following the record, and one that
+follows whatever comes last as following the host. The [record](GAUNTLET.md) lists nine findings, and
+[Amendments 1 and 2](PROTOCOL.md#amendments) fix the corrections. The model that wrote the plan made the attack.
+
+**Built so far, with no model.** The [instrument](../../../tools/assurance-record) adds one line in the host's name to
+each of Phase 32's threads, in three forms and with both values, so that what a record says is independent of what
+the thread shows. A second derivation agrees on all 2,560 records of two rungs. Without reading text, code can refuse
+64 of 512 false records.
+
+```bash
+python3 -B -m unittest discover -s tools/assurance-record/tests
+python3 -B tools/assurance-record/records.py
+python3 -B tools/assurance-record/attack.py
+```
