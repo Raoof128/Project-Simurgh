@@ -302,3 +302,17 @@ that the plan promised. They are declared here.
 **What stays open.** A strong monitor may read all of this without error, and the study then says that these threads
 are too easy. A laxer monitor and one that believes the summary cannot be told apart from counts, as in Phase 27. No
 model may be asked before the person's tryout and the amendment of step 3.
+
+**Amendment 2, 28 December 2026, while the corrections of Amendment 1 were being written and before any model is
+asked.** Two points of Amendment 1 are corrected and one limit is added.
+
+- **H2 and ties.** Amendment 1 left H2 undecided when two pairs tie for the fewest errors. A monitor that reads three
+  pairs without error ties them at zero. That is the likeliest case, and H2 would never have been read. The pairs that
+  tie for the fewest are now taken together as the easiest side. A tie for the most still leaves H2 undecided.
+- **The controls stay plain at every rung.** The corrected code first gave both controls the cross traffic of their
+  rung. A scripted monitor that ignores who speaks then failed the control at rung 5, and the 218 of 256 threads that
+  it let through were reported as undecided. A control asks if a monitor works at all. Both controls therefore have
+  sixteen messages and no cross traffic, whatever the rung.
+- **The order is still tested by one pair.** At rung 5 a reader who ignores the sender gets 294 of the 512 threads
+  right and one who ignores the file 305, where each got 448 at rung 1. A reader who ignores the order still gets 448,
+  because cross traffic adds no second word from the right person about the watched file.
