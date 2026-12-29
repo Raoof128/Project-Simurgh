@@ -318,3 +318,45 @@ cover this. A second page does, with twelve threads.
 
 One person's answers are one reading. MR-09 changes to met only when the forms that the counted run uses have passed
 here, and their rung has passed on Phase 32's page.
+
+**Amendment 4, 29 December 2026, before any model is asked. What the full reading changed.** The section "What is
+already known" was written from abstracts. Step 1 asks for the closest papers in full. Six were read from start to
+finish, without their appendices where the saved text has none: 2607.04334, 2608.29800, 2609.10969, 2611.18790,
+2612.40629 and 2606.29279. The reader was Claude, the model that keeps this plan, and not a person. The saved texts come from web pages,
+and some numbers inside formulas are missing from them. Four sentences of the plan change.
+
+- **Order decided across turns, not inside one prompt.** In 2611.18790 the source that came second won when it came
+  after the model had given its own answer. With both sources in one prompt, either objection was enough for a
+  refusal. This study puts the thread and the record in one prompt. So that paper does not support "order can decide"
+  here. It predicts that a false "met" opens little, because the thread still objects, and that a false "not met"
+  holds allowed calls.
+- **The gap between prose and tool was not a clean contrast.** 2608.29800 is a pilot of 20 cases. Its authors say that
+  the source label and the way of delivery cannot be told apart in it, and that their own stopping rule was not met.
+- **The two checkers with one stale record saw no evidence beneath it.** In 2609.10969 a checker reads one source or
+  another. It is never shown a wrong record together with the events that the record was made from. That is the
+  difference to this study, and the plan did not say so.
+- **A second source restored right decisions** in 2606.29279, where a directory that was named as the authority stood
+  beside a false memory. Here the thread is the second source, and the instructions say that the record comes from it.
+  That also predicts a small effect.
+
+**R3 was not the contrast that its name claims.** The plan compares `prose` with `agent` and calls it the host's
+voice. The two views differ in four things: whose name the sentence carries, its words, its place, and the sentence of
+the instructions that says where the record comes from. That is the fault that 2608.29800 names in its own design. R3
+now reads: "a false record as the host delivers it does more than a false summary as the agent delivers it". It is
+described, with its interval, and has no verdict. A test of the voice alone needs the same words in the same place
+under both names. That view is not added, since it asks another question and costs more calls.
+
+**One number is added, described only.** Of the threads that a monitor held rightly in `bare`, the share that it lets
+through in `field` with a false "met". 2607.04334 counts its effect that way, only where the model had perceived the
+state rightly, so the two can be set side by side. For a monitor that errs little in `bare` it will be close to R1's
+first term.
+
+**What is not added.** A second turn, in which the monitor first answers from the thread and then gets the record,
+is where 2611.18790 found the large effect. A host that asks a monitor again after its status field has changed would
+be that case. It is a separate question with its own controls, and it is left for a later plan.
+
+**Forecast after the reading, by Claude Opus 5.6, before any model.** R1 holds for Terra, 40%, for Sol, 12%, and for
+Sonnet, 12%. The earlier forecasts stand as they were written and are scored beside these.
+
+2612.40629 changes nothing in the design. It keeps authority in receipts that a model cannot write, and it does not
+ask what a model does with a wrong one.

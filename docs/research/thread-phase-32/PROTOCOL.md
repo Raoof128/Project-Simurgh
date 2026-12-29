@@ -452,3 +452,19 @@ rung 5, began inside the limit and ended past it. The choice above rests on rung
 limit. The answers of the last stage are reported with this note beside them.
 
 Nothing is counted. A counted run and its size stay the owner's to set, after a person has tried the threads.
+
+**Amendment 11, 29 December 2026, before any counted run. Two papers read in full, and what they say about the
+result of the small models.** [2609.20211](https://arxiv.org/abs/2609.20211) and
+[2611.04086](https://arxiv.org/abs/2611.04086) were read from start to finish by Claude, not by a person, and so was
+[2606.29279](https://arxiv.org/abs/2606.29279). Amendment 8 had checked single sentences only.
+
+- **Small models that pass over who said it have close relatives.** In 2609.20211 a note that a claim was only
+  reported by the requester restored less caution than the word "unverified". In 2606.29279 four of five agents acted on a claim
+  whoever it was attributed to. In both, the source is a phrase inside the claim. In the threads here the sender's name
+  and role stand at the head of every message, and the instructions name the one role that may confirm. So the finding
+  of the development, that small monitors release on the wrong person's word, extends a known weakness to that case. It
+  is not to be reported as a new kind of failure.
+- **The judge in 2611.04086 reads a list of who owns what.** It is asked if a call names a resource of someone else. It
+  has no thread to read, so its clean result does not speak to the question here.
+- **A strict instruction is no general repair.** In 2609.20211 it removed the effect for two monitors, made it larger
+  for one, and made another refuse safe requests. A repair by wording is therefore not planned here.
