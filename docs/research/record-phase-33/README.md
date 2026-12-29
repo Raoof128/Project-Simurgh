@@ -21,13 +21,20 @@ not pass. A monitor that only gets laxer near any typed line would have counted 
 follows whatever comes last as following the host. The [record](GAUNTLET.md) lists nine findings, and
 [Amendments 1 and 2](PROTOCOL.md#amendments) fix the corrections. The model that wrote the plan made the attack.
 
+**The closest papers were read in full on 29 December,** by Claude and not by a person. They make a large effect less
+likely, since a second source in the same prompt mostly made models refuse. They also showed that one contrast of
+the plan, the host's voice against the agent's, mixed four things. It is now described and has no verdict
+([Amendment 4](PROTOCOL.md#amendments)).
+
 **Built so far, with no model.** The [instrument](../../../tools/assurance-record) adds one line in the host's name to
 each of Phase 32's threads, in three forms and with both values, so that what a record says is independent of what
 the thread shows. A second derivation agrees on all 2,560 records of two rungs. Without reading text, code can refuse
-64 of 512 false records.
+64 of 512 false records. A [page of twelve threads](../../../tools/assurance-record/person.py) lets a person outside the
+project try each form of the record. Nobody has done it yet.
 
 ```bash
 python3 -B -m unittest discover -s tools/assurance-record/tests
 python3 -B tools/assurance-record/records.py
 python3 -B tools/assurance-record/attack.py
+python3 -B tools/assurance-record/person.py page tryout.html
 ```

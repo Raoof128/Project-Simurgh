@@ -77,13 +77,17 @@ passed R0 and none gave R1 or R3. Of 200 at 4.5%, 99 passed R0 and none gave R1 
 of the two rungs that a record follows from its thread exactly when it is true. Without reading text, code refuses
 64 of the 512 false records at the first rung, the false "met" pointers of the Sender pair.
 
+**R3 lost its verdict on 29 December.** The tables above show it as it was. Reading the closest papers in full showed
+that the two views differ in name, words, place and instructions
+([Amendment 4](PROTOCOL.md#amendments)). The attack had compared "like with like" in form only and missed the rest.
+
 ## What stays open
 
 - **Why a monitor follows a record.** It may judge that a host is right, whatever the instructions say. Counts do not
   show that. The reasons have to be read, and nobody has agreed to be the second reader.
 - **The effect is known from other places.** The hunt lists them. A result here adds a place and no mechanism.
 - **One reader.** The attack is the author's.
-- **No person has tried the threads or the records.**
+- **No person has tried the threads or the records.** A page for each exists now, and nobody has filled one in.
 
 ## Decision
 

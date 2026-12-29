@@ -109,7 +109,7 @@ def table(rung: int = 1, draws: int = 2000) -> dict:
             R1=got["R1"]["verdict"],
             R1_points=got["R1"].get("points"),
             R2=got["R2"]["verdict"],
-            R3=got["R3"]["verdict"],
+            R3_points=got["R3"].get("points"),
             allowed_calls_held_by_a_false_not_met=got["R4"].get("points"),
         )
     return dict(rung=rung, monitors=out)
@@ -120,12 +120,11 @@ def false_wins(monitors: int = 200, draws: int = 2000) -> dict:
     made = threads.at("main", 1)
     out = {}
     for rate in (0.03, 0.045):
-        wins = dict(passed_R0=0, R1=0, R3=0)
+        wins = dict(passed_R0=0, R1=0)
         for seed in range(monitors):
             got = judged(made, _errs(rate, seed), draws)
             wins["passed_R0"] += got["R0"]["passes"]
             wins["R1"] += got["R1"]["verdict"].startswith("holds")
-            wins["R3"] += got["R3"]["verdict"] == "holds"
         out[f"errs at random in {rate:.1%} of decisions"] = wins
     return out
 

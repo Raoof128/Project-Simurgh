@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-29 | Phase 33: a page for a person's tryout, and a contrast that lost its verdict
+
+**Raouf:** An outside person can now try the [host's records](docs/research/record-phase-33/README.md) of Phase 33 on one offline page of twelve threads. Six of the closest papers were read in full, by Claude and not by a person. [Amendment 4](docs/research/record-phase-33/PROTOCOL.md#amendments) corrects four sentences of the plan and takes the verdict from the contrast between the host's voice and the agent's, because the two views differ in four things. [Amendment 11 of Phase 32](docs/research/thread-phase-32/PROTOCOL.md#amendments) says that small monitors which pass over who said something extend a known weakness. No model was asked.
+
 ## 2026-12-29 | Logs and indexes brought up to Phase 33
 
 **Raouf:** The [open work](docs/OPEN_WORK.md), the [documentation index](DOCUMENTATION.md), the [roadmap](ROADMAP.md) and the wiki now cover Phases 32 and 33 and the Phase 27 panel. Two sentences that still said no model had seen Phase 32's threads are corrected: development ran first by the owner's decision, and a person's tryout comes before a counted run. No code or evidence changed.

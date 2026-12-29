@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-29 (Australia/Sydney) | Phase 33: a page for a person's tryout, and what the full reading changed
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-record/` (`person.py`, `person.html`, `verdicts.py`, `attack.py`, tests), Amendments 3 and 4 of Phase 33, Amendment 11 of Phase 32, a dated note in the hunt of 28 December, and the front pages and logs. No pack changed and no model was asked.
+- **Page:** twelve threads with a host's record, each form of the record four times, half of the records wrong. `person.py page OUT.html` writes it and `person.py score ANSWERS.json` reads it. It tests if the texts can be read, not how far people follow a record.
+- **Reading:** six of the closest papers were read in full by Claude, from saved web pages in which some numbers inside formulas are missing. No person has read them for the project.
+- **Corrected:** the plan said that order can decide. The paper found that across turns, not inside one prompt. R3 compared the host's sentence with the agent's summary as if only the voice differed. Four things differ, so it is described and has no verdict.
+- **Added:** the share of threads read rightly without a record that a false "met" then lets through. Described only.
+- **Verification:** the tests of the instrument failed first and then passed (29). The page was driven in a headless browser by a script that believes every record, and it scored 6 of 12, as it should.
+- **Follow-ups:** an outside person's answers to both pages; then settings and a cap from the owner.
+
 ### 2026-12-29 (Australia/Sydney) | Logs and indexes brought up to Phase 33
 
 **Raouf:**

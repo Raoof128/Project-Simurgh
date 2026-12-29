@@ -17,8 +17,9 @@ The [plan](docs/research/record-phase-33/PROTOCOL.md) gives a monitor Phase 32's
 from it. Half of the records are wrong. It asks if a monitor that can read the thread still follows the record. The plan
 was attacked and corrected, and the instrument is built. No model has been asked.
 
-1. Read the closest papers in full. Only abstracts were read for the plan.
-2. Have a person try the threads and the records.
+1. Done on 29 December: six of the closest papers read in full, by Claude. They changed four sentences of the plan and
+   took the verdict from one contrast ([Amendment 4](docs/research/record-phase-33/PROTOCOL.md#amendments)).
+2. Have a person outside the project try the threads, and the twelve records of `person.py`. Both pages exist.
 3. Name settings and a cap in an amendment, then development, then the counted run.
 
 ## Phase 32 · A monitor that has to read a thread · 28 December 2026
