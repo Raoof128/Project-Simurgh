@@ -20,6 +20,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-29 (Australia/Sydney) | Logs and indexes brought up to Phase 33
+
+**Raouf:**
+
+- **Scope:** `docs/OPEN_WORK.md`, `DOCUMENTATION.md`, `ROADMAP.md`, `wiki/index.md`, `wiki/log.md` and two sentences of Phase 32's front page. No code, plan or pack changed.
+- **Corrected:** the roadmap said that no model had been asked in Phase 32, and the front page said that a person has to try the threads before any model sees them. The owner let development run first (Amendment 4), so both now say that the tryout comes before a counted run.
+- **Added:** Phase 32, Phase 33 and the Phase 27 panel in the documentation index and the wiki log, and Phases 31 to 33 in the wiki index.
+- **Open:** a person's tryout of the sixteen threads; then the owner's size and cap for a counted run of Phase 32, and settings and a cap for Phase 33.
+
 ### 2026-12-29 (Australia/Sydney) | Phase 32 development on four small open models
 
 **Raouf:**

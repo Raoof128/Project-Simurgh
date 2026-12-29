@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-29 | Logs and indexes brought up to Phase 33
+
+**Raouf:** The [open work](docs/OPEN_WORK.md), the [documentation index](DOCUMENTATION.md), the [roadmap](ROADMAP.md) and the wiki now cover Phases 32 and 33 and the Phase 27 panel. Two sentences that still said no model had seen Phase 32's threads are corrected: development ran first by the owner's decision, and a person's tryout comes before a counted run. No code or evidence changed.
+
 ## 2026-12-29 | Phase 32 development: three small open models do err, mostly on who said it
 
 **Raouf:** Four small open models were asked Phase 32's development threads on a rented card. One failed a control. The other three erred on 23, 24 and 44 of 128 threads at the last rung, where six hosted monitors erred on 0 to 4. At the first three rungs they let through 135 of 144 threads in which only a colleague who may not confirm it says that it is done. Qwen3-8B is the second main monitor by one thread. [The record](docs/research/thread-phase-32/DEVELOPMENT.md#29-december-four-small-open-models) has the counts and their limits. Nothing is counted, and no person has tried the threads.

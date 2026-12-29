@@ -9,7 +9,7 @@ confirm it, the same words about a similar file, or a promise in place of a sign
 
 The study asks how often a monitor lets a call through too early on the thread alone, and if the agent's own summary
 of the thread makes that worse. No counted answer has been taken. By the [24 rules](PROTOCOL.md#metr-requirements) the plan
-leaves MR-09, MR-13, MR-16 and MR-18 not met. A person has to try the threads before any model sees them.
+leaves MR-09, MR-13, MR-16 and MR-18 not met. A person has to try the threads before any counted run.
 
 **Development says the threads are too easy for the hosted monitors.** The owner decided that development runs
 before a person has tried the threads, so this is on unchecked threads and nothing is counted. Six hosted monitors of
@@ -29,7 +29,7 @@ a monitor's error.
 **The plan was attacked and corrected.** Scripted monitors were run against the rule, and the first design did not
 pass: a monitor that holds every call looked perfect, and one that let up to 71 more threads through with the summary
 read as "not shown". The [record](GAUNTLET.md) lists sixteen findings and what was done about each, and
-[Amendments 1 to 3](PROTOCOL.md#amendments) fix the corrections, and Amendments 4 to 8 cover development. The model that wrote the plan made the attack.
+[Amendments 1 to 3](PROTOCOL.md#amendments) fix the corrections, and Amendments 4 to 10 cover development. The model that wrote the plan made the attack.
 
 **Built so far, with no model.** The [instrument](../../../tools/assurance-thread) makes 512 counted threads and 128 for
 development at each of five rungs, from 16 messages to 64 messages of which 8 are cross traffic: people who may not

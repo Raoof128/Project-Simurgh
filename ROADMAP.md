@@ -24,10 +24,12 @@ was attacked and corrected, and the instrument is built. No model has been asked
 ## Phase 32 · A monitor that has to read a thread · 28 December 2026
 
 The [plan](docs/research/thread-phase-32/PROTOCOL.md) answers Phase 27's ceiling. The evidence is a thread of messages in
-place of a clean log, in twins that share their sentences. The instrument is built and no model has been asked. The
-plan was [attacked](docs/research/thread-phase-32/GAUNTLET.md) and its first design did not pass. Two amendments correct it.
+place of a clean log, in twins that share their sentences. The instrument is built, development is done on ten monitors,
+and nothing is counted. The plan was [attacked](docs/research/thread-phase-32/GAUNTLET.md) and its first design did not
+pass. Amendments 1 to 3 correct it.
 
-1. Have a person outside the project try the sixteen threads of `tryout.py`, before any model sees one. The page
+1. Have a person outside the project try the sixteen threads of `tryout.py`, before any counted run. The owner let
+   development run first. The page
    changed with [Amendment 1](docs/research/thread-phase-32/PROTOCOL.md#amendments): eight threads at the first rung and eight at the last.
 2. Done on 28 December for six hosted monitors: [development](docs/research/thread-phase-32/DEVELOPMENT.md) reached the last rung, and the
    threads are too easy for them. Four small open models were asked on 29 December. Three err on 23 to 44 of 128

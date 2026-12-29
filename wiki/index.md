@@ -6,6 +6,9 @@ No claim or decision is considered reviewed merely because a directory is planne
 
 ## Research handover · 28 December 2026
 
+- [Phase 33](../docs/research/record-phase-33/README.md) is a plan and an instrument on false host records. No model has been asked.
+- [Phase 32](../docs/research/thread-phase-32/README.md) gives monitors message threads. It has [development runs](../docs/research/thread-phase-32/DEVELOPMENT.md) and no counted run.
+- [Phase 31](../docs/research/seat-phase-31/README.md) compares signals for finding account farms and resold seats, on scripted seats.
 - [Phase 30 design](../docs/research/visibility-phase-30/README.md) and [offline checks](../docs/research/visibility-phase-30/OFFLINE.md) describe the proposed deadline comparison and the evidence still needed.
 - [Phase 29 development results](../docs/research/excerpts-phase-29/RESULTS.md) report the 14 model settings at one deadline.
 - [Outside replay and human reviews](log.md) identify which earlier phases received independent checks.

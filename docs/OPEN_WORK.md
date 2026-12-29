@@ -5,7 +5,7 @@ until 23 December 2026. The wording is unchanged apart from the labels on the la
 "The gate" is the Phase 19 approval gate. The dashboard and the `open-work` command read the list
 from this page.
 
-**Updated 28 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
+**Updated 29 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
 on Linux across Phases 20–26 at `e1c859d6`. All passed. The [replay scope](../README.md#replay-the-evidence)
 leaves independent tasks and fresh live calls open. The separate [Phase 29 reader exercise](research/excerpts-phase-29/README.md#run-the-reader-exercise)
 and [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md) remain pending. The
@@ -14,6 +14,11 @@ The packs of [Phase 27](research/monitor-phase-27/README.md#check-it), [Phase 28
 [Phase 31](research/seat-phase-31/README.md#check-it) are published, and nobody outside the project has rerun them. Three of the eight
 monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers, and its pack has not been rerun outside. [Three defects](research/OUTSIDE_REVIEW_20_27.md) that the
 outside reader named are not fixed.
+
+[Phase 32](research/thread-phase-32/README.md) has development runs on six hosted and four small open monitors and no
+counted run. No person outside the project has tried its threads, and that tryout comes before a counted run.
+[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. For both, the
+closest papers were read as abstracts only.
 
 ## Open work
 
