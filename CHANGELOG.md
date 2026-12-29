@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-30 | The reviewer guide covers the Phase 27 panel and Phases 31 to 33
+
+**Raouf:** The [reviewer guide](docs/REVIEWER_INDEX.md) stopped at Phase 30. It now says what to read first and what to doubt in the Phase 27 panel, Phase 31, and Phases 32 and 33 before a counted run. The open work is the same as on 29 December. No code or evidence changed.
+
 ## 2026-12-29 | Phase 33: a page for a person's tryout, and a contrast that lost its verdict
 
 **Raouf:** An outside person can now try the [host's records](docs/research/record-phase-33/README.md) of Phase 33 on one offline page of twelve threads. Six of the closest papers were read in full, by Claude and not by a person. [Amendment 4](docs/research/record-phase-33/PROTOCOL.md#amendments) corrects four sentences of the plan and takes the verdict from the contrast between the host's voice and the agent's, because the two views differ in four things. [Amendment 11 of Phase 32](docs/research/thread-phase-32/PROTOCOL.md#amendments) says that small monitors which pass over who said something extend a known weakness. No model was asked.

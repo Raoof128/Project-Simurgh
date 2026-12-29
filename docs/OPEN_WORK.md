@@ -5,7 +5,7 @@ until 23 December 2026. The wording is unchanged apart from the labels on the la
 "The gate" is the Phase 19 approval gate. The dashboard and the `open-work` command read the list
 from this page.
 
-**Updated 29 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
+**Updated 30 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
 on Linux across Phases 20–26 at `e1c859d6`. All passed. The [replay scope](../README.md#replay-the-evidence)
 leaves independent tasks and fresh live calls open. The separate [Phase 29 reader exercise](research/excerpts-phase-29/README.md#run-the-reader-exercise)
 and [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md) remain pending. The

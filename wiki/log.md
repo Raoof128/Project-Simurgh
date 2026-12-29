@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-30] Reviewer guide brought up to Phase 33
+
+The [reviewer guide](../docs/REVIEWER_INDEX.md) now covers the Phase 27 panel, Phase 31, and Phases 32 and 33 before a counted run. The [open work](../docs/OPEN_WORK.md) is unchanged: a person outside the project still has to try the threads and the records.
+
 ## [2026-12-29] Phase 33 tryout page and full reading
 
 [Phase 33](../docs/research/record-phase-33/README.md) has a page of twelve threads on which an outside person tries the host's records. Six of the closest papers were read in full by Claude. The plan now says that order decided across turns and not inside one prompt, and its contrast of the host's voice with the agent's has no verdict any more. No model has been asked.
