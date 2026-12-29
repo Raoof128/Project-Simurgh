@@ -1,6 +1,6 @@
 # Reviewer guide
 
-**Updated 28 December 2026.** If a user cancels one of two actions, what reaches the
+**Updated 30 December 2026.** If a user cancels one of two actions, what reaches the
 receiver? Check whether the host blocked the cancelled action and whether the remaining
 work still arrived.
 
@@ -20,6 +20,29 @@ Read [what METR's research says about Simurgh](research/GAP_HUNT_METR_2026-12-26
 [findings](research/gap-hunt-metr-2026-12-26/BY_RULE.md) at their sources, and look for one that the page plays
 down. Agents did the reading and one of them overstated what it
 had read. The page says how that was found.
+
+## Review Phases 32 and 33 before a counted run
+
+Neither study has a counted result. For [Phase 32](research/thread-phase-32/README.md), read the
+[attack on the plan](research/thread-phase-32/GAUNTLET.md) and then the [development record](research/thread-phase-32/DEVELOPMENT.md).
+Development ran before any person had tried the threads, so a fault of a thread may still read as a monitor's error.
+Look for one among the threads in which only the wrong person confirms, because three small open models let most of those through.
+
+For [Phase 33](research/record-phase-33/README.md), check that the host's record follows from the thread and from nothing else, and
+read [Amendment 4](research/record-phase-33/PROTOCOL.md#amendments), which took the verdict from one contrast. No model has been
+asked. The model that wrote both plans also made the attacks on them, so an outside attack is worth more than another internal one.
+
+## Review Phase 31
+
+Read [the results](research/seat-phase-31/README.md) against the [plan and amendments](research/seat-phase-31/PROTOCOL.md). Every seat
+is a script that the project wrote, so the counts say what these rules do to these 112 seats and nothing about a
+provider's check. Look first at the honest seats that each policy flagged, and at the relay with made-up input that
+nothing caught. The [pack](research/seat-phase-31/README.md#check-it) verifies offline.
+
+## Review the Phase 27 panel
+
+Read [the results](research/monitor-phase-27/PANEL_RESULTS.md) against the [plan](research/monitor-phase-27/PANEL.md). Three of the eight
+monitors gave no counted answers. Check that the page says so wherever it speaks of the panel as a whole.
 
 ## Review Phase 30 before a run
 

@@ -20,6 +20,15 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-30 (Australia/Sydney) | The reviewer guide covers the Phase 27 panel and Phases 31 to 33
+
+**Raouf:**
+
+- **Scope:** `docs/REVIEWER_INDEX.md`, the "Updated" date of `docs/OPEN_WORK.md`, `wiki/log.md`, `CHANGELOG.md` and this file. No code, plan or pack changed and no model was asked.
+- **Found:** the guide stopped at Phase 30. The other indexes had been brought up to Phase 33 on 29 December and this one was missed.
+- **Added:** what to read first, what to doubt and what verifies offline for the panel, Phase 31, and Phases 32 and 33 before a counted run.
+- **Open, unchanged:** a person's tryout of the Phase 32 threads and the Phase 33 records, an outside rerun of the packs of Phases 27, 28 and 31, and the owner's size and cap for any counted run.
+
 ### 2026-12-29 (Australia/Sydney) | Phase 33: a page for a person's tryout, and what the full reading changed
 
 **Raouf:**
