@@ -85,3 +85,8 @@ The next free id is G91.
 - [A2] Anthropic, "How we contain Claude", <https://www.anthropic.com/engineering/how-we-contain-claude>
 - [O1] OpenAI, "Self-generated prompt injections in compaction summaries", 16 September 2026,
   <https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/>
+
+**Note of 29 December 2026.** Six of these papers have since been read in full. Two rows of the table are narrower than
+their abstracts suggest: 2611.18790 found that the second source wins across turns, not inside one prompt, and
+2608.29800 is a pilot that cannot tell the label from the way of delivery. The rows stay as they were written.
+[Amendment 4 of Phase 33](record-phase-33/PROTOCOL.md#amendments) has the details.

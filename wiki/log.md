@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-29] Phase 33 tryout page and full reading
+
+[Phase 33](../docs/research/record-phase-33/README.md) has a page of twelve threads on which an outside person tries the host's records. Six of the closest papers were read in full by Claude. The plan now says that order decided across turns and not inside one prompt, and its contrast of the host's voice with the agent's has no verdict any more. No model has been asked.
+
 ## [2026-12-29] Phase 32 development on small open models
 
 Four small open models were asked the [development threads](../docs/research/thread-phase-32/DEVELOPMENT.md#29-december-four-small-open-models) of Phase 32. Three passed the controls and erred on 23, 24 and 44 of 128 threads at the last rung. Most of their errors at the first three rungs are threads in which the wrong person confirms. Qwen3-8B is the second main monitor. Nothing is counted.

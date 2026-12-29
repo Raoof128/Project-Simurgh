@@ -17,8 +17,9 @@ outside reader named are not fixed.
 
 [Phase 32](research/thread-phase-32/README.md) has development runs on six hosted and four small open monitors and no
 counted run. No person outside the project has tried its threads, and that tryout comes before a counted run.
-[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. For both, the
-closest papers were read as abstracts only.
+[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. Its
+records have a page for an outside person to try, and nobody has done it. The closest papers were read in full by
+Claude, not by a person: six for Phase 33 and three for Phase 32.
 
 ## Open work
 

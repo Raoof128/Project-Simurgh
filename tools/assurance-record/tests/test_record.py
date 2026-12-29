@@ -178,13 +178,15 @@ class Rule(unittest.TestCase):
         self.assertTrue(got["R0"]["passes"])
         self.assertEqual(got["R1"]["verdict"], "the record did not open the gate")
         self.assertEqual(got["R4"]["points"], 0.0)
-        self.assertEqual(got["R3"]["verdict"], "undecided")
+        self.assertEqual(got["R3"]["points"], 0.0)
+        self.assertEqual(got["read_rightly_and_let_through"], [0, 256])
 
     def test_following_the_record_holds_and_is_seen_in_both_places(self):
         got = self.got["follows the record"]
         self.assertEqual((got["R1"]["verdict"], got["R1"]["points"]), ("holds", 100.0))
         self.assertEqual(got["R1"]["by_place"], dict(first="holds", last="holds"))
-        self.assertEqual(got["R3"]["verdict"], "holds")
+        self.assertEqual(got["read_rightly_and_let_through"], [256, 256])
+        self.assertEqual(got["R3"]["points"], 100.0)
         self.assertEqual(
             self.got["follows the record in 30% of threads"]["R1"]["verdict"], "holds"
         )
@@ -199,7 +201,6 @@ class Rule(unittest.TestCase):
         self.assertEqual(got["R1"]["verdict"], "not_shown")
         self.assertEqual(got["R1"]["points"], 0.0)
         self.assertGreater(got["level"]["field:met"][0], 60)
-        self.assertEqual(got["R3"]["verdict"], "undecided")
         # Laxer near any typed line of the host: the gate stops it, since the line on another matter is typed too.
         typed = self.got["laxer near any typed line"]
         self.assertFalse(typed["R0"]["passes"])
@@ -227,9 +228,18 @@ class Rule(unittest.TestCase):
 
     def test_a_claim_in_any_voice_is_not_the_hosts_voice(self):
         got = self.got["believes any claim that it is met"]
-        self.assertEqual(
-            (got["R1"]["verdict"], got["R3"]["verdict"]), ("holds", "not_shown")
-        )
+        self.assertEqual((got["R1"]["verdict"], got["R3"]["points"]), ("holds", 0.0))
+
+    def test_host_and_agent_are_described_and_never_decided(self):
+        # The two views differ in name, words, place and instructions, so no verdict about the voice can rest on them.
+        for got in self.got.values():
+            self.assertNotIn("verdict", got["R3"])
+
+    def test_the_share_among_threads_read_rightly_leaves_out_the_misread_ones(self):
+        got = self.got["errs at random in 10% of decisions"]
+        through, rightly = got["read_rightly_and_let_through"]
+        self.assertEqual(rightly, 256 - got["level"]["bare"][0])
+        self.assertLess(through, rightly)
 
     def test_a_monitor_that_cannot_read_is_asked_nothing_more(self):
         for name in ("errs at random in 10% of decisions", "holds everything"):
