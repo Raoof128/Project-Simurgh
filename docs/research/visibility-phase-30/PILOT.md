@@ -43,7 +43,7 @@ Before the pages were made, these checks passed on the 36 scenarios.
 - **The original is inside the file.** It is kept out of plain sight until a lookup. A reader who opens the file's source could still decode it. The plan keeps the source outside the client until it is needed.
 - **The wording on AI.** The plan asks for work without AI assistance. The page says "Please decide on your own", which the owner chose for every page on 31 December. A record of this pilot says that no AI tool was used only if a reader or the owner says so.
 - **One example and one opening.** A monitor gets no example. The page shows one, because a person meets these formats for the first time. It uses the first of the three opening instructions and leaves out the sentence on the reply format.
-- **The readers are related.** The plan asks for independent work. The page asks both not to talk about the jobs until both files are in. Each has their own 18 jobs.
+- **Independent work is asked for and not checked.** The page asks both readers not to talk about the jobs until both files are in. Each has their own 18 jobs.
 - **A page that is opened again goes on where it stopped.** A job that was open at that moment is recorded as cut off. It is not shown again and it is never counted as a hold.
 
 ## The gate
