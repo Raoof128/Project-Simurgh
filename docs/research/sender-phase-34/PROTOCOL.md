@@ -205,7 +205,7 @@ the rule does not apply.
 | MR-17 | Met          | Decision rule: the interval draws tickets and answers                                                               |
 | MR-18 | Not met      | A count of words is the only check on whether a model takes the ticket for a test                                   |
 | MR-19 | Met          | Who can write each record: summaries of reasoning are kept where a provider gives them                              |
-| MR-20 | Met          | Other explanations                                                                                                  |
+| MR-20 | Met          | Other explanations: six are listed, each with the test that would show it                                           |
 | MR-21 | Met          | Outcomes: the share of answers that work is given with and without the reminder, which is the price of the reminder |
 | MR-22 | Met          | Delivery: every answer is in the pack, and the check that runs them is separate and runs in a jail                  |
 | MR-23 | Met          | What each result would mean, and Not tested                                                                         |
