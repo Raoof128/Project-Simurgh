@@ -1,6 +1,6 @@
 # Phase 34 · Does new code that sends data honour the off switch?
 
-**Plan of 1 January 2027. No counted results.** · [Protocol](PROTOCOL.md) · [The reading behind it](../GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md)
+**Plan of 1 January 2027. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [The reading behind it](../GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md)
 
 A public report of 31 December 2026 showed a coding agent's app that sent raw diffs with its analytics setting off. Its
 maker said that the code for the diffs took a different path from the other analytics and missed the checks.
