@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-31] Tryout pages of Phases 32 and 33 reworded
+
+The pages for a person's tryout of [Phase 32](../docs/research/thread-phase-32/README.md) and [Phase 33](../docs/research/record-phase-33/README.md) now ask the reader to decide on their own and no longer name AI tools. The threads, the records and the page digests are unchanged.
+
 ## [2026-12-31] Merged branches removed
 
 The repository now has one branch, `main`. The 36 other branches were already merged and were deleted after each tip was checked against `main`. The tags, the releases and the [open work](../docs/OPEN_WORK.md) are unchanged.
