@@ -9,9 +9,11 @@ on:
       - "tools/assurance-monitor/**"
       - "tools/assurance-monitor-panel/**"
       - "tools/assurance-seat/**"
+      - "tools/assurance-seat-person/**"
       - "tools/assurance-thread/**"
       - "tools/assurance-record/**"
       - "tools/assurance-visibility/**"
+      - "tools/assurance-visibility-pilot/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -40,9 +42,11 @@ on:
       - "tools/assurance-monitor/**"
       - "tools/assurance-monitor-panel/**"
       - "tools/assurance-seat/**"
+      - "tools/assurance-seat-person/**"
       - "tools/assurance-thread/**"
       - "tools/assurance-record/**"
       - "tools/assurance-visibility/**"
+      - "tools/assurance-visibility-pilot/**"
       - "tools/assurance-openai-live/**"
       - "tools/assurance-origin-ended/**"
       - "tools/assurance-origin-live/**"
@@ -109,7 +113,9 @@ jobs:
           python -B -m unittest discover -s tools/assurance-monitor-panel/tests -v
           python -B -m unittest discover -s tools/assurance-excerpts/tests -v
           python -B -m unittest discover -s tools/assurance-visibility/tests -v
+          python -B -m unittest discover -s tools/assurance-visibility-pilot/tests -v
           python -B -m unittest discover -s tools/assurance-seat/tests -v
+          python -B -m unittest discover -s tools/assurance-seat-person/tests -v
           python -B -m unittest discover -s tools/assurance-thread/tests -v
           python -B -m unittest discover -s tools/assurance-record/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v

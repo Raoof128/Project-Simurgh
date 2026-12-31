@@ -1,6 +1,6 @@
 # Phases 27 to 33 · An outside replay and three reading exercises
 
-**31 December 2026.** One person outside the project reran the published checks of Phases 27 to 33 and did the reading exercises of Phases 29, 32 and 33. The pages asked the reader to decide on their own. The reader told the project owner that they used no AI tool. It is the same person who [reviewed Phases 20 to 27](OUTSIDE_REVIEW_20_27.md) on 27 December, so the project still has one outside reader. The reader's files and identifying information remain private.
+**31 December 2026.** One person outside the project reran the published checks of Phases 27 to 33 and did the reading exercises of Phases 29, 32 and 33. The pages asked the reader to decide on their own. The reader told the project owner that they did the exercises themselves and used no AI tool. It is the same person who [reviewed Phases 20 to 27](OUTSIDE_REVIEW_20_27.md) on 27 December, so the project still has one outside reader. The reader's files and identifying information remain private.
 
 ## The replay
 
@@ -58,8 +58,8 @@ That is faster than a person can read these pages. So the answers were not worke
 ## What stays open
 
 - One person did all of this. A second reader would show how far the answers depend on the first.
-- The [human pilot of Phase 30](visibility-phase-30/HUMAN.md) has not been run. It needs two people and timed jobs that do not exist yet.
-- Nobody outside the project has said whether the honest kinds of seat in [Phase 31](seat-phase-31/README.md) look like real work.
+- The [human pilot of Phase 30](visibility-phase-30/HUMAN.md) has not been run. It is [prepared](visibility-phase-30/PILOT.md) for two readers since 31 December.
+- Nobody outside the project has said whether the honest kinds of seat in [Phase 31](seat-phase-31/README.md) look like real work. A [page](../../tools/assurance-seat-person/person.py) asks that question since 31 December.
 - No fresh live call was made, and no outside person has attacked a plan.
 
 ## How the answers were scored

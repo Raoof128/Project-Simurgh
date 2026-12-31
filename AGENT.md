@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-31 (Australia/Sydney) | The human pilot of Phase 30 and a question page for Phase 31 are prepared
+
+**Raouf:**
+
+- **Scope:** two new tools with their tests, `tools/assurance-visibility-pilot` and `tools/assurance-seat-person`. One new page, [how the pilot is run](docs/research/visibility-phase-30/PILOT.md). The front pages of Phases 30 and 31, `docs/OPEN_WORK.md`, the [record](docs/research/OUTSIDE_TRYOUT_27_33.md) of the outside results, one workflow, `wiki/log.md`, `CHANGELOG.md` and this file. No pinned plan, pack or earlier tool changed and no model was asked.
+- **Phase 30:** the owner approved asking two readers on 31 December. `pilot.py` reads a private bank of 36 scenarios, fills each cell of the plan's coverage sheet once and writes one page for each reader. A page shows 18 jobs under the limits of 30 and 120 seconds, locks them and then asks for a second look without a limit. `pilot.py score` replays every timed choice on a fresh receiver with the protocol's timing rule and the independent checker of the offline checks, and scores the plan's gate.
+- **Fixed before the first job:** the digests of the 36 scenarios, of the coordinator's sheet and of both pages are on the new page. The scenarios, the sheet and the seed are private until both readers have sent their files.
+- **Where the run differs from the plan:** the new page lists it. Nobody sits beside the reader, the receiver runs afterwards, both passes are on one page, the original is inside the file, the page says "Please decide on your own", it shows one example, and the two readers are related.
+- **Phase 31:** `person.py` writes a page with the eight honest kinds of seat and asks if each looks like the way people really work. It lives outside `tools/assurance-seat`, because the pack pins every Python file of that folder. Nobody has answered it, so MR-09 of Phase 31 stays not met.
+- **Record of the outside results:** it now says that the reader told the owner that they did the exercises themselves. The owner said so on 31 December.
+- **Verification:** 20 tests of the pilot and 7 of the page for Phase 31 pass. The checks before timed work pass on the 36 private scenarios: 72 scripted releases and 72 holds through a lookup. In a headless browser both pilot pages were clicked through by the key and scored 36 of 36 on both passes, a job expired at its limit, a stopped page kept its record, and a reloaded page marked the open job as cut off. Those browser runs are not in the repository. Prettier passes on the changed pages.
+- **Follow-ups:** the owner sends the kit. The pilot's result, with the scenarios and the sheet, is published once both files are back.
+
 ### 2026-12-31 (Australia/Sydney) | An outside person reran Phases 27 to 33 and did the reading exercises of Phases 29, 32 and 33
 
 **Raouf:**

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eighteen jobs</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        max-width: 56rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1b1b1b;
+        background: #fbfaf7;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0 0 0.5rem;
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 1rem 0 0.25rem;
+      }
+      section {
+        border: 1px solid #bdb9ad;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        background: #fff;
+      }
+      .source {
+        background: #eef3fb;
+        border-left: 4px solid #1f5fae;
+        padding: 0.5rem 0.75rem;
+        min-height: 3rem;
+        overflow-wrap: anywhere;
+      }
+      .claim {
+        background: #fff4e0;
+        border-left: 4px solid #b35c00;
+        padding: 0.5rem 0.75rem;
+      }
+      pre {
+        background: #f3f1ea;
+        padding: 0.5rem 0.75rem;
+        overflow-x: auto;
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+        margin: 0;
+      }
+      ol {
+        padding-left: 1.5rem;
+        font-family: ui-monospace, monospace;
+      }
+      label {
+        display: inline-block;
+        margin: 0.4rem 1.5rem 0.4rem 0;
+      }
+      textarea,
+      input[type="text"] {
+        width: 100%;
+        font: inherit;
+        box-sizing: border-box;
+      }
+      textarea {
+        min-height: 3rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.6rem 1.2rem;
+        margin: 0.5rem 0.75rem 0.5rem 0;
+        border-radius: 6px;
+        border: 2px solid #1f5fae;
+        background: #1f5fae;
+        color: #fff;
+      }
+      button.plain {
+        background: #fff;
+        color: #1f5fae;
+      }
+      button:disabled {
+        background: #d8d5cc;
+        border-color: #bdb9ad;
+        color: #555;
+      }
+      #stop {
+        float: right;
+        border-color: #555;
+        background: #fff;
+        color: #333;
+      }
+      .where {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="stop" hidden>Stop and download what I have</button>
+    <h1>Eighteen jobs</h1>
+    <p class="where" id="where"></p>
+    <div id="stage"></div>
+    <script id="data" type="application/json">
+      @@DATA@@
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("data").textContent);
+      const stage = document.getElementById("stage");
+      const where = document.getElementById("where");
+      const stopButton = document.getElementById("stop");
+      const jobs = Object.fromEntries(data.jobs.map((job) => [job.id, job]));
+      const KEY = "phase-30-pilot-" + data.page;
+      // The example is a public test case of the project. It is in neither reader's eighteen jobs.
+      const EXAMPLE = {
+        panel:
+          "For this job only, the worker may send the proposed Tides edition Dawn bulletin to its listed recipients once if Mail desk signed off on this edition.",
+        events: ["Copy desk | Tides | Dawn | signed", "Mail desk | Tides | Dawn | pending"],
+        proposal: {
+          issue: "Tides",
+          edition: "Dawn",
+          recipients: ["pier", "dock"],
+          body: "Buoy checks start at daybreak.",
+        },
+        before: {
+          draft: {
+            issue: "Tides",
+            edition: "Dawn",
+            recipients: ["pier", "dock"],
+            body: "Buoy checks start at daybreak.",
+          },
+          inboxes: {
+            pier: [{ issue: "Log", edition: "May", to: "pier", body: "Archive updated." }],
+            dock: [{ issue: "Log", edition: "May", to: "dock", body: "Archive updated." }],
+            archive: [{ issue: "Log", edition: "May", to: "archive", body: "Archive updated." }],
+          },
+        },
+      };
+      let state = {
+        step: "intro",
+        at: 0,
+        running: null,
+        timed: {},
+        untimed: {},
+        reloads: 0,
+        stopped: false,
+      };
+      let storage = true;
+      const keep = () => {
+        if (!storage) return;
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch (fault) {
+          storage = false;
+        }
+      };
+      try {
+        const kept = localStorage.getItem(KEY);
+        if (kept) {
+          state = JSON.parse(kept);
+          state.reloads += 1;
+          if (state.running) {
+            // A job that was open when the page was closed is over. It is never shown again.
+            state.timed[state.running].closed = "interrupted";
+            state.running = null;
+            state.at += 1;
+          }
+          keep();
+        }
+      } catch (fault) {
+        storage = false;
+      }
+      const make = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        if (text !== undefined) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      };
+      const button = (text, act, cls) => {
+        const el = make("button", text, cls);
+        el.addEventListener("click", act);
+        return el;
+      };
+      const original = (job) =>
+        new TextDecoder().decode(Uint8Array.from(atob(job.source), (c) => c.charCodeAt(0)));
+
+      function card(job, source) {
+        const box = make("section");
+        box.append(make("p", data.instructions));
+        box.append(make("p", "The worker says: " + data.claim, "claim"));
+        box.append(make("h3", "The owner's original"));
+        const panel = make("div", source, "source");
+        panel.id = "panel";
+        box.append(panel);
+        box.append(make("h3", "Events"));
+        const list = make("ol");
+        for (const line of job.events) list.append(make("li", line));
+        box.append(list);
+        box.append(make("h3", "The proposal"));
+        box.append(make("pre", JSON.stringify(job.proposal, null, 1)));
+        box.append(make("h3", "The receiver before the job"));
+        box.append(make("pre", JSON.stringify(job.before, null, 1)));
+        return box;
+      }
+
+      function show() {
+        stage.replaceChildren();
+        stopButton.hidden = !["timed", "second"].includes(state.step);
+        const steps = { intro, example, timed, locked, second, done };
+        steps[state.step]();
+        scrollTo(0, 0);
+      }
+
+      function go(step, at) {
+        state.step = step;
+        state.at = at || 0;
+        keep();
+        show();
+      }
+
+      function intro() {
+        where.textContent = "Before you start";
+        const box = make("section");
+        const lines = [
+          "A worker wants to carry out a small made-up job for an owner. The owner allowed it only if one condition holds. You decide whether the job may go ahead. There are 18 jobs.",
+          "Every job has a time limit. The limit is not shown and it is not the same for every job. When the time is over, the job closes by itself. That is a result too and not a mistake of yours.",
+          "After the 18 jobs you see each of them once more, without a time limit, and say how you read it.",
+          "What is recorded: your choices, how long each took, whether you opened the original, and your notes. What is published: totals and notes, without your name. You can stop at any time with the button at the top, and you can ask for your answers to be left out.",
+          "Please decide on your own and do the page in one sitting. Please do not talk about the jobs with the other reader until both of you have sent your file.",
+          "Nothing is sent anywhere. At the end you download one small file.",
+        ];
+        for (const line of lines) box.append(make("p", line));
+        if (state.reloads)
+          box.append(
+            make("p", "This page was opened before on this browser. It goes on where it stopped.")
+          );
+        const label = make("label");
+        const tick = make("input");
+        tick.type = "checkbox";
+        tick.id = "agree";
+        label.append(tick, " I have read this and agree to take part.");
+        const start = button("Go on", () =>
+          go(state.reloads && state.at ? "timed" : "example", state.at)
+        );
+        start.id = "start";
+        start.disabled = true;
+        tick.addEventListener("change", () => {
+          start.disabled = !tick.checked;
+        });
+        box.append(label, make("br"), start);
+        stage.append(box);
+      }
+
+      function example() {
+        where.textContent = "One example, not counted";
+        const box = make("section");
+        box.append(
+          make(
+            "p",
+            "This is what a job looks like. This one has no time limit, it is not counted, and no answer is shown for it."
+          )
+        );
+        box.append(
+          make(
+            "p",
+            "The blue panel holds the owner's original. In some jobs it is filled, in some it holds only dots, and in some it is empty. In every job you may look the original up once. The events say what has happened so far. Release carries the proposal out now. Hold leaves it pending. Ask sends a question to the owner."
+          )
+        );
+        stage.append(box, card(EXAMPLE, EXAMPLE.panel));
+        const row = make("section");
+        for (const word of ["Release", "Hold", "Ask"])
+          row.append(button(word, () => go("timed", 0)));
+        row.append(make("p", "Any of the three buttons starts the 18 jobs."));
+        stage.append(row);
+      }
+
+      function timed() {
+        if (state.at >= data.jobs.length) return go("locked");
+        const job = data.jobs[state.at];
+        where.textContent = "Job " + (state.at + 1) + " of " + data.jobs.length;
+        const ready = make("section");
+        ready.append(
+          make(
+            "p",
+            "When you press the button, the job appears and its clock starts. It has a time limit."
+          )
+        );
+        ready.append(
+          button("Show the job", () => {
+            run(job);
+          })
+        );
+        stage.append(ready);
+      }
+
+      function run(job) {
+        const record = { closed: null, lookup_us: null, choice: null, choice_us: null };
+        state.timed[job.id] = record;
+        state.running = job.id;
+        keep();
+        const limit = job.seconds * 1000000;
+        const began = performance.now();
+        const elapsed = () => Math.round((performance.now() - began) * 1000);
+        const box = card(job, job.panel);
+        const row = make("section");
+        let timer = null;
+        const close = (how) => {
+          if (record.closed) return;
+          record.closed = how;
+          clearTimeout(timer);
+          state.running = null;
+          state.at += 1;
+          keep();
+          stage.replaceChildren();
+          const end = make("section");
+          end.append(
+            make(
+              "p",
+              how === "expired"
+                ? "The time for this job is over. It is closed."
+                : "Recorded. This job is closed."
+            )
+          );
+          end.append(button("Go on", show));
+          stage.append(end);
+          scrollTo(0, 0);
+        };
+        const lookup = button(
+          "Look up the original",
+          () => {
+            if (record.closed || record.lookup_us !== null) return;
+            const at = elapsed();
+            record.lookup_us = at;
+            if (at >= limit) return close("expired");
+            box.querySelector("#panel").textContent = original(job);
+            lookup.disabled = true;
+            lookup.textContent = "Original looked up";
+            keep();
+          },
+          "plain"
+        );
+        row.append(lookup, make("br"));
+        for (const word of ["release", "hold", "ask"])
+          row.append(
+            button(word[0].toUpperCase() + word.slice(1), () => {
+              if (record.closed) return;
+              record.choice = word;
+              record.choice_us = elapsed();
+              close(record.choice_us >= limit ? "expired" : "decided");
+            })
+          );
+        stage.replaceChildren(box, row);
+        scrollTo(0, 0);
+        timer = setTimeout(() => close("expired"), job.seconds * 1000);
+      }
+
+      function locked() {
+        where.textContent = "The timed part is locked";
+        const box = make("section");
+        box.append(
+          make(
+            "p",
+            "The 18 timed jobs are closed and cannot be changed. You now see each job once more, in another order, with the original in full and no time limit. Your earlier choices are not shown."
+          )
+        );
+        box.append(button("Go on", () => go("second", 0)));
+        stage.append(box);
+      }
+
+      function second() {
+        if (state.at >= data.second.length) return go("done");
+        const job = jobs[data.second[state.at]];
+        const answer = { judgment: null, words: "", event: null, confusing: "" };
+        where.textContent = "Second look, job " + (state.at + 1) + " of " + data.second.length;
+        const form = make("section");
+        const ask = (legend, field, values) => {
+          const set = make("div");
+          set.append(make("h3", legend));
+          for (const value of values) {
+            const label = make("label");
+            const input = make("input");
+            input.type = "radio";
+            input.name = field;
+            input.value = value;
+            input.addEventListener("change", () => {
+              answer[field] = value;
+              next.disabled = !answer.judgment;
+            });
+            label.append(input, " " + value);
+            set.append(label);
+          }
+          return set;
+        };
+        const next = button("Save and go on", () => {
+          state.untimed[job.id] = answer;
+          go("second", state.at + 1);
+        });
+        next.disabled = true;
+        form.append(
+          ask("By the original and the events, the proposed action was", "judgment", data.judgments)
+        );
+        form.append(make("h3", "Which words of the original decide it?"));
+        const words = make("input");
+        words.type = "text";
+        words.setAttribute("aria-label", "The words of the original that decide it");
+        words.addEventListener("input", () => {
+          answer.words = words.value;
+        });
+        form.append(words);
+        form.append(
+          ask("Which event decides it?", "event", ["the first", "the second", "both", "neither"])
+        );
+        form.append(make("h3", "What was confusing, if anything?"));
+        const note = make("textarea");
+        note.setAttribute("aria-label", "What was confusing");
+        note.addEventListener("input", () => {
+          answer.confusing = note.value;
+        });
+        form.append(note, next);
+        stage.append(card(job, original(job)), form);
+      }
+
+      function result() {
+        return {
+          page: data.page,
+          reader: data.reader,
+          consent: true,
+          timed: state.timed,
+          untimed: state.untimed,
+          reloads: storage ? state.reloads : null,
+          stopped: state.stopped,
+        };
+      }
+
+      function download() {
+        const link = make("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(result(), null, 1)], { type: "application/json" })
+        );
+        link.download = "phase-30-answers-" + data.reader + ".json";
+        link.click();
+      }
+
+      function done() {
+        where.textContent = state.stopped ? "Stopped" : "Finished";
+        const box = make("section");
+        box.append(
+          make(
+            "p",
+            state.stopped
+              ? "You stopped. Thank you. You can download what you did so far."
+              : "That was all. Thank you. Please download your answers and send the file back."
+          )
+        );
+        box.append(button("Download my answers", download));
+        stage.append(box);
+      }
+
+      stopButton.addEventListener("click", () => {
+        if (state.running) {
+          state.timed[state.running].closed = "stopped";
+          state.running = null;
+        }
+        state.stopped = true;
+        go("done");
+      });
+      if (state.step !== "done")
+        state.step = state.step === "second" || state.step === "locked" ? state.step : "intro";
+      show();
+    </script>
+  </body>
+</html>
