@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-31] Merged branches removed
+
+The repository now has one branch, `main`. The 36 other branches were already merged and were deleted after each tip was checked against `main`. The tags, the releases and the [open work](../docs/OPEN_WORK.md) are unchanged.
+
 ## [2026-12-30] Reviewer guide brought up to Phase 33
 
 The [reviewer guide](../docs/REVIEWER_INDEX.md) now covers the Phase 27 panel, Phase 31, and Phases 32 and 33 before a counted run. The [open work](../docs/OPEN_WORK.md) is unchanged: a person outside the project still has to try the threads and the records.

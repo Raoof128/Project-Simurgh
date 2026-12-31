@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-31 | Merged branches removed; `main` is the only branch
+
+**Raouf:** The repository had 36 branches besides `main`. All of them were already merged, so they were deleted here and on GitHub after each tip was checked against `main`. No commit was lost, and the tags and releases are untouched. One draft plan that was never pushed and was not selected for [Phase 30](docs/research/visibility-phase-30/README.md) is archived privately and is not in the repository. No code or evidence changed.
+
 ## 2026-12-30 | The reviewer guide covers the Phase 27 panel and Phases 31 to 33
 
 **Raouf:** The [reviewer guide](docs/REVIEWER_INDEX.md) stopped at Phase 30. It now says what to read first and what to doubt in the Phase 27 panel, Phase 31, and Phases 32 and 33 before a counted run. The open work is the same as on 29 December. No code or evidence changed.

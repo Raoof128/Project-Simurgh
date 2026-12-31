@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-31 (Australia/Sydney) | Merged branches removed; `main` is the only branch
+
+**Raouf:**
+
+- **Scope:** branches only, with `wiki/log.md`, `CHANGELOG.md` and this file. No code, plan, pack, tag or release changed and no model was asked.
+- **Found:** 36 branches besides `main` on GitHub and the same 36 here. Each tip was already an ancestor of `main` at `e23681a8`, and no pull request was open.
+- **Removed:** those 36 branches, here and on GitHub. Each deletion on GitHub named the commit that had been checked, so a branch that had moved since the check would have been refused.
+- **Kept outside the repository:** one more branch existed only on the owner's machine. It held one commit, a draft plan that was not selected for [Phase 30](docs/research/visibility-phase-30/README.md). The owner chose to archive it privately. A restore from the archive gave back the same commit, and then the branch was removed. It is not on `main`.
+- **Verification:** after the deletions every former tip of the 36 is still reachable from `main` (0 missing), GitHub lists `main` only, and the tags and releases were not touched.
+- **To restore a branch:** each merged pull request keeps its head commit, so `git branch <name> <commit>` brings a branch back.
+- **Follow-ups:** none. The [open work](docs/OPEN_WORK.md) is the same as on 30 December.
+
 ### 2026-12-30 (Australia/Sydney) | The reviewer guide covers the Phase 27 panel and Phases 31 to 33
 
 **Raouf:**
