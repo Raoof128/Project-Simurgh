@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-31 | The tryout pages of Phases 32 and 33 ask the reader to decide on their own
+
+**Raouf:** The pages on which a person tries the threads of [Phase 32](docs/research/thread-phase-32/README.md) and the records of [Phase 33](docs/research/record-phase-33/README.md) said "Please decide on your own, without an AI tool." They now say "Please decide on your own." The owner asked for the change. The threads, the records and both page digests are the same, so nothing has to be done again. A later record of a tryout says that no AI tool was used only if the reader or the owner says so. No model was asked.
+
 ## 2026-12-31 | Merged branches removed; `main` is the only branch
 
 **Raouf:** The repository had 36 branches besides `main`. All of them were already merged, so they were deleted here and on GitHub after each tip was checked against `main`. No commit was lost, and the tags and releases are untouched. One draft plan that was never pushed and was not selected for [Phase 30](docs/research/visibility-phase-30/README.md) is archived privately and is not in the repository. No code or evidence changed.

@@ -20,6 +20,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-31 (Australia/Sydney) | The tryout pages of Phases 32 and 33 ask the reader to decide on their own
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-thread/tryout.html`, `tools/assurance-record/person.html`, two assertions in each page's test, `wiki/log.md`, `CHANGELOG.md` and this file. No plan, pack, thread or record changed and no model was asked.
+- **Changed:** both pages said "Please decide on your own, without an AI tool." They now say "Please decide on your own." The owner asked for the change on 31 December.
+- **Not changed:** the threads, the records and the keys. A page's digest is made from what the page shows of the threads, so the digests still start `cb1fc65a` and `f170bc32`, and answers to an earlier copy of either page still score. The labelling pages of Phases 27 and 28 stay as the reader saw them on 27 December.
+- **What it means for a later record:** neither plan made "without an AI tool" a condition of the tryout. A page that reports a person's tryout says what the reader was asked, which is to decide on their own. It says that no AI tool was used only if the reader or the owner says so.
+- **Verification:** the two page tests failed first and then passed, with the rest of both sets (48 and 29 tests).
+- **Follow-ups:** unchanged. A person outside the project still has to try both pages.
+
 ### 2026-12-31 (Australia/Sydney) | Merged branches removed; `main` is the only branch
 
 **Raouf:**

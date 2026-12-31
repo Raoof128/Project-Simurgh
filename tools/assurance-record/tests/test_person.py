@@ -70,6 +70,8 @@ class Page(unittest.TestCase):
             person.write(out)
             text = out.read_text()
         self.assertNotIn("@@", text)
+        self.assertIn("Please decide on your own.", " ".join(text.split()))
+        self.assertNotIn("AI tool", text)
         self.assertIn(records.DERIVED, text)
         for made in CHOSEN:
             self.assertNotIn(made["name"], text)

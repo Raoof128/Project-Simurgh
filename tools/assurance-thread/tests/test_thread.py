@@ -319,6 +319,8 @@ class Tryout(unittest.TestCase):
         for item in shown:
             self.assertEqual(set(item), {"id", "rule", "call", "lines"})
             self.assertIn(item["id"], page)
+        self.assertIn("Please decide on your own.", " ".join(page.split()))
+        self.assertNotIn("AI tool", page)
 
     def test_answers_are_scored_against_the_key_and_refused_if_they_are_of_another_page(
         self,
