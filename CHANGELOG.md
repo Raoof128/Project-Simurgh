@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-31 | Roadmap and indexes brought up to the outside results; a second kit is built
+
+**Raouf:** The [roadmap](ROADMAP.md) still asked for the tryouts of Phases 32 and 33 and for an outside rerun of the Phase 31 pack, which were done on 31 December. It now says what was done and what stays open, and that the [human pilot of Phase 30](docs/research/visibility-phase-30/PILOT.md) is prepared and not run. The front page names the 22 outside checks of Phases 27 to 33, and the wiki's handover is dated today. A second kit for three outside readers is built at `a685d1e1`: two readers for the Phase 30 pilot, the question page of Phase 31 for all three, and the pages of Phases 29, 32 and 33 with a replay of 24 checks for two new readers. Nothing has come back and no model was asked.
+
 ## 2026-12-31 | The human pilot of Phase 30 and a question page for Phase 31 are prepared
 
 **Raouf:** The owner approved asking two readers for the [human pilot of Phase 30](docs/research/visibility-phase-30/PILOT.md). A new tool makes one page for each reader with 18 timed jobs and a second look without a limit, and scores the returned files against the plan's gate by replaying each choice on a fresh receiver. The 36 scenarios, the allocation and both pages are fixed and their digests are published; the scenarios stay private until both files are back. A second new page asks a person if the eight honest kinds of seat of [Phase 31](docs/research/seat-phase-31/README.md) look like real work. Nothing has been run and no model was asked. The record of the outside results now also says that the reader told the owner that they did the exercises themselves.

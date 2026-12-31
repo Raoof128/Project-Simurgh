@@ -20,6 +20,18 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-31 (Australia/Sydney) | Roadmap and indexes brought up to the outside results; a second kit is built
+
+**Raouf:**
+
+- **Scope:** `ROADMAP.md`, `README.md`, `DOCUMENTATION.md`, `docs/REVIEWER_INDEX.md`, `wiki/index.md`, `wiki/log.md`, `CHANGELOG.md` and this file. No tool, plan, pack or study page changed and no model was asked.
+- **Found:** four items of the roadmap still asked for work that was done or prepared on 31 December. The front page spoke of the outside replay of Phases 20 to 26 only, and the wiki's handover was dated 28 December.
+- **Changed:** the roadmap marks the tryouts of Phases 32 and 33 as done by one person and says what stays open. It says that the pack of Phase 31 was rerun outside, that a page asks the question on its honest seats, and that the pilot of Phase 30 is prepared and not run. The front page names the [22 checks](docs/research/OUTSIDE_REPLAY_27_33.json) of Phases 27 to 33. The indexes point to [how the pilot is run](docs/research/visibility-phase-30/PILOT.md).
+- **One thing the roadmap now says plainly:** the pilot of Phase 30 uses its own page. The integrated study environment of the roadmap's first item for Phase 30 is still open.
+- **The second kit:** it was built after pull request 242 was merged at `a685d1e1`. It is for three outside readers. Two of them are the readers of the Phase 30 pilot, and each has 18 jobs of their own. All three get the question page of Phase 31. Two get the pages of Phases 29, 32 and 33 as new readers, and a replay script with 24 checks at `a685d1e1`. On the project's own Mac that script passed 24 of 24 from a fresh clone, which is not an outside result. The owner sends the kit. Nothing has come back.
+- **Verification:** the 148 maintenance tests pass, Prettier passes on the changed files, and each relative link in them resolves.
+- **Follow-ups:** score and record what the three readers send. The scenarios and the sheet of the pilot are published with its result.
+
 ### 2026-12-31 (Australia/Sydney) | The human pilot of Phase 30 and a question page for Phase 31 are prepared
 
 **Raouf:**

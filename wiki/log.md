@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-31] Roadmap and indexes updated, second outside kit built
+
+The [roadmap](../ROADMAP.md) and the [index](index.md) now show the outside results of 31 December and what is still open. A second kit for three outside readers is built: the Phase 30 pilot for two of them, the Phase 31 question for all, and the pages of Phases 29, 32 and 33 with a replay for two new readers. Nothing has come back.
+
 ## [2026-12-31] Human pilot of Phase 30 prepared, question page for Phase 31
 
 The [human pilot of Phase 30](../docs/research/visibility-phase-30/PILOT.md) is prepared for two readers: 36 private jobs, a timed page for each reader and a scorer for the plan's gate. A page for [Phase 31](../docs/research/seat-phase-31/README.md) asks a person if the honest kinds of seat look like real work. Neither has been run.
