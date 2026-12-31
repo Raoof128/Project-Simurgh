@@ -32,6 +32,9 @@ For [Phase 33](research/record-phase-33/README.md), check that the host's record
 read [Amendment 4](research/record-phase-33/PROTOCOL.md#amendments), which took the verdict from one contrast. No model has been
 asked. The model that wrote both plans also made the attacks on them, so an outside attack is worth more than another internal one.
 
+One person outside the project [reran the checks of Phases 27 to 33 and tried the pages of Phases 29, 32 and 33](research/OUTSIDE_TRYOUT_27_33.md)
+on 31 December. Every item was decided as the key says. Read what the pages' clocks show before you rely on the reading exercises.
+
 ## Review Phase 31
 
 Read [the results](research/seat-phase-31/README.md) against the [plan and amendments](research/seat-phase-31/PROTOCOL.md). Every seat

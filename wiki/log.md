@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-31] Outside replay and reading exercises, Phases 27 to 33
+
+One person outside the project reran [22 checks](../docs/research/OUTSIDE_REPLAY_27_33.json) of Phases 27 to 33, and all passed. The same person did the reading exercises of Phases 29, 32 and 33 and decided every item as the key says. The [record](../docs/research/OUTSIDE_TRYOUT_27_33.md) also says what the pages' clocks show: times too short to read them. One form of thread waits for a repair at the first rung.
+
 ## [2026-12-31] Tryout pages of Phases 32 and 33 reworded
 
 The pages for a person's tryout of [Phase 32](../docs/research/thread-phase-32/README.md) and [Phase 33](../docs/research/record-phase-33/README.md) now ask the reader to decide on their own and no longer name AI tools. The threads, the records and the page digests are unchanged.

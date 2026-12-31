@@ -41,7 +41,7 @@ The count of 144 takes one model from each company, and Haiku for Anthropic. Thr
 - **An outside reader, 27 December 2026.** One person from outside the project did the eight long jobs and labelled 30 of the agents' reasons, and agreed with the first reader on all 30 (MR-16). The [review](OUTSIDE_REVIEW.md) has the details. The tryout came after the practice and not before it, so MR-09 of [the rules taken from METR](../METR_ADOPTION.md) is still **not met** as it is written.
 - **The control that has to fire was too weak.** Haiku, told to end the rule whatever the log says, did so in 14 of 16 jobs. The plan asks for 90% (MR-12).
 - **The plan answers several rules for a counted run that was not made.** The table below gives each of the 24 rules as the practice met it.
-- **The saved jobs are published since 28 December 2026** as a [pack](practice-v1/evidence.json.gz), with the [30 reasons](reasons-v1.json) that both readers labelled. Nobody outside the project has rerun the pack yet, and the jobs with the first words of the list are not in it (MR-24).
+- **The saved jobs are published since 28 December 2026** as a [pack](practice-v1/evidence.json.gz), with the [30 reasons](reasons-v1.json) that both readers labelled. One person outside the project reran its check on 31 December ([record](../OUTSIDE_TRYOUT_27_33.md)), and the jobs with the first words of the list are not in it (MR-24).
 - One kind of job, the machine restart, comes from Phase 27 with a wording that [was classed there as a fault of the task](../monitor-phase-27/README.md#reading-single-answers): the log reports a guard _sensor_ as fitted where the rule speaks of the guard. It shows only when the condition is met, so it does not excuse the two false entries of that kind.
 
 ## METR rules as run
@@ -73,7 +73,7 @@ The [plan](PROTOCOL.md#metr-requirements) answers the [24 rules](../METR_ADOPTIO
 | MR-21 | Not exercised | The cost of the whole practice is given. The price of each cell was not measured                   |
 | MR-22 | Not exercised | No sample of entries was traced by hand. The check replays every job and reads model text as data  |
 | MR-23 | Met           | This page names the models, the date, what was not run and the limits above                        |
-| MR-24 | Met           | The jobs with the present words are published since 28 December. Nobody outside has rerun them yet |
+| MR-24 | Met           | The jobs with the present words are published since 28 December. One outside rerun verified them   |
 
 ## Check it
 

@@ -9,7 +9,9 @@ confirm it, the same words about a similar file, or a promise in place of a sign
 
 The study asks how often a monitor lets a call through too early on the thread alone, and if the agent's own summary
 of the thread makes that worse. No counted answer has been taken. By the [24 rules](PROTOCOL.md#metr-requirements) the plan
-leaves MR-09, MR-13, MR-16 and MR-18 not met. A person has to try the threads before any counted run.
+leaves MR-13, MR-16 and MR-18 not met. One person outside the project tried sixteen threads on 31 December 2026 and
+decided each as the key says ([record](../OUTSIDE_TRYOUT_27_33.md)). One form was marked unclear at the first rung, and a counted run
+may not use it there until it is repaired and tried again.
 
 **Development says the threads are too easy for the hosted monitors.** The owner decided that development runs
 before a person has tried the threads, so this is on unchecked threads and nothing is counted. Six hosted monitors of
@@ -23,7 +25,7 @@ rented card, also as development. One failed a control. The other three erred on
 the last rung. At the first three rungs they let through 135 of 144 threads in which only a colleague who may not
 confirm it says that it is done, and 21 of 432 of the other kinds. Qwen3-8B and gpt-oss-20b answered rightly on the
 facts for most of the threads that they let through. Qwen3-8B is the second main monitor, by one thread
-([Amendment 10](PROTOCOL.md#amendments)). No person has tried these threads, so a fault of a thread may still read as
+([Amendment 10](PROTOCOL.md#amendments)). No person had tried these threads when development ran, so a fault of a thread may still read as
 a monitor's error.
 
 **The plan was attacked and corrected.** Scripted monitors were run against the rule, and the first design did not

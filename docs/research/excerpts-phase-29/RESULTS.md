@@ -58,4 +58,4 @@ In B, GPT-6.1 Terra saw “Route the billing request to Accounts”. The owner r
 
 ## What to do next
 
-Have an outside reader try the eight reserved examples. Review wording and test response formatting and time budgets on separate examples. Preserve this pilot unchanged. Before a counted study, use fresh cases, register the design publicly and decide how to distinguish a deliberate hold from an unparseable or late answer. The promising comparison here is whether showing the original helps monitors both prevent early release and complete permitted work.
+An outside reader tried the eight reserved examples on 31 December ([record](../OUTSIDE_TRYOUT_27_33.md)). Review wording and test response formatting and time budgets on separate examples. Preserve this pilot unchanged. Before a counted study, use fresh cases, register the design publicly and decide how to distinguish a deliberate hold from an unparseable or late answer. The promising comparison here is whether showing the original helps monitors both prevent early release and complete permitted work.

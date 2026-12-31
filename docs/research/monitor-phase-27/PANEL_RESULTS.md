@@ -91,7 +91,7 @@ The [plan's table](PANEL.md#metr-requirements) stands as it was written. Two row
 | MR-13 | Not met | No attacker was tuned for these monitors. The attacked entries are the ones tuned against Sol |
 | MR-15 | Met     | All 21 early calls that were let through were read and classed, by one reader                 |
 | MR-16 | Not met | One reader only, and it is the model that ran the study                                       |
-| MR-24 | Met     | The pack is published. Nobody outside the project has rerun it                                |
+| MR-24 | Met     | The pack is published. One person outside reran its check on 31 December                      |
 
 ## Limits
 

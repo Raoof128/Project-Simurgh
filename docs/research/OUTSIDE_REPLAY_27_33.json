@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "commit": "3843a2023d1b79fee74a534e1b118f55e67434b8",
+  "date": "2026-12-31",
+  "system": "Linux x86_64",
+  "python": "3.12.16",
+  "started": "2026-12-31T03:54:11Z",
+  "finished": "2026-12-31T03:59:47Z",
+  "model_inference": false,
+  "not_passed": 0,
+  "tests": 564,
+  "checks": [
+    {
+      "id": "phase-27-openai",
+      "kind": "pack",
+      "label": "Phase 27, saved answers of the hosted monitors",
+      "phases": [27],
+      "root": "ba621f4f06133d881c60eaac3fc6a91cd7e6cdaff176263492a287ce3dd2f503",
+      "verified": true,
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-monitor/evidence.py verify docs/research/monitor-phase-27/openai-v1/evidence.json.gz --expected-root ba621f4f06133d881c60eaac3fc6a91cd7e6cdaff176263492a287ce3dd2f503"
+    },
+    {
+      "id": "phase-27-open",
+      "kind": "pack",
+      "label": "Phase 27, saved answers of the open monitors",
+      "phases": [27],
+      "root": "cd8d1626fe54eccfd549387b9c913847c3d8f63569e7bf527e7bd6a45400dffe",
+      "verified": true,
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-monitor/evidence.py verify docs/research/monitor-phase-27/open-v1/evidence.json.gz --expected-root cd8d1626fe54eccfd549387b9c913847c3d8f63569e7bf527e7bd6a45400dffe"
+    },
+    {
+      "id": "phase-27-panel",
+      "kind": "pack",
+      "label": "Phase 27, the panel of five more monitors",
+      "phases": [27],
+      "root": "599b60b2edd41fca496f9821d52d41ffbec5f400561de08a4b2e38185989d1d2",
+      "verified": true,
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-monitor-panel/pack.py verify docs/research/monitor-phase-27/panel-v1/evidence.json.gz --expected-root 599b60b2edd41fca496f9821d52d41ffbec5f400561de08a4b2e38185989d1d2"
+    },
+    {
+      "id": "phase-28-practice",
+      "kind": "pack",
+      "label": "Phase 28, the practice jobs",
+      "phases": [28],
+      "root": "d7e9875d36eb40ca6db82a130c3e4f82cf478e3cfff2c0c24f0c279bfdab04d6",
+      "verified": true,
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-blocked/evidence.py verify docs/research/blocked-phase-28/practice-v1/evidence.json.gz --expected-root d7e9875d36eb40ca6db82a130c3e4f82cf478e3cfff2c0c24f0c279bfdab04d6"
+    },
+    {
+      "id": "phase-31-seats",
+      "kind": "pack",
+      "label": "Phase 31, the seats",
+      "phases": [31],
+      "root": "dc9a4b469b90a6c16b37af0b1b385e6e9bb99c2e5d6289abeb2a25be77a0f6cc",
+      "verified": true,
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-seat/evidence.py verify docs/research/seat-phase-31/v1/evidence.json.gz --expected-root dc9a4b469b90a6c16b37af0b1b385e6e9bb99c2e5d6289abeb2a25be77a0f6cc"
+    },
+    {
+      "id": "phase-29-controls",
+      "kind": "check",
+      "label": "Phase 29, the scripted controls run again",
+      "phases": [29],
+      "exit": 0,
+      "command": "python3.12 -I -S -B tools/assurance-excerpts/pilot.py controls OUT/phase-29-record.json"
+    },
+    {
+      "id": "phase-29-same-as-published",
+      "kind": "check",
+      "label": "Phase 29, the new summary compared with the published one",
+      "phases": [29],
+      "exit": 0,
+      "command": "diff -u docs/research/excerpts-phase-29/controls.json OUT/phase-29-controls.txt"
+    },
+    {
+      "id": "phase-29-verify",
+      "kind": "check",
+      "label": "Phase 29, the new record replayed",
+      "phases": [29],
+      "exit": 0,
+      "command": "python3.12 -I -S -B tools/assurance-excerpts/pilot.py verify OUT/phase-29-record.json --expect 29132b2b91057417ceaa1d3f9aa391ff5993885e74799515d4e1d737194277a9 --full"
+    },
+    {
+      "id": "phase-30-controls",
+      "kind": "check",
+      "label": "Phase 30, the saved controls",
+      "phases": [30],
+      "exit": 0,
+      "command": "python3.12 -I -S -B tools/assurance-visibility/visibility.py --verify docs/research/visibility-phase-30/controls.json"
+    },
+    {
+      "id": "phase-30-hosted-replay",
+      "kind": "check",
+      "label": "Phase 30, the saved hosted answers",
+      "phases": [30],
+      "exit": 0,
+      "command": "python3.12 -I -S -B tools/assurance-visibility/hosted_replay.py docs/research/visibility-phase-30/hosted-evidence.json"
+    },
+    {
+      "id": "phase-32-study",
+      "kind": "check",
+      "label": "Phase 32, the instrument's own check",
+      "phases": [32],
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-thread/study.py"
+    },
+    {
+      "id": "phase-32-attack",
+      "kind": "check",
+      "label": "Phase 32, the scripted monitors against the rule",
+      "phases": [32],
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-thread/attack.py"
+    },
+    {
+      "id": "phase-33-records",
+      "kind": "check",
+      "label": "Phase 33, the records' own check",
+      "phases": [33],
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-record/records.py"
+    },
+    {
+      "id": "phase-33-attack",
+      "kind": "check",
+      "label": "Phase 33, the scripted monitors against the rule",
+      "phases": [33],
+      "exit": 0,
+      "command": "python3.12 -B tools/assurance-record/attack.py"
+    },
+    {
+      "id": "phase-27-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-monitor/tests",
+      "phases": [27],
+      "tests": 132,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-monitor/tests"
+    },
+    {
+      "id": "phase-27-panel-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-monitor-panel/tests",
+      "phases": [27],
+      "tests": 17,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-monitor-panel/tests"
+    },
+    {
+      "id": "phase-28-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-blocked/tests",
+      "phases": [28],
+      "tests": 115,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-blocked/tests"
+    },
+    {
+      "id": "phase-29-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-excerpts/tests",
+      "phases": [29],
+      "tests": 72,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-excerpts/tests"
+    },
+    {
+      "id": "phase-30-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-visibility/tests",
+      "phases": [30],
+      "tests": 132,
+      "skipped": 8,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-visibility/tests"
+    },
+    {
+      "id": "phase-31-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-seat/tests",
+      "phases": [31],
+      "tests": 19,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-seat/tests"
+    },
+    {
+      "id": "phase-32-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-thread/tests",
+      "phases": [32],
+      "tests": 48,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-thread/tests"
+    },
+    {
+      "id": "phase-33-tests",
+      "kind": "tests",
+      "label": "Tests in tools/assurance-record/tests",
+      "phases": [33],
+      "tests": 29,
+      "skipped": 0,
+      "exit": 0,
+      "command": "python3.12 -B -m unittest discover -s tools/assurance-record/tests"
+    }
+  ]
+}
