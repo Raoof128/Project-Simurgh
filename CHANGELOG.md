@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-31 | The human pilot of Phase 30 and a question page for Phase 31 are prepared
+
+**Raouf:** The owner approved asking two readers for the [human pilot of Phase 30](docs/research/visibility-phase-30/PILOT.md). A new tool makes one page for each reader with 18 timed jobs and a second look without a limit, and scores the returned files against the plan's gate by replaying each choice on a fresh receiver. The 36 scenarios, the allocation and both pages are fixed and their digests are published; the scenarios stay private until both files are back. A second new page asks a person if the eight honest kinds of seat of [Phase 31](docs/research/seat-phase-31/README.md) look like real work. Nothing has been run and no model was asked. The record of the outside results now also says that the reader told the owner that they did the exercises themselves.
+
 ## 2026-12-31 | An outside person reran Phases 27 to 33 and did three reading exercises
 
 **Raouf:** One person outside the project ran [22 checks](docs/research/OUTSIDE_REPLAY_27_33.json) of Phases 27 to 33 at `3843a202` on Linux, and all passed: five packs against their roots, the saved checks of Phases 29 and 30, the instruments of Phases 32 and 33, and 564 tests. The same person did the reading exercises of Phases 29, 32 and 33 and decided every item as the key says ([record](docs/research/OUTSIDE_TRYOUT_27_33.md)). One thread of Phase 32 was marked unclear at the first rung, so that form waits for a repair there. The pages' clocks show 43 seconds, 2 minutes and 1 minute, which is too short to read them. The owner chose to use the results and reported the reader's word that no AI tool was used. The record says both and gives no reading time. MR-09 is now met for Phase 32 at the last rung and stays not met for Phase 33. No model was asked.

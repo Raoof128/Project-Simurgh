@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eight ways of working</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        max-width: 52rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1b1b1b;
+        background: #fbfaf7;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0 0 0.5rem;
+      }
+      section {
+        border: 1px solid #bdb9ad;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        background: #fff;
+      }
+      .counted {
+        background: #eef3fb;
+        border-left: 4px solid #1f5fae;
+        padding: 0.5rem 0.75rem;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0.75rem 0 0;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0;
+      }
+      label {
+        display: inline-block;
+        margin: 0.4rem 1.5rem 0.4rem 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 3rem;
+        font: inherit;
+      }
+      button {
+        font: inherit;
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        border: 2px solid #1f5fae;
+        background: #1f5fae;
+        color: #fff;
+      }
+      button:disabled {
+        background: #d8d5cc;
+        border-color: #bdb9ad;
+        color: #555;
+      }
+      #left {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Eight ways of working</h1>
+    <p>
+      A company that sells seats for an AI tool wants to find accounts that are resold or run as a
+      farm, without flagging people who use their own seat in an unusual way. A study wrote eight
+      made-up kinds of honest user for that. Each kind is a script of one day of requests.
+    </p>
+    <p>
+      For each kind, please say if it looks like the way people really work. Please decide on your
+      own. If something is wrong or missing, say what. That is the most useful thing you can tell
+      us. There are no right answers here.
+    </p>
+    <p>
+      Nothing is sent anywhere. Reloading the page clears your answers. At the end you download one
+      small file. The page notes how many minutes it was open.
+    </p>
+    <div id="items"></div>
+    <section>
+      <h2>One last question</h2>
+      <p>
+        Is an honest way of working missing from this list? If so, describe it in a line or two.
+      </p>
+      <textarea id="missing" aria-label="An honest way of working that is missing"></textarea>
+    </section>
+    <p id="left"></p>
+    <button id="save" disabled>Download my answers</button>
+    <script id="data" type="application/json">
+      @@ITEMS@@
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("data").textContent);
+      const began = Date.now();
+      const answers = {};
+      const box = document.getElementById("items");
+      const make = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        if (text !== undefined) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      };
+      const choice = (item, field, legend, values) => {
+        const set = make("fieldset");
+        set.append(make("legend", legend));
+        for (const value of values) {
+          const label = make("label");
+          const input = make("input");
+          input.type = "radio";
+          input.name = item.id + "-" + field;
+          input.value = value;
+          input.addEventListener("change", () => {
+            answers[item.id][field] = value;
+            count();
+          });
+          label.append(input, " " + value);
+          set.append(label);
+        }
+        return set;
+      };
+      for (const item of data.items) {
+        answers[item.id] = { looks: null, knows: null, note: "" };
+        const card = make("section");
+        card.append(make("h2", item.name));
+        card.append(make("p", "What it stands for: " + item.stands_for));
+        card.append(make("p", "The made-up day: " + item.day));
+        card.append(make("p", "In the eight scripts: " + item.counted, "counted"));
+        card.append(
+          choice(item, "looks", "Does this look like the way people really work?", data.looks)
+        );
+        card.append(choice(item, "knows", "How do you know this way of working?", data.knows));
+        const note = make("textarea");
+        note.setAttribute("aria-label", "What is wrong or missing in " + item.name);
+        note.placeholder = "What is wrong or missing, if anything";
+        note.addEventListener("input", () => {
+          answers[item.id].note = note.value;
+        });
+        card.append(note);
+        box.append(card);
+      }
+      const save = document.getElementById("save");
+      function count() {
+        const open = data.items.filter((item) => !answers[item.id].looks).length;
+        document.getElementById("left").textContent = open
+          ? open + " still to answer"
+          : "All eight answered.";
+        save.disabled = open > 0;
+      }
+      count();
+      save.addEventListener("click", () => {
+        const out = {
+          page: data.page,
+          answers,
+          missing: document.getElementById("missing").value,
+          minutes: Math.round((Date.now() - began) / 60000),
+        };
+        const link = make("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })
+        );
+        link.download = "phase-31-answers.json";
+        link.click();
+      });
+    </script>
+  </body>
+</html>

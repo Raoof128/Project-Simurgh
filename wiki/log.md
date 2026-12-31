@@ -1,5 +1,9 @@
 # Log
 
+## [2026-12-31] Human pilot of Phase 30 prepared, question page for Phase 31
+
+The [human pilot of Phase 30](../docs/research/visibility-phase-30/PILOT.md) is prepared for two readers: 36 private jobs, a timed page for each reader and a scorer for the plan's gate. A page for [Phase 31](../docs/research/seat-phase-31/README.md) asks a person if the honest kinds of seat look like real work. Neither has been run.
+
 ## [2026-12-31] Outside replay and reading exercises, Phases 27 to 33
 
 One person outside the project reran [22 checks](../docs/research/OUTSIDE_REPLAY_27_33.json) of Phases 27 to 33, and all passed. The same person did the reading exercises of Phases 29, 32 and 33 and decided every item as the key says. The [record](../docs/research/OUTSIDE_TRYOUT_27_33.md) also says what the pages' clocks show: times too short to read them. One form of thread waits for a repair at the first rung.

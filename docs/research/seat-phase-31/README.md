@@ -106,7 +106,7 @@ These are readings of a model and not findings about real traffic.
 - **At the edge of a rule.** Two of the four scripts with a copied key were flagged for 60 minutes without input.
   The other two had 59 and 57, because some of their requests fell in the same minute.
 - **No reseller that adapts.** The one relay that fakes input is a sketch. A real one changes as the check changes.
-- **Nobody outside has checked the honest kinds** against how people work. One person outside the project reran the pack's check on 31 December ([record](../OUTSIDE_TRYOUT_27_33.md)).
+- **Nobody outside has checked the honest kinds** against how people work. A [page](../../../tools/assurance-seat-person/person.py) asks that question since 31 December, and nobody has answered it yet. One person outside the project reran the pack's check on 31 December ([record](../OUTSIDE_TRYOUT_27_33.md)).
 - **The reading was done by helper models**, one pass each, and about half of each text came back as a summary.
 - **Two real machines** were asked for the two environment bits, and [both answered as expected](hosts.json).
 - **A key in hardware is taken to be safe from copying.** The study assumes it and does not test it.

@@ -11,7 +11,8 @@ across Phases 27–33 at `3843a202`. All passed. The [replay scope](../README.md
 leaves independent tasks and fresh live calls open. That person also did the reading exercises of Phases 29, 32 and 33
 and decided every item as the key says ([record](research/OUTSIDE_TRYOUT_27_33.md)). The pages' clocks show times that are
 too short to read them, so no reading time is reported. The [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md)
-remains pending. The [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
+is [prepared](research/visibility-phase-30/PILOT.md) for two readers and has not been run. A [page](../tools/assurance-seat-person/person.py)
+asks a person if the honest seats of Phase 31 look like real work, and nobody has answered it. The [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
 Three of the eight monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers.
 [Three defects](research/OUTSIDE_REVIEW_20_27.md) that the outside reader named are not fixed. Every outside check of
 Phases 20 to 33 comes from this one person.
