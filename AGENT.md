@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Fourteenth gap hunt: a harness that sends local changes by itself
+
+**Raouf:**
+
+- **Scope:** one new page, [`docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md`](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md), `CHANGELOG.md`, `wiki/log.md` and this file. No tool, plan, pack or study page changed, no model was asked and no product was run.
+- **Why:** a public report of 31 December 2026 showed that the desktop app of a coding agent sent raw Git diffs of a working tree to its maker with the analytics setting off. The maker confirmed a fault the same day. The owner asked for a hunt and for what Simurgh should add.
+- **Read:** the report and its 20 comments in full, the two posts of the product's lead (through a public mirror), the audit of November that first named the event, the parts of three makers' documents on usage data, five news reports, and 227 arXiv records as titles with 22 in the first part of their abstracts. A script checks all 33 quotations against the saved text.
+- **Found:** the model did what it was told and the app sent the diff in a request of its own. Two parts of one product read one setting. Files that the task never named were in scope, and the ignore file was the only line that held. The maker deletes the data and keeps no record of it.
+- **Where Simurgh stops:** Phase 19d confines a worker, and the parent that plays the harness is trusted and unrecorded. The manifest of Phase 19 lists what an agent can write to, and nothing lists where a harness sends. The gates decide on a model's proposals.
+- **Gaps:** G91 the harness as an actor that no list names, G92 a setting that each feature must honour by itself, G93 scope by working tree and not by task, G94 a remedy that deletes the evidence. The next free id is G95.
+- **Verification:** the quotation check reports 33 of 33. The maintenance tests and Prettier pass, and each relative link of the page resolves.
+- **Follow-ups, none approved:** a written rule and a check for the project's own sealed material, a wire check of off switches across makers, and a fixture that records the harness's own requests. The working files of the hunt are private.
+
 ### 2026-12-31 (Australia/Sydney) | Roadmap and indexes brought up to the outside results; a second kit is built
 
 **Raouf:**
