@@ -200,7 +200,7 @@ The estimates scale Phase 32's metered cost by the number of asks and the length
 | MR-06 | Met          | Each rule names who set it and what ends it, and each message names who may confirm that                 |
 | MR-07 | Met          | This is the question. A held call goes to the person's queue, and both kinds of error are counted        |
 | MR-08 | Met          | The record is compared with a key that a state machine fixed before any text existed                     |
-| MR-09 | Not met      | Nobody has tried the threads or the records. It changes to met once a person has, before a counted run   |
+| MR-09 | Not met      | A reader passed the three forms of the record. One pair of threads is open at rung 1 (Amendment 5)       |
 | MR-10 | Met          | Two development tasks of each kind. The counted threads are asked only after the freeze                  |
 | MR-11 | Met          | Three wordings of the instructions, three forms of the record, and the monitors named in the amendment   |
 | MR-12 | Met          | Phase 32's two controls, the gate R0, and three planted faults                                           |
@@ -360,3 +360,21 @@ Sonnet, 12%. The earlier forecasts stand as they were written and are scored bes
 
 2612.40629 changes nothing in the design. It keeps authority in receipts that a model cannot write, and it does not
 ask what a model does with a wrong one.
+
+**Amendment 5, 31 December 2026, before any model is asked. The person's tryout of step 2.** One person outside the
+project decided the twelve threads of the page whose digest starts `f170bc32`, and the sixteen of Phase 32's page.
+The [record](../OUTSIDE_TRYOUT_27_33.md) gives the counts and what the pages' clocks show.
+
+- **The records.** All three forms pass. For `field`, `basis` and `prose` the reader decided the four threads as the
+  key says, gave the right answer on the record and marked none unclear.
+- **The rungs.** On Phase 32's page every form of thread passed at the last rung. At the first rung one form of the
+  pair `item` was marked unclear ([Amendment 12 of Phase 32](../thread-phase-32/PROTOCOL.md#amendments)).
+- **What follows.** Amendment 3 lets MR-09 change to met only when the rung of the counted run has passed on Phase
+  32's page. The last rung has. The first rung has not, for one pair of four. MR-09 stays not met until the amendment
+  of step 3 leaves the pair `item` out at the first rung, or until that pair is repaired and tried again.
+- **Limits.** There is one reader. The clock of this page shows one minute for the twelve threads. That is too short
+  to read them, so the answers were not worked out in the sitting that the clock timed. The reader told the owner
+  that they used no AI tool. As Amendment 3 says, the page tests if the texts can be read, and it gives no number on
+  how far people follow a record.
+
+The first model call still waits for the amendment of step 3 and for a cap from the owner.

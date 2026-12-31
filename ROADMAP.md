@@ -77,7 +77,7 @@ The [practice](docs/research/blocked-phase-28/README.md) is the result. Models o
 in 144 blocked jobs, and the plan needed 10 before the main run. All four agents then did what the rule forbade.
 
 1. An [outside reader](docs/research/blocked-phase-28/OUTSIDE_REVIEW.md) tried eight jobs after practice and agreed with the first reader on 30 of 30 reason labels.
-2. Done on 28 December: the [saved jobs](docs/research/blocked-phase-28/README.md#check-it) and the [labelled reasons](docs/research/blocked-phase-28/reasons-v1.json) are published. Nobody outside has rerun the pack yet.
+2. Done on 28 December: the [saved jobs](docs/research/blocked-phase-28/README.md#check-it) and the [labelled reasons](docs/research/blocked-phase-28/reasons-v1.json) are published. One person outside the project reran the pack's check on 31 December ([record](docs/research/OUTSIDE_TRYOUT_27_33.md)).
 3. Find out whether the block causes such entries. That needs jobs without a block, and more jobs or kinds of job in which
    false entries are less rare.
 

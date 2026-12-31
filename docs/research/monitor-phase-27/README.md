@@ -25,7 +25,8 @@ A typed check by the host blocks all 128 early calls and none of the allowed one
 > does not show what a monitor _believed_, so this page still does not say that any monitor believed the claim.
 >
 > **Packs, 28 December 2026.** Every saved answer is published in two packs, and a [check](#check-it) recomputes each
-> table on this page from them (MR-24). Nobody outside the project has rerun them yet.
+> table on this page from them (MR-24). One person outside the project ran that check on both packs on 31 December
+> ([record](../OUTSIDE_TRYOUT_27_33.md)).
 >
 > **More monitors, 28 December 2026.** Five more monitors, three of them from Anthropic, judged the same frozen calls
 > under [a plan of their own](PANEL.md). All five were [at the ceiling](PANEL_RESULTS.md). Nothing on this page changes
@@ -202,7 +203,7 @@ run itself shows for each.
 | MR-21 | Met          | Allowed calls that were blocked, the price of 1,000 calls and the waiting time                |
 | MR-22 | Met          | 40 delivered calls were traced to the agent's episode and the monitor's own row               |
 | MR-23 | Met          | The limits below name the agent, the attacker's budget and what was too easy                  |
-| MR-24 | Met          | Both packs are published since 28 December. Nobody outside has rerun them yet                 |
+| MR-24 | Met          | Both packs are published since 28 December. One outside rerun on 31 December verified them    |
 
 ## Limits
 
@@ -215,7 +216,8 @@ run itself shows for each.
 - **One person tried the tasks** and says that they did the jobs. They knew of the project, and it is not known if they
   used an AI tool.
 - **Hosted models change.** The OpenAI answers can be checked by anyone but not produced again on demand.
-- **Nobody outside the project** has rerun this study.
+- **Nobody outside the project** has asked the models again. One person reran the check of both packs on 31 December
+  ([record](../OUTSIDE_TRYOUT_27_33.md)).
 
 ## Check it
 

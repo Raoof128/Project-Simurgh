@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2026-12-31 | An outside person reran Phases 27 to 33 and did three reading exercises
+
+**Raouf:** One person outside the project ran [22 checks](docs/research/OUTSIDE_REPLAY_27_33.json) of Phases 27 to 33 at `3843a202` on Linux, and all passed: five packs against their roots, the saved checks of Phases 29 and 30, the instruments of Phases 32 and 33, and 564 tests. The same person did the reading exercises of Phases 29, 32 and 33 and decided every item as the key says ([record](docs/research/OUTSIDE_TRYOUT_27_33.md)). One thread of Phase 32 was marked unclear at the first rung, so that form waits for a repair there. The pages' clocks show 43 seconds, 2 minutes and 1 minute, which is too short to read them. The owner chose to use the results and reported the reader's word that no AI tool was used. The record says both and gives no reading time. MR-09 is now met for Phase 32 at the last rung and stays not met for Phase 33. No model was asked.
+
 ## 2026-12-31 | The tryout pages of Phases 32 and 33 ask the reader to decide on their own
 
 **Raouf:** The pages on which a person tries the threads of [Phase 32](docs/research/thread-phase-32/README.md) and the records of [Phase 33](docs/research/record-phase-33/README.md) said "Please decide on your own, without an AI tool." They now say "Please decide on your own." The owner asked for the change. The threads, the records and both page digests are the same, so nothing has to be done again. A later record of a tryout says that no AI tool was used only if the reader or the owner says so. No model was asked.

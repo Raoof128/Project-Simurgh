@@ -41,7 +41,9 @@ The author directs AI coding agents. The records name these from Phase 19 on:
 For Phase 20 the author authorised the two provider budgets separately. Its
 [execution record](research/continuity-phase-20/RESULTS.md#reproduce-the-offline-result)
 identifies a local working tree by its source digests, and it has no independent
-preregistration. Nobody outside the project has replayed Phases 20 to 26.
+preregistration. One person outside the project replayed the offline checks of
+Phases 20 to 26 ([record](research/OUTSIDE_REPLAY_20_26.json)) and of Phases 27 to 33
+([record](research/OUTSIDE_REPLAY_27_33.json)).
 
 The Phase 19 records show the following division of labour.
 

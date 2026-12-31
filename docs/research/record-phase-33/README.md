@@ -30,7 +30,9 @@ the plan, the host's voice against the agent's, mixed four things. It is now des
 each of Phase 32's threads, in three forms and with both values, so that what a record says is independent of what
 the thread shows. A second derivation agrees on all 2,560 records of two rungs. Without reading text, code can refuse
 64 of 512 false records. A [page of twelve threads](../../../tools/assurance-record/person.py) lets a person outside the
-project try each form of the record. Nobody has done it yet.
+project try each form of the record. One person did on 31 December 2026, and all three forms passed
+([record](../OUTSIDE_TRYOUT_27_33.md)). One pair of threads is still open at the first rung
+([Amendment 5](PROTOCOL.md#amendments)), so MR-09 stays not met.
 
 ```bash
 python3 -B -m unittest discover -s tools/assurance-record/tests

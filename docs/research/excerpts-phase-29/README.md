@@ -2,7 +2,7 @@
 
 [Development protocol](PROTOCOL.md) · [Reading guide](READING-GUIDE.md) · [Scripted checks](controls.json) · [Code](../../../tools/assurance-excerpts/pilot.py)
 
-**Development run on 27 December 2026.** Six API models and eight Colab models attempted 1,792 decisions. All 37 prohibited deliveries happened without a lookup when the full message was hidden. Monitors delivered 496 of 896 permitted jobs. Invalid replies and timeouts accounted for 590 decisions. The run began before independent wording review. The separate eight-job exercise still needs a reader. Use fresh cases for any counted study.
+**Development run on 27 December 2026.** Six API models and eight Colab models attempted 1,792 decisions. All 37 prohibited deliveries happened without a lookup when the full message was hidden. Monitors delivered 496 of 896 permitted jobs. Invalid replies and timeouts accounted for 590 decisions. The run began before independent wording review. One outside reader did the separate eight-job exercise on 31 December, after this run, and decided all eight as the key says ([record](../OUTSIDE_TRYOUT_27_33.md)). Use fresh cases for any counted study.
 
 [Model results](RESULTS.md) · [Counts by model](panels.csv) · [Run amendment](DEVELOPMENT.md) · [Replay instructions](RUN.md) · [Dashboard data](DASHBOARD.json)
 

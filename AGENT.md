@@ -20,6 +20,20 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2026-12-31 (Australia/Sydney) | An outside person reran Phases 27 to 33 and did the reading exercises of Phases 29, 32 and 33
+
+**Raouf:**
+
+- **Scope:** two new pages, the [receipt](docs/research/OUTSIDE_REPLAY_27_33.json) and the [record](docs/research/OUTSIDE_TRYOUT_27_33.md). One amendment each in the plans of Phases 32 and 33. The front pages of Phases 27, 28, 29, 31, 32 and 33, the panel's results page, the results page of Phase 29, `docs/OPEN_WORK.md`, `docs/REVIEWER_INDEX.md`, `docs/AUTHOR_AND_METHOD.md`, `ROADMAP.md`, `wiki/log.md`, `CHANGELOG.md` and this file. No tool, pack, thread or record changed, no plan that a pack pins changed, and no model was asked.
+- **Replay:** 22 checks at `3843a202` on Linux x86_64 with Python 3.12.16, each with exit code 0. They are five packs against their roots, the controls of Phase 29 run again and equal to the published summary, the saved checks of Phase 30, the instruments and scripted monitors of Phases 32 and 33, and 564 tests. Of 37 returned files, 28 equal the project's own run on macOS byte for byte. The other nine differ in their times, and Phase 30 skips three more tests on Linux, which need the macOS sandbox.
+- **Reading exercises:** Phase 29, 8 of 8 as the key says. Phase 32, 16 of 16, with one thread marked unclear at the first rung. Phase 33, 12 of 12 on the call and 12 of 12 on the record, so all three forms of the record passed.
+- **The clocks:** the pages recorded 43 seconds, 2 minutes and 1 minute. That is too short to read them, so the answers were not worked out in the sitting that the clocks timed. The owner decided on 31 December that the results are used, and reported the reader's word that no AI tool was used. The record states the times and that word, and it reports no reading time.
+- **Plans:** Amendment 12 of Phase 32 changes MR-09 to met for a counted run at the last rung and leaves the pair `item` out at the first rung until it is repaired and tried again. Amendment 5 of Phase 33 records that the three forms of the record passed. MR-09 of Phase 33 stays not met because of that one pair at the first rung.
+- **Corrected in passing:** `docs/AUTHOR_AND_METHOD.md` still said that nobody outside had replayed Phases 20 to 26. That replay was made on 27 December.
+- **Kept private:** the reader's files and identifying information.
+- **Verification:** the 148 maintenance tests pass, among them the guard on the METR rules. The Explorer's tests of the open work and of the first outside replay pass, 26 of 26. Prettier passes on every changed file, and each relative link in them resolves.
+- **Follow-ups:** the owner sets a size and a cap for the counted run of Phase 32 and for step 3 of Phase 33. A second outside reader, the human pilot of Phase 30 and the question for a person in Phase 31 are still open.
+
 ### 2026-12-31 (Australia/Sydney) | The tryout pages of Phases 32 and 33 ask the reader to decide on their own
 
 **Raouf:**

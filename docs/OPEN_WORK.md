@@ -5,20 +5,22 @@ until 23 December 2026. The wording is unchanged apart from the labels on the la
 "The gate" is the Phase 19 approval gate. The dashboard and the `open-work` command read the list
 from this page.
 
-**Updated 30 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
-on Linux across Phases 20–26 at `e1c859d6`. All passed. The [replay scope](../README.md#replay-the-evidence)
-leaves independent tasks and fresh live calls open. The separate [Phase 29 reader exercise](research/excerpts-phase-29/README.md#run-the-reader-exercise)
-and [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md) remain pending. The
-[Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
-The packs of [Phase 27](research/monitor-phase-27/README.md#check-it), [Phase 28](research/blocked-phase-28/README.md#check-it) and
-[Phase 31](research/seat-phase-31/README.md#check-it) are published, and nobody outside the project has rerun them. Three of the eight
-monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers, and its pack has not been rerun outside. [Three defects](research/OUTSIDE_REVIEW_20_27.md) that the
-outside reader named are not fixed.
+**Updated 31 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
+on Linux across Phases 20–26 at `e1c859d6`, and the same person completed [22 more](research/OUTSIDE_REPLAY_27_33.json)
+across Phases 27–33 at `3843a202`. All passed. The [replay scope](../README.md#replay-the-evidence)
+leaves independent tasks and fresh live calls open. That person also did the reading exercises of Phases 29, 32 and 33
+and decided every item as the key says ([record](research/OUTSIDE_TRYOUT_27_33.md)). The pages' clocks show times that are
+too short to read them, so no reading time is reported. The [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md)
+remains pending. The [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
+Three of the eight monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers.
+[Three defects](research/OUTSIDE_REVIEW_20_27.md) that the outside reader named are not fixed. Every outside check of
+Phases 20 to 33 comes from this one person.
 
 [Phase 32](research/thread-phase-32/README.md) has development runs on six hosted and four small open monitors and no
-counted run. No person outside the project has tried its threads, and that tryout comes before a counted run.
-[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. Its
-records have a page for an outside person to try, and nobody has done it. The closest papers were read in full by
+counted run. A person has tried its threads: all eight forms passed at the last rung, and one was marked unclear at the
+first. A counted run needs a size and a cap from the owner.
+[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. All three
+forms of its record passed with the same reader. The closest papers were read in full by
 Claude, not by a person: six for Phase 33 and three for Phase 32.
 
 ## Open work
