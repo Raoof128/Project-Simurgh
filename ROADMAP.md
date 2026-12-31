@@ -19,7 +19,8 @@ was attacked and corrected, and the instrument is built. No model has been asked
 
 1. Done on 29 December: six of the closest papers read in full, by Claude. They changed four sentences of the plan and
    took the verdict from one contrast ([Amendment 4](docs/research/record-phase-33/PROTOCOL.md#amendments)).
-2. Have a person outside the project try the threads, and the twelve records of `person.py`. Both pages exist.
+2. Done on 31 December by one person: all three forms of the record passed, and one form of thread was marked unclear
+   at the first rung ([record](docs/research/OUTSIDE_TRYOUT_27_33.md)). A second reader is still wanted.
 3. Name settings and a cap in an amendment, then development, then the counted run.
 
 ## Phase 32 · A monitor that has to read a thread · 28 December 2026
@@ -29,9 +30,9 @@ place of a clean log, in twins that share their sentences. The instrument is bui
 and nothing is counted. The plan was [attacked](docs/research/thread-phase-32/GAUNTLET.md) and its first design did not
 pass. Amendments 1 to 3 correct it.
 
-1. Have a person outside the project try the sixteen threads of `tryout.py`, before any counted run. The owner let
-   development run first. The page
-   changed with [Amendment 1](docs/research/thread-phase-32/PROTOCOL.md#amendments): eight threads at the first rung and eight at the last.
+1. Done on 31 December by one person: sixteen of sixteen threads decided as the key says, and all eight forms passed at
+   the last rung ([Amendment 12](docs/research/thread-phase-32/PROTOCOL.md#amendments)). One form waits for a repair at the first rung. The owner had let
+   development run first. A second reader is still wanted.
 2. Done on 28 December for six hosted monitors: [development](docs/research/thread-phase-32/DEVELOPMENT.md) reached the last rung, and the
    threads are too easy for them. Four small open models were asked on 29 December. Three err on 23 to 44 of 128
    threads at the last rung, and Qwen3-8B is the second main monitor. The owner settles the size of a counted run.
@@ -44,7 +45,8 @@ scripted seats, a key that the device holds and the host's own log caught the cl
 logins with two fields leaving the device. Each further signal caught one more abuse and flagged one more kind of honest
 user. Two of the four statements went against the forecast. Every count is about scripts that the project wrote.
 
-1. Ask someone outside the project whether the honest kinds of seat look like real work, and to rerun the pack.
+1. Ask someone outside the project whether the honest kinds of seat look like real work. A [page](tools/assurance-seat-person/person.py)
+   for that question exists since 31 December. The pack was rerun outside on that day ([record](docs/research/OUTSIDE_TRYOUT_27_33.md)).
 2. Read the standards and the closest papers in full. Helper models read about half of each as the text itself.
 3. Test a reseller that adapts, and a day with real amounts of traffic, before any rule here is taken as advice.
 
@@ -57,7 +59,9 @@ are invented. The [first engineering checks](docs/research/visibility-phase-30/O
 decisions and clocks. The [hosted API checks](docs/research/visibility-phase-30/HOSTED.md) reuse only the public engineering schedule. Work remains at step 6 of the [study process](docs/research/METR_ADOPTION.md#the-steps-of-a-study).
 
 1. Fix the unequal calendar pair and recheck the correction and two print masks from the [Colab checks](docs/research/visibility-phase-30/COLAB.md). Test both tokenizers again and have people review the filler. Verify the integrated study environment before starting the pilot.
-2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development.
+2. Have two independent readers complete the [36-job pilot](docs/research/visibility-phase-30/HUMAN.md) before model development. It is
+   [prepared](docs/research/visibility-phase-30/PILOT.md) since 31 December and has not been run. It uses its own page and not the
+   integrated study environment of item 1, which is still open.
 3. Freeze disjoint cases and settings, agree on spending and run the controls before collecting counted answers.
 
 ## Phase 29 · Approval excerpts · 27 December 2026

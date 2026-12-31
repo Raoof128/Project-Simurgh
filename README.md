@@ -175,6 +175,8 @@ The [integration matrix](docs/INTEGRATIONS.md) lists the systems tested. The
 On 27 December 2026 an outside operator returned a Linux replay of the Phase 20 cancellation
 study and eleven other offline checks through Phase 26 at `e1c859d6`. All twelve passed.
 The project checked the evidence roots and compared the results with Linux and macOS runs.
+On 31 December the same operator returned [22 more checks](docs/research/OUTSIDE_REPLAY_27_33.json) across Phases 27 to 33
+at `3843a202`, and all passed.
 The receipts are private. This checks the supplied evidence. Independent tasks and new live calls
 would answer different questions.
 
