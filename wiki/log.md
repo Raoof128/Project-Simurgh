@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Fourteenth gap hunt, on a harness that sends by itself
+
+A [hunt](../docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads a public report of 31 December 2026: the desktop app of a coding agent sent raw Git diffs of a working tree with the analytics setting off, and its maker confirmed a fault. The page names four gaps, G91 to G94, and three things that could be done first. Nothing was run and no plan is approved. The next free id is G95.
+
 ## [2026-12-31] Roadmap and indexes updated, second outside kit built
 
 The [roadmap](../ROADMAP.md) and the [index](index.md) now show the outside results of 31 December and what is still open. A second kit for three outside readers is built: the Phase 30 pilot for two of them, the Phase 31 question for all, and the pages of Phases 29, 32 and 33 with a replay for two new readers. Nothing has come back.

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Fourteenth gap hunt: a harness that sends local changes by itself
+
+**Raouf:** A [hunt](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads the public report of 31 December 2026 on a coding agent's desktop app that sent raw Git diffs with the analytics setting off, the maker's answer, the audit of November, three makers' documents and this year's papers. It finds four gaps for Simurgh, G91 to G94: the harness as an actor that no list names, a setting that each feature must honour by itself, scope by working tree and not by task, and a remedy that deletes the evidence. Nothing was run and nothing is approved. All 33 quotations are checked against the saved text.
+
 ## 2026-12-31 | Roadmap and indexes brought up to the outside results; a second kit is built
 
 **Raouf:** The [roadmap](ROADMAP.md) still asked for the tryouts of Phases 32 and 33 and for an outside rerun of the Phase 31 pack, which were done on 31 December. It now says what was done and what stays open, and that the [human pilot of Phase 30](docs/research/visibility-phase-30/PILOT.md) is prepared and not run. The front page names the 22 outside checks of Phases 27 to 33, and the wiki's handover is dated today. A second kit for three outside readers is built at `a685d1e1`: two readers for the Phase 30 pilot, the question page of Phase 31 for all three, and the pages of Phases 29, 32 and 33 with a replay of 24 checks for two new readers. Nothing has come back and no model was asked.
