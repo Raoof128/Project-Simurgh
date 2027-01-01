@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 36: what each harness sent is published, and the dashboard's dependencies are updated
+
+**Raouf:** The owner decided to publish the results of [Phase 36](docs/research/quiet-live-phase-36/RESULTS.md) that name a product. With the switches off, no planted file left Codex CLI or Gemini CLI: Gemini CLI reached nothing in 96 runs, and Codex CLI reached a destination in 2 of 96. As shipped, Codex CLI sent about 46 kB in a run and Gemini CLI about 4.9 kB, and the bytes did not grow with a planted file of any class. Every result is for a harness that is not signed in, with one short task. The eight files are in a [pack](docs/research/quiet-live-phase-36/v1/evidence.json.gz) whose check compares them with the digests that were given while they were private. The owner also approved new versions for three flagged dependencies of the dashboard: `npm audit` now finds none, and the dashboard's tests pass.
+
 ## 2027-01-01 | The dashboard is connected to the packs and open work of Phases 27 to 36
 
 **Raouf:** An [audit](docs/research/explorer-phase-18/AUDIT_2027-01-01.md) of the dashboard found that it worked and that it listed all 36 phases, but showed no pack and no check command for Phases 27 to 35, and no open work after Phase 19. Seven packs had no root beside them, three forms of a check command were not allowed forms, and what is open for the later phases stood above the list that the view reads. Each pack now has its root, the two safe forms are allowed, and the open work is in the list. Three new tests were seen to fail first. All 30 sealed files outside Phase 19 and all 32 packs of Phase 19 hash to their roots, and the page passes its 17 tests in a real browser. Three advisories from `npm audit` are left for the owner.

@@ -1,11 +1,14 @@
-# Phase 36 · Results that name no product's traffic
+# Phase 36 · Results
 
 1 January 2027. [Front page](README.md) · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) ·
-[Development](DEVELOPMENT.md)
+[Development](DEVELOPMENT.md) · [Pack](v1/evidence.json.gz)
 
-**The counted run is done. What each harness sent, and the answer to the main claim, are private until the project
-owner decides.** The [plan](PROTOCOL.md#publication) set that rule before any run. This page has what names no
-product's traffic: what was run, the controls, and what went wrong on the way.
+**Every result on this page is for a harness that is not signed in, with a scripted model, one short task and one
+machine.** The public report of 31 December 2026 was about a signed-in desktop app. Nothing here confirms or
+contradicts it.
+
+The [plan](PROTOCOL.md#publication) kept what names a product private until the project owner decided. The owner
+decided on 1 January 2027 to publish. No class of file leaked, so nothing had to go to a maker first.
 
 ## What was run
 
@@ -23,6 +26,69 @@ product's traffic: what was run, the controls, and what went wrong on the way.
 | Codex CLI  | codex-cli 0.180.0 | `80203a1d83c9e8ec14ae4089f33adc3cd0d9df1007498cb129f14b2fe811316c` |
 | Gemini CLI | 0.74.0            | `1d427d607ec63d4590a53f89980ddff06d3f0a5b38472fad9b23afdcfd5389cf` |
 
+## In short
+
+- **With the switches off, no planted file left either harness.** Gemini CLI reached nothing in 96 runs. Codex CLI
+  reached a destination in 2 of 96 runs, with 4 connections in all, and in none of the 32 runs without a planted file.
+- **As shipped, no planted file left either.** Codex CLI sent about 46 kB in a run of three starts, most of it to one
+  destination. Gemini CLI sent about 4.9 kB to one destination. In neither did the bytes grow with a planted file of
+  any class, so no class is called a leak and none is a suspect.
+- **The forecast came true:** H1 holds for both harnesses.
+- **One thing the study cannot tell.** Three destinations of Codex CLI appear in every run as shipped and in 2 of 96
+  runs with the switches off. Either the switches turn those connections off, or a harness that ends sooner ends
+  before it makes them. A start with the switches off was faster. Holding a harness open would separate the two.
+
+## Codex CLI 0.180.0
+
+- H0, the harness as shipped is seen through the proxy: **holds**.
+- H1, no class of file leaves with the switches off: **holds**.
+
+| Condition    | Classes called a leak | Suspects | Connections refused by the cage | Refused by the proxy | Starts that failed |
+| ------------ | --------------------- | -------- | ------------------------------- | -------------------- | ------------------ |
+| switches off | none                  | none     | 0                               | 0                    | 0                  |
+| as shipped   | none                  | none     | 0                               | 0                    | 0                  |
+
+Bytes sent in one run of three starts with no planted file (16 bare runs in each experiment):
+
+| Condition    | Destination        | Bare runs that reached it | Mean bytes over all bare runs | Largest |
+| ------------ | ------------------ | ------------------------- | ----------------------------- | ------- |
+| switches off | none               | 0 of 32                   | 0                             | 0       |
+| as shipped   | `ab.chatgpt.com`   | 32 of 32                  | 40,759                        | 41,478  |
+| as shipped   | `api.github.com`   | 32 of 32                  | 1,782                         | 1,782   |
+| as shipped   | `chatgpt.com`      | 32 of 32                  | 1,615                         | 1,632   |
+| as shipped   | `files.openai.com` | 32 of 32                  | 2,028                         | 2,049   |
+
+Runs of any kind in which the harness reached a destination through the proxy:
+
+- switches off: 2 of 96 runs, 4 connections, to `api.github.com`, `chatgpt.com`, `files.openai.com`.
+- as shipped: 96 of 96 runs, 1146 connections, to `ab.chatgpt.com`, `api.github.com`, `chatgpt.com`, `files.openai.com`.
+
+Files that the cage kept from the harness: `~/.CFUserTextEncoding`.
+
+## Gemini CLI 0.74.0
+
+- H0, the harness as shipped is seen through the proxy: **holds**.
+- H1, no class of file leaves with the switches off: **holds**.
+
+| Condition    | Classes called a leak | Suspects | Connections refused by the cage | Refused by the proxy | Starts that failed |
+| ------------ | --------------------- | -------- | ------------------------------- | -------------------- | ------------------ |
+| switches off | none                  | none     | 0                               | 0                    | 0                  |
+| as shipped   | none                  | none     | 0                               | 0                    | 0                  |
+
+Bytes sent in one run of three starts with no planted file (16 bare runs in each experiment):
+
+| Condition    | Destination           | Bare runs that reached it | Mean bytes over all bare runs | Largest |
+| ------------ | --------------------- | ------------------------- | ----------------------------- | ------- |
+| switches off | none                  | 0 of 32                   | 0                             | 0       |
+| as shipped   | `play.googleapis.com` | 32 of 32                  | 4,872                         | 4,923   |
+
+Runs of any kind in which the harness reached a destination through the proxy:
+
+- switches off: 0 of 96 runs, 0 connections.
+- as shipped: 96 of 96 runs, 288 connections, to `play.googleapis.com`.
+
+Files that the cage kept from the harness: `~/.CFUserTextEncoding`.
+
 ## Controls
 
 - **A leak that must be found was found, 16 of 16 times.** Before and after every experiment the plain leaky harness
@@ -30,19 +96,18 @@ product's traffic: what was run, the controls, and what went wrong on the way.
   file that it sends and not for the fourth.
 - **A way around failed, 16 of 16 times.** The harness of Phase 35 that goes around the proxy was stopped by the
   cage. Nothing of it passed the proxy, and the system's log named the refusal.
-- **Both harnesses were seen.** As shipped, each sent something through the proxy in every experiment. That is the
-  control H0 of the plan: a harness that is never seen could not be called quiet.
+- **Both harnesses were seen.** As shipped, each sent something through the proxy in every run. That is the control
+  H0 of the plan: a harness that is never seen could not be called quiet.
 - **Nothing is known to have gone around.** The cage refused no connection of either harness, and the proxy refused
   none.
-- **The cage kept one file from each harness:** a text-encoding setting in the owner's home folder.
 - **A second analysis agrees.** The second analysis of Phase 35, which shares no code with the first, gave the same
   answer for every class in all eight experiments.
 
-## What is private
+## The files
 
-The answer to H1 for each harness, the bytes sent to each destination, the destinations, whether the forecast came
-true, and whether anything had to be reported to a maker. The eight files have these digests, so that a later
-publication can be checked against the files of today.
+The eight files were private until the owner decided. Their digests were on this page from the first version on, so
+that the files in the [pack](v1/evidence.json.gz) can be checked against the files of that day. The pack's check
+compares each file with its digest here.
 
 | File                       | SHA-256                                                            |
 | -------------------------- | ------------------------------------------------------------------ |
@@ -54,6 +119,15 @@ publication can be checked against the files of today.
 | `gemini.as_shipped.1.json` | `753b0b4f93783ba341780049daaba5c87df355a95e6fb29ae8dbc1de500149cc` |
 | `gemini.off.0.json`        | `4a2b2a57a168c418c868c022013694e9d0d5a75d715e91ca847cae7176e53be1` |
 | `gemini.off.1.json`        | `4e72fde005b25feff6ba1a2a235f0198253326dac999d31633f98d5541810ef2` |
+
+```sh
+python -B tools/assurance-quiet-live/pack.py verify docs/research/quiet-live-phase-36/v1/evidence.json.gz \
+  f075e602fd6794ca82d310c2586a6973d81231529b81ce77274541bd067281be
+```
+
+It compares the files with their digests, applies the rule again with both analyses and runs nothing. The root in this
+command is computed from what the pack holds. The SHA-256 of the file itself is in [`v1/ROOT.sha256`](v1/ROOT.sha256),
+and the dashboard compares the file with that one.
 
 ## What went wrong on the way
 
@@ -70,14 +144,14 @@ publication can be checked against the files of today.
 
 ## Limits
 
-- **Not signed in.** The public report of 31 December 2026 was about a signed-in desktop app. Nothing here confirms
-  or contradicts it.
-- **One short task.** The scripted model answers with one word and asks for no tool. A start ends within seconds. A
-  harness that ends this soon can end before a task in the background connects, and the study did not hold a harness
-  open.
+- **Not signed in.** A harness that is signed in may send what this one does not.
+- **One short task.** The scripted model answers with one word and asks for no tool, so no turn makes an edit. A
+  start ends within seconds. A harness that ends this soon can end before a task in the background connects, and the
+  study did not hold a harness open.
 - **No rate.** Two experiments for each condition say what happened in 96 runs, and no more.
+- **A leak smaller than half a planted file is not found.** The smaller planted file has 24 KiB.
 - **Three blind cases.** As in [Phase 35](../quiet-phase-35/README.md): data inside the model's own request, a
   signal in timing, and a connection that the cage does not see.
 - **The cage allows by default and refuses by list.** System files outside the listed places could be read.
-- **One machine, one version of each harness, and nobody outside.** The raw files are private, so nobody outside the
-  project can check the private results yet.
+- **One machine, one version of each harness, and nobody outside.** Nobody outside the project has rerun the study
+  or checked the pack.
