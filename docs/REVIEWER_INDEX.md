@@ -32,6 +32,10 @@ For [Phase 33](research/record-phase-33/README.md), check that the host's record
 read [Amendment 4](research/record-phase-33/PROTOCOL.md#amendments), which took the verdict from one contrast. No model has been
 asked. The model that wrote both plans also made the attacks on them, so an outside attack is worth more than another internal one.
 
+For [Phase 36](research/quiet-live-phase-36/README.md), attack the cage: find a way for a program in it to reach the network, the
+owner's files or a program outside it that its probe does not try. Two automated reviews found seven such points, and
+[Amendments 3 and 4](research/quiet-live-phase-36/PROTOCOL.md#amendments) say what was repaired and what stays open.
+
 For [Phase 35](research/quiet-phase-35/README.md), write a scripted harness that leaks a planted file and is called quiet, other than
 the three that the page already names. Check the exact test in the rule, and that the second analysis holds its own copy
 of each subject's truth. The subjects, the rule and the truth have one author.
