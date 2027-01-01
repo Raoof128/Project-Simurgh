@@ -70,7 +70,9 @@ test("every phase the repository names is listed, with its pages readable in the
   for (const p of b.phases) {
     assert.ok(p.title.length > 5 && !/^phase/i.test(p.title), `${p.id}: ${p.title}`);
     assert.ok(p.summary.length > 40, `${p.id}: ${p.summary}`);
-    assert.match(p.date, /^2026-\d\d-\d\d$/, p.id);
+    // A date of the project: written in full, and not before its first year.
+    assert.match(p.date, /^\d{4}-\d\d-\d\d$/, p.id);
+    assert.ok(p.date >= "2026-01-01", p.id);
     assert.ok(p.pages.length > 0, p.id);
     for (const id of p.pages) {
       assert.ok(library.has(id), `${id} can be opened`);

@@ -54,7 +54,8 @@ def opened(pack: Path):
     if pack.is_dir():
         yield pack
         return
-    raw = gzip.GzipFile(fileobj=pack.open("rb")).read(LARGEST + 1)
+    with pack.open("rb") as stream:
+        raw = gzip.GzipFile(fileobj=stream).read(LARGEST + 1)
     if len(raw) > LARGEST:
         raise ValueError("the sealed pack is larger than a pack of this study can be")
     files = json.loads(raw)["files"]
