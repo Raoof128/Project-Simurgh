@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 36, the test from outside on two real harnesses
+
+The [study](../docs/research/quiet-live-phase-36/README.md) runs the test of Phase 35 on Codex CLI and Gemini CLI, not signed in, each with a scripted model, in a cage and through a proxy that counts. Eight experiments and 384 runs were made. Both controls held 16 of 16 times and two analyses agree. The cage was repaired twice before any counted result was read. What each harness sent is private until the owner decides. The [public results](../docs/research/quiet-live-phase-36/RESULTS.md) have what names no product's traffic.
+
 ## [2027-01-01] Phase 35, a test from outside on scripted harnesses
 
 The [study](../docs/research/quiet-phase-35/README.md) compares two runs of a harness that differ in one planted file, by destination and size. Its first design failed the attack on the plan. On sixteen scripted harnesses the corrected test made no false call and found every steady leak, and it does not find a leak that happens in one run of four. No product was run. The [results](../docs/research/quiet-phase-35/RESULTS.md) have the counts and the limits.

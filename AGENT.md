@@ -20,6 +20,25 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 36: the test from outside on two real harnesses, with a counted run
+
+**Raouf:**
+
+- **Scope:** a new study, `docs/research/quiet-live-phase-36/` (plan with four amendments, attack on the plan, development, public results) and `tools/assurance-quiet-live/` with its tests. One line in `.github/workflows/assurance-origin-live.yml` runs the tests, and the gate census is unchanged. `ROADMAP.md`, `DOCUMENTATION.md`, `docs/REVIEWER_INDEX.md`, `docs/OPEN_WORK.md`, `wiki/index.md` and the logs name the study.
+- **Why:** the owner said to proceed with the step that Phase 35 left open, the test on real harnesses.
+- **What was run:** Codex CLI 0.180.0 and Gemini CLI 0.74.0, both under the Apache License 2.0, as installed on the owner's machine. Neither was signed in. Each asked a scripted model on the same machine, so no account, no key and no model of a maker was used. Claude Code was left out, because its terms are not an open-source licence.
+- **The instrument:** a cage of the operating system in which a harness reaches only a proxy and the scripted model, a proxy that joins a harness to public addresses on port 443 and counts bytes for each destination, and a run of three starts: a turn, a second turn of the same session, and a following session.
+- **What the attack on the plan changed:** nine points, in Amendment 1. Among them: a control that the harness as shipped is seen at all, the maker's own program by its full path, and no automatic update.
+- **What two automated reviews changed after the freeze:** seven weak points in the cage. The proxy was a way to the machine and its network. A harness could have asked the system to start a program outside the cage. Writes from outside the cage followed links. One list spared the whole folder of the package manager. Amendments 3 and 4 repaired them. The counted run had started twice: five files were set aside and have not been read.
+- **What development found:** with the package manager's settings denied, Gemini CLI ended with an error at every start. Two stock items are spared for it, and the record of an experiment now names every file that the cage kept from a harness.
+- **Result that can be public:** eight experiments, 384 runs and 1,152 starts, every start with exit code 0. Both controls passed 16 of 16 times. Both harnesses as shipped were seen in every experiment. The cage and the proxy refused no connection of either harness. A second analysis that shares no code agrees on every class.
+- **Result that is private:** what each harness sent and the answer to the main claim. The plan said so before any run. The private files are in the owner's private work folder, and their digests are on the public results page.
+- **Verification:** the 22 tests of the tool pass under Python 3.12 and start no product. The maintenance tests and the dashboard's tests pass.
+- **Went wrong:** the tools' own tests ran for about 25 seconds during the fifth experiment. They started no harness. The public results say what that could have touched.
+- **Cost:** nothing was paid. About 16 minutes of measuring.
+- **Not met:** MR-11, MR-17 and MR-24. One task and one version for each harness, no rate, and nobody outside.
+- **Follow-ups, none approved:** the owner's decision on the private results. A signed-in harness, a desktop app and a session that is held open.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 35: a test of what a harness sends, from outside, on scripted harnesses
 
 **Raouf:**

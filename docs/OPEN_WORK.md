@@ -26,6 +26,9 @@ Claude, not by a person: six for Phase 33 and three for Phase 32.
 [Phase 34](research/sender-phase-34/README.md) has a counted run on ten models, made on 1 January 2027. No person tried
 its tickets before the run, and nobody outside has rerun its pack. A page for a person and a replay are prepared for
 three readers, and nothing has come back.
+[Phase 36](research/quiet-live-phase-36/README.md) has a counted run on two real harnesses, made on 1 January 2027. Neither
+was signed in, the task was one short answer, and what each harness sent is private until the owner decides. Nobody
+outside has rerun it.
 [Phase 35](research/quiet-phase-35/README.md) has a counted run on sixteen scripted harnesses, made on 1 January 2027. No
 product was run, no harness adapted to the test, and nobody outside has rerun its pack.
 

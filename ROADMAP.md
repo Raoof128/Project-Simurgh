@@ -11,6 +11,19 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 36 · The same test on two real harnesses · 1 January 2027
+
+The [study](docs/research/quiet-live-phase-36/README.md) runs the test of Phase 35 on Codex CLI and Gemini CLI as installed on the owner's
+machine. Neither is signed in, each asks a scripted model, and each runs in a cage that lets it reach the network only
+through a proxy that counts. The counted run is done: eight experiments and 384 runs, with both controls passing 16 of
+16 times ([results that name no product's traffic](docs/research/quiet-live-phase-36/RESULTS.md)). What each harness sent is private
+until the owner decides.
+
+1. The owner decides if and how the results that name a product are published.
+2. Not done: a signed-in harness, a desktop app, and a session that is held open. Each needs the owner's approval
+   and a reading of the maker's terms.
+3. Nobody outside has rerun it.
+
 ## Phase 35 · A test of what a harness sends, from outside · 1 January 2027
 
 The [study](docs/research/quiet-phase-35/README.md) asks if a harness that sends files of the working tree can be found from destinations and
@@ -18,8 +31,8 @@ sizes alone: two runs that differ in one planted file, every switch off, nothing
 mobile apps. On sixteen scripted harnesses the counted run made no false call, found every steady leak with the right
 classes of file, and did not find a leak that happens in one run of four ([results](docs/research/quiet-phase-35/RESULTS.md)).
 
-1. Not done and not approved: the same test on a real harness. It needs the owner's approval, the owner's accounts, a
-   reading of each maker's terms, and a network namespace so that nothing goes around the proxy.
+1. Done in [Phase 36](docs/research/quiet-live-phase-36/README.md) for two harnesses that are not signed in. A
+   signed-in harness is not done and not approved.
 2. A harness that adapts to the test, and more runs for rare leaks.
 3. Someone outside reruns the [pack](docs/research/quiet-phase-35/v1/evidence.json.gz).
 

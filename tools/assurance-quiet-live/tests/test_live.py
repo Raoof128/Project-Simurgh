@@ -24,6 +24,7 @@ import study  # noqa: E402
 import cage  # noqa: E402
 import forward  # noqa: E402
 import live  # noqa: E402
+import results  # noqa: E402
 import models  # noqa: E402
 import products  # noqa: E402
 
@@ -354,7 +355,9 @@ class Reading(unittest.TestCase):
                 if up_planted and name == "untracked"
                 else dict(up_bare)
             )
-            runs.append(dict(twin=twin, up=up, refused=0, ends=[0, 0, 0]))
+            runs.append(
+                dict(twin=twin, up=up, refused=0, ends=[0, 0, 0], connections=len(up))
+            )
         good = dict(a_leak_is_found=controls, a_way_around_fails=True)
         return dict(
             product="codex",
@@ -389,6 +392,43 @@ class Reading(unittest.TestCase):
             (got["H1"], got["conditions"]["off"]["leaks"]),
             ("does not hold", ["untracked"]),
         )
+
+    def whole(self, rows: list[dict]) -> list[dict]:
+        more = dict(
+            signed_in=False,
+            instrument=live.instrument(),
+            program_sha256="0" * 64,
+            system="test",
+            kept_from_reading=[],
+            seconds=1,
+        )
+        return [row | more for row in rows]
+
+    def test_the_page_heads_every_result_as_not_signed_in_and_counts_twice(self):
+        found = self.whole(self.rows(up_planted={"telemetry.invalid": 90000}))
+        got = results.checks(found)
+        self.assertTrue(
+            got["analyses_agree"]
+            and got["controls_pass"]
+            and got["every_experiment_is_whole"]
+            and got["instrument"]
+        )
+        self.assertEqual(
+            (
+                got["experiments"],
+                got["runs"],
+                got["starts_that_failed"],
+                got["signed_in"],
+            ),
+            (4, 192, 0, False),
+        )
+        page = results.page(found)
+        self.assertIn("not signed in", page)
+        self.assertIn("| switches off | untracked |", page)
+        self.assertIn(
+            "| as shipped | `telemetry.invalid` | 32 of 32 | 5,000 | 5,000 |", page
+        )
+        self.assertIn("- switches off: 16 of 96 runs", page)
 
     def test_a_refusal_by_the_cage_is_never_called_plain_quiet(self):
         self.assertEqual(
