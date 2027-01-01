@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | One kit for three outside readers, for every phase that needs a person or an outside machine
+
+**Raouf:** The two kits that were prepared for three outside readers are now one. Each reader gets one pack with every page that is meant for that reader, and one replay for Phases 27 to 36. The pages are the same files as before, byte for byte. The replay is new: 33 checks at `7e6000fb`, among them the first outside checks of Phases 34, 35 and 36. It reads saved evidence, runs the project's own tests and runs one experiment of every scripted harness of Phase 35 again. It runs no answer of a model and starts no product of a company. From a pack's own copy of the script in a fresh clone it passed 33 of 33 on the owner's machine, which is not an outside machine. Nothing has been sent by the project's tools, and nothing has come back.
+
 ## 2027-01-01 | Phase 36: a second run that holds each harness open
 
 **Raouf:** The first run of [Phase 36](docs/research/quiet-live-phase-36/README.md) could not tell if Codex CLI's switches turn its connections off or if the harness ends before it makes them. A [second run](docs/research/quiet-live-phase-36/RESULTS_HELD.md), fixed in Amendment 5 before it was made, holds each harness open for 5 seconds. With its switches off Codex CLI then reached a destination in 96 of 96 runs, where the first run saw 2 of 96, so the harness had ended early. The switches turn off the one destination that takes about 41 kB as shipped. Gemini CLI with its switches off reached nothing, held open too. No planted file left either harness in either condition. All three forecasts came true. Neither harness was signed in. A signed-in run and a desktop app were approved by the owner and not run: the first needs the owner to sign in a copy kept for the study, and the terms of both makers name conduct that can end an account.
