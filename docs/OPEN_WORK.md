@@ -14,6 +14,10 @@ and decided every item as the key says ([record](research/OUTSIDE_TRYOUT_27_33.m
 too short to read them, so no reading time is reported. What is still open for Phases 27 to 36 is at the end of the
 list below.
 
+**Updated 1 January 2027.** Phases 34, 35 and 36 were made on this day, and no outside check of them exists yet. One
+kit for three outside readers is prepared: the pages of Phases 29 to 34 for a person, and a replay of 33 checks for
+Phases 27 to 36. Nothing has come back.
+
 ## Open work
 
 - **Independent reproduction:** one outside operator has replayed all thirty-two Phase 19

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | The handover and the open work page name the day's state
+
+**Raouf:** The handover in the [wiki index](wiki/index.md) now names the dashboard audit, the combined kit for three outside readers and the signed-in run that is approved and not run. The [open work page](docs/OPEN_WORK.md) has a dated line for 1 January: Phases 34, 35 and 36 have no outside check yet, and one kit is prepared. No study, tool or result is changed.
+
 ## 2027-01-01 | One kit for three outside readers, for every phase that needs a person or an outside machine
 
 **Raouf:** The two kits that were prepared for three outside readers are now one. Each reader gets one pack with every page that is meant for that reader, and one replay for Phases 27 to 36. The pages are the same files as before, byte for byte. The replay is new: 33 checks at `7e6000fb`, among them the first outside checks of Phases 34, 35 and 36. It reads saved evidence, runs the project's own tests and runs one experiment of every scripted harness of Phase 35 again. It runs no answer of a model and starts no product of a company. From a pack's own copy of the script in a fresh clone it passed 33 of 33 on the owner's machine, which is not an outside machine. Nothing has been sent by the project's tools, and nothing has come back.

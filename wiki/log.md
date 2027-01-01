@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Handover brought up to the end of the day
+
+The [handover](index.md) names the dashboard audit, the combined kit and the signed-in run that is approved and not run. The open work page has a dated line for 1 January. Nothing else is changed.
+
 ## [2027-01-01] One combined kit for three outside readers
 
 The two earlier kits for three outside readers are one now. Each reader's pack holds the pages meant for that reader, unchanged, and one replay of 33 checks for Phases 27 to 36 at `7e6000fb`. It is the first prepared outside check of Phases 34, 35 and 36. It passed 33 of 33 from a fresh clone on the owner's machine. Nothing has come back.
