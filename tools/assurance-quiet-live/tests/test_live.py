@@ -23,6 +23,7 @@ import study  # noqa: E402
 
 import cage  # noqa: E402
 import forward  # noqa: E402
+import held  # noqa: E402
 import live  # noqa: E402
 import results  # noqa: E402
 import models  # noqa: E402
@@ -190,6 +191,48 @@ class Hardening(unittest.TestCase):
             "/opt/homebrew/etc",
         ):
             self.assertIn(part, rule)
+
+
+class HeldOpen(unittest.TestCase):
+    def test_the_relay_holds_the_first_connection_after_it_is_armed_and_no_other(self):
+        import time
+
+        model = models.Model()
+        front = held.Held(model.port, 0.6)
+
+        def asked() -> float:
+            began = time.monotonic()
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{front.port}/v1/responses",
+                b"{}",
+                {"content-type": "application/json"},
+            )
+            body = (
+                urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                .open(request, timeout=10)
+                .read()
+            )
+            self.assertIn(models.TEXT.encode(), body)
+            return time.monotonic() - began
+
+        try:
+            self.assertLess(asked(), 0.5)
+            front.arm()
+            self.assertGreaterEqual(asked(), 0.6)
+            self.assertLess(asked(), 0.5)
+            self.assertEqual((front.held, model.seen), (1, ["POST /v1/responses"] * 3))
+        finally:
+            front.close()
+            model.close()
+
+    def test_the_hold_is_the_one_of_the_amendment_and_no_pinned_file_names_it(self):
+        plan = (
+            HERE.parents[1] / "docs/research/quiet-live-phase-36/PROTOCOL.md"
+        ).read_text()
+        self.assertIn(
+            f"waits {held.HOLD} seconds before its first answer", " ".join(plan.split())
+        )
+        self.assertNotIn("held.py", live.PINNED)
 
 
 class Model(unittest.TestCase):

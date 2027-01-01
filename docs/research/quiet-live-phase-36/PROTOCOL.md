@@ -264,3 +264,29 @@ this amendment and the text above differ, the amendment holds.
    taken away.
 5. **The instrument is frozen again** at the commit of this amendment, and the counted run starts over with the same
    seeds and the same order.
+
+**Amendment 5, 1 January 2027, after the results were published and before a second counted run.** The
+[results](RESULTS.md) left one thing open. With its switches off, Codex CLI reached a destination in 2 of 96 runs,
+and the study could not tell if the switches turn those connections off or if a harness that ends sooner ends before
+it makes them. This amendment adds a second counted run that differs in one thing. The first run and its pack stay
+as they are.
+
+1. **The one change:** the scripted model waits 5 seconds before its first answer in every run, so a harness stays
+   open for at least that long. The wait is a relay in front of the scripted model
+   ([`held.py`](../../../tools/assurance-quiet-live/held.py)). No pinned file of the instrument is changed, and each
+   experiment's file also holds the digest of the relay.
+2. **Everything else is as in the first run:** the two harnesses and their versions, both conditions, seeds 0 and 1,
+   48 runs in an experiment, the cage, the proxy, the controls before and after every experiment, the rule and both
+   analyses. The order of runs in an experiment has a seed of its own.
+3. **Why 5 seconds.** In development a start without a wait took about 0.3 seconds. Codex CLI with its switches off,
+   held for 3 and for 10 seconds, reached the same two destinations in each of six runs, and unheld it reached them
+   in one of three. Five seconds is more than ten times the length of a start and keeps the run under an hour.
+4. **Claims.** H1 as before: no class of file leaves with the switches off. H3, new: held open with its switches
+   off, Codex CLI reaches a destination in most runs without a planted file. If H3 holds, the near silence of the
+   first run came from a harness that ended early, and not from its switches.
+5. **Forecast,** before the run: H1 holds for both harnesses, and H3 holds. Gemini CLI reaches nothing with its
+   switches off, held or not.
+6. **What the run cannot show.** Five seconds is not a working session. The model still answers with one word and
+   asks for no tool, and neither harness is signed in.
+7. **Publication.** The owner decided on 1 January 2027 that the results of this study are published with their
+   limit on top. A class that leaks is held back, and goes to the owner and to the maker first.
