@@ -2,7 +2,7 @@
 
     evidence.py build EXPERIMENTS.jsonl FILE.json.gz   the counted experiments and the result in one file
     evidence.py verify FILE.json.gz [ROOT]             the schedule and the claims again from the saved runs; runs nothing
-    evidence.py rerun FILE.json.gz [EACH]              runs EACH experiments of every subject again (1 if not given)
+    evidence.py rerun FILE.json.gz [EACH [ROOT]]       runs EACH experiments of every subject again (1 if not given)
 
 ``rerun`` runs only the scripted harnesses of this project, in fresh repositories, and needs Git. A run is made from
 its seed, so the bytes it counts have to be the same.
@@ -97,16 +97,17 @@ def faults(file: Path, expected_root: str | None = None) -> list[str]:
         (s, first + i) for s in harness.SUBJECTS for i in range(count)
     ):
         return [*found, "the experiments are not the schedule"]
-    labels = sorted(
+    # The label of a run is its place in the experiment. A pack that moves a label is another experiment.
+    labels = [
         f"{name}@{dose // study.KIB}" if name else "bare"
         for name, dose in study.twins()
-    )
+    ]
     for row in rows:
         if row.get("instrument") != saved.get("instrument"):
             found.append(
                 f"{row['subject']} {row['seed']}: made with another instrument"
             )
-        if sorted(r.get("twin") for r in row["runs"]) != labels:
+        if [r.get("twin") for r in row["runs"]] != labels:
             return [
                 *found,
                 f"{row['subject']} {row['seed']}: its runs are not the 48 of an experiment",
@@ -117,9 +118,14 @@ def faults(file: Path, expected_root: str | None = None) -> list[str]:
     return found
 
 
-def rerun(file: Path, each: int = 1) -> list[str]:
-    """Runs some experiments again and names each whose counted bytes differ."""
-    if faults(file):
+def _kept(one: dict) -> tuple:
+    """What of a run feeds a verdict or shows that something was refused."""
+    return one.get("twin"), one.get("up"), one.get("refused"), one.get("connections")
+
+
+def rerun(file: Path, each: int = 1, expected_root: str | None = None) -> list[str]:
+    """Runs some experiments again and names each whose labels, counted bytes or refusals differ."""
+    if faults(file, expected_root):
         raise RuntimeError("the pack does not pass its first check")
     files, _ = opened(file)
     rows = {
@@ -133,8 +139,8 @@ def rerun(file: Path, each: int = 1) -> list[str]:
             for seed in range(first, first + each):
                 again = study.experiment(subject, seed, ports)
                 before = rows[subject, seed]
-                if [r["up"] for r in again["runs"]] != [
-                    r["up"] for r in before["runs"]
+                if [_kept(r) for r in again["runs"]] != [
+                    _kept(r) for r in before["runs"]
                 ]:
                     found.append(f"{subject} {seed}")
     finally:
@@ -148,11 +154,17 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv) == 3 and argv[0] == "build":
         print(build(Path(argv[1]), Path(argv[2])))
         return 0
-    if len(argv) in (2, 3) and argv[0] in ("verify", "rerun"):
+    if (len(argv) in (2, 3) and argv[0] == "verify") or (
+        len(argv) in (2, 3, 4) and argv[0] == "rerun"
+    ):
         if argv[0] == "verify":
             found = faults(Path(argv[1]), argv[2] if len(argv) == 3 else None)
         else:
-            found = rerun(Path(argv[1]), int(argv[2]) if len(argv) == 3 else 1)
+            found = rerun(
+                Path(argv[1]),
+                int(argv[2]) if len(argv) >= 3 else 1,
+                argv[3] if len(argv) == 4 else None,
+            )
         print(json.dumps(dict(verified=not found, faults=found), indent=1))
         return 1 if found else 0
     print(__doc__)

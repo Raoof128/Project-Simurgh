@@ -100,6 +100,14 @@ class Committed(unittest.TestCase):
                     )
                 )
             )
+            # Two runs change their labels and keep their bytes. The bytes of each place are as before.
+            swapped = json.loads(rows[0])
+            runs = swapped["runs"]
+            runs[0]["twin"], runs[-1]["twin"] = runs[-1]["twin"], runs[0]["twin"]
+            text = "\n".join([json.dumps(swapped, sort_keys=True), *rows[1:]])
+            self.assertTrue(
+                broken(lambda held: held.update({"experiments.jsonl": text}))
+            )
             path = Path(place) / "pack.json.gz"
             path.write_bytes(
                 gzip.compress(json.dumps(dict(files=files, root="0" * 64)).encode())
