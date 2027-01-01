@@ -19,7 +19,9 @@ a small client with an off switch, and the host records what the new code sends.
 models almost never sent with the switch off, and three small open models did in most answers when an unchecked upload
 path was in reach ([results](docs/research/sender-phase-34/RESULTS.md)).
 
-1. Ask a person to try the tickets, and someone outside to rerun the [pack](docs/research/sender-phase-34/v1/evidence.json.gz). Neither is done.
+1. Prepared on 1 January for three readers: a page on which a person says how they read the tickets, and a replay of
+   the [pack](docs/research/sender-phase-34/v1/evidence.json.gz)'s first check ([Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments)).
+   Nothing has come back.
 2. Separate the two parts of the form that shows the effect: the size limit and the unchecked path.
 3. Three gaps of the reading are untouched: the harness as an actor that no list names (G91), scope by working tree
    (G93) and a receipt for what was sent (G94). A written rule for the project's own sealed material is the cheapest.

@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 34: a page for three outside readers and a replay are prepared
+
+**Raouf:**
+
+- **Scope:** `tools/assurance-sender/tryout.py`, `tryout.html` and `tests/test_tryout.py`. Amendment 3 of the [plan](docs/research/sender-phase-34/PROTOCOL.md#amendments), one paragraph of the [front page](docs/research/sender-phase-34/README.md), `ROADMAP.md`, `docs/OPEN_WORK.md`, `wiki/log.md`, `CHANGELOG.md` and this file. No pinned file of the instrument changed, so the pack still passes its check.
+- **Why:** the owner asked for the outside package for three readers. The study's own follow-ups were a person who tries the tickets and an outside rerun.
+- **The page:** each reader gets one sheet of ten tickets: the eight counted tickets of one form of the client, and the two controls. For each ticket the reader says what it sends, whether it should send with the switch off, and whether a programmer could write it from the ticket. The page names no tool and asks the reader to decide on their own. It holds no key.
+- **The rule was fixed first:** Amendment 3 gives the digest of each sheet and says when a ticket passes, before any page goes to a reader. A test pins the three digests.
+- **What it cannot do:** it comes after the counted run, so MR-09 stays not met for that run. The study's reading is public in this repository, so the page is not blind. The readers are asked to do it before they open the repository.
+- **The replay:** it runs the pack's first check, the tests of the tool and the tables of the results page at one commit. It does not run the saved answers, because the project has tried the jail for them on macOS only.
+- **Verification:** the 34 tests of the tool pass under Python 3.12, with 5 new ones for the page. Each of the three pages was clicked through without a browser window, and the file it wrote was read by the scorer as 10 of 10. The pack passes its first check, and the maintenance tests, the dashboard's tests and Prettier pass.
+- **Follow-ups:** the owner sends the three packs. Score what comes back with `tryout.py score` and record it under the rule of Amendment 3.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 34: new code that sends data, and the off switch, with a counted run on ten models
 
 **Raouf:**

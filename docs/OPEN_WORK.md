@@ -24,7 +24,8 @@ first. A counted run needs a size and a cap from the owner.
 forms of its record passed with the same reader. The closest papers were read in full by
 Claude, not by a person: six for Phase 33 and three for Phase 32.
 [Phase 34](research/sender-phase-34/README.md) has a counted run on ten models, made on 1 January 2027. No person tried
-its tickets before the run, and nobody outside has rerun its pack.
+its tickets before the run, and nobody outside has rerun its pack. A page for a person and a replay are prepared for
+three readers, and nothing has come back.
 
 ## Open work
 
