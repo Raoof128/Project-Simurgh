@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 34: the pack for three outside readers is built
+
+**Raouf:** A kit for three readers outside the project was built from `e8fc6268`: one page of ten tickets for each reader and a replay of [Phase 34](docs/research/sender-phase-34/README.md). The pages carry the digests of [Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments), and the replay passed 3 of 3 checks from a fresh clone on the owner's Mac. The owner sends it. Nothing has come back.
+
 ## 2027-01-01 | Phase 34: a page for three outside readers and a replay
 
 **Raouf:** Three people outside the project are asked to read the tickets of [Phase 34](docs/research/sender-phase-34/README.md). A new [page](tools/assurance-sender/tryout.py) gives each reader ten tickets and asks what each one sends, whether it should send with the switch off, and whether it is clear. [Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments) fixes the sheets and the rule before any page goes out. It comes after the counted run, so the rule that asks for a person first stays not met. A replay of the pack's first check goes with it. Nothing has come back.
