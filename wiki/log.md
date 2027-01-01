@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 35, a test from outside on scripted harnesses
+
+The [study](../docs/research/quiet-phase-35/README.md) compares two runs of a harness that differ in one planted file, by destination and size. Its first design failed the attack on the plan. On sixteen scripted harnesses the corrected test made no false call and found every steady leak, and it does not find a leak that happens in one run of four. No product was run. The [results](../docs/research/quiet-phase-35/RESULTS.md) have the counts and the limits.
+
 ## [2027-01-01] Phase 34, the readers' kit is built
 
 The kit for three outside readers of [Phase 34](../docs/research/sender-phase-34/README.md) is built from `e8fc6268` and checked: the three pages carry the digests of Amendment 3, and the replay passed 3 of 3 checks from a fresh clone on the owner's Mac. The owner sends it. Nothing has come back.

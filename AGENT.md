@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 35: a test of what a harness sends, from outside, on scripted harnesses
+
+**Raouf:**
+
+- **Scope:** a new study, `docs/research/quiet-phase-35/` (plan, attack on the plan, development, results, pack) and `tools/assurance-quiet/` with its tests. One line in `.github/workflows/assurance-origin-live.yml` runs the tests, and the gate census is unchanged. `ROADMAP.md`, `DOCUMENTATION.md`, `docs/REVIEWER_INDEX.md`, `docs/OPEN_WORK.md`, `wiki/index.md`, `wiki/log.md`, `CHANGELOG.md` and this file.
+- **Why:** after a search for something to invent, the owner said to attack the idea and to proceed if it held. The idea: run a harness in two copies of a repository that differ only in planted files, and compare what leaves by destination and size, with nothing decrypted.
+- **What the attack found before any code:** the method is known. Comparing traffic while one input changes was published for mobile apps in 2017, and sizes as a fingerprint of files are in a patent. The first design, which named files by their sizes, failed a model on paper: Git prints one line for a changed file of random bytes, so such a file never shows in a diff, and the design named the wrong files in every case but one. Amendment 1 changed it in nine points.
+- **What development found:** the rule of Amendment 1 made one false call in 72 tests on an honest harness that sends a large report now and then. Amendment 2 replaced its bound by an exact test over the 4,845 ways to pick four of twenty runs. The price was stated first: a leak in one run of four is then a suspect and not a leak.
+- **The instrument:** a proxy that counts bytes for each destination and keeps none, sixteen scripted harnesses that run as processes of their own in fresh Git repositories and seal what they send, and an experiment of 48 runs.
+- **Result of the counted run,** 640 experiments and 30,720 runs: no false call in 480 tests on three honest harnesses, every class of file right in 40 of 40 experiments for each of seven steady leaks, a padded and a capped leak found in every test, and a leak in one run of four called a leak in 15 of 120 tests and a suspect in 97. The three blind cases were not seen, as expected. Every forecast of Amendment 2 was right.
+- **Verification:** the 26 tests of the tool pass under Python 3.12. They check the pack at its root, hold a second analysis with its own copy of each subject's truth to the same counts, and compare the results page with the pack's own tables. The pack's second check ran one experiment of each subject again and every count of bytes was the same. The maintenance tests, the dashboard's tests and Prettier pass.
+- **Cost:** nothing was paid. No model was asked and no product was run.
+- **Not met:** MR-13 and MR-24. The hiding subjects do not adapt to the rule, and nobody outside has rerun the study.
+- **Follow-ups, none approved:** the test on a real harness, which needs the owner's approval, accounts, a reading of each maker's terms and a network namespace. A harness that adapts. More runs for rare leaks.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 34: the pack for three outside readers is built and checked
 
 **Raouf:**
