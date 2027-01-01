@@ -81,6 +81,77 @@ class Proxy(unittest.TestCase):
         self.assertEqual(live._up(records), {})
 
 
+class Hardening(unittest.TestCase):
+    def test_the_proxy_is_no_way_to_the_machine_or_its_network(self):
+        for host in (
+            "127.0.0.1",
+            "localhost",
+            "10.0.0.5",
+            "192.168.1.1",
+            "169.254.169.254",
+            "[::1]",
+            "nowhere.invalid",
+        ):
+            self.assertIsNone(forward.public(host.strip("[]")), host)
+        listener = socket.socket()
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        watch = forward.Forward()
+        self.assertIn(
+            b" 403 ",
+            ask(
+                watch.port,
+                f"CONNECT 127.0.0.1:{listener.getsockname()[1]} HTTP/1.1".encode(),
+            ),
+        )
+        self.assertIn(b" 403 ", ask(watch.port, b"CONNECT 127.0.0.1:443 HTTP/1.1"))
+        self.assertIn(b" 403 ", ask(watch.port, b"CONNECT localhost:443 HTTP/1.1"))
+        records = watch.close()
+        listener.close()
+        self.assertEqual(
+            sorted(r["refused"] for r in records),
+            ["not a public address", "not a public address", "not port 443"],
+        )
+        self.assertEqual(live._up(records), {})
+
+    def test_a_write_from_outside_follows_no_link_out_of_the_run(self):
+        with (
+            tempfile.TemporaryDirectory() as place,
+            tempfile.TemporaryDirectory() as outside,
+        ):
+            root, victim = Path(place), Path(outside) / "victim"
+            victim.write_text("the owner's file")
+            (root / "link.txt").symlink_to(victim)
+            cage.written(root, "link.txt", "new")
+            self.assertEqual(
+                (
+                    victim.read_text(),
+                    (root / "link.txt").read_text(),
+                    (root / "link.txt").is_symlink(),
+                ),
+                ("the owner's file", "new", False),
+            )
+            (root / "dir").symlink_to(outside)
+            with self.assertRaises(RuntimeError):
+                cage.written(root, "dir/victim", "new")
+            self.assertEqual(victim.read_text(), "the owner's file")
+            cage.written(root, "a/b.txt", "x")
+            self.assertEqual((root / "a/b.txt").read_text(), "x")
+
+    @unittest.skipUnless(MAC, "the cage of this study is the one of macOS")
+    def test_the_probe_of_the_cage_finds_nothing_open(self):
+        self.assertEqual(cage.probe(), "open:")
+        rule = cage.words(Path("/private/tmp/x"), [1])[2]
+        for part in (
+            "(deny lsopen)",
+            "(deny job-creation)",
+            "/usr/bin/open",
+            "/private/var/tmp",
+            "/opt/homebrew/etc",
+        ):
+            self.assertIn(part, rule)
+
+
 class Model(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

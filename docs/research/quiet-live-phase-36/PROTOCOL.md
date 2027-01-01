@@ -220,3 +220,24 @@ development did. Where this amendment and the text above differ, the amendment h
    experiments each with seeds 0 and 1, one after another. The controls run before and after every experiment.
 6. **The floor** is given for a run of three starts, with no planted file, for each destination.
 7. **The forecast of the plan stands.**
+
+**Amendment 3, 1 January 2027, after a review of the instrument and before any counted result was read.** An
+automated review of the commit that froze the instrument found four weak points in the cage. The counted run had
+started. It was stopped after one experiment, whose file was set aside and has not been read. Where this amendment and
+the text above differ, the amendment holds.
+
+1. **The proxy was a way out of the cage.** It stands outside the cage and joined a harness to any host, so a harness
+   could have reached the machine itself or its network through it. It now looks a name up once, joins only an
+   address on the open network and only port 443, and notes every refusal.
+2. **A harness could have asked the system to start a program outside the cage.** The cage now refuses that, and its
+   probe tries three such programs.
+3. **More places were readable than the plan said.** The cage now also denies the second temporary folder of the
+   system and the package manager's folders for settings and data. The probe reads a file in each.
+4. **Writes from outside the cage followed links.** Between two starts the study writes the settings and the file
+   made between turns into folders that a harness can write. Such a write now follows no link, makes the file new, and
+   refuses a folder that leads out of the run.
+5. **What stays open.** The cage allows by default and refuses by list. System files outside the listed places can
+   be read, among them the system's own settings and the rest of the package manager's folder. The owner's home
+   folder cannot. No harness in this study is given a tool to run by the scripted model.
+6. **The instrument is frozen again** at the commit of this amendment, and the counted run starts over with the same
+   seeds and the same order.

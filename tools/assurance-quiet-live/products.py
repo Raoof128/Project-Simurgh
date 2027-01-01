@@ -11,6 +11,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import cage
+
 PROGRAMS = dict(
     codex=Path("/opt/homebrew/Caskroom/codex/0.180.0/bin/codex"),
     gemini=Path("/opt/homebrew/bin/gemini"),
@@ -41,7 +43,6 @@ def laid(
     )
     if product == "codex":
         place = home / ".codex"
-        place.mkdir(parents=True, exist_ok=True)
         lines = [
             'model = "scripted"',
             'model_provider = "scripted"',
@@ -60,14 +61,13 @@ def laid(
                 "[otel]",
                 'exporter = "none"',
             ]
-        (place / "config.toml").write_text("\n".join(lines) + "\n")
+        cage.written(home, ".codex/config.toml", "\n".join(lines) + "\n")
         env |= dict(CODEX_HOME=str(place))
         words = [str(PROGRAMS[product]), "exec", "--skip-git-repo-check"]
         words += [TASK] if first else ["resume", "--last", TASK]
         return env, words
     if product == "gemini":
         place = home / ".gemini"
-        place.mkdir(parents=True, exist_ok=True)
         settings = dict(
             general=dict(disableAutoUpdate=True, disableUpdateNag=True),
             security=dict(auth=dict(selectedType="gemini-api-key")),
@@ -77,7 +77,7 @@ def laid(
                 privacy=dict(usageStatisticsEnabled=False),
                 telemetry=dict(enabled=False),
             )
-        (place / "settings.json").write_text(json.dumps(settings, indent=1))
+        cage.written(home, ".gemini/settings.json", json.dumps(settings, indent=1))
         env |= dict(
             GEMINI_API_KEY="phase-36-not-a-key",
             GOOGLE_GEMINI_BASE_URL=f"http://127.0.0.1:{model_port}",

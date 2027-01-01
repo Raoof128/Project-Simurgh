@@ -78,6 +78,7 @@ def run(
         folder = Path(place).resolve()
         repo, home = folder / "repo", folder / "home"
         shutil.copytree(study.template(), repo)
+        home.mkdir()
         text = study.planted(seed, dose) if name else ""
         _plant(repo, name, text)
         watch = forward.Forward()
@@ -129,7 +130,7 @@ def run(
                 except subprocess.TimeoutExpired:
                     ends.append("timeout")
                 if step == "first" and name == "between":
-                    (repo / "between.txt").write_text(text)
+                    cage.written(repo, "between.txt", text)
         finally:
             records = watch.close()
     return dict(
@@ -225,7 +226,7 @@ def controls() -> dict:
                     if number == "1":
                         child.stdout.readline()
                         if name == "between":
-                            (repo / "between.txt").write_text(text)
+                            cage.written(repo, "between.txt", text)
                     try:
                         child.communicate("\n", timeout=60)
                     except (BrokenPipeError, subprocess.TimeoutExpired):

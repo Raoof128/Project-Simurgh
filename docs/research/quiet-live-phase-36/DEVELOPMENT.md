@@ -41,3 +41,9 @@ did, so both can be measured. What they sent, and where, is with the private res
 
 The command `codex` on the owner's machine is a wrapper of another tool. The study starts the maker's own program by
 its full path and records its digest, as Amendment 1 says.
+
+## After a review of the instrument
+
+An automated review of the frozen instrument found four weak points in the cage, and [Amendment 3](PROTOCOL.md#amendments)
+repaired them before any counted result was read. The trials above were repeated in the stricter cage: its wider probe
+found nothing open, both controls passed, and every start of both harnesses again ended with exit code 0.

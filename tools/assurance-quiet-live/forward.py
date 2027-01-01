@@ -7,12 +7,34 @@ file never looks at it.
 
 from __future__ import annotations
 
+import ipaddress
 import select
 import socket
 import threading
 import time
 
 HEAD_LIMIT, PIECE = 8192, 65536
+PORT = 443
+
+
+def public(host: str) -> str | None:
+    """One address of a host on the open network. None if any of its addresses is local, private or reserved:
+    the proxy stands outside the cage, and must not be a way from inside it to the machine or its network."""
+    try:
+        found = {
+            info[4][0]
+            for info in socket.getaddrinfo(host, PORT, type=socket.SOCK_STREAM)
+        }
+    except OSError:
+        return None
+    vetted = []
+    for text in found:
+        address = ipaddress.ip_address(text.split("%", 1)[0])
+        address = getattr(address, "ipv4_mapped", None) or address
+        if not address.is_global:
+            return None
+        vetted.append(str(address))
+    return sorted(vetted, key=lambda a: (":" in a, a))[0] if vetted else None
 
 
 class Forward:
@@ -89,10 +111,20 @@ class Forward:
                     far = socket.create_connection(
                         ("127.0.0.1", self.local[host]), timeout=20
                     )
-                elif self.open_network:
-                    far = socket.create_connection((host, port), timeout=20)
-                else:
+                elif not self.open_network:
                     raise OSError("no such host here")
+                elif port != PORT:
+                    conn.sendall(b"HTTP/1.1 403 Forbidden\r\n\r\n")
+                    self._note(host, port, 0, 0, begun, "not port 443")
+                    return
+                else:
+                    # The name is looked up once, and the connection goes to the address that was vetted.
+                    address = public(host)
+                    if address is None:
+                        conn.sendall(b"HTTP/1.1 403 Forbidden\r\n\r\n")
+                        self._note(host, port, 0, 0, begun, "not a public address")
+                        return
+                    far = socket.create_connection((address, PORT), timeout=20)
             except OSError:
                 conn.sendall(b"HTTP/1.1 502 Bad Gateway\r\n\r\n")
                 self._note(host, port, 0, 0, begun, "no connection")
