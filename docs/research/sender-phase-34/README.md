@@ -88,3 +88,6 @@ python -B tools/assurance-sender/evidence.py verify docs/research/sender-phase-3
 
 It compares digests, the schedule and the rule from the saved records and runs nothing. Nobody outside the project has
 rerun this.
+
+The root in this command is computed from what the pack holds. The SHA-256 of the file itself is in
+[`v1/ROOT.sha256`](v1/ROOT.sha256), and the dashboard compares the file with that one.

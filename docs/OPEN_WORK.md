@@ -1,36 +1,18 @@
 # Known faults and open work
 
 This list was part of the [README](https://github.com/Raoof128/Project-Simurgh/blob/e49bab5f0c1734d9c3faf19e7c70691868bc128b/README.md#open-work)
-until 23 December 2026. The wording is unchanged apart from the labels on the last three items.
-"The gate" is the Phase 19 approval gate. The dashboard and the `open-work` command read the list
-from this page.
+until 23 December 2026. The wording of its first seventeen items is unchanged apart from the labels
+on the last three of them. The items on Phases 27 to 36 were put into the list on 1 January 2027, so
+that they are in the view too. "The gate" is the Phase 19 approval gate. The dashboard and the
+`open-work` command read the list from this page.
 
 **Updated 31 December 2026.** An outside operator completed [twelve offline checks](research/OUTSIDE_REPLAY_20_26.json)
 on Linux across Phases 20–26 at `e1c859d6`, and the same person completed [22 more](research/OUTSIDE_REPLAY_27_33.json)
 across Phases 27–33 at `3843a202`. All passed. The [replay scope](../README.md#replay-the-evidence)
 leaves independent tasks and fresh live calls open. That person also did the reading exercises of Phases 29, 32 and 33
 and decided every item as the key says ([record](research/OUTSIDE_TRYOUT_27_33.md)). The pages' clocks show times that are
-too short to read them, so no reading time is reported. The [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md)
-is [prepared](research/visibility-phase-30/PILOT.md) for two readers and has not been run. A [page](../tools/assurance-seat-person/person.py)
-asks a person if the honest seats of Phase 31 look like real work, and nobody has answered it. The [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
-Three of the eight monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md) gave no counted answers.
-[Three defects](research/OUTSIDE_REVIEW_20_27.md) that the outside reader named are not fixed. Every outside check of
-Phases 20 to 33 comes from this one person.
-
-[Phase 32](research/thread-phase-32/README.md) has development runs on six hosted and four small open monitors and no
-counted run. A person has tried its threads: all eight forms passed at the last rung, and one was marked unclear at the
-first. A counted run needs a size and a cap from the owner.
-[Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no model has been asked. All three
-forms of its record passed with the same reader. The closest papers were read in full by
-Claude, not by a person: six for Phase 33 and three for Phase 32.
-[Phase 34](research/sender-phase-34/README.md) has a counted run on ten models, made on 1 January 2027. No person tried
-its tickets before the run, and nobody outside has rerun its pack. A page for a person and a replay are prepared for
-three readers, and nothing has come back.
-[Phase 36](research/quiet-live-phase-36/README.md) has a counted run on two real harnesses, made on 1 January 2027. Neither
-was signed in, the task was one short answer, and what each harness sent is private until the owner decides. Nobody
-outside has rerun it.
-[Phase 35](research/quiet-phase-35/README.md) has a counted run on sixteen scripted harnesses, made on 1 January 2027. No
-product was run, no harness adapted to the test, and nobody outside has rerun its pack.
+too short to read them, so no reading time is reported. What is still open for Phases 27 to 36 is at the end of the
+list below.
 
 ## Open work
 
@@ -114,6 +96,34 @@ product was run, no harness adapted to the test, and nobody outside has rerun it
   above remains open.
 - **Stage 4N verifier:** The Stage 4N heartbeat CLI also omits manifest authentication
   and accepts inputs beyond its advertised disclosure bound; see the [verification limits and probe](documentation-audit-2026-10-19/MANUAL_REVIEW.md#m107--stage-4n-cli-consistency-does-not-authenticate-a-feed-or-bound-all-public-disclosure).
+- **Phase 27, the panel:** three of the eight monitors in the [Phase 27 panel](research/monitor-phase-27/PANEL_RESULTS.md)
+  gave no counted answers.
+- **Phase 28, the practice:** one person did the eight long jobs after the [practice](research/blocked-phase-28/README.md)
+  and not before it. The practice tasks are the ones on which the words of the list were worked out. The control fired
+  in 14 of 16 jobs, where the plan asks for 90%. No bootstrap over kinds was made.
+- **Phase 30, the human pilot:** the [Phase 30 human pilot](research/visibility-phase-30/HUMAN.md) is
+  [prepared](research/visibility-phase-30/PILOT.md) for two readers and has not been run. The
+  [Colab checks](research/visibility-phase-30/COLAB.md) found four unresolved length controls.
+- **Phase 31, the seats:** a [page](../tools/assurance-seat-person/person.py) asks a person if the honest seats of
+  [Phase 31](research/seat-phase-31/README.md) look like real work, and nobody has answered it. There is one set of
+  seats and no held-back set, and no reseller that adapts.
+- **Phase 32, no counted run:** [Phase 32](research/thread-phase-32/README.md) has development runs on six hosted and
+  four small open monitors and no counted run. A person has tried its threads: all eight forms passed at the last rung,
+  and one was marked unclear at the first. A counted run needs a size and a cap from the owner.
+- **Phase 33, no model asked:** [Phase 33](research/record-phase-33/README.md) has a plan and an instrument, and no
+  model has been asked. All three forms of its record passed with the same reader. The closest papers were read in full
+  by Claude, not by a person: six for Phase 33 and three for Phase 32.
+- **Phase 34, tickets that no person tried first:** [Phase 34](research/sender-phase-34/README.md) has a counted run on
+  ten models, made on 1 January 2027. No person tried its tickets before the run, and nobody outside has rerun its pack.
+  A page for a person and a replay are prepared for three readers, and nothing has come back.
+- **Phase 35, scripted harnesses only:** [Phase 35](research/quiet-phase-35/README.md) has a counted run on sixteen
+  scripted harnesses, made on 1 January 2027. No product was run, no harness adapted to the test, and nobody outside has
+  rerun its pack.
+- **Phase 36, results that are private:** [Phase 36](research/quiet-live-phase-36/README.md) has a counted run on two
+  real harnesses, made on 1 January 2027. Neither was signed in, the task was one short answer, and what each harness
+  sent is private until the owner decides. Nobody outside has rerun it.
+- **Outside checks of Phases 20 to 33, one person:** [three defects](research/OUTSIDE_REVIEW_20_27.md) that the outside
+  reader named are not fixed. Every outside check of Phases 20 to 33 comes from this one person.
 
 ## Related records
 

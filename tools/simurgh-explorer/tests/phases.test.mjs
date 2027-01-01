@@ -14,7 +14,8 @@ import { buildIndex, readBound, ROOT } from "../index.mjs";
 import { LIMITS_PAGE, POLICIES, limitChains, validateLimits } from "../limits.mjs";
 import { loadLimits } from "../limits-index.mjs";
 import { checkSealed, verdict } from "../packcheck.mjs";
-import { numbersIn, validatePhases } from "../phases.mjs";
+import { OPEN_WORK, openWork } from "../lanes.mjs";
+import { isCommand, numbersIn, validatePhases } from "../phases.mjs";
 import { loadPhases } from "../phases-index.mjs";
 
 const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
@@ -116,6 +117,74 @@ test("every sealed file outside the lanes is listed once and hashes to its commi
     }
     assert.equal(same, false, `${seal.path} with one bit changed`);
   }
+});
+
+test("no pack of a phase is left out: a sealed file has its root beside it", () => {
+  // The scan finds a sealed file by the root beside it. A pack committed without one would show
+  // its phase as having "no sealed file", so every file with a sealed file's name must have one.
+  const lanes = new Set(b.lanes.map((l) => l.pack));
+  const sealed = tracked.filter(
+    (p) =>
+      /-phase-/.test(p) &&
+      /\/(evidence\.zip|public\.zip|evidence\.json\.gz)$/.test(p) &&
+      !lanes.has(p)
+  );
+  const listed = new Set(b.phases.flatMap((p) => p.seals.map((s) => s.path)));
+  assert.deepEqual(
+    sealed.filter((p) => !listed.has(p)),
+    []
+  );
+  assert.ok(sealed.length >= 30);
+});
+
+test("a check command with a summary or a bare root is offered, and nothing that writes", () => {
+  const root = "a".repeat(64);
+  const pack = "docs/research/x-phase-40/v1/evidence.json.gz";
+  const tool = "python3.12 -B tools/assurance-x/evidence.py verify";
+  for (const ok of [
+    `${tool} ${pack} ${root}`,
+    `${tool} ${pack} --summary --expected-root ${root}`,
+    `${tool} ${pack} --expected-root ${root} --summary`,
+  ])
+    assert.equal(isCommand(ok), true, ok);
+  for (const bad of [
+    `${tool} ${pack} ${root.slice(1)}`,
+    `${tool} ${pack} ${root}0`,
+    `${tool} ${pack} ${root.toUpperCase()}`,
+    `${tool} ${pack} --summary=out.txt`,
+    `${tool} ${pack} --summary; rm -rf x`,
+    `${tool} ${pack} --output ${pack}`,
+    `${tool} ${pack} $D/x`,
+    `${tool} /etc/passwd ${root}`,
+  ])
+    assert.equal(isCommand(bad), false, bad);
+});
+
+test("what is open for a phase is in the list that the Open work view reads", () => {
+  const page = readFileSync(join(ROOT, OPEN_WORK), "utf8");
+  const [before] = page.split(/^## Open work$/m);
+  // A paragraph that opens with a phase is a statement about that phase. Above the list it
+  // would be on the page and not in the view.
+  assert.deepEqual(before.match(/^\[Phase \d+\]/gm) ?? [], []);
+  const items = openWork(page, []);
+  const named = new Set(
+    items.flatMap((w) => [...w.title.matchAll(/\bPhase (\d+)/g)].map((m) => m[1]))
+  );
+  // Every study under the adopted rules whose front page names a rule as not met has open work.
+  const owing = b.phases.filter(
+    (p) =>
+      Number(p.id) >= 27 &&
+      p.pages.some(
+        (path) =>
+          /\/README\.md$/.test(path) && /\bNot met\b/.test(readFileSync(join(ROOT, path), "utf8"))
+      )
+  );
+  assert.ok(owing.length >= 5);
+  assert.deepEqual(
+    owing.map((p) => p.id).filter((id) => !named.has(id)),
+    []
+  );
+  assert.equal(new Set(b.open_work.map((w) => w.id)).size, b.open_work.length);
 });
 
 test("each phase says where its rows are, and offers only commands its own pages give", () => {
