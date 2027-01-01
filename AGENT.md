@@ -20,6 +20,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 34: the pack for three outside readers is built and checked
+
+**Raouf:**
+
+- **Scope:** `CHANGELOG.md`, `wiki/log.md` and this file. No tool, plan, pack or study page changed.
+- **What was built:** after pull request 246 was merged at `e8fc6268`, a third kit was built for three readers outside the project. Each gets one page of ten tickets, a different sheet for each, and a script that replays Phase 34 at that commit. The owner sends the kit. Nothing was sent by an agent, and no reader is named here.
+- **Checks of the kit:** each page was made again from the merged code, and its digest is the one that [Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments) gives. Each page, taken from its zip, was clicked through without a browser window, and the scorer read its file as 10 of 10 on the right sheet. The replay script, taken from a zip, passed 3 of 3 checks in a fresh clone on the owner's Mac: the pack's first check, 34 tests and the tables. That machine is not an outside machine.
+- **What the kit leaves out:** it does not run the answers that models wrote. No message and no page asks a reader about tools.
+- **Verification:** the maintenance tests and Prettier pass on the three changed files.
+- **Follow-ups:** score what comes back with `tools/assurance-sender/tryout.py score`, read every ticket that did not pass and every note, and record it on the results page under the rule of Amendment 3. Two earlier kits are still out with the same readers.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 34: a page for three outside readers and a replay are prepared
 
 **Raouf:**

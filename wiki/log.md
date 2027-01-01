@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 34, the readers' kit is built
+
+The kit for three outside readers of [Phase 34](../docs/research/sender-phase-34/README.md) is built from `e8fc6268` and checked: the three pages carry the digests of Amendment 3, and the replay passed 3 of 3 checks from a fresh clone on the owner's Mac. The owner sends it. Nothing has come back.
+
 ## [2027-01-01] Phase 34, a page for three outside readers
 
 Three people are asked to read the tickets of [Phase 34](../docs/research/sender-phase-34/README.md) and to rerun the pack's first check. [Amendment 3](../docs/research/sender-phase-34/PROTOCOL.md#amendments) fixes the three sheets and the rule for a ticket that passes. The page comes after the counted run, so it can show a fault of a ticket and cannot make up for a person before the run. Nothing has come back.
