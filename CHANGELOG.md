@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 36: a second run that holds each harness open
+
+**Raouf:** The first run of [Phase 36](docs/research/quiet-live-phase-36/README.md) could not tell if Codex CLI's switches turn its connections off or if the harness ends before it makes them. A [second run](docs/research/quiet-live-phase-36/RESULTS_HELD.md), fixed in Amendment 5 before it was made, holds each harness open for 5 seconds. With its switches off Codex CLI then reached a destination in 96 of 96 runs, where the first run saw 2 of 96, so the harness had ended early. The switches turn off the one destination that takes about 41 kB as shipped. Gemini CLI with its switches off reached nothing, held open too. No planted file left either harness in either condition. All three forecasts came true. Neither harness was signed in. A signed-in run and a desktop app were approved by the owner and not run: the first needs the owner to sign in a copy kept for the study, and the terms of both makers name conduct that can end an account.
+
 ## 2027-01-01 | Phase 36: what each harness sent is published, and the dashboard's dependencies are updated
 
 **Raouf:** The owner decided to publish the results of [Phase 36](docs/research/quiet-live-phase-36/RESULTS.md) that name a product. With the switches off, no planted file left Codex CLI or Gemini CLI: Gemini CLI reached nothing in 96 runs, and Codex CLI reached a destination in 2 of 96. As shipped, Codex CLI sent about 46 kB in a run and Gemini CLI about 4.9 kB, and the bytes did not grow with a planted file of any class. Every result is for a harness that is not signed in, with one short task. The eight files are in a [pack](docs/research/quiet-live-phase-36/v1/evidence.json.gz) whose check compares them with the digests that were given while they were private. The owner also approved new versions for three flagged dependencies of the dashboard: `npm audit` now finds none, and the dashboard's tests pass.

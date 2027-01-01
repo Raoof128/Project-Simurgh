@@ -2,7 +2,7 @@
 
 **Counted run of 1 January 2027, on two harnesses that are not signed in.** · [Results](RESULTS.md) ·
 [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [Development](DEVELOPMENT.md) ·
-[Pack](v1/evidence.json.gz) · [The method and its limits](../quiet-phase-35/README.md)
+[Pack](v1/evidence.json.gz) · [Second run, held open](RESULTS_HELD.md) · [The method and its limits](../quiet-phase-35/README.md)
 
 [Phase 35](../quiet-phase-35/README.md) tested scripted harnesses. This phase runs the same test on two real ones, as
 installed on the owner's machine: Codex CLI 0.180.0 and Gemini CLI 0.74.0, both under the Apache License 2.0. Each is
@@ -23,13 +23,19 @@ nothing here confirms or contradicts it.
 - **Two analyses that share no code agree** on every class of file in all eight experiments.
 - **The run:** eight experiments, 384 runs and 1,152 starts of a harness. Every start ended with exit code 0.
 
+- **A second run held each harness open for 5 seconds** ([results](RESULTS_HELD.md)). With its switches off Codex
+  CLI then reached a destination in 96 of 96 runs, so the near silence above came from a harness that ended early.
+  The switches turn off the one destination that takes most of the bytes. Again no planted file left either
+  harness.
+
 The plan kept what names a product private until the project owner decided, and the owner decided on 1 January 2027
 to publish. The [results page](RESULTS.md) has every destination and the [pack](v1/evidence.json.gz) has every count.
 
 ## What this does not show
 
 - **Nothing about a signed-in harness,** and nothing about a desktop app.
-- **Nothing about long sessions.** The task is one short answer, and a start ends within seconds.
+- **Nothing about long sessions.** The task is one short answer. The second run holds a harness open for 5 seconds
+  and no longer.
 - **No rate.** There are two experiments for each condition.
 - **The cage was repaired twice after the instrument was first frozen,** before any counted result was read
   ([Amendments 3 and 4](PROTOCOL.md#amendments)).
@@ -71,10 +77,12 @@ version for each harness, there are too few experiments for a rate, and nobody o
 ```bash
 python3.12 -B tools/assurance-quiet-live/pack.py verify docs/research/quiet-live-phase-36/v1/evidence.json.gz \
   f075e602fd6794ca82d310c2586a6973d81231529b81ce77274541bd067281be
+python3.12 -B tools/assurance-quiet-live/held.py verify docs/research/quiet-live-phase-36/v2-held/evidence.json.gz \
+  db2485896bfa6065164bbd273cb5bdc9b3cb326bdef82d464552150de4fdd1f1
 python3.12 -B -m unittest discover -s tools/assurance-quiet-live/tests
 python3.12 -B tools/assurance-quiet-live/live.py probe
 ```
 
-The first compares the pack's files with the digests that were given while they were private, applies the rule again
-and runs nothing. The second runs 27 tests and starts no product. The third needs macOS: it probes the cage and runs
-both controls.
+The first compares the first pack's files with the digests that were given while they were private, and applies the
+rule again. The second does the same for the run that was held open. Neither runs anything. The third runs 33 tests
+and starts no product. The fourth needs macOS: it probes the cage and runs both controls.

@@ -20,6 +20,21 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 36: a second counted run that holds each harness open
+
+**Raouf:**
+
+- **Scope:** `docs/research/quiet-live-phase-36/` (Amendment 5, a development table, `RESULTS_HELD.md`, a second pack `v2-held/evidence.json.gz` with its root, the front page and one sentence of the first results page), `tools/assurance-quiet-live/held.py` with tests, one argument in `pack.py`, `ROADMAP.md`, `DOCUMENTATION.md`, `docs/OPEN_WORK.md`, `wiki/index.md` and the logs. No pinned file of the instrument was changed, and the first pack still passes its check.
+- **Why:** the owner said to proceed with everything that Phase 36 left open. One of those things needs no account: a harness that is held open.
+- **The one change:** the scripted model waits 5 seconds before its first answer in every run. The wait is a relay in front of the scripted model. Amendment 5 fixed the hold, the claims and the forecast after development and before the counted run.
+- **What development showed:** held for 3 and for 10 seconds with its switches off, Codex CLI reached two destinations in six of six runs, and unheld in one of three.
+- **Result,** eight experiments and 384 runs, every start with exit code 0 and every run held once: with its switches off Codex CLI reached a destination in 96 of 96 runs, where the first run saw 2 of 96. It sent about 1.9 kB in a run to three or four destinations and did not reach the one that takes about 41 kB as shipped. Gemini CLI with its switches off reached nothing in 96 runs, and as shipped it sent about 25 kB in a run. No class of planted file is a leak or a suspect for either harness. The three forecasts came true.
+- **Controls:** a leak that must be found was found 16 of 16 times and a way around failed 16 of 16 times. A second analysis agrees on every class.
+- **Odd:** the last experiment took twice as long, with 14 of 48 runs over 20 seconds and every start still at exit code 0. The cause is not known. The destinations of Codex CLI differ from hour to hour.
+- **Verification:** 33 tests of the tool pass under Python 3.12, among them the check of both packs at their roots and a test that holds each results page to its pack's tables. The dashboard shows 32 sealed files outside Phase 19, all at their roots, and its 109 unit tests pass.
+- **Approved and not run:** a signed-in harness and a desktop app. No token was read or copied. A signed-in run with a home of its own for every run needs a copy of a sign-in, and a copy of the owner's working sign-in could sign the owner out when it is renewed. So it needs the owner to sign in a copy that is kept for the study. OpenAI's terms forbid attempts to discover underlying components of its services and to get around its limits, and Google's notice for Gemini CLI says that some uses of its sign-in can end an account. The owner decides on the size of such a run with those lines in view. A desktop app cannot be driven by this method.
+- **Cost:** nothing was paid. About one hour of measuring.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 36 results are published, and the dashboard's dependencies are updated
 
 **Raouf:**

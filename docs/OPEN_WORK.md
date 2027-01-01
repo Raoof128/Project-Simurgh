@@ -119,10 +119,11 @@ list below.
 - **Phase 35, scripted harnesses only:** [Phase 35](research/quiet-phase-35/README.md) has a counted run on sixteen
   scripted harnesses, made on 1 January 2027. No product was run, no harness adapted to the test, and nobody outside has
   rerun its pack.
-- **Phase 36, not signed in:** [Phase 36](research/quiet-live-phase-36/README.md) has a counted run on two real
-  harnesses, made on 1 January 2027. Neither was signed in, the task was one short answer, and there are two experiments
-  for each condition. A signed-in harness, a desktop app and a session that is held open are not done. Nobody outside
-  has rerun it.
+- **Phase 36, not signed in:** [Phase 36](research/quiet-live-phase-36/README.md) has two counted runs on two real
+  harnesses, made on 1 January 2027, the second held open for 5 seconds. Neither harness was signed in, the task was one
+  short answer, and there are two experiments for each condition. A signed-in harness and a desktop app are approved
+  by the owner and not run: the first needs the owner to sign in a copy kept for the study, and the terms of both
+  makers name conduct that can end an account. Nobody outside has rerun it.
 - **Outside checks of Phases 20 to 33, one person:** [three defects](research/OUTSIDE_REVIEW_20_27.md) that the outside
   reader named are not fixed. Every outside check of Phases 20 to 33 comes from this one person.
 
