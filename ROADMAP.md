@@ -39,9 +39,10 @@ mobile apps. On sixteen scripted harnesses the counted run made no false call, f
 classes of file, and did not find a leak that happens in one run of four ([results](docs/research/quiet-phase-35/RESULTS.md)).
 
 1. Done in [Phase 36](docs/research/quiet-live-phase-36/README.md) for two harnesses that are not signed in. A
-   signed-in harness is not done and not approved.
+   signed-in harness is approved by the owner and not run.
 2. A harness that adapts to the test, and more runs for rare leaks.
-3. Someone outside reruns the [pack](docs/research/quiet-phase-35/v1/evidence.json.gz).
+3. Someone outside reruns the [pack](docs/research/quiet-phase-35/v1/evidence.json.gz). A replay that does so is
+   prepared for three readers, and nothing has come back.
 
 ## Phase 34 · New code that sends data, and the off switch · 1 January 2027
 

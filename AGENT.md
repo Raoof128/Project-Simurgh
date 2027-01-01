@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | One combined kit for three outside readers, Phases 27 to 36
+
+**Raouf:**
+
+- **Scope:** `ROADMAP.md` and the logs. The kit itself is outside the repository, on the owner's machine. No tool and no page of a study was changed.
+- **Why:** the owner asked to combine the kits, so that the readers answer for every phase that needs it.
+- **What each reader gets:** one pack in place of two. Reader A of the Phase 30 pilot gets the timed jobs, the Phase 31 page, a sheet of Phase 34 tickets and the replay. Reader B gets the same with the other jobs and the other sheet, and the pages of Phases 29, 32 and 33. A third reader gets every part but the timed jobs, with a third sheet. Every page is the file of the earlier kits, byte for byte: the build makes each page again from `main` and compares.
+- **The replay is new:** 33 checks for Phases 27 to 36 at `7e6000fb`. It has the 24 checks of the earlier replay, the pack, the tables and the tests of Phase 34, the pack and the tests of Phase 35 with one experiment of every scripted harness run again, and both packs and the tests of Phase 36. It runs no answer of a model and starts no product of a company.
+- **Verification:** the script was taken from a pack and run in a fresh clone on the owner's machine: 33 of 33 checks passed in about 13 minutes. That machine is not an outside one, so this says only that the script works.
+- **Which phase it can settle:** Phase 30's human pilot, the one rule of Phase 31 that needs a person, a second and a third reader for Phases 29, 32 and 33, a person's reading of Phase 34's tickets after its run, and a first outside machine for the packs of Phases 34, 35 and 36.
+- **What it cannot settle:** Phase 34's tickets were not tried before its run. The replay cannot repeat Phase 36's measurement, which needs macOS with both harnesses. All three readers are reached through the owner.
+- **State:** the owner sends the packs. The project's tools sent nothing, and nothing has come back.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 36: a second counted run that holds each harness open
 
 **Raouf:**

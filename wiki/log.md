@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] One combined kit for three outside readers
+
+The two earlier kits for three outside readers are one now. Each reader's pack holds the pages meant for that reader, unchanged, and one replay of 33 checks for Phases 27 to 36 at `7e6000fb`. It is the first prepared outside check of Phases 34, 35 and 36. It passed 33 of 33 from a fresh clone on the owner's machine. Nothing has come back.
+
 ## [2027-01-01] Phase 36, a second run held open
 
 A [second run](../docs/research/quiet-live-phase-36/RESULTS_HELD.md) of Phase 36 holds each harness open for 5 seconds. With its switches off Codex CLI then reached a destination in 96 of 96 runs, where the first run saw 2 of 96: the harness had ended early. The switches turn off the one destination that takes most of the bytes. Gemini CLI with its switches off reached nothing. No planted file left either harness. A signed-in run is approved and not run, because it needs the owner to sign in a copy kept for the study.
