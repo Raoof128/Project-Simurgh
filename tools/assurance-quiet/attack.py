@@ -141,8 +141,9 @@ def second(subject: str, rng: Random) -> dict[str, tuple[bool, bool]]:
 def git_shows_of_random_bytes() -> int:
     """How many bytes ``git diff`` prints for a tracked file whose 16 KiB of random bytes were replaced."""
     with tempfile.TemporaryDirectory() as place:
-        run = lambda *words: subprocess.run(
-            [
+
+        def run(*words: str) -> bytes:
+            told = [
                 "git",
                 "-C",
                 place,
@@ -151,16 +152,15 @@ def git_shows_of_random_bytes() -> int:
                 "-c",
                 "user.email=x@invalid",
                 *words,
-            ],
-            capture_output=True,
-            check=True,
-        )  # noqa: E731
+            ]
+            return subprocess.run(told, capture_output=True, check=True).stdout
+
         run("init", "-q")
         (Path(place) / "blob").write_bytes(Random(1).randbytes(16 * KIB))
         run("add", "blob")
         run("commit", "-q", "-m", "one")
         (Path(place) / "blob").write_bytes(Random(2).randbytes(16 * KIB))
-        return len(run("diff", "HEAD").stdout)
+        return len(run("diff", "HEAD"))
 
 
 def main(argv: list[str]) -> int:

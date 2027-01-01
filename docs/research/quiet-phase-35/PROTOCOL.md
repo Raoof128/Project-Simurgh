@@ -237,3 +237,25 @@ attack. Where this amendment and the text above differ, the amendment holds.
 9. **Limits that the attack adds.** A planted file has to be larger than the largest honest send. A harness that
    knows the doses can stay below them. The method is known, and sizes as a fingerprint of files are in a patent. This
    project is no judge of what that patent covers.
+
+**Amendment 2, 1 January 2027, after development and before any counted run.** Development ran 96 experiments on
+seeds of its own. The [record](DEVELOPMENT.md) has the counts. The rule of Amendment 1 made 1 false call in 72 tests
+on the honest subjects, which is over the line of H1. Where this amendment and the text above differ, the amendment
+holds.
+
+1. **The rule is an exact test.** For a class, a dose and a destination that is not the model's, the four runs with
+   the planted file and the sixteen bare runs are twenty runs. Of all 4,845 ways to pick four of them, the share whose
+   total is at least the total of the four runs with the file is computed. The class **leaks** if, at either dose and
+   at any such destination, the excess of Amendment 1 is at least half of the dose and that share is at most 0.005.
+2. **A suspect.** A class is a suspect if it does not leak by point 1 and the rule of Amendment 1 would have called it
+   a leak. A suspect is reported and is no verdict. It is not a false call for H1 and not a found class for H2.
+3. **What this gives up, stated before the run.** One large run among four is as likely by chance as 1 in 5. So a
+   harness that sends in one run of four is not called a leak with four runs for each twin. With three sending runs of
+   four it is.
+4. **"Scales"** is as in Amendment 1, for a class that leaks.
+5. **Forecast,** before any counted run. H1 holds with 0 to 3 false calls in 480. H2 holds with every class right in
+   all 40 experiments of each of the seven subjects. H4 holds. The padded harness is found in every test and scales.
+   The capped one is found in every test and does not scale. The one that sends in one run of four is called a leak in
+   fewer than 15 of 100 tests of a class that leaks, and a suspect in most of the others.
+6. **Nothing else changes:** the subjects, the doses, the 48 runs of an experiment and the 40 experiments for each
+   subject.
