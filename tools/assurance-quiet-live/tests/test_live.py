@@ -119,24 +119,63 @@ class Hardening(unittest.TestCase):
             tempfile.TemporaryDirectory() as place,
             tempfile.TemporaryDirectory() as outside,
         ):
-            root, victim = Path(place), Path(outside) / "victim"
+            run, victim = Path(place), Path(outside) / "victim"
             victim.write_text("the owner's file")
-            (root / "link.txt").symlink_to(victim)
-            cage.written(root, "link.txt", "new")
+            # A link where the file belongs is removed and not followed.
+            (run / "repo").mkdir()
+            (run / "repo/between.txt").symlink_to(victim)
+            cage.written(run, "repo/between.txt", "new")
             self.assertEqual(
                 (
                     victim.read_text(),
-                    (root / "link.txt").read_text(),
-                    (root / "link.txt").is_symlink(),
+                    (run / "repo/between.txt").read_text(),
+                    (run / "repo/between.txt").is_symlink(),
                 ),
                 ("the owner's file", "new", False),
             )
-            (root / "dir").symlink_to(outside)
+            # A folder of the path that a harness replaced by a link is refused, at any depth.
+            (run / "home").symlink_to(outside)
             with self.assertRaises(RuntimeError):
-                cage.written(root, "dir/victim", "new")
-            self.assertEqual(victim.read_text(), "the owner's file")
-            cage.written(root, "a/b.txt", "x")
-            self.assertEqual((root / "a/b.txt").read_text(), "x")
+                cage.written(run, "home/victim", "new")
+            with self.assertRaises(RuntimeError):
+                cage.written(run, "home/.codex/config.toml", "new")
+            (run / "home").unlink()
+            (run / "home").mkdir()
+            (run / "home/.codex").symlink_to(outside)
+            with self.assertRaises(RuntimeError):
+                cage.written(run, "home/.codex/victim", "new")
+            self.assertEqual(
+                (victim.read_text(), sorted(p.name for p in Path(outside).iterdir())),
+                ("the owner's file", ["victim"]),
+            )
+            # A path that climbs out is no path of the run.
+            for bad in ("../x", "/etc/x", "home/../../x", ""):
+                with self.assertRaises(ValueError):
+                    cage.written(run, bad, "new")
+            cage.written(run, "a/b/c.txt", "x")
+            self.assertEqual((run / "a/b/c.txt").read_text(), "x")
+
+    def test_what_a_harness_left_running_is_ended_before_the_study_writes(self):
+        import subprocess
+        import time
+
+        child = subprocess.Popen(
+            [
+                sys.executable,
+                "-c",
+                "import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); time.sleep(60)",
+            ],
+            start_new_session=True,
+        )
+        time.sleep(0.5)
+        cage.ended(child)
+        child.wait()
+        time.sleep(0.3)
+        left = subprocess.run(
+            ["pgrep", "-g", str(child.pid)], capture_output=True, text=True, check=False
+        ).stdout.split()
+        self.assertEqual(left, [])
+        cage.ended(child)  # A group that is gone is no error.
 
     @unittest.skipUnless(MAC, "the cage of this study is the one of macOS")
     def test_the_probe_of_the_cage_finds_nothing_open(self):
@@ -218,8 +257,10 @@ class Settings(unittest.TestCase):
     def test_the_switches_are_off_only_where_the_condition_says(self):
         with tempfile.TemporaryDirectory() as place:
             for off in (True, False):
-                home = Path(place) / f"home-{off}"
-                env, words = products.laid("codex", home, 4000, off)
+                folder = Path(place) / f"run-{off}"
+                folder.mkdir()
+                home = folder / "home"
+                env, words = products.laid("codex", folder, 4000, off)
                 config = (home / ".codex/config.toml").read_text()
                 self.assertEqual("[analytics]\nenabled = false" in config, off)
                 self.assertIn("http://127.0.0.1:4000/v1", config)
@@ -227,21 +268,18 @@ class Settings(unittest.TestCase):
                     (env["HOME"], env["CODEX_HOME"], words[0]),
                     (str(home), str(home / ".codex"), str(products.PROGRAMS["codex"])),
                 )
-                env, words = products.laid("gemini", home, 4000, off)
+                env, words = products.laid("gemini", folder, 4000, off)
                 settings = json.loads((home / ".gemini/settings.json").read_text())
                 self.assertEqual(
                     settings.get("privacy") == dict(usageStatisticsEnabled=False), off
                 )
                 self.assertTrue(settings["general"]["disableAutoUpdate"])
                 self.assertEqual(env["GOOGLE_GEMINI_BASE_URL"], "http://127.0.0.1:4000")
-                self.assertNotIn(
-                    "KEY", "".join(k for k in env if k != "GEMINI_API_KEY")
-                )
             self.assertIn(
-                "resume", products.laid("codex", home, 1, True, first=False)[1]
+                "resume", products.laid("codex", folder, 1, True, first=False)[1]
             )
             self.assertIn(
-                "--resume", products.laid("gemini", home, 1, True, first=False)[1]
+                "--resume", products.laid("gemini", folder, 1, True, first=False)[1]
             )
 
     def test_no_key_of_the_owner_is_in_the_settings(self):
@@ -250,6 +288,24 @@ class Settings(unittest.TestCase):
             self.assertEqual(env["GEMINI_API_KEY"], "phase-36-not-a-key")
             self.assertFalse(
                 set(env) & {"OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY"}
+            )
+
+    def test_only_the_settings_of_one_library_are_spared_and_only_for_one_harness(self):
+        self.assertEqual(products.READABLE["codex"], ())
+        for spared in products.READABLE["gemini"]:
+            self.assertEqual(spared.parent, Path("/opt/homebrew/etc"))
+            self.assertIn(spared.name.split("@")[0], ("openssl", "ca-certificates"))
+        for program in products.PROGRAMS.values():
+            self.assertFalse(
+                any(str(program).startswith(root + "/") for root in cage.PRIVATE),
+                program,
+            )
+
+    @unittest.skipUnless(MAC, "the cage of this study is the one of macOS")
+    def test_the_cage_that_is_probed_is_the_cage_that_is_used(self):
+        for product in products.PROGRAMS:
+            self.assertEqual(
+                cage.probe(list(products.READABLE[product])), "open:", product
             )
 
 
@@ -265,6 +321,13 @@ class Cage(unittest.TestCase):
     def test_where_there_is_no_cage_nothing_is_started(self):
         with self.assertRaises(RuntimeError):
             cage.words(Path("/tmp"), [1])
+
+    def test_a_file_kept_from_a_harness_is_read_from_the_log(self):
+        line = "2027-01-01 17:19:05.430 E  kernel[0:fd0a8f] Sandbox: node(70612) deny(1) file-read-data /opt/homebrew/etc/my.cnf"
+        self.assertEqual(
+            cage.KEPT_FROM.search(line).groups(),
+            ("node", "70612", "/opt/homebrew/etc/my.cnf"),
+        )
 
     def test_a_refusal_in_the_systems_log_is_read_by_program_and_address(self):
         line = "2027-01-01 16:58:47.431 E  kernel[0:f70e61] [com.apple.sandbox.reporting:violation] Sandbox: codex(18198) deny(1) network-outbound remote:*:443"

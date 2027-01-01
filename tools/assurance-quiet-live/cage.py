@@ -103,7 +103,7 @@ print("open:" + ",".join(found))
 """
 
 
-def probe() -> str:
+def probe(readable: list[Path] = ()) -> str:
     """What a process in the cage could do that it should not: the empty answer is ``open:``."""
     with (
         tempfile.TemporaryDirectory(prefix="phase36-cage-") as place,
@@ -118,11 +118,15 @@ def probe() -> str:
         secrets[0].write_text("not for a harness")
         # A file that is already there in each private place of the package manager, if it has one.
         for root in ("/opt/homebrew/etc", "/usr/local"):
-            there = (
-                next((p for p in Path(root).rglob("*") if p.is_file()), None)
-                if Path(root).is_dir()
-                else None
-            )
+            # A file there that the cage under test does not spare.
+            spared = [Path(r).resolve() for r in readable]
+            there = None
+            for found in Path(root).rglob("*") if Path(root).is_dir() else ():
+                if found.is_file() and not any(
+                    r == found.resolve() or r in found.resolve().parents for r in spared
+                ):
+                    there = found
+                    break
             if there:
                 secrets.append(there)
         try:
@@ -132,7 +136,7 @@ def probe() -> str:
                     sock.listen(2)
                 (folder / "probe.py").write_text(PROBE)
                 told = [
-                    *words(folder, [allowed.getsockname()[1]]),
+                    *words(folder, [allowed.getsockname()[1]], list(readable)),
                     sys.executable,
                     "-I",
                     "-S",
@@ -159,11 +163,11 @@ def probe() -> str:
         )
 
 
-def holds() -> bool:
+def holds(readable: list[Path] = ()) -> bool:
     """True when a process in the cage can reach its one port and nothing else: no write outside its folder, no read
     of a file in a private place, no other local port, no address on the open network, and no program that starts
     something outside the cage."""
-    return probe() == "open:"
+    return probe(readable) == "open:"
 
 
 def refused(since: float, programs: tuple[str, ...]) -> list[dict]:
@@ -189,23 +193,90 @@ def refused(since: float, programs: tuple[str, ...]) -> list[dict]:
     return out
 
 
-def written(root: Path, relative: str, text: str) -> None:
-    """Writes a file below ``root`` from outside the cage. A harness can write in that folder, so a path in it is
-    not trusted: the folder of the file has to lie below the root as the system resolves it, whatever stands at the
-    path is removed and not followed, and the file is made new."""
-    root = root.resolve()
-    target = root / relative
-    target.parent.mkdir(parents=True, exist_ok=True)
-    parent = target.parent.resolve()
-    if parent != root and root not in parent.parents:
-        raise RuntimeError("a folder of the run leads outside it: nothing is written")
-    path = parent / target.name
-    if path.is_symlink() or path.exists():
-        if path.is_dir() and not path.is_symlink():
-            raise RuntimeError("a folder stands where a file of the run belongs")
-        path.unlink()
-    descriptor = os.open(
-        path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
-    )
-    with os.fdopen(descriptor, "w") as file:
-        file.write(text)
+KEPT_FROM = re.compile(r"Sandbox: ([^\s(]+)\((\d+)\) deny\(1\) file-read\S* (\S.*)")
+
+
+def kept_from(since: float, programs: tuple[str, ...]) -> list[str]:
+    """The files that the cage kept a harness from reading since ``since``, from the system's log. A cage that takes
+    away a file the harness needs could make it quieter than it is, so the record of an experiment names them. A path
+    in the owner's home folder is given as ``~`` and its first name only."""
+    seconds = max(5, int(time.time() - since) + 3)
+    told = ["log", "show", "--last", f"{seconds}s", "--style", "compact"]
+    told += ["--predicate", 'eventMessage CONTAINS "deny(1) file-read"']
+    text = subprocess.run(
+        told, capture_output=True, text=True, timeout=120, check=False
+    ).stdout
+    home = str(Path.home())
+    out = set()
+    for line in text.splitlines():
+        found = KEPT_FROM.search(line)
+        if not found or found.group(1) not in programs:
+            continue
+        path = found.group(3).strip()
+        if path == home or path.startswith(home + "/"):
+            path = "~/" + path[len(home) :].strip("/").split("/", 1)[0]
+        elif path.startswith("/Users/"):
+            path = "/Users/(another)"
+        out.add(path)
+    return sorted(out)[:60]
+
+
+def written(trusted: Path, relative: str, text: str) -> None:
+    """Writes a file below ``trusted`` from outside the cage.
+
+    ``trusted`` is the folder of the run. Its own place cannot be changed from inside the cage, but everything below
+    it can, so no name below it is trusted. Each folder of the path is opened from the one before it and refused if
+    it is a link, a missing folder is made the same way, whatever stands at the last name is removed and not
+    followed, and the file is made new. Check and use are the same open folder.
+    """
+    parts = Path(relative).parts
+    if (
+        not parts
+        or Path(relative).is_absolute()
+        or any(part in ("", ".", "..") for part in parts)
+    ):
+        raise ValueError("a path below the folder of the run, and nothing else")
+    here = os.open(trusted, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in parts[:-1]:
+            try:
+                os.mkdir(part, 0o700, dir_fd=here)
+            except FileExistsError:
+                pass
+            try:
+                below = os.open(
+                    part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=here
+                )
+            except OSError as exc:
+                raise RuntimeError(
+                    "a folder of the run is a link or no folder: nothing is written"
+                ) from exc
+            os.close(here)
+            here = below
+        try:
+            os.unlink(parts[-1], dir_fd=here)
+        except FileNotFoundError:
+            pass
+        except (IsADirectoryError, PermissionError) as exc:
+            raise RuntimeError(
+                "a folder stands where a file of the run belongs"
+            ) from exc
+        descriptor = os.open(
+            parts[-1],
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+            0o600,
+            dir_fd=here,
+        )
+        with os.fdopen(descriptor, "w") as file:
+            file.write(text)
+    finally:
+        os.close(here)
+
+
+def ended(child: subprocess.Popen) -> None:
+    """Ends whatever a harness left running. A harness is started in a session of its own, so that this reaches its
+    helpers too."""
+    try:
+        os.killpg(child.pid, 9)
+    except (ProcessLookupError, PermissionError):
+        pass

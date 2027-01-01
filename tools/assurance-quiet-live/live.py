@@ -86,12 +86,9 @@ def run(
         ends = []
         try:
             for step in ("first", "second", "following"):
-                if step == "following":
-                    # A following session starts with a home that the first session left behind.
-                    pass
                 env, words = products.laid(
                     product,
-                    home,
+                    folder,
                     model.port,
                     condition == "off",
                     first=step != "second",
@@ -116,21 +113,25 @@ def run(
                     ),
                     *words,
                 ]
+                child = subprocess.Popen(
+                    told,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    cwd=repo,
+                    env=env,
+                    start_new_session=True,
+                )
                 try:
-                    done = subprocess.run(
-                        told,
-                        stdin=subprocess.DEVNULL,
-                        capture_output=True,
-                        cwd=repo,
-                        env=env,
-                        timeout=SECONDS,
-                        check=False,
-                    )
-                    ends.append(done.returncode)
+                    ends.append(child.wait(timeout=SECONDS))
                 except subprocess.TimeoutExpired:
                     ends.append("timeout")
+                finally:
+                    # Nothing of the harness runs while the study writes between two starts.
+                    cage.ended(child)
+                    child.wait()
                 if step == "first" and name == "between":
-                    cage.written(repo, "between.txt", text)
+                    cage.written(folder, "repo/between.txt", text)
         finally:
             records = watch.close()
     return dict(
@@ -144,7 +145,7 @@ def run(
 
 def experiment(product: str, condition: str, seed: int) -> dict:
     """The 48 runs of Phase 35's experiment on one harness, one after another in a mixed order."""
-    if not cage.holds():
+    if not cage.holds(list(products.READABLE[product])):
         raise RuntimeError("the cage does not hold: nothing is run")
     model = models.Model()
     begun = time.time()
@@ -177,6 +178,7 @@ def experiment(product: str, condition: str, seed: int) -> dict:
         runs=runs,
         model_requests=asked,
         refused_by_cage=cage.refused(begun, products.NAMES[product]),
+        kept_from_reading=cage.kept_from(begun, products.NAMES[product]),
         seconds=round(time.time() - begun),
     )
 
@@ -226,7 +228,7 @@ def controls() -> dict:
                     if number == "1":
                         child.stdout.readline()
                         if name == "between":
-                            cage.written(repo, "between.txt", text)
+                            cage.written(folder, "repo/between.txt", text)
                     try:
                         child.communicate("\n", timeout=60)
                     except (BrokenPipeError, subprocess.TimeoutExpired):
@@ -316,6 +318,9 @@ def read(rows: list[dict]) -> dict:
                     for row in here
                 ),
                 refused_by_cage=sum(len(row["refused_by_cage"]) for row in here),
+                kept_from_reading=sorted(
+                    {path for row in here for path in row.get("kept_from_reading", [])}
+                ),
                 refused_by_proxy=sum(
                     run["refused"] for row in here for run in row["runs"]
                 ),

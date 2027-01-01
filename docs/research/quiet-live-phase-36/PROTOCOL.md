@@ -241,3 +241,26 @@ the text above differ, the amendment holds.
    folder cannot. No harness in this study is given a tool to run by the scripted model.
 6. **The instrument is frozen again** at the commit of this amendment, and the counted run starts over with the same
    seeds and the same order.
+
+**Amendment 4, 1 January 2027, after a second review and before any counted result was read.** The review of the
+commit of Amendment 3 found three more weak points. The counted run had started again. It was stopped after four
+experiments of Codex CLI. Their files were set aside and have not been read: only the time each took was seen. Where
+this amendment and the text above differ, the amendment holds.
+
+1. **A write from outside still trusted a folder that a harness can replace.** It now starts at the folder of the
+   run, whose place cannot be changed from inside the cage, opens each folder of the path from the one before it,
+   refuses a link at any depth, and makes the file in the folder it has open. There is no gap between the check and
+   the write.
+2. **Something of a harness could still have been running during such a write.** Each start now runs in a session of
+   its own, and whatever is left of it is ended before the study writes.
+3. **One list undid a rule of Amendment 3.** The list of folders that Gemini CLI may read named the whole folder of
+   the package manager, so the new denials did not hold for it, and the probe tested a cage without that list. The
+   list now names two stock items and no more: the settings of the cryptography library, without which the runtime of
+   Gemini CLI ends with an error, and the list of certificate authorities, without which it would trust no connection
+   and would look quieter than it is. Codex CLI has no such list. The probe now tests the cage that each harness
+   gets.
+4. **The record of an experiment now names the files that the cage kept from the harness,** from the system's log. A
+   cage that takes away a file a harness needs could make it quieter than it is, and a reader can now see what was
+   taken away.
+5. **The instrument is frozen again** at the commit of this amendment, and the counted run starts over with the same
+   seeds and the same order.

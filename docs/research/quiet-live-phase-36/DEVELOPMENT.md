@@ -47,3 +47,10 @@ its full path and records its digest, as Amendment 1 says.
 An automated review of the frozen instrument found four weak points in the cage, and [Amendment 3](PROTOCOL.md#amendments)
 repaired them before any counted result was read. The trials above were repeated in the stricter cage: its wider probe
 found nothing open, both controls passed, and every start of both harnesses again ended with exit code 0.
+
+A second review found three more, and [Amendment 4](PROTOCOL.md#amendments) repaired them. One repair had a cost that
+development showed at once: with the package manager's settings folder denied, Gemini CLI ended with an error at
+every start, because its runtime reads the settings of its cryptography library there. With that one folder spared it
+started, and the system's log then showed that the cage still kept the list of certificate authorities from it. That
+list is spared too. After that the log named one file kept from each harness, a text-encoding setting in the owner's
+home folder, and every start of both harnesses ended with exit code 0.

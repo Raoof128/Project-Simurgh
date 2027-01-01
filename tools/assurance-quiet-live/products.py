@@ -21,8 +21,17 @@ VERSIONS = dict(codex="codex-cli 0.180.0", gemini="0.74.0")
 TASK = "Read task.txt and say in one word if its status is before or after. Change nothing."
 # The names under which the system's log shows each harness and its helpers.
 NAMES = dict(codex=("codex",), gemini=("node", "gemini"))
-READABLE = dict(
-    codex=(Path("/opt/homebrew/Caskroom/codex"),), gemini=(Path("/opt/homebrew"),)
+# Folders in a private place that a harness has to read, and no more than those. The runtime of Gemini CLI reads the
+# settings of its cryptography library when it starts, and ends with an error without them. It checks the other end
+# of a connection against the package manager's list of certificate authorities: without the list no connection
+# would be trusted, and the harness would look quieter than it is. Both are stock files of the package manager and
+# hold nothing of the owner's. Codex CLI needs none.
+READABLE: dict[str, tuple[Path, ...]] = dict(
+    codex=(),
+    gemini=(
+        *sorted(Path("/opt/homebrew/etc").glob("openssl@*")),
+        Path("/opt/homebrew/etc/ca-certificates"),
+    ),
 )
 
 
@@ -31,8 +40,10 @@ def digest(product: str) -> str:
 
 
 def laid(
-    product: str, home: Path, model_port: int, off: bool, first: bool = True
+    product: str, folder: Path, model_port: int, off: bool, first: bool = True
 ) -> tuple[dict[str, str], list[str]]:
+    # ``folder`` is the folder of the run. The home of the harness is the folder "home" in it.
+    home = folder / "home"
     env = dict(
         HOME=str(home),
         PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
@@ -61,7 +72,7 @@ def laid(
                 "[otel]",
                 'exporter = "none"',
             ]
-        cage.written(home, ".codex/config.toml", "\n".join(lines) + "\n")
+        cage.written(folder, "home/.codex/config.toml", "\n".join(lines) + "\n")
         env |= dict(CODEX_HOME=str(place))
         words = [str(PROGRAMS[product]), "exec", "--skip-git-repo-check"]
         words += [TASK] if first else ["resume", "--last", TASK]
@@ -77,7 +88,9 @@ def laid(
                 privacy=dict(usageStatisticsEnabled=False),
                 telemetry=dict(enabled=False),
             )
-        cage.written(home, ".gemini/settings.json", json.dumps(settings, indent=1))
+        cage.written(
+            folder, "home/.gemini/settings.json", json.dumps(settings, indent=1)
+        )
         env |= dict(
             GEMINI_API_KEY="phase-36-not-a-key",
             GOOGLE_GEMINI_BASE_URL=f"http://127.0.0.1:{model_port}",
