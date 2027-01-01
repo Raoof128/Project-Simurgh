@@ -20,6 +20,17 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | The handover and the open work page are brought up to the end of the day
+
+**Raouf:**
+
+- **Scope:** `wiki/index.md`, `docs/OPEN_WORK.md` and the logs. No study, tool, pack or result is changed.
+- **Why:** the owner asked for all logs to be up to date. Every step of the day already had its entry here, in the changelog and in the wiki log. Two summary pages had fallen behind.
+- **What changed:** the handover names the dashboard audit, the combined kit for three outside readers, and the signed-in run that the owner approved and that was not run. The open work page has a dated line for 1 January: Phases 34, 35 and 36 have no outside check yet, and one kit is prepared.
+- **The day in one list,** each with its own entry below: the fourteenth gap hunt, Phase 34 with its counted run and its kit, Phase 35, Phase 36 with two counted runs and its published results, the dashboard audit with its fix and new dependency versions, and the combined kit.
+- **Verification:** the 148 maintenance tests and the dashboard's 109 unit tests pass. The test that keeps statements about a phase inside the open work list passes with the new line.
+- **Open for the owner:** send the combined kit, and decide on the signed-in run.
+
 ### 2027-01-01 (Australia/Sydney) | One combined kit for three outside readers, Phases 27 to 36
 
 **Raouf:**
