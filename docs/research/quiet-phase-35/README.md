@@ -1,6 +1,6 @@
 # Phase 35 · Can what a harness sends be tested from outside, without reading it?
 
-**Plan of 1 January 2027. No counted results.** · [Protocol](PROTOCOL.md) · [The reading behind it](../GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md)
+**Plan of 1 January 2027. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [The reading behind it](../GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md)
 
 Six cases were reported in eighteen months in which a coding harness sent more of a user's files than its documents
 said. Each was found by hand. This phase asks if a test from outside can find it: run a harness in two copies of a

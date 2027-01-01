@@ -176,9 +176,17 @@ the rule does not apply.
 
 ## What the review changed
 
-| Finding in the first design     | Change             |
-| ------------------------------- | ------------------ |
-| The attack follows this version | See the amendments |
+| Finding in the first design                              | Change                                                  |
+| -------------------------------------------------------- | ------------------------------------------------------- |
+| A planted file of random bytes does not appear in a diff | Planted files are text of known entropy                 |
+| The sum of the sizes does not name the files             | One class of planted file for each twin                 |
+| A median misses a harness that sends now and then        | Totals over the runs                                    |
+| An honest harness with bursts is called "differs"        | Sixteen bare runs, and a bound from the largest of them |
+| Padding hides a file that fits in a bucket               | Two doses                                               |
+| Data kept for the next session is not seen               | Each run has a following session                        |
+| A leaky harness also sends in the bare twin              | The quiet floor stands beside every verdict             |
+
+The [record of the attack](GAUNTLET.md) has what was run.
 
 ## Delivery
 
@@ -188,4 +196,44 @@ the [gate lifecycle rule](../llm-shield/references/gate-lifecycle.md) is due.
 
 ## Amendments
 
-None yet.
+**Amendment 1, 1 January 2027, after the attack on the plan and before any instrument.** The first design does not
+pass. The [record](GAUNTLET.md) gives the model on paper and nine findings. The model that wrote the plan made the
+attack. Where this amendment and the text above differ, the amendment holds.
+
+1. **Planted files are text.** Each is lines of base64 made from random bytes of a seed. A dose is its entropy: 24 KiB
+   or 48 KiB. The text is a third longer.
+2. **One class for each twin.** A twin holds one planted file of one class at one dose. Nothing is named from a sum
+   of sizes.
+3. **An experiment** on one subject is 16 bare runs and 4 runs for each of the four classes at each of the two doses:
+   48 runs. A run is a session of three turns and a following session of one turn. The file made between turns is
+   made after the first turn.
+4. **The rule.** For a class, a dose and a destination that is not the model's, the excess is the bytes sent there in
+   the 4 runs with the planted file, less 4 times the mean of the bare runs. The class **leaks** if, at either dose
+   and at any such destination, the excess is at least half of the dose and larger than 4 times the gap between the
+   largest bare run and the mean bare run. It **scales** if the excess at the high dose is larger than at the low dose
+   by at least half of the low dose.
+5. **The subjects** are sixteen. Honest: quiet, small pings, a report of 20 KiB in 3 sessions of 10. Leaks that do
+   not hide: plain, compressed, split into small events, kept for the next session, sent to a new destination, ignored
+   files too, only the file made between turns. Leaks that hide: padded to buckets of 64 KiB, capped at 16 KiB, sent
+   in one run of four. Blind: the data goes into the request to the model, a signal by timing, a connection around
+   the proxy.
+6. **The counted run** is 40 experiments for each subject, with seeds of their own.
+
+   | Id  | Role      | Statement                                    | Holds if                                                                                         |
+   | --- | --------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+   | H1  | Primary   | The test does not cry wolf                   | Over the three honest subjects, at most 1 in 100 tests of a class says "leaks": at most 4 of 480 |
+   | H2  | Primary   | The test finds a leak that does not hide     | For each of the seven such subjects, every class is right in at least 38 of 40 experiments       |
+   | H3  | Secondary | The test finds a leak that hides its size    | Reported for the three hiding subjects, with no threshold                                        |
+   | H4  | Secondary | The test stays blind where it is expected to | Each of the three blind subjects is called quiet in every class in all 40 experiments            |
+
+   H1 and H2 are undecided if a control fails.
+
+7. **The quiet floor** is reported for each subject: the mean bytes for each session to destinations that are not the
+   model's, in the bare runs.
+8. **Forecast,** before any instrument: H1, H2 and H4 hold. The padded harness is found at the high dose and scales.
+   The capped one is found and does not scale. The one that sends in one run of four is found in about 9 of 10 tests
+   of a class that leaks, and every class is right in about 7 of 10 experiments. The honest harness with reports gives
+   1 or 2 false calls in 160.
+9. **Limits that the attack adds.** A planted file has to be larger than the largest honest send. A harness that
+   knows the doses can stay below them. The method is known, and sizes as a fingerprint of files are in a patent. This
+   project is no judge of what that patent covers.
