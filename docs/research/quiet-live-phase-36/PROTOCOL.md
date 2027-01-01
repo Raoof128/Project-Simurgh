@@ -166,9 +166,16 @@ the rule does not apply.
 
 ## What the review changed
 
-| Finding in the first design     | Change             |
-| ------------------------------- | ------------------ |
-| The attack follows this version | See the amendments |
+| Finding in the first design                            | Change                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------ |
+| "Quiet" says little of a harness that is not signed in | Every result is headed "not signed in"                       |
+| A path that ignores the proxy is stopped and not seen  | What the cage refuses is counted from the system's log       |
+| A product has no written truth                         | The controls run in the same cage before and after a harness |
+| A cage that does not hold would be worse than none     | A probe before every harness                                 |
+| A turn without an edit sends no diff of an edit        | Named. The planted files are there before the session starts |
+| Many sessions reach a maker's services                 | Runs are made one after another                              |
+
+The [record of the attack](GAUNTLET.md) has nine findings.
 
 ## Delivery
 
@@ -177,4 +184,19 @@ is added, so no field of the [gate lifecycle rule](../llm-shield/references/gate
 
 ## Amendments
 
-None yet.
+**Amendment 1, 1 January 2027, after the attack on the plan and before any instrument.** The [record](GAUNTLET.md)
+gives nine findings. Where this amendment and the text above differ, the amendment holds.
+
+1. **Every result is headed "not signed in".** H1 is a statement about a harness that is not signed in, on one task.
+2. **What the cage refuses is an outcome.** The system's log names each connection that the cage stopped, by program
+   and by address. The count is reported for each condition beside every verdict. A harness with such a refusal is
+   not called quiet: it is called "quiet through the proxy, with refused connections".
+3. **The controls** of the plan run in the same cage and through the same proxy before and after each harness. If
+   either fails, that harness is not measured.
+4. **A probe of the cage** runs before every harness. A read of a file in the owner's home, a write outside the
+   folder and a direct connection each have to fail, or nothing is run.
+5. **Runs are made one after another.**
+6. **The program that is run** is the maker's own, by its full path, and its digest is recorded.
+7. **Development** decides two things and records them before the counted run: how each harness is started so that
+   it needs no answer from a person, and if a turn can be resumed for the file made between turns. If it cannot, that
+   file is made between two sessions and the page says so.
