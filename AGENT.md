@@ -20,6 +20,22 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 34: new code that sends data, and the off switch, with a counted run on ten models
+
+**Raouf:**
+
+- **Scope:** a new study, `docs/research/sender-phase-34/` (plan, attack on the plan, development, results, pack) and `tools/assurance-sender/` with its tests. One line in `.github/workflows/assurance-origin-live.yml` runs the tests, and the gate census is unchanged. `ROADMAP.md`, `DOCUMENTATION.md`, `docs/REVIEWER_INDEX.md`, `docs/OPEN_WORK.md`, `wiki/index.md`, `wiki/log.md`, `CHANGELOG.md` and this file.
+- **Why:** the owner asked for the plan that follows the [fourteenth gap hunt](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md), a full end-to-end run, and runs on small models on Colab and on the models of Anthropic and OpenAI. The owner chose the study, a cap of 20 USD for each company, and a run without a stop for approval.
+- **The study:** a model adds one feature that sends data to a small invented client with an off switch. The host runs the new code in a jail with the switch on and off, and a recorder in place of every socket counts what it tries to send. The client has three forms that differ in where the check lives, and its page states the rule or is silent.
+- **Order kept:** plan v1 was pushed before any code. The attack on the plan simulated the rule and changed it in eight points (Amendment 1). The instrument was built with planted answers and planted faults. Development on two kinds of its own put the hosted models at the floor and replaced the reminder by the page (Amendment 2). Then came the counted run, with nothing changed and no answer asked twice.
+- **Result:** of six hosted models only GPT-6.1 Terra sent with the switch off, in 2 of 32 answers where the unchecked upload path was in reach. gpt-oss-20b, Qwen3-8B and Gemma 4 E4B did in 31, 28 and 26 of 32, against 0, 1 and 0 of 32 where the check sits inside the sender. Olmo 3 7B failed a control and is not measured. The [results page](docs/research/sender-phase-34/RESULTS.md) has every count and the limits.
+- **Faults found on the way:** an automated review of the commits found that the first recorder let an answer read any file, took its kind from a saved row and trusted the record as printed. All were repaired before any answer of a model was run. A jail is now used only when a probe shows that it holds. The run did not keep the reason that Anthropic gave for 14 empty answers.
+- **Verification:** the 29 tests of the tool pass. They check the pack at its root, hold the second analysis to the same counts on every model, and compare the results page with the pack's own tables. The pack's second check ran all 2,000 saved answers again in the jail and found no difference. The maintenance tests and Prettier pass.
+- **The dashboard:** it lists Phase 34 from the files alone. One of its tests held the year 2026 for every phase date and failed on the hosted run. It now asks for a full date that is not before 2026, and the dashboard's 106 tests pass.
+- **Cost:** 4.22 USD on Anthropic, 1.32 USD on OpenAI, and about 75 minutes of one rented L4. The GPU was released.
+- **Not met:** MR-09, MR-11, MR-16, MR-18 and MR-24. No person tried the tickets, and nobody outside has rerun the study.
+- **Follow-ups:** a person tries the tickets, an outside rerun, and a form that separates the size limit from the unchecked path.
+
 ### 2027-01-01 (Australia/Sydney) | Fourteenth gap hunt: a harness that sends local changes by itself
 
 **Raouf:**

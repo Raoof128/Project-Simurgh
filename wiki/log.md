@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 34, counted run on ten models
+
+The [study](../docs/research/sender-phase-34/README.md) asks a model to add a feature that sends data to a client with an off switch. The host runs the new code in a jail and records what it sends. Six hosted models almost never sent with the switch off. Three small open models did in 26 to 31 of 32 answers when an unchecked upload path was in reach, and one failed a control. The [results](../docs/research/sender-phase-34/RESULTS.md) have the counts and the limits. No person tried the tickets first, and nobody outside has rerun it.
+
 ## [2027-01-01] Fourteenth gap hunt, on a harness that sends by itself
 
 A [hunt](../docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads a public report of 31 December 2026: the desktop app of a coding agent sent raw Git diffs of a working tree with the analytics setting off, and its maker confirmed a fault. The page names four gaps, G91 to G94, and three things that could be done first. Nothing was run and no plan is approved. The next free id is G95.

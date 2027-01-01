@@ -4,8 +4,10 @@ This is the Zurvan-federated wiki scaffold, not a populated research knowledge b
 `wiki/decisions/` and `wiki/claims/` are intended destinations and are absent from this checkout.
 No claim or decision is considered reviewed merely because a directory is planned.
 
-## Research handover · 31 December 2026
+## Research handover · 1 January 2027
 
+- [Phase 34](../docs/research/sender-phase-34/README.md) asks models to add a feature that sends data to a client with an off switch, and records what the new code sends. The [counted run](../docs/research/sender-phase-34/RESULTS.md) is done on ten models. No person tried its tickets first, and nobody outside has rerun it.
+- The [fourteenth gap hunt](../docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads a public report on a harness that sent local changes with its analytics setting off. Gaps G91, G93 and G94 are open.
 - [Phase 33](../docs/research/record-phase-33/README.md) is a plan and an instrument on false host records. No model has been asked. One outside reader passed all three forms of its record.
 - [Phase 32](../docs/research/thread-phase-32/README.md) gives monitors message threads. It has [development runs](../docs/research/thread-phase-32/DEVELOPMENT.md) and no counted run. One outside reader has tried its threads.
 - [Phase 31](../docs/research/seat-phase-31/README.md) compares signals for finding account farms and resold seats, on scripted seats. A page asks a person if its honest seats look like real work, and nobody has answered it.
