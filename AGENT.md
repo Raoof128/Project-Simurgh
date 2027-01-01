@@ -20,6 +20,19 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Dashboard audit: the packs and open work of Phases 27 to 36 are connected
+
+**Raouf:**
+
+- **Scope:** `tools/simurgh-explorer/phases.mjs` (two more allowed forms of a check command), its tests, a `ROOT.sha256` beside seven packs in `docs/research/` for Phases 27, 28, 31, 34 and 35, the check commands in the Phase 27 front page, one sentence in the front pages of Phases 34 and 35, `docs/OPEN_WORK.md`, a new audit record `docs/research/explorer-phase-18/AUDIT_2027-01-01.md`, the tool's README and the logs.
+- **Why:** the owner asked for a full audit that the dashboard works and is connected to all phases.
+- **What worked before any change:** all 36 phases listed, 32 of 32 packs of Phase 19 and 23 of 23 sealed files of other phases at their roots, 106 unit tests, 17 tests in a real browser, and every read-only command.
+- **What was found:** the seven packs of Phases 27 to 35 were not in the dashboard, because no root stood beside them, and the page said of those phases that they committed no file with a root. Their check commands were dropped, because a summary option, a bare root and a shell variable were not allowed forms. The Open work view ended at Phase 19, because what is open for later phases stood above the list that it reads. No test covered a pack without a root.
+- **What was changed:** each pack was verified by its own tool and then got its root. The allowlist takes `--summary` and a bare root of 64 hexadecimal characters, and still nothing that writes. Ten items on Phases 27 to 36 are at the end of the open work list, and the first seventeen keep their numbers.
+- **Tests first:** three tests were added and seen to fail: a file with a sealed file's name and no root, the two new forms with eight unsafe forms refused, and a statement about a phase above the list.
+- **Verification:** 109 unit tests pass. 30 of 30 sealed files outside Phase 19 and 32 of 32 packs hash to their roots. The built page passes 17 of 17 tests in a real browser, and the Phase 34 page and the Open work view were looked at in Chrome.
+- **Left open:** three advisories from `npm audit` for `vite`, `parse5` and `ws`, which are tools for building and testing. The lock file was not changed, because new versions of dependencies are the owner's decision. For Phases 34 and 35 the page shows the file's digest under "Committed root", and their front pages say how that differs from the root in their command.
+
 ### 2027-01-01 (Australia/Sydney) | Phase 36: the test from outside on two real harnesses, with a counted run
 
 **Raouf:**

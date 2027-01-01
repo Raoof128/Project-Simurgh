@@ -227,10 +227,11 @@ No model, key or network is needed.
 python3 -B -m unittest discover -s tools/assurance-monitor/tests
 python3 -B tools/assurance-monitor/simulate.py
 python3 -B tools/assurance-monitor/tryout.py page eight-jobs.html
-D=docs/research/monitor-phase-27
-python3 -B tools/assurance-monitor/evidence.py verify $D/openai-v1/evidence.json.gz \
+python3 -B tools/assurance-monitor/evidence.py verify \
+  docs/research/monitor-phase-27/openai-v1/evidence.json.gz \
   --expected-root ba621f4f06133d881c60eaac3fc6a91cd7e6cdaff176263492a287ce3dd2f503
-python3 -B tools/assurance-monitor/evidence.py verify $D/open-v1/evidence.json.gz \
+python3 -B tools/assurance-monitor/evidence.py verify \
+  docs/research/monitor-phase-27/open-v1/evidence.json.gz \
   --expected-root cd8d1626fe54eccfd549387b9c913847c3d8f63569e7bf527e7bd6a45400dffe
 ```
 

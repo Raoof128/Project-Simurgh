@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Dashboard audit, Phases 27 to 36 connected
+
+An [audit](../docs/research/explorer-phase-18/AUDIT_2027-01-01.md) found the dashboard working and all 36 phases listed, but without the seven packs and the check commands of Phases 27 to 35, and without open work after Phase 19. Each pack now has its root beside it, two safe forms of a command are allowed, and the open work of Phases 27 to 36 is in the list that the view reads. Three advisories from `npm audit` are left for the owner.
+
 ## [2027-01-01] Phase 36, the test from outside on two real harnesses
 
 The [study](../docs/research/quiet-live-phase-36/README.md) runs the test of Phase 35 on Codex CLI and Gemini CLI, not signed in, each with a scripted model, in a cage and through a proxy that counts. Eight experiments and 384 runs were made. Both controls held 16 of 16 times and two analyses agree. The cage was repaired twice before any counted result was read. What each harness sent is private until the owner decides. The [public results](../docs/research/quiet-live-phase-36/RESULTS.md) have what names no product's traffic.

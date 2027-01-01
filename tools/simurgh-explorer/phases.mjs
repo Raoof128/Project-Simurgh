@@ -21,11 +21,12 @@ export function numbersIn(path) {
 
 // A command the page offers for copying: a check, and nothing else. An imported file can carry
 // commands too, so what is allowed is spelled out: one tool of this repository, asked to verify
-// or inspect, with options that only read, on files under docs/research. An option that writes,
+// or inspect, with options that only read, on files under docs/research. A root may be given
+// bare, and `--summary` prints what was recomputed. An option that writes,
 // a run of a study, a shell operator and a path outside the checkout are all refused.
 const PATH = String.raw`docs/research/[\w./-]+`;
 const DIGEST = String.raw`(?:[0-9a-f]{64}|"\$\(cat docs/research/[\w./-]+/ROOT\.sha256\)")`;
-const REST = String.raw`(?: ${PATH}| --(?:capture|archive|source-pack|verify) ${PATH}| --(?:expected|source)-root ${DIGEST}| --replay)*`;
+const REST = String.raw`(?: ${PATH}| --(?:capture|archive|source-pack|verify) ${PATH}| --(?:expected|source)-root ${DIGEST}| --replay| --summary| [0-9a-f]{64})*`;
 // The queue's launcher keeps a lab's ports and then runs the tool named after it.
 const LAUNCHER = String.raw`(?:tools/assurance-queue/steady_ports\.py )?`;
 const TOOL = String.raw`python3\.12 -B ${LAUNCHER}tools/(?:[\w.-]+/)+`;

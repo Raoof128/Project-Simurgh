@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | The dashboard is connected to the packs and open work of Phases 27 to 36
+
+**Raouf:** An [audit](docs/research/explorer-phase-18/AUDIT_2027-01-01.md) of the dashboard found that it worked and that it listed all 36 phases, but showed no pack and no check command for Phases 27 to 35, and no open work after Phase 19. Seven packs had no root beside them, three forms of a check command were not allowed forms, and what is open for the later phases stood above the list that the view reads. Each pack now has its root, the two safe forms are allowed, and the open work is in the list. Three new tests were seen to fail first. All 30 sealed files outside Phase 19 and all 32 packs of Phase 19 hash to their roots, and the page passes its 17 tests in a real browser. Three advisories from `npm audit` are left for the owner.
+
 ## 2027-01-01 | Phase 36: the test from outside on two real harnesses
 
 **Raouf:** A new [study](docs/research/quiet-live-phase-36/README.md) runs the test of Phase 35 on Codex CLI 0.180.0 and Gemini CLI 0.74.0 as installed on the owner's machine. Neither is signed in, each asks a scripted model, and each runs in a cage of the operating system that lets it reach the network only through a proxy that counts bytes and keeps none. The counted run has eight experiments and 384 runs. Both controls passed 16 of 16 times, both harnesses as shipped were seen in every experiment, and a second analysis agrees on every class. Two automated reviews found weak points in the cage after the instrument was frozen, and [Amendments 3 and 4](docs/research/quiet-live-phase-36/PROTOCOL.md#amendments) repaired them before any counted result was read. What each harness sent is private until the owner decides, as the plan said before any run. The [public results](docs/research/quiet-live-phase-36/RESULTS.md) have the digests of the private files. Nothing was paid.

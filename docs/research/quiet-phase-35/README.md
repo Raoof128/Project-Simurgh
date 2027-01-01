@@ -76,3 +76,6 @@ python -B tools/assurance-quiet/evidence.py verify docs/research/quiet-phase-35/
 
 It applies the schedule and the claims again to the saved runs and runs nothing. Nobody outside the project has
 rerun this.
+
+The root in this command is computed from what the pack holds. The SHA-256 of the file itself is in
+[`v1/ROOT.sha256`](v1/ROOT.sha256), and the dashboard compares the file with that one.

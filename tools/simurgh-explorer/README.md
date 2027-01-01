@@ -367,6 +367,7 @@ a pale line and a small button first to show that its own checks can fail. Witho
 it is skipped and says so; `SIMURGH_CHROME` names one.
 
 The [audit record](../../docs/research/explorer-phase-18/AUDIT_2026-11-23.md)
-has the findings and the measurements. Earlier counts in the
+has the findings and the measurements. A [second audit](../../docs/research/explorer-phase-18/AUDIT_2027-01-01.md)
+of 1 January 2027 connected the packs and the open work of Phases 27 to 36. Earlier counts in the
 [smoke report of 19 October](../../docs/research/smoke-validation-2026-10-19/RESULTS.md)
 describe the tool at that revision.
