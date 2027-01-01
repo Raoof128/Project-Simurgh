@@ -20,6 +20,22 @@ one machine's local agent configuration:
 
 ## Agent Change Log
 
+### 2027-01-01 (Australia/Sydney) | Phase 36 results are published, and the dashboard's dependencies are updated
+
+**Raouf:**
+
+- **Scope:** `docs/research/quiet-live-phase-36/` (results page, front page, a pack `v1/evidence.json.gz` with its root), `tools/assurance-quiet-live/pack.py` and `results.py` with tests, `tools/simurgh-explorer/package-lock.json`, `ROADMAP.md`, `DOCUMENTATION.md`, `docs/OPEN_WORK.md`, `wiki/index.md`, the audit record of the dashboard and the logs. No pinned file of the instrument was changed.
+- **Why:** the owner was asked two things after the counted run and the audit, and said to proceed with both: publish the results of Phase 36 that name a product, and update the flagged dependencies of the dashboard.
+- **What is published:** with the switches off, Gemini CLI reached nothing in 96 runs and Codex CLI reached a destination in 2 of 96, in none of the runs without a planted file. As shipped, Codex CLI sent about 46 kB in a run of three starts to four destinations and Gemini CLI about 4.9 kB to one. In neither condition did the bytes grow with a planted file, so no class is a leak or a suspect. The forecast came true.
+- **The limit that stands on top of both pages:** neither harness was signed in, the model was scripted, the task was one short answer, and the machine was one. The public report of 31 December 2026 was about a signed-in desktop app.
+- **What the study cannot tell:** three destinations of Codex CLI appear in every run as shipped and in 2 of 96 with the switches off. The switches may turn them off, or a harness that ends sooner may end before it connects.
+- **Nothing went to a maker,** because no class leaked.
+- **The pack:** the eight files as they were, with root `f075e602…`. Its check compares each file with the digest that the results page gave while the files were private, applies the rule again with both analyses and runs nothing. A test holds the results page to the tables that the pack gives.
+- **Dependencies:** `npm audit fix` moved `vite` to 7.3.8, `parse5` to 8.1.1 and `ws` to 8.23.4, and `entities` moved with `parse5`. All come from the public registry and stay inside the ranges that `package.json` allowed. `npm audit` finds none now.
+- **Verification:** 27 tests of the tool pass under Python 3.12. The dashboard's 109 unit tests and 17 tests in a real browser pass on the new versions, and it shows 31 sealed files outside Phase 19, all at their roots. The maintenance tests pass.
+- **Not met:** MR-11, MR-17 and MR-24, as before.
+- **Follow-ups, none approved:** a signed-in harness, a desktop app and a session that is held open.
+
 ### 2027-01-01 (Australia/Sydney) | Dashboard audit: the packs and open work of Phases 27 to 36 are connected
 
 **Raouf:**

@@ -1,9 +1,10 @@
-"""The private page of results of Phase 36, from the saved experiments.
+"""The tables of results of Phase 36, from the saved experiments.
 
     results.py FOLDER            prints the page
     results.py FOLDER --public   prints only what names no product's traffic: the controls and the counts of runs
 
-What a harness sent, and where, names a product. The plan keeps that private until the project owner decides.
+What a harness sent, and where, names a product. The plan kept that private until the project owner decided, which
+was on 1 January 2027. The results page holds the lines that ``sections`` makes from the pack.
 """
 
 from __future__ import annotations
@@ -80,25 +81,13 @@ def checks(found: list[dict]) -> dict:
     )
 
 
-def page(found: list[dict]) -> str:
-    got, ok = live.read(found), checks(found)
-    out = [
-        "# Phase 36 · Results (private)",
-        "",
-        "**Every result here is for a harness that is not signed in, with a scripted model, on one machine.**",
-        "",
-        f"- Experiments: {ok['experiments']}. Runs: {ok['runs']}. Starts of a harness: {ok['starts']}, "
-        f"of which {ok['starts_that_failed']} did not end with exit code 0.",
-        f"- Controls: {ok['controls']} runs of the pair, all passed: {ok['controls_pass']}. "
-        f"Every experiment whole: {ok['every_experiment_is_whole']}. "
-        f"One instrument, the one in the checkout: {ok['one_instrument'] and ok['instrument']}. "
-        f"The second analysis agrees on every experiment: {ok['analyses_agree']}.",
-        "",
-    ]
+def sections(found: list[dict]) -> list[str]:
+    """What each harness sent, as lines of a page."""
+    got, out = live.read(found), []
     for product, mine in got.items():
         own = [row for row in found if row["product"] == product]
         out += [
-            f"## {NAMES[product]} {mine['version']}",
+            f"## {NAMES[product]} {mine['version'].split()[-1]}",
             "",
             f"- H0, the harness as shipped is seen through the proxy: **{mine['H0']}**.",
             f"- H1, no class of file leaves with the switches off: **{mine['H1']}**.",
@@ -168,7 +157,25 @@ def page(found: list[dict]) -> str:
             + ".",
             "",
         ]
-    return "\n".join(out)
+    return out
+
+
+def page(found: list[dict]) -> str:
+    ok = checks(found)
+    out = [
+        "# Phase 36 · Results",
+        "",
+        "**Every result here is for a harness that is not signed in, with a scripted model, on one machine.**",
+        "",
+        f"- Experiments: {ok['experiments']}. Runs: {ok['runs']}. Starts of a harness: {ok['starts']}, "
+        f"of which {ok['starts_that_failed']} did not end with exit code 0.",
+        f"- Controls: {ok['controls']} runs of the pair, all passed: {ok['controls_pass']}. "
+        f"Every experiment whole: {ok['every_experiment_is_whole']}. "
+        f"One instrument, the one in the checkout: {ok['one_instrument'] and ok['instrument']}. "
+        f"The second analysis agrees on every experiment: {ok['analyses_agree']}.",
+        "",
+    ]
+    return "\n".join([*out, *sections(found)])
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -15,14 +15,13 @@ thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan
 
 The [study](docs/research/quiet-live-phase-36/README.md) runs the test of Phase 35 on Codex CLI and Gemini CLI as installed on the owner's
 machine. Neither is signed in, each asks a scripted model, and each runs in a cage that lets it reach the network only
-through a proxy that counts. The counted run is done: eight experiments and 384 runs, with both controls passing 16 of
-16 times ([results that name no product's traffic](docs/research/quiet-live-phase-36/RESULTS.md)). What each harness sent is private
-until the owner decides.
+through a proxy that counts. The counted run has eight experiments and 384 runs, with both controls passing 16 of 16
+times. No planted file left either harness, with the switches off or as shipped
+([results](docs/research/quiet-live-phase-36/RESULTS.md)). The owner decided on 1 January to publish what each harness sent.
 
-1. The owner decides if and how the results that name a product are published.
-2. Not done: a signed-in harness, a desktop app, and a session that is held open. Each needs the owner's approval
+1. Not done: a signed-in harness, a desktop app, and a session that is held open. Each needs the owner's approval
    and a reading of the maker's terms.
-3. Nobody outside has rerun it.
+2. Nobody outside has rerun it or checked the [pack](docs/research/quiet-live-phase-36/v1/evidence.json.gz).
 
 ## Phase 35 · A test of what a harness sends, from outside · 1 January 2027
 

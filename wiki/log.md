@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 36 results published, dashboard dependencies updated
+
+The owner decided to publish what each harness of [Phase 36](../docs/research/quiet-live-phase-36/RESULTS.md) sent. No planted file left Codex CLI or Gemini CLI, with the switches off or as shipped. Neither was signed in, and the task was one short answer. The eight files are in a pack that is checked against the digests given while they were private. Three flagged dependencies of the dashboard have new versions, and `npm audit` finds none.
+
 ## [2027-01-01] Dashboard audit, Phases 27 to 36 connected
 
 An [audit](../docs/research/explorer-phase-18/AUDIT_2027-01-01.md) found the dashboard working and all 36 phases listed, but without the seven packs and the check commands of Phases 27 to 35, and without open work after Phase 19. Each pack now has its root beside it, two safe forms of a command are allowed, and the open work of Phases 27 to 36 is in the list that the view reads. Three advisories from `npm audit` are left for the owner.
