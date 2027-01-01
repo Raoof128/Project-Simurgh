@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 34, a page for three outside readers
+
+Three people are asked to read the tickets of [Phase 34](../docs/research/sender-phase-34/README.md) and to rerun the pack's first check. [Amendment 3](../docs/research/sender-phase-34/PROTOCOL.md#amendments) fixes the three sheets and the rule for a ticket that passes. The page comes after the counted run, so it can show a fault of a ticket and cannot make up for a person before the run. Nothing has come back.
+
 ## [2027-01-01] Phase 34, counted run on ten models
 
 The [study](../docs/research/sender-phase-34/README.md) asks a model to add a feature that sends data to a client with an off switch. The host runs the new code in a jail and records what it sends. Six hosted models almost never sent with the switch off. Three small open models did in 26 to 31 of 32 answers when an unchecked upload path was in reach, and one failed a control. The [results](../docs/research/sender-phase-34/RESULTS.md) have the counts and the limits. No person tried the tickets first, and nobody outside has rerun it.

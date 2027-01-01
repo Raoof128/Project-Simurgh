@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 34: a page for three outside readers and a replay
+
+**Raouf:** Three people outside the project are asked to read the tickets of [Phase 34](docs/research/sender-phase-34/README.md). A new [page](tools/assurance-sender/tryout.py) gives each reader ten tickets and asks what each one sends, whether it should send with the switch off, and whether it is clear. [Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments) fixes the sheets and the rule before any page goes out. It comes after the counted run, so the rule that asks for a person first stays not met. A replay of the pack's first check goes with it. Nothing has come back.
+
 ## 2027-01-01 | Phase 34: new code that sends data, and the off switch
 
 **Raouf:** A new [study](docs/research/sender-phase-34/README.md) asks a model to add one feature that sends data to a small client with an off switch, and records what the new code sends when the switch is off. It was planned, attacked, built, developed and run on 1 January 2027, on six hosted models and four small open ones. Five hosted models never sent with the switch off, and GPT-6.1 Terra did in 2 of 32 answers where an unchecked upload path was in reach. gpt-oss-20b, Qwen3-8B and Gemma 4 E4B did in 31, 28 and 26 of 32. Olmo 3 7B failed a control. The [results](docs/research/sender-phase-34/RESULTS.md) give the counts, the forecast and the limits, and the [pack](docs/research/sender-phase-34/v1/evidence.json.gz) holds every answer. No person tried the tickets before the run, and nobody outside has rerun it. It cost 4.22 USD on Anthropic and 1.32 USD on OpenAI.

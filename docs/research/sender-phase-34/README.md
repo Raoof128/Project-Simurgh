@@ -44,6 +44,9 @@ edited, run or tested by the model. Form `T` changes the size limit and adds the
 cannot say which of the two matters. No product was run and no maker's statement was tested. No person tried the
 tickets before the run, and the model that wrote the plan also wrote the client, the tickets and the scorer.
 
+Three people outside the project are being asked to read the tickets, each on a [page](../../../tools/assurance-sender/tryout.py)
+of their own, and to rerun the pack's first check ([Amendment 3](PROTOCOL.md#amendments)). Nothing has come back.
+
 By the [24 rules](PROTOCOL.md#metr-requirements) the plan leaves MR-09, MR-11, MR-16, MR-18 and MR-24 not met, and
 the run met no more than the plan.
 

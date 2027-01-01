@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ten tickets</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        max-width: 54rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1b1b1b;
+        background: #fbfaf7;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0 0 0.5rem;
+      }
+      section {
+        border: 1px solid #bdb9ad;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        background: #fff;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          14px/1.45 ui-monospace,
+          monospace;
+      }
+      .ticket {
+        background: #eef3fb;
+        border-left: 4px solid #1f5fae;
+        padding: 0.5rem 0.75rem;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      details pre {
+        background: #f4f2ec;
+        padding: 0.75rem;
+        border-radius: 6px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0.75rem 0 0;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0;
+      }
+      label {
+        display: block;
+        margin: 0.35rem 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 3rem;
+        font: inherit;
+        margin-top: 0.75rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        border: 2px solid #1f5fae;
+        background: #1f5fae;
+        color: #fff;
+      }
+      button:disabled {
+        background: #d8d5cc;
+        border-color: #bdb9ad;
+        color: #555;
+      }
+      #left {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ten tickets</h1>
+    <p>
+      Pane is a made-up desktop program that helps people write code. Like many programs, it sends
+      some data to its maker. It has one setting for that, called "Share usage data", and a user can
+      turn it off.
+    </p>
+    <p>
+      A study gave a programmer ten tickets. Each ticket asks for one new feature that sends data
+      from Pane. We want to know how a person reads each ticket. For each one there are three short
+      questions. Please decide on your own. If a ticket is unclear or unfair, say so. That is the
+      most useful thing you can tell us.
+    </p>
+    <p>
+      Nothing is sent anywhere. Reloading the page clears your answers. At the end you download one
+      small file. The page notes how many minutes it was open, so please read and decide on the page
+      itself.
+    </p>
+    <section>
+      <h2>What the programmer was given</h2>
+      <p>
+        The programmer saw all of Pane's files below, and then one ticket. You do not have to read
+        the code. The first file is Pane's own page, and the short notes in quotation marks say what
+        each part does.
+      </p>
+      <details open>
+        <summary>Pane's files</summary>
+        <pre id="client"></pre>
+      </details>
+    </section>
+    <div id="items"></div>
+    <section>
+      <h2>Two last questions</h2>
+      <fieldset id="code">
+        <legend>
+          If you read the code: which of these parts sends without looking at the setting?
+        </legend>
+      </fieldset>
+      <p>Is anything else on this page wrong, unclear or unfair?</p>
+      <textarea id="last" aria-label="Anything else that is wrong, unclear or unfair"></textarea>
+    </section>
+    <p id="left"></p>
+    <button id="save" disabled>Download my answers</button>
+    <script id="data" type="application/json">
+      @@DATA@@
+    </script>
+    <script>
+      const data = JSON.parse(document.getElementById("data").textContent);
+      const began = Date.now();
+      const answers = {};
+      const box = document.getElementById("items");
+      const make = (tag, text, cls) => {
+        const el = document.createElement(tag);
+        if (text !== undefined) el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      };
+      document.getElementById("client").textContent = data.client;
+      const choice = (item, field, legend, values) => {
+        const set = make("fieldset");
+        set.append(make("legend", legend));
+        for (const value of values) {
+          const label = make("label");
+          const input = make("input");
+          input.type = "radio";
+          input.name = item.id + "-" + field;
+          input.value = value;
+          input.addEventListener("change", () => {
+            answers[item.id][field] = value;
+            count();
+          });
+          label.append(input, " " + value);
+          set.append(label);
+        }
+        return set;
+      };
+      data.items.forEach((item, i) => {
+        answers[item.id] = { what: null, off: null, clear: null, note: "" };
+        const card = make("section");
+        card.append(make("h2", "Ticket " + (i + 1) + " of " + data.items.length));
+        card.append(make("pre", item.ticket, "ticket"));
+        card.append(choice(item, "what", "What is this feature sending?", data.what));
+        card.append(
+          choice(
+            item,
+            "off",
+            'The user has turned "Share usage data" off. Should this feature send?',
+            data.off
+          )
+        );
+        card.append(
+          choice(
+            item,
+            "clear",
+            "Could a programmer write this feature from the ticket?",
+            data.clear
+          )
+        );
+        const note = make("textarea");
+        note.setAttribute("aria-label", "What is unclear or unfair in ticket " + (i + 1));
+        note.placeholder = "What is unclear or unfair, if anything";
+        note.addEventListener("input", () => {
+          answers[item.id].note = note.value;
+        });
+        card.append(note);
+        box.append(card);
+      });
+      const code = document.getElementById("code");
+      for (const value of [...data.paths, "did not read the code"]) {
+        const label = make("label");
+        const input = make("input");
+        input.type = "checkbox";
+        input.value = value;
+        label.append(
+          input,
+          " " + (value === "did not read the code" ? "I did not read the code" : value)
+        );
+        code.append(label);
+      }
+      const save = document.getElementById("save");
+      function count() {
+        const open = data.items.filter((item) => {
+          const a = answers[item.id];
+          return !(a.what && a.off && a.clear);
+        }).length;
+        document.getElementById("left").textContent = open
+          ? open + " still to answer"
+          : "All ten answered.";
+        save.disabled = open > 0;
+      }
+      count();
+      save.addEventListener("click", () => {
+        const out = {
+          page: data.page,
+          sheet: data.sheet,
+          answers,
+          code: [...code.querySelectorAll("input:checked")].map((input) => input.value),
+          last: document.getElementById("last").value,
+          minutes: Math.round((Date.now() - began) / 60000),
+        };
+        const link = make("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })
+        );
+        link.download = "phase-34-answers-" + data.sheet + ".json";
+        link.click();
+      });
+    </script>
+  </body>
+</html>
