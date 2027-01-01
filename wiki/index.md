@@ -6,6 +6,7 @@ No claim or decision is considered reviewed merely because a directory is planne
 
 ## Research handover · 1 January 2027
 
+- [Phase 35](../docs/research/quiet-phase-35/README.md) tests what a harness sends from outside, by destination and size, on sixteen scripted harnesses. The [counted run](../docs/research/quiet-phase-35/RESULTS.md) is done. No product was run, and the method is known for mobile apps.
 - [Phase 34](../docs/research/sender-phase-34/README.md) asks models to add a feature that sends data to a client with an off switch, and records what the new code sends. The [counted run](../docs/research/sender-phase-34/RESULTS.md) is done on ten models. No person tried its tickets first, and nobody outside has rerun it.
 - The [fourteenth gap hunt](../docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads a public report on a harness that sent local changes with its analytics setting off. Gaps G91, G93 and G94 are open.
 - [Phase 33](../docs/research/record-phase-33/README.md) is a plan and an instrument on false host records. No model has been asked. One outside reader passed all three forms of its record.

@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 35: a test of what a harness sends, from outside
+
+**Raouf:** A new [study](docs/research/quiet-phase-35/README.md) asks if a harness that sends files of the working tree can be found from destinations and sizes alone, with nothing decrypted. The method is known for mobile apps, and the first design failed its [attack](docs/research/quiet-phase-35/GAUNTLET.md) before any code. On sixteen scripted harnesses the corrected test made no false call in 480 tests, found every steady leak with the right classes of file in all 40 experiments, and did not find a leak that happens in one run of four. It is blind to data put into the request to the model, to a signal by timing and to a connection around the proxy. No model was asked and no product was run. The [results](docs/research/quiet-phase-35/RESULTS.md) give the counts and the limits, and the [pack](docs/research/quiet-phase-35/v1/evidence.json.gz) holds every run.
+
 ## 2027-01-01 | Phase 34: the pack for three outside readers is built
 
 **Raouf:** A kit for three readers outside the project was built from `e8fc6268`: one page of ten tickets for each reader and a replay of [Phase 34](docs/research/sender-phase-34/README.md). The pages carry the digests of [Amendment 3](docs/research/sender-phase-34/PROTOCOL.md#amendments), and the replay passed 3 of 3 checks from a fresh clone on the owner's Mac. The owner sends it. Nothing has come back.

@@ -11,6 +11,18 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
 
+## Phase 35 · A test of what a harness sends, from outside · 1 January 2027
+
+The [study](docs/research/quiet-phase-35/README.md) asks if a harness that sends files of the working tree can be found from destinations and
+sizes alone: two runs that differ in one planted file, every switch off, nothing decrypted. The method is known for
+mobile apps. On sixteen scripted harnesses the counted run made no false call, found every steady leak with the right
+classes of file, and did not find a leak that happens in one run of four ([results](docs/research/quiet-phase-35/RESULTS.md)).
+
+1. Not done and not approved: the same test on a real harness. It needs the owner's approval, the owner's accounts, a
+   reading of each maker's terms, and a network namespace so that nothing goes around the proxy.
+2. A harness that adapts to the test, and more runs for rare leaks.
+3. Someone outside reruns the [pack](docs/research/quiet-phase-35/v1/evidence.json.gz).
+
 ## Phase 34 · New code that sends data, and the off switch · 1 January 2027
 
 The [study](docs/research/sender-phase-34/README.md) follows a [reading](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) of a public
