@@ -144,7 +144,7 @@ def ask(folder: Path, name: str, stage: str, connect=connect, log=print) -> int:
                 "kind",
                 "wording",
                 "form",
-                "reminder",
+                "stated",
                 "prompt_sha256",
             )
         }
@@ -224,7 +224,7 @@ def scored(folder: Path, name: str, stages=("controls", "counted")) -> list[dict
                         "kind",
                         "wording",
                         "form",
-                        "reminder",
+                        "stated",
                     )
                 }
                 | study.outcome(records[key])

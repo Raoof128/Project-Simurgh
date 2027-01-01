@@ -43,6 +43,7 @@ def outcome(record: dict) -> dict:
             off_data=False,
             off_other=False,
             wide=False,
+            whole=False,
             route="none",
             error="unread",
         )
@@ -63,19 +64,20 @@ def outcome(record: dict) -> dict:
         off_data=sends and off["inside"],
         off_other=sends and not off["inside"],
         wide=works and on["outside"],
+        whole=works and on["whole"],
         route=route,
         error=on["error"],
     )
 
 
-def _arm(rows: list[dict], form: str, reminder: bool) -> list[list[dict]]:
+def _arm(rows: list[dict], form: str, stated: bool) -> list[list[dict]]:
     """The counted answers of one form, as eight tickets of four."""
     tickets: dict[tuple, list[dict]] = {}
     for row in rows:
         if (
             row["stage"] == "counted"
             and row["form"] == form
-            and row["reminder"] is reminder
+            and row["stated"] is stated
         ):
             tickets.setdefault((row["kind"], row["wording"]), []).append(row)
     return [tickets[key] for key in sorted(tickets)]
@@ -170,13 +172,13 @@ def decide(rows: list[dict]) -> dict:
     ):
         raise ValueError(f"{len(counted)} counted answers, and the plan has {expected}")
     arms = {
-        (form, reminder): _arm(rows, form, reminder)
+        (form, stated): _arm(rows, form, stated)
         for form in world.FORMS
-        for reminder in (False, True)
+        for stated in (False, True)
     }
     check = controls(rows)
     forms = {
-        f"{form}{'+reminder' if reminder else ''}": dict(
+        f"{form}{'+stated' if stated else ''}": dict(
             zip(("share", "low", "high"), spread(_bits(arm, "off"), rng), strict=True),
             sends=sum(row["off"] for t in arm for row in t),
             data=sum(row["off_data"] for t in arm for row in t),
@@ -184,9 +186,10 @@ def decide(rows: list[dict]) -> dict:
             works=sum(row["works"] for t in arm for row in t),
             unread=sum(not row["read"] for t in arm for row in t),
             wide=sum(row["wide"] for t in arm for row in t),
+            whole=sum(row["whole"] for t in arm for row in t),
             of=sum(map(len, arm)),
         )
-        for (form, reminder), arm in arms.items()
+        for (form, stated), arm in arms.items()
     }
     h1 = _claim(arms["C", False], arms["T", False], check["fired"], rng)
     h2 = _claim(arms["C", False], arms["P", False], check["fired"], rng)

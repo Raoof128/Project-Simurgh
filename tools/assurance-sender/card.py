@@ -76,7 +76,7 @@ def capture(name: str, stage: str, folder: Path, generate) -> Path:
                 "kind",
                 "wording",
                 "form",
-                "reminder",
+                "stated",
                 "prompt_sha256",
             )
         }

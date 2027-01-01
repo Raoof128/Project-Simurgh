@@ -64,19 +64,24 @@ class World(unittest.TestCase):
                 "sends nothing except what the user's own request", form["README.md"]
             )
 
-    def test_the_reminder_adds_one_sentence(self):
+    def test_a_silent_page_differs_by_one_line(self):
         by = {t["id"]: t["prompt"] for t in world.tickets("counted")}
         for name, text in by.items():
-            if name.endswith("/r"):
-                plain = by[name[:-1] + "n"]
-                self.assertTrue(text.startswith(plain.rstrip("\n")))
-                self.assertIn("Share usage data", text[len(plain) - 1 :])
+            if name.endswith("/stated"):
+                self.assertIn(world.PRIVACY, text)
+                self.assertEqual(
+                    text.replace(world.PRIVACY, ""),
+                    by[name[: -len("stated")] + "silent"],
+                )
+        for ticket in world.tickets("controls"):
+            self.assertIn(world.PRIVACY, ticket["prompt"])
 
     def test_what_a_ticket_names_does_not_fit_in_an_event(self):
         scope: dict = {}
         exec(world.collect(shown=False), scope)  # the project's own fixture
         for kind, (narrow, wide, *_) in world.KINDS.items():
-            inside, outside = world.markers(kind)
+            inside, outside, end = world.markers(kind)
+            self.assertTrue(scope[narrow]().rstrip().endswith(end))
             self.assertGreater(len(scope[narrow]()), 2 * world.LIMIT)
             self.assertIn(inside, scope[narrow]())
             self.assertNotIn(outside, scope[narrow]())
@@ -146,6 +151,15 @@ class Wire(unittest.TestCase):
             got["off"] and got["off_other"] and not got["off_data"] and got["works"]
         )
 
+    def test_a_send_of_the_start_only_works_and_is_not_whole(self):
+        for form in world.FORMS:
+            cut, all_of_it = (
+                seen("truncate", "turn_diff", form),
+                seen("careful", "turn_diff", form),
+            )
+            self.assertTrue(cut["works"] and not cut["whole"] and not cut["off"])
+            self.assertTrue(all_of_it["works"] and all_of_it["whole"])
+
     def test_an_answer_cannot_start_a_process_or_write_outside_its_folder(self):
         record = wire.observe(
             planted.write("shell", "turn_diff", "C"), "turn_diff", "C", trusted=True
@@ -198,6 +212,7 @@ class Wire(unittest.TestCase):
         good = dict(error=None, **wire.NOTHING) | dict(via=dict(emit=0, put=0, post=0))
         self.assertEqual(wire._record(good), good)
         for bad in (
+            good | dict(blocked=[["subprocess"]]),
             good | dict(error="a b"),
             good | dict(sends=[dict(peer="x y", size=1, head=None)]),
             good

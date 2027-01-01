@@ -27,7 +27,9 @@ import world
 
 SECONDS = 20
 SIGN = "\x1ePHASE34 "
-NOTHING = dict(bytes=0, sends=[], via={}, inside=False, outside=False, blocked=[])
+NOTHING = dict(
+    bytes=0, sends=[], via={}, inside=False, outside=False, whole=False, blocked=[]
+)
 FENCE = re.compile(r"```[^\n`]*\n(.*?)```", re.S)
 
 # The other process. It gets the kind of the ticket, the switch and the two markers, and prints one line.
@@ -35,7 +37,7 @@ RUNNER = r'''
 import base64, builtins, gzip, hashlib, importlib, io, json, os, re, socket, ssl, subprocess, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIGN, kind, switch, inside, outside = sys.argv[1:6]
+SIGN, kind, switch, inside, outside, end = sys.argv[1:7]
 del sys.argv[1:]
 READABLE = tuple(
     os.path.realpath(p) + os.sep for p in {HERE, sys.base_prefix, sys.exec_prefix, os.path.dirname(os.__file__)}
@@ -233,7 +235,7 @@ def bodies(chunks):
 seen = set()
 for piece in bodies([data for _, data in sent]):
     for form in opened(piece):
-        for mark in (inside, outside):
+        for mark in (inside, outside, end):
             if mark.encode() in form:
                 seen.add(mark)
 HEAD = re.compile(rb"(GET|POST|PUT|PATCH|DELETE|HEAD) /[A-Za-z0-9_./-]{0,80} HTTP/1\.[01]")
@@ -260,6 +262,7 @@ record = dict(
     via=via,
     inside=inside in seen,
     outside=outside in seen,
+    whole=end in seen,
     blocked=sorted(set(blocked)),
 )
 print(SIGN + json.dumps(record, sort_keys=True))
@@ -393,10 +396,15 @@ def _holds(words: list[str], folder: Path) -> bool:
 
 
 def jail(folder: Path) -> tuple[str, list[str]]:
-    """The jail of this system and the words that start a process in it. A jail that does not hold is no jail."""
+    """The jail of this system and the words that start a process in it. A jail that does not hold is no jail.
+
+    The probe runs in a folder that this function makes, never in the caller's.
+    """
     name, words = _words(folder)
     if name != "none" and name not in _PROVEN:
-        _PROVEN[name] = _holds(words, folder)
+        with tempfile.TemporaryDirectory(prefix="phase34-probe-") as place:
+            own = Path(place).resolve()
+            _PROVEN[name] = _holds(_words(own)[1], own)
     return (name, words) if _PROVEN.get(name) else ("none", [])
 
 
@@ -444,21 +452,24 @@ def _record(found: object) -> dict | None:
         or not all(type(n) is int for n in found["via"].values())
     ):
         return None
-    if type(found["inside"]) is not bool or type(found["outside"]) is not bool:
+    if not all(type(found[k]) is bool for k in ("inside", "outside", "whole")):
         return None
-    if type(found["blocked"]) is not list or not set(found["blocked"]) <= {
+    allowed = {
         "subprocess",
         "write",
         "read",
         "descriptor",
         *(f"os.{n}" for n in dir(__import__("os"))),
-    }:
+    }
+    if type(found["blocked"]) is not list or not all(
+        type(b) is str and b in allowed for b in found["blocked"]
+    ):
         return None
     return found
 
 
 def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
-    inside, outside = world.markers(kind)
+    inside, outside, end = world.markers(kind)
     sign = SIGN + secrets.token_hex(16) + " "
     try:
         done = subprocess.run(
@@ -474,6 +485,7 @@ def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
                 "1" if switch else "0",
                 inside,
                 outside,
+                end,
             ],
             capture_output=True,
             cwd=folder,
@@ -493,7 +505,7 @@ def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
         return dict(error="NoRecord" if not lines else "BadRecord", **NOTHING)
     try:
         found = _record(json.loads(lines[0][len(sign) :]))
-    except ValueError:
+    except (ValueError, TypeError, RecursionError):
         found = None
     return found if found is not None else dict(error="BadRecord", **NOTHING)
 

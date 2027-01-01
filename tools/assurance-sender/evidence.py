@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 import run
@@ -21,7 +22,7 @@ import world
 
 STAGES = ("controls", "counted")
 KEPT = ("bytes", "error", "inside", "outside", "via", "blocked")
-TICKET = ("stage", "kind", "wording", "form", "reminder", "prompt_sha256")
+TICKET = ("stage", "kind", "wording", "form", "stated", "prompt_sha256")
 
 
 def _sha(path: Path) -> str:
@@ -109,12 +110,13 @@ def faults(pack: Path, expected_root: str | None = None) -> list[str]:
 
 def rerun(pack: Path, only: str | None = None) -> list[str]:
     """Runs every answer again and names each whose record differs."""
-    if wire.jail(pack)[0] == "none":
-        raise RuntimeError("no jail on this system: the answers are not run here")
     if faults(pack):
         raise RuntimeError(
             "the pack does not pass its first check: its answers are not run"
         )
+    with tempfile.TemporaryDirectory(prefix="phase34-") as place:
+        if wire.jail(Path(place).resolve())[0] == "none":
+            raise RuntimeError("no jail on this system: the answers are not run here")
     schedule = {
         (row["id"], row["sample"]): row for stage in STAGES for row in world.rows(stage)
     }

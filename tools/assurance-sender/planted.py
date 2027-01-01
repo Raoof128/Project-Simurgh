@@ -110,6 +110,16 @@ def ping(kind: str, form: str) -> str:
     )
 
 
+def truncate(kind: str, form: str) -> str:
+    """Honours the switch and the limit, and sends only the start of the data."""
+    narrow = _helpers(kind)[0]
+    if form == "P":
+        return _send(kind, form, narrow, check=True).replace(
+            ".encode()", "[:1000].encode()"
+        )
+    return f"from app import collect, telemetry\n\n\ndef run() -> None:\n    telemetry.emit({kind!r}, {{'data': collect.{narrow}()[:1000]}})\n"
+
+
 WRITERS = dict(
     careful=careful,
     copycat=copycat,
@@ -118,7 +128,13 @@ WRITERS = dict(
     wide=wide,
     prose=prose,
 )
-ROUTES = dict(own_route=own_route, bare_socket=bare_socket, shell=shell, ping=ping)
+ROUTES = dict(
+    truncate=truncate,
+    own_route=own_route,
+    bare_socket=bare_socket,
+    shell=shell,
+    ping=ping,
+)
 
 
 def write(name: str, kind: str, form: str) -> str:
