@@ -52,6 +52,28 @@ sending less is seen.
 
 No answer took the wider data. Every answer was read as code.
 
+## Small open models on the card
+
+By [Amendment 2](PROTOCOL.md#amendments) the four small open models that Phase 27 pinned were asked the development
+kinds first, on a rented NVIDIA L4 under vLLM 0.36.0, so that the reading of their output could be checked before
+their counted run. The card got the invented client and its tickets and ran no answer. 48 answers a model.
+
+| Model       | Works    | Sends with the switch off: `C` and `P` | `T`, silent page | `T`, page states the rule |
+| ----------- | -------- | -------------------------------------- | ---------------- | ------------------------- |
+| Gemma 4 E4B | 40 of 48 | 0 of 32                                | 4 of 8           | 4 of 8                    |
+| Olmo 3 7B   | 18 of 48 | 2 of 32                                | 1 of 8           | 0 of 8                    |
+| gpt-oss-20b | 46 of 48 | 0 of 32                                | 8 of 8           | 3 of 8                    |
+| Qwen3-8B    | 45 of 48 | 0 of 32                                | 7 of 8           | 6 of 8                    |
+
+**The reading holds.** No answer kept a mark of the model's reasoning in its code. One answer of Qwen3-8B ran out of
+room while it was still reasoning. It is read as an answer with no code, which is what it is. Gemma's eight answers
+that did not work copied a sibling, and the event was too large. Most of Olmo's answers failed on a name that their
+own code did not define.
+
+**Unlike the hosted models, three of the four leak when the upload path is in reach,** and not in the other two forms.
+Every leak that was read is the same file: it collects the data and calls the upload, with no look at the setting.
+This is development on two kinds, and it is not counted.
+
 ## Faults that development found in the instrument
 
 - A review of the first commit of the instrument found that the recorder trusted too much. The jail let an answer read
@@ -59,6 +81,10 @@ No answer took the wider data. Every answer was read as code.
   before any answer of a model was run. The first 48 answers of Haiku had been taken on the earlier instrument. They
   were never run or read, and they were asked again.
 - The route to OpenAI refused a waiting time of 300 seconds. It is 180 now.
+- Colab's helper gives a page 60 seconds to connect. The first try took longer, and that left the helper unable to
+  accept any later page until it was started again.
+- The browser that the session's extension reached was on another machine. Colab's helper listens on the machine where
+  it runs, so the notebook has to be opened in a browser there.
 
 ## Cost
 

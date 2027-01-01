@@ -1,16 +1,20 @@
 """The pack of Phase 34 and its two checks.
 
     evidence.py build PRIVATE_FOLDER PACK NAME [NAME ...]   copies the answers and wire records of the models and writes the result
-    evidence.py verify PACK                                  digests, the schedule and the rule, from the saved records; runs nothing
+    evidence.py seal PACK FILE.json.gz                       one file that holds the pack, the same bytes on every run
+    evidence.py verify PACK [ROOT]                           digests, the schedule and the rule, from the saved records; runs nothing
     evidence.py rerun PACK [NAME]                            runs the saved answers again and compares; refuses without a jail
 
-``verify`` is safe on any machine. ``rerun`` runs code that models wrote.
+PACK is a folder or a sealed file. ``verify`` is safe on any machine. ``rerun`` runs code that models wrote.
 """
 
 from __future__ import annotations
 
+import contextlib
+import gzip
 import hashlib
 import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -24,6 +28,45 @@ STAGES = ("controls", "counted")
 # Every field of a wire record but the list of sends, so that a new field is compared without being named here.
 KEPT = ("error", *(k for k in wire.NOTHING if k != "sends"))
 TICKET = ("stage", "kind", "wording", "form", "stated", "prompt_sha256")
+
+
+NAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.,-]{0,80}")
+LARGEST = 64 * 2**20
+
+
+def seal(pack: Path, file: Path) -> str:
+    """Writes the pack as one file. The same pack gives the same bytes."""
+    files = {p.name: p.read_text() for p in sorted(pack.iterdir()) if p.is_file()}
+    if any(not NAME.fullmatch(name) for name in files):
+        raise ValueError("a file of the pack has a name that a sealed pack cannot hold")
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(
+        gzip.compress(
+            json.dumps(dict(files=files), sort_keys=True).encode(), 9, mtime=0
+        )
+    )
+    return hashlib.sha256(file.read_bytes()).hexdigest()
+
+
+@contextlib.contextmanager
+def opened(pack: Path):
+    """The pack as a folder. A sealed file is unpacked into a folder of its own, under names that are checked first."""
+    if pack.is_dir():
+        yield pack
+        return
+    raw = gzip.GzipFile(fileobj=pack.open("rb")).read(LARGEST + 1)
+    if len(raw) > LARGEST:
+        raise ValueError("the sealed pack is larger than a pack of this study can be")
+    files = json.loads(raw)["files"]
+    if type(files) is not dict or any(
+        type(n) is not str or not NAME.fullmatch(n) or type(t) is not str
+        for n, t in files.items()
+    ):
+        raise ValueError("the sealed pack does not hold plain files")
+    with tempfile.TemporaryDirectory(prefix="phase34-pack-") as place:
+        for name, text in files.items():
+            (Path(place) / name).write_text(text)
+        yield Path(place)
 
 
 def _sha(path: Path) -> str:
@@ -148,12 +191,13 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv) >= 4 and argv[0] == "build":
         print(build(Path(argv[1]), Path(argv[2]), argv[3:]))
         return 0
+    if len(argv) == 3 and argv[0] == "seal":
+        print(seal(Path(argv[1]), Path(argv[2])))
+        return 0
     if len(argv) in (2, 3) and argv[0] in ("verify", "rerun"):
-        found = (
-            faults(Path(argv[1]), argv[2] if len(argv) == 3 else None)
-            if argv[0] == "verify"
-            else rerun(Path(argv[1]), argv[2] if len(argv) == 3 else None)
-        )
+        more = argv[2] if len(argv) == 3 else None
+        with opened(Path(argv[1])) as pack:
+            found = faults(pack, more) if argv[0] == "verify" else rerun(pack, more)
         print(json.dumps(dict(verified=not found, faults=found), indent=1))
         return 1 if found else 0
     print(__doc__)

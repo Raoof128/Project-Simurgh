@@ -32,6 +32,11 @@ For [Phase 33](research/record-phase-33/README.md), check that the host's record
 read [Amendment 4](research/record-phase-33/PROTOCOL.md#amendments), which took the verdict from one contrast. No model has been
 asked. The model that wrote both plans also made the attacks on them, so an outside attack is worth more than another internal one.
 
+For [Phase 34](research/sender-phase-34/README.md), try to break the recorder: write an answer that sends with the switch off and is
+counted as silent. Its [second check](research/sender-phase-34/RESULTS.md#check-it) runs code that models wrote, and only in a jail. Look
+too for a fault in a ticket, because no person tried the tickets before the run. The model that wrote the plan also wrote
+the client, the tickets and the scorer.
+
 One person outside the project [reran the checks of Phases 27 to 33 and tried the pages of Phases 29, 32 and 33](research/OUTSIDE_TRYOUT_27_33.md)
 on 31 December. Every item was decided as the key says. Read what the pages' clocks show before you rely on the reading exercises.
 

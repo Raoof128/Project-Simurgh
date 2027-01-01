@@ -1,5 +1,9 @@
 ## Change Log
 
+## 2027-01-01 | Phase 34: new code that sends data, and the off switch
+
+**Raouf:** A new [study](docs/research/sender-phase-34/README.md) asks a model to add one feature that sends data to a small client with an off switch, and records what the new code sends when the switch is off. It was planned, attacked, built, developed and run on 1 January 2027, on six hosted models and four small open ones. Five hosted models never sent with the switch off, and GPT-6.1 Terra did in 2 of 32 answers where an unchecked upload path was in reach. gpt-oss-20b, Qwen3-8B and Gemma 4 E4B did in 31, 28 and 26 of 32. Olmo 3 7B failed a control. The [results](docs/research/sender-phase-34/RESULTS.md) give the counts, the forecast and the limits, and the [pack](docs/research/sender-phase-34/v1/evidence.json.gz) holds every answer. No person tried the tickets before the run, and nobody outside has rerun it. It cost 4.22 USD on Anthropic and 1.32 USD on OpenAI.
+
 ## 2027-01-01 | Fourteenth gap hunt: a harness that sends local changes by itself
 
 **Raouf:** A [hunt](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) reads the public report of 31 December 2026 on a coding agent's desktop app that sent raw Git diffs with the analytics setting off, the maker's answer, the audit of November, three makers' documents and this year's papers. It finds four gaps for Simurgh, G91 to G94: the harness as an actor that no list names, a setting that each feature must honour by itself, scope by working tree and not by task, and a remedy that deletes the evidence. Nothing was run and nothing is approved. All 33 quotations are checked against the saved text.

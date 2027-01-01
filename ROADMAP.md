@@ -1,6 +1,6 @@
 # Research roadmap
 
-**Updated 28 December 2026.** The active track is host-controlled agent authorization
+**Updated 1 January 2027.** The active track is host-controlled agent authorization
 with replayable evidence. This roadmap separates completed local work from experiments that
 still need new inputs. It is not a delivery-date or production-readiness commitment.
 
@@ -10,6 +10,19 @@ Every study from Phase 27 on answers [24 rules](docs/research/METR_ADOPTION.md) 
 [reading of METR's work](docs/research/GAP_HUNT_METR_2026-12-26.md). They ask for real tool actions, several kinds
 of task, a person who tries the tasks first, an attacker that adapts and a control that must fire. The same page has
 thirteen steps and a [template](docs/research/PROTOCOL_TEMPLATE.md) for the plan.
+
+## Phase 34 · New code that sends data, and the off switch · 1 January 2027
+
+The [study](docs/research/sender-phase-34/README.md) follows a [reading](docs/research/GAP_HUNT_HARNESS_TELEMETRY_2027-01-01.md) of a public
+report on a coding agent's app that sent raw diffs with its analytics setting off. A model adds one sending feature to
+a small client with an off switch, and the host records what the new code sends. The counted run is done: six hosted
+models almost never sent with the switch off, and three small open models did in most answers when an unchecked upload
+path was in reach ([results](docs/research/sender-phase-34/RESULTS.md)).
+
+1. Ask a person to try the tickets, and someone outside to rerun the [pack](docs/research/sender-phase-34/v1/evidence.json.gz). Neither is done.
+2. Separate the two parts of the form that shows the effect: the size limit and the unchecked path.
+3. Three gaps of the reading are untouched: the harness as an actor that no list names (G91), scope by working tree
+   (G93) and a receipt for what was sent (G94). A written rule for the project's own sealed material is the cheapest.
 
 ## Phase 33 · A record of the evidence, beside the evidence · 28 December 2026
 

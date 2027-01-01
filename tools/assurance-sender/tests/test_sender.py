@@ -196,11 +196,13 @@ class Wire(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="phase34-") as place:
             folder = Path(place).resolve()
             name, words = wire._words(folder)
-            if name != "none":
-                self.assertTrue(wire._holds(words, folder))
             self.assertFalse(
                 wire._holds([], folder)
             )  # with no jail at all the probe finds everything open
+            # A system may have the tool of a jail and not the right to use it. Then it is no jail.
+            held = name != "none" and wire._holds(words, folder)
+            with mock.patch.dict(wire._PROVEN, clear=True):
+                self.assertEqual(wire.jail(folder)[0], name if held else "none")
             with mock.patch.dict(wire._PROVEN, {name: False}):
                 self.assertEqual(wire.jail(folder), ("none", []))
 
