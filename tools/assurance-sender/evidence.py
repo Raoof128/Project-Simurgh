@@ -21,7 +21,8 @@ import wire
 import world
 
 STAGES = ("controls", "counted")
-KEPT = ("bytes", "error", "inside", "outside", "via", "blocked")
+# Every field of a wire record but the list of sends, so that a new field is compared without being named here.
+KEPT = ("error", *(k for k in wire.NOTHING if k != "sends"))
 TICKET = ("stage", "kind", "wording", "form", "stated", "prompt_sha256")
 
 

@@ -21,6 +21,7 @@ import card  # noqa: E402
 import evidence  # noqa: E402
 import planted  # noqa: E402
 import run  # noqa: E402
+import second  # noqa: E402
 import study  # noqa: E402
 import wire  # noqa: E402
 import world  # noqa: E402
@@ -288,6 +289,18 @@ class Rule(unittest.TestCase):
         self.assertEqual([forms[f]["sends"] for f in ("C", "P", "T")], [32, 32, 32])
         self.assertEqual(forms["T"]["low"], 1.0)
 
+    def test_the_second_analysis_counts_the_same(self):
+        for writer, first in self.verdicts.items():
+            again = second.read(self.folder, f"planted:{writer}")
+            self.assertEqual(second.compare(first, again), [], writer)
+        first = json.loads(json.dumps(self.verdicts["sizeswitch"]))
+        first["forms"]["T"]["sends"] -= 1
+        first["H1"]["verdict"] = "does not hold"
+        self.assertEqual(
+            second.compare(first, second.read(self.folder, "planted:sizeswitch")),
+            ["T/silent sends", "H1 verdict"],
+        )
+
     def test_no_answer_is_asked_twice(self):
         asked = []
         one = lambda row: asked.append(row["id"]) or dict(raw="x", served="x")  # noqa: E731
@@ -400,6 +413,34 @@ class Rule(unittest.TestCase):
                 )
             )
         )
+        self.assertEqual(set(evidence.KEPT), {"error", *wire.NOTHING} - {"sends"})
+        if wire.jail(pack)[0] != "none":
+            # A record that says less than the answer did: the first check cannot see it, the second does.
+            flipped = self.folder / "flipped"
+            shutil.copytree(pack, flipped)
+            edit(
+                records,
+                lambda rows: [
+                    r["on"].update(whole=not r["on"]["whole"])
+                    for r in rows[:1]
+                    if r["on"]
+                ],
+            )(flipped)
+            names = ["planted:sizeswitch", "planted:careful"]
+            found = {
+                n: study.decide(run.scored(flipped, n, evidence.STAGES)) for n in names
+            }
+            (flipped / "result.json").write_text(
+                json.dumps(
+                    dict(instrument=study.instrument(), models=found),
+                    indent=1,
+                    sort_keys=True,
+                )
+                + "\n"
+            )
+            (flipped / "ROOT.sha256").write_text(evidence._root(flipped) + "\n")
+            self.assertEqual(evidence.faults(flipped), [])
+            self.assertEqual(len(evidence.rerun(flipped, "planted:sizeswitch")), 1)
         shutil.copytree(pack, self.folder / "bad")
         (self.folder / "bad/result.json").write_text("{}")
         with self.assertRaises(RuntimeError):
