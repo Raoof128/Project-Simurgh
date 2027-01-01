@@ -1,6 +1,6 @@
 # Phase 36 · What do two open-source coding harnesses send with their switches off?
 
-**Plan of 1 January 2027. No counted results.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [The method and its limits](../quiet-phase-35/README.md)
+**Plan and development, 1 January 2027. No counted results are published.** · [Protocol](PROTOCOL.md) · [Attack on the plan](GAUNTLET.md) · [Development](DEVELOPMENT.md) · [The method and its limits](../quiet-phase-35/README.md)
 
 [Phase 35](../quiet-phase-35/README.md) tested scripted harnesses. This phase runs the same test on two real ones, as
 installed on the owner's machine: Codex CLI 0.180.0 and Gemini CLI 0.74.0, both under the Apache License 2.0. Each is

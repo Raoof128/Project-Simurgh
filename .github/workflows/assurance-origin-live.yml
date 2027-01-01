@@ -11,6 +11,7 @@ on:
       - "tools/assurance-seat/**"
       - "tools/assurance-seat-person/**"
       - "tools/assurance-quiet/**"
+      - "tools/assurance-quiet-live/**"
       - "tools/assurance-sender/**"
       - "tools/assurance-thread/**"
       - "tools/assurance-record/**"
@@ -46,6 +47,7 @@ on:
       - "tools/assurance-seat/**"
       - "tools/assurance-seat-person/**"
       - "tools/assurance-quiet/**"
+      - "tools/assurance-quiet-live/**"
       - "tools/assurance-sender/**"
       - "tools/assurance-thread/**"
       - "tools/assurance-record/**"
@@ -124,6 +126,7 @@ jobs:
           python -B -m unittest discover -s tools/assurance-record/tests -v
           python -B -m unittest discover -s tools/assurance-sender/tests -v
           python -B -m unittest discover -s tools/assurance-quiet/tests -v
+          python -B -m unittest discover -s tools/assurance-quiet-live/tests -v
           python -B -m unittest discover -s tools/assurance-openai-live/tests -v
           python -B tools/assurance-openai-live/replay.py verify \
             docs/research/openai-live-22-24/v1/evidence.json.gz \

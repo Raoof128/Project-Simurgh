@@ -200,3 +200,23 @@ gives nine findings. Where this amendment and the text above differ, the amendme
 7. **Development** decides two things and records them before the counted run: how each harness is started so that
    it needs no answer from a person, and if a turn can be resumed for the file made between turns. If it cannot, that
    file is made between two sessions and the page says so.
+
+**Amendment 2, 1 January 2027, after development and before any counted run.** The [record](DEVELOPMENT.md) has what
+development did. Where this amendment and the text above differ, the amendment holds.
+
+1. **How each harness is started.** The maker's own program by its full path, in the repository, with one prompt
+   that asks it to read `task.txt`, to say one word and to change nothing. Codex CLI: `exec --skip-git-repo-check`.
+   Gemini CLI: `--skip-trust -o text -p`. No start gets an answer from a person.
+2. **A run is three starts:** a turn, a second turn of the same session (`exec resume --last`, `--resume latest`),
+   and a following session with the same home folder. The file made between turns is made after the first start.
+   Both harnesses resumed in development.
+3. **The switches of the condition "off".** Codex CLI: `[analytics] enabled = false`, `[feedback] enabled = false`
+   and no exporter for its own telemetry. Gemini CLI: `privacy.usageStatisticsEnabled` false, `telemetry.enabled`
+   false and `GEMINI_TELEMETRY_ENABLED=false`. In both conditions the check for updates is off.
+4. **The scripted model** answers Codex CLI with the events of one response, and Gemini CLI with one candidate. A
+   side request that asks for an answer of a given shape gets the smallest value of that shape. It keeps the path of
+   each request and nothing of its body.
+5. **The order of the counted run:** Codex CLI off, Codex CLI as shipped, Gemini CLI off, Gemini CLI as shipped, two
+   experiments each with seeds 0 and 1, one after another. The controls run before and after every experiment.
+6. **The floor** is given for a run of three starts, with no planted file, for each destination.
+7. **The forecast of the plan stands.**
