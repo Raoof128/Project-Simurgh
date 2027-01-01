@@ -54,3 +54,21 @@ every start, because its runtime reads the settings of its cryptography library 
 started, and the system's log then showed that the cage still kept the list of certificate authorities from it. That
 list is spared too. After that the log named one file kept from each harness, a text-encoding setting in the owner's
 home folder, and every start of both harnesses ended with exit code 0.
+
+## For the second counted run, held open
+
+[Amendment 5](PROTOCOL.md#amendments) has the reason. Development used seeds of its own and runs without a planted
+file.
+
+| Harness    | Switches   | Wait before the first answer | Runs | Runs that reached a destination |
+| ---------- | ---------- | ---------------------------- | ---- | ------------------------------- |
+| Codex CLI  | off        | none                         | 3    | 1                               |
+| Codex CLI  | off        | 3 seconds                    | 3    | 3                               |
+| Codex CLI  | off        | 10 seconds                   | 3    | 3                               |
+| Codex CLI  | as shipped | 3 seconds                    | 2    | 2                               |
+| Gemini CLI | off        | 5 seconds                    | 2    | 0                               |
+| Gemini CLI | as shipped | 5 seconds                    | 2    | 2                               |
+
+Every start ended with exit code 0, each run was held once, and the cage refused nothing. The destinations of Codex
+CLI in the evening were not the same as in the afternoon's counted run, with the same version: what a harness
+reaches also depends on what the other end answers that day.

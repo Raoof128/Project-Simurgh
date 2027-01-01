@@ -36,7 +36,8 @@ decided on 1 January 2027 to publish. No class of file leaked, so nothing had to
 - **The forecast came true:** H1 holds for both harnesses.
 - **One thing the study cannot tell.** Three destinations of Codex CLI appear in every run as shipped and in 2 of 96
   runs with the switches off. Either the switches turn those connections off, or a harness that ends sooner ends
-  before it makes them. A start with the switches off was faster. Holding a harness open would separate the two.
+  before it makes them. A start with the switches off was faster. A [second run](RESULTS_HELD.md) held each harness
+  open and separated the two: the harness ended early.
 
 ## Codex CLI 0.180.0
 

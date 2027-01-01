@@ -76,8 +76,13 @@ def rows(files: dict[str, str]) -> list[dict]:
     return [json.loads(files[name]) for name in sorted(files)]
 
 
-def faults(file: Path, expected_root: str | None = None) -> list[str]:
-    """What is wrong with a pack. An empty list means nothing is."""
+def faults(
+    file: Path,
+    expected_root: str | None = None,
+    published: dict[str, str] | None = PUBLISHED,
+) -> list[str]:
+    """What is wrong with a pack. An empty list means nothing is. ``published`` holds digests that were given before
+    the files were public; a later run of the same study has none."""
     try:
         files, stored = opened(file)
     except (OSError, ValueError, EOFError) as exc:
@@ -88,7 +93,7 @@ def faults(file: Path, expected_root: str | None = None) -> list[str]:
         out.append("the root in the pack is not the root of its files")
     if expected_root is not None and expected_root != root:
         out.append("the root is not the expected one")
-    for name, start in PUBLISHED.items():
+    for name, start in (published or {}).items():
         if hashlib.sha256(files[name].encode()).hexdigest() != start:
             out.append(f"{name} is not the file whose digest was given on 1 January")
     try:

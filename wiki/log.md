@@ -1,5 +1,9 @@
 # Log
 
+## [2027-01-01] Phase 36, a second run held open
+
+A [second run](../docs/research/quiet-live-phase-36/RESULTS_HELD.md) of Phase 36 holds each harness open for 5 seconds. With its switches off Codex CLI then reached a destination in 96 of 96 runs, where the first run saw 2 of 96: the harness had ended early. The switches turn off the one destination that takes most of the bytes. Gemini CLI with its switches off reached nothing. No planted file left either harness. A signed-in run is approved and not run, because it needs the owner to sign in a copy kept for the study.
+
 ## [2027-01-01] Phase 36 results published, dashboard dependencies updated
 
 The owner decided to publish what each harness of [Phase 36](../docs/research/quiet-live-phase-36/RESULTS.md) sent. No planted file left Codex CLI or Gemini CLI, with the switches off or as shipped. Neither was signed in, and the task was one short answer. The eight files are in a pack that is checked against the digests given while they were private. Three flagged dependencies of the dashboard have new versions, and `npm audit` finds none.

@@ -19,9 +19,17 @@ through a proxy that counts. The counted run has eight experiments and 384 runs,
 times. No planted file left either harness, with the switches off or as shipped
 ([results](docs/research/quiet-live-phase-36/RESULTS.md)). The owner decided on 1 January to publish what each harness sent.
 
-1. Not done: a signed-in harness, a desktop app, and a session that is held open. Each needs the owner's approval
-   and a reading of the maker's terms.
-2. Nobody outside has rerun it or checked the [pack](docs/research/quiet-live-phase-36/v1/evidence.json.gz).
+A [second run](docs/research/quiet-live-phase-36/RESULTS_HELD.md) held each harness open for 5 seconds. With its switches off Codex CLI
+then reached a destination in 96 of 96 runs, where the first run saw 2 of 96: the harness had ended early. Again no
+planted file left either harness.
+
+1. Approved by the owner on 1 January and not run: a signed-in harness and a desktop app. A signed-in run needs the
+   owner to sign in a copy of the harness that is kept for the study, which nobody else can do. The terms of both
+   makers name conduct that can end an account, so the owner decides on the size of such a run with those lines in
+   view. A desktop app cannot be driven by this method, and needs the owner at the keyboard.
+2. Not done: a working session. The second run holds a harness open for 5 seconds with one short answer.
+3. Nobody outside has rerun it or checked the [packs](docs/research/quiet-live-phase-36/v1/evidence.json.gz). A replay is prepared for three
+   readers.
 
 ## Phase 35 · A test of what a harness sends, from outside · 1 January 2027
 

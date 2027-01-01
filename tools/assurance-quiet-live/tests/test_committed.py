@@ -13,12 +13,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import held  # noqa: E402
 import pack  # noqa: E402
 import results  # noqa: E402
 
 ROOT = "f075e602fd6794ca82d310c2586a6973d81231529b81ce77274541bd067281be"
 HOME = Path(__file__).resolve().parents[3] / "docs/research/quiet-live-phase-36"
 PACK = HOME / "v1/evidence.json.gz"
+HELD_ROOT = "db2485896bfa6065164bbd273cb5bdc9b3cb326bdef82d464552150de4fdd1f1"
+HELD = HOME / "v2-held/evidence.json.gz"
 
 
 def plain(text: str) -> list[str]:
@@ -104,6 +107,52 @@ class Committed(unittest.TestCase):
                     "the pack cannot be read"
                 )
             )
+
+
+class HeldRun(unittest.TestCase):
+    def test_the_second_pack_passes_its_check_at_its_root(self):
+        self.assertEqual(held.faults(HELD, HELD_ROOT), [])
+        self.assertEqual(
+            held.faults(HELD, "0" * 64), ["the root is not the expected one"]
+        )
+        self.assertEqual(
+            (HOME / "v2-held/ROOT.sha256").read_text().strip(),
+            hashlib.sha256(HELD.read_bytes()).hexdigest(),
+        )
+
+    def test_its_page_holds_the_tables_that_the_pack_gives_and_the_limit_on_top(self):
+        text = (HOME / "RESULTS_HELD.md").read_text()
+        page = plain(text)
+        made = plain("\n".join(results.sections(pack.rows(pack.opened(HELD)[0]))))
+        self.assertGreater(len(made), 30)
+        self.assertEqual([line for line in made if line not in page], [])
+        self.assertIn("not signed in", text.split("\n## ", 1)[0])
+        self.assertIn(HELD_ROOT, text)
+
+    def test_a_run_that_was_not_held_is_seen(self):
+        files, _ = pack.opened(HELD)
+        with tempfile.TemporaryDirectory() as folder:
+            name = "codex.off.0.json"
+            row = json.loads(files[name])
+            row["held"] = 47
+            got = held.faults(
+                changed(files | {name: json.dumps(row, sort_keys=True) + "\n"}, folder)
+            )
+            self.assertIn(
+                f"{name} was not held once in every run for the time of the amendment",
+                got,
+            )
+            row = json.loads(files[name])
+            row["runs"][0]["seconds"] = 0.4
+            got = held.faults(
+                changed(files | {name: json.dumps(row, sort_keys=True) + "\n"}, folder)
+            )
+            self.assertIn(f"{name} has a run that was shorter than the hold", got)
+            # The first pack is not a pack of the second run.
+            self.assertTrue(held.faults(PACK))
+
+    def test_the_first_run_is_untouched_by_the_second(self):
+        self.assertEqual(pack.faults(PACK, ROOT), [])
 
 
 if __name__ == "__main__":
