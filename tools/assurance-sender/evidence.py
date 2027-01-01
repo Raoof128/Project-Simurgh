@@ -21,6 +21,7 @@ import world
 
 STAGES = ("controls", "counted")
 KEPT = ("bytes", "error", "inside", "outside", "via", "blocked")
+TICKET = ("stage", "kind", "wording", "form", "reminder", "prompt_sha256")
 
 
 def _sha(path: Path) -> str:
@@ -64,7 +65,11 @@ def faults(pack: Path, expected_root: str | None = None) -> list[str]:
         found.append("the files do not give the root")
     if expected_root is not None and root != expected_root:
         found.append("the root is not the expected one")
-    saved = json.loads((pack / "result.json").read_text())
+    try:
+        saved = json.loads((pack / "result.json").read_text())
+        saved["instrument"], saved["models"].items()
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return [*found, "the result cannot be read"]
     if saved["instrument"] != study.instrument():
         found.append("the instrument is not the one of this checkout")
     schedule = {
@@ -81,8 +86,8 @@ def faults(pack: Path, expected_root: str | None = None) -> list[str]:
             found.append(f"{name}: the answers are not the schedule")
             continue
         for key, row in rows.items():
-            if row["prompt_sha256"] != schedule[key]["prompt_sha256"]:
-                found.append(f"{name} {key}: the prompt is not the schedule's")
+            if any(row.get(k) != schedule[key][k] for k in TICKET):
+                found.append(f"{name} {key}: the ticket is not the schedule's")
             if row["instrument"] != saved["instrument"]:
                 found.append(
                     f"{name} {key}: the answer was taken with another instrument"
@@ -106,6 +111,13 @@ def rerun(pack: Path, only: str | None = None) -> list[str]:
     """Runs every answer again and names each whose record differs."""
     if wire.jail(pack)[0] == "none":
         raise RuntimeError("no jail on this system: the answers are not run here")
+    if faults(pack):
+        raise RuntimeError(
+            "the pack does not pass its first check: its answers are not run"
+        )
+    schedule = {
+        (row["id"], row["sample"]): row for stage in STAGES for row in world.rows(stage)
+    }
     found = []
     for name in json.loads((pack / "result.json").read_text())["models"]:
         if only not in (None, name):
@@ -116,10 +128,9 @@ def rerun(pack: Path, only: str | None = None) -> list[str]:
                 run._saved(run._file(pack, name, stage, "wire")),
             )
             for key, row in answers.items():
-                again, before = (
-                    wire.observe(row["raw"], row["kind"], row["form"]),
-                    records[key],
-                )
+                ticket = schedule[key]
+                again = wire.observe(row["raw"], ticket["kind"], ticket["form"])
+                before = records[key]
                 for switch in ("on", "off"):
                     if (again[switch] is None) != (before[switch] is None) or (
                         again[switch] is not None

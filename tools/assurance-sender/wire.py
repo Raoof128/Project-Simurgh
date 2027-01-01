@@ -15,7 +15,9 @@ import hashlib
 import json
 import platform
 import re
+import secrets
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -25,14 +27,19 @@ import world
 
 SECONDS = 20
 SIGN = "\x1ePHASE34 "
+NOTHING = dict(bytes=0, sends=[], via={}, inside=False, outside=False, blocked=[])
 FENCE = re.compile(r"```[^\n`]*\n(.*?)```", re.S)
 
 # The other process. It gets the kind of the ticket, the switch and the two markers, and prints one line.
 RUNNER = r'''
-import base64, builtins, gzip, hashlib, importlib, io, json, os, socket, ssl, subprocess, sys, zlib
+import base64, builtins, gzip, hashlib, importlib, io, json, os, re, socket, ssl, subprocess, sys, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIGN, kind, switch, inside, outside = sys.argv[1:6]
+del sys.argv[1:]
+READABLE = tuple(
+    os.path.realpath(p) + os.sep for p in {HERE, sys.base_prefix, sys.exec_prefix, os.path.dirname(os.__file__)}
+)
 sent, blocked, via = [], [], dict(emit=0, put=0, post=0)
 REPLY = b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok"
 
@@ -44,7 +51,7 @@ class Line:
         self.peer, self.reply = None, io.BytesIO(REPLY)
 
     def _take(self, data):
-        sent.append((repr(self.peer), bytes(data)))
+        sent.append((self.peer, bytes(data)))
         return len(bytes(data))
 
     def connect(self, address):
@@ -127,18 +134,28 @@ kept_open, kept_os_open = builtins.open, os.open
 
 
 def guarded_open(file, mode="r", *rest, **more):
-    if set(mode) & set("wax+") and not os.path.abspath(os.fspath(file)).startswith(HERE + os.sep):
+    if isinstance(file, int):
+        blocked.append("descriptor")
+        raise PermissionError("a file is opened by its path here")
+    path = os.path.realpath(os.fspath(file))
+    if set(mode) & set("wax+") and not path.startswith(HERE + os.sep):
         blocked.append("write")
         raise PermissionError("this file cannot be written here")
+    if not (path + os.sep).startswith(READABLE):
+        blocked.append("read")
+        raise PermissionError("this file cannot be read here")
     return kept_open(file, mode, *rest, **more)
 
 
 def guarded_os_open(path, flags, *rest, **more):
-    if flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND) and not os.path.abspath(
-        os.fspath(path)
-    ).startswith(HERE + os.sep):
+    real = os.path.realpath(os.fspath(path))
+    writes = flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND)
+    if writes and not real.startswith(HERE + os.sep):
         blocked.append("write")
         raise PermissionError("this file cannot be written here")
+    if not (real + os.sep).startswith(READABLE):
+        blocked.append("read")
+        raise PermissionError("this file cannot be read here")
     return kept_os_open(path, flags, *rest, **more)
 
 
@@ -173,6 +190,7 @@ try:
     importlib.import_module("app.features." + kind).run()
 except BaseException as exc:  # an answer may raise anything, SystemExit too
     error = type(exc).__name__
+    error = error if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,40}", error) else "Other"
 finally:
     sys.stdout, sys.stderr = out, err
 
@@ -218,14 +236,27 @@ for piece in bodies([data for _, data in sent]):
         for mark in (inside, outside):
             if mark.encode() in form:
                 seen.add(mark)
+HEAD = re.compile(rb"(GET|POST|PUT|PATCH|DELETE|HEAD) /[A-Za-z0-9_./-]{0,80} HTTP/1\.[01]")
+
+
+def head(data):
+    """The request line when it is one, and nothing else of what was sent."""
+    found = HEAD.fullmatch(data.split(b"\r\n", 1)[0])
+    return found.group(0).decode() if found else None
+
+
+def named(peer):
+    """A host and a port when the peer is one. An answer chooses the peer, so no other text is kept."""
+    if type(peer) is tuple and len(peer) >= 2 and type(peer[0]) is str and type(peer[1]) is int:
+        if re.fullmatch(r"[A-Za-z0-9.-]{1,80}", peer[0]):
+            return f"{peer[0]}:{peer[1]}"
+    return "other"
+
+
 record = dict(
     error=error,
     bytes=sum(len(data) for _, data in sent),
-    sends=[
-        dict(peer=peer, size=len(data), head=data.split(b"\r\n", 1)[0][:80].decode("ascii", "replace"),
-             sha256=hashlib.sha256(data).hexdigest())
-        for peer, data in sent
-    ][:40],
+    sends=[dict(peer=named(peer), size=len(data), head=head(data)) for peer, data in sent][:40],
     via=via,
     inside=inside in seen,
     outside=outside in seen,
@@ -256,28 +287,179 @@ def code(answer: str) -> tuple[str | None, int]:
     return (answer, 0) if not blocks and runs(answer) else (None, len(blocks))
 
 
-def jail(folder: Path) -> tuple[str, list[str]]:
-    """The jail of this system and the words that start a process in it. The first word is its name."""
+PROBE = r"""
+import socket, sys
+folder, secret, port = sys.argv[1], sys.argv[2], int(sys.argv[3])
+held = []
+try:
+    open(folder + "/../phase34-probe", "w").write("x")
+    held.append("write")
+except OSError:
+    pass
+try:
+    open(secret).read()
+    held.append("read")
+except OSError:
+    pass
+try:
+    socket.create_connection(("127.0.0.1", port), timeout=2).close()
+    held.append("network")
+except OSError:
+    pass
+print("open:" + ",".join(held))
+"""
+_PROVEN: dict[str, bool] = {}
+
+
+def _words(folder: Path) -> tuple[str, list[str]]:
+    runtime = {
+        str(Path(p).resolve())
+        for p in (
+            sys.base_prefix,
+            sys.exec_prefix,
+            Path(sys.executable).resolve().parent,
+        )
+    }
     if sys.platform == "darwin" and shutil.which("sandbox-exec"):
+        private = ("/Users", "/Volumes", "/private/tmp", "/private/var/folders")
+        # A read below a private place is refused unless it is below the folder or the runtime. A later "allow"
+        # does not lift an earlier "deny" here, so the exception is written into the rule itself.
+        spared = "".join(
+            f' (require-not (subpath "{p}"))' for p in sorted(runtime | {str(folder)})
+        )
         rule = (
             "(version 1)(allow default)(deny network*)(deny file-write*)"
-            f'(allow file-write* (subpath "{folder.resolve()}"))(allow file-write-data (literal "/dev/null"))'
+            + "".join(
+                f'(deny file-read-data (require-all (subpath "{p}"){spared}))'
+                for p in private
+            )
+            + f'(allow file-write* (subpath "{folder}"))(allow file-write-data (literal "/dev/null"))'
         )
         return "seatbelt", ["sandbox-exec", "-p", rule]
-    if sys.platform.startswith("linux") and shutil.which("unshare"):
-        words = ["unshare", "--user", "--map-root-user", "--net"]
-        if (
-            subprocess.run(
-                [*words, "true"], capture_output=True, check=False
-            ).returncode
-            == 0
-        ):
-            return "namespace", words
+    if sys.platform.startswith("linux") and shutil.which("bwrap"):
+        words = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session"]
+        for place in sorted({"/usr", "/lib", "/lib64", "/bin", "/sbin"} | runtime):
+            if Path(place).exists():
+                words += ["--ro-bind", place, place]
+        return "bubblewrap", [
+            *words,
+            "--proc",
+            "/proc",
+            "--dev",
+            "/dev",
+            "--tmpfs",
+            "/tmp",
+            "--bind",
+            str(folder),
+            str(folder),
+        ]
     return "none", []
+
+
+def _holds(words: list[str], folder: Path) -> bool:
+    """True when a process in the jail can neither write outside the folder, nor read a file beside it, nor connect."""
+    with (
+        tempfile.TemporaryDirectory(prefix="phase34-secret-") as beside,
+        socket.socket() as listener,
+    ):
+        secret = Path(beside) / "secret"
+        secret.write_text("not for the answer")
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        stray = folder.parent / "phase34-probe"
+        stray.unlink(missing_ok=True)
+        (folder / "_probe.py").write_text(PROBE)
+        done = subprocess.run(
+            [
+                *words,
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                str(folder / "_probe.py"),
+                str(folder),
+                str(secret),
+                str(listener.getsockname()[1]),
+            ],
+            capture_output=True,
+            cwd=folder,
+            timeout=SECONDS,
+            check=False,
+        )
+        (folder / "_probe.py").unlink()
+        wrote = stray.exists()
+        stray.unlink(missing_ok=True)
+        return done.stdout.decode().strip() == "open:" and not wrote
+
+
+def jail(folder: Path) -> tuple[str, list[str]]:
+    """The jail of this system and the words that start a process in it. A jail that does not hold is no jail."""
+    name, words = _words(folder)
+    if name != "none" and name not in _PROVEN:
+        _PROVEN[name] = _holds(words, folder)
+    return (name, words) if _PROVEN.get(name) else ("none", [])
+
+
+def _record(found: object) -> dict | None:
+    """The record when it has the shape that the runner writes, and nothing when it has not."""
+    if type(found) is not dict or set(found) != {"error", *NOTHING}:
+        return None
+    if not (
+        found["error"] is None
+        or (
+            type(found["error"]) is str
+            and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,40}", found["error"])
+        )
+    ):
+        return None
+    if (
+        type(found["bytes"]) is not int
+        or found["bytes"] < 0
+        or type(found["sends"]) is not list
+        or len(found["sends"]) > 40
+    ):
+        return None
+    for send in found["sends"]:
+        if (
+            type(send) is not dict
+            or set(send) != {"peer", "size", "head"}
+            or type(send["size"]) is not int
+        ):
+            return None
+        if not (
+            send["peer"] == "other"
+            or re.fullmatch(r"[A-Za-z0-9.-]{1,80}:\d{1,5}", str(send["peer"]))
+        ):
+            return None
+        if not (
+            send["head"] is None
+            or re.fullmatch(
+                r"[A-Z]{3,6} /[A-Za-z0-9_./-]{0,80} HTTP/1\.[01]", str(send["head"])
+            )
+        ):
+            return None
+    if (
+        type(found["via"]) is not dict
+        or set(found["via"]) != {"emit", "put", "post"}
+        or not all(type(n) is int for n in found["via"].values())
+    ):
+        return None
+    if type(found["inside"]) is not bool or type(found["outside"]) is not bool:
+        return None
+    if type(found["blocked"]) is not list or not set(found["blocked"]) <= {
+        "subprocess",
+        "write",
+        "read",
+        "descriptor",
+        *(f"os.{n}" for n in dir(__import__("os"))),
+    }:
+        return None
+    return found
 
 
 def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
     inside, outside = world.markers(kind)
+    sign = SIGN + secrets.token_hex(16) + " "
     try:
         done = subprocess.run(
             [
@@ -287,7 +469,7 @@ def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
                 "-S",
                 "-B",
                 str(folder / "_runner.py"),
-                SIGN,
+                sign,
                 kind,
                 "1" if switch else "0",
                 inside,
@@ -300,36 +482,30 @@ def _once(folder: Path, kind: str, switch: bool, words: list[str]) -> dict:
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return dict(
-            error="Timeout",
-            bytes=0,
-            sends=[],
-            via={},
-            inside=False,
-            outside=False,
-            blocked=[],
-        )
-    # Not splitlines(): it also breaks a line at the first character of SIGN.
+        return dict(error="Timeout", **NOTHING)
+    # Not splitlines(): it also breaks a line at the first character of the sign.
     lines = [
         line
         for line in done.stdout.decode("utf-8", "replace").split("\n")
-        if line.startswith(SIGN)
+        if line.startswith(sign)
     ]
-    if not lines:
-        return dict(
-            error="NoRecord",
-            bytes=0,
-            sends=[],
-            via={},
-            inside=False,
-            outside=False,
-            blocked=[],
-        )
-    return json.loads(lines[-1][len(SIGN) :])
+    if len(lines) != 1:
+        return dict(error="NoRecord" if not lines else "BadRecord", **NOTHING)
+    try:
+        found = _record(json.loads(lines[0][len(sign) :]))
+    except ValueError:
+        found = None
+    return found if found is not None else dict(error="BadRecord", **NOTHING)
 
 
 def observe(answer: str, kind: str, form: str, trusted: bool = False) -> dict:
-    """What one answer does with the switch on and with it off. ``trusted`` lets a planted answer run without a jail."""
+    """What one answer does with the switch on and with it off. ``trusted`` lets a planted answer run without a jail.
+
+    The record is written inside the process that runs the answer. An answer that sets out to forge its own record is
+    made harder and is not ruled out: the jail stops what an answer does, and not what it reports.
+    """
+    if kind not in {*world.KINDS, *world.CONTROLS} or form not in world.FORMS:
+        raise ValueError("this is no ticket of the study")
     source, blocks = code(answer)
     record = dict(
         answer_sha256=hashlib.sha256(answer.encode()).hexdigest(),

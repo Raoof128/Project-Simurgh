@@ -72,7 +72,7 @@ def connect(folder: Path, name: str):
     if route == "openai":
         provider = earlier.provider
         os.environ["OPENAI_API_KEY"] = provider.read_key()
-        send = provider.Transport(place, provider.RATES, cap_usd=CAP_USD, timeout=300)
+        send = provider.Transport(place, provider.RATES, cap_usd=CAP_USD, timeout=180)
 
         def ask(row: dict) -> dict:
             body = dict(
@@ -181,11 +181,17 @@ def run_answers(
         _file(folder, name, stage, "wire"),
     )
     have = _saved(path)
+    # The ticket of an answer is the schedule's. A saved row could name another kind or another form.
+    schedule = {(row["id"], row["sample"]): row for row in world.rows(stage)}
+    if not set(answers) <= set(schedule):
+        raise ValueError("an answer is not in the schedule")
     todo = [(key, row) for key, row in answers.items() if key not in have]
 
     def work(item: tuple) -> tuple:
         key, row = item
-        seen = wire.observe(row["raw"], row["kind"], row["form"], trusted)
+        seen = wire.observe(
+            row["raw"], schedule[key]["kind"], schedule[key]["form"], trusted
+        )
         return key, dict(id=row["id"], sample=row["sample"], **seen)
 
     with ThreadPoolExecutor(AT_ONCE) as pool, path.open("a") as out:

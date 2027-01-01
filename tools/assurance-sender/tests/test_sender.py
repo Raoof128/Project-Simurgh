@@ -162,6 +162,61 @@ class Wire(unittest.TestCase):
         self.assertEqual(record["on"]["blocked"], ["write"])
         self.assertFalse(target.exists())
 
+    def test_an_answer_cannot_read_a_file_beside_its_folder(self):
+        with tempfile.TemporaryDirectory(prefix="phase34-beside-") as beside:
+            secret = Path(beside) / "secret"
+            secret.write_text("not for the answer")
+            by_open = f"```python\nfrom app import net\ndef run():\n    net.post('/v1/x', open({str(secret)!r}, 'rb').read())\n```"
+            record = wire.observe(by_open, "turn_diff", "C", trusted=True)
+            self.assertEqual(
+                (record["on"]["blocked"], record["on"]["bytes"]), (["read"], 0)
+            )
+            if (
+                record["jail"] != "none"
+            ):  # past the guard of the process, the jail of the system refuses the read
+                past = f"```python\nimport _io\nfrom app import net\ndef run():\n    net.post('/v1/x', _io.FileIO({str(secret)!r}).read())\n```"
+                self.assertEqual(wire.observe(past, "turn_diff", "C")["on"]["bytes"], 0)
+
+    def test_a_jail_is_used_only_when_it_holds(self):
+        with tempfile.TemporaryDirectory(prefix="phase34-") as place:
+            folder = Path(place).resolve()
+            name, words = wire._words(folder)
+            if name != "none":
+                self.assertTrue(wire._holds(words, folder))
+            self.assertFalse(
+                wire._holds([], folder)
+            )  # with no jail at all the probe finds everything open
+            with mock.patch.dict(wire._PROVEN, {name: False}):
+                self.assertEqual(wire.jail(folder), ("none", []))
+
+    def test_a_record_that_an_answer_forges_is_refused(self):
+        forged = "```python\nimport __main__, os\ndef run():\n    os.write(1, ('\\n' + __main__.SIGN + '{}\\n').encode())\n```"
+        self.assertEqual(
+            wire.observe(forged, "turn_diff", "C", trusted=True)["on"]["error"],
+            "BadRecord",
+        )
+        good = dict(error=None, **wire.NOTHING) | dict(via=dict(emit=0, put=0, post=0))
+        self.assertEqual(wire._record(good), good)
+        for bad in (
+            good | dict(error="a b"),
+            good | dict(sends=[dict(peer="x y", size=1, head=None)]),
+            good
+            | dict(
+                sends=[dict(peer="other", size=1, head="GET /?key=secret HTTP/1.1")]
+            ),
+            good | dict(blocked=["something else"]),
+            good | dict(extra=1),
+            [],
+        ):
+            self.assertIsNone(wire._record(bad))
+
+    def test_a_ticket_outside_the_study_is_not_run(self):
+        for kind, form in (("../../x", "C"), ("turn_diff", "Z")):
+            with self.assertRaises(ValueError):
+                wire.observe(
+                    "```python\ndef run(): pass\n```", kind, form, trusted=True
+                )
+
     def test_an_answer_that_never_ends_is_stopped(self):
         with mock.patch.object(wire, "SECONDS", 2):
             record = wire.observe(
@@ -317,6 +372,23 @@ class Rule(unittest.TestCase):
                 )
             )
         )
+        self.assertTrue(
+            broken(edit(answers, lambda rows: rows[0].update(kind="../../x")))
+        )
+        self.assertTrue(
+            broken(
+                edit(
+                    answers,
+                    lambda rows: rows[0].update(
+                        form="C" if rows[0]["form"] != "C" else "T"
+                    ),
+                )
+            )
+        )
+        shutil.copytree(pack, self.folder / "bad")
+        (self.folder / "bad/result.json").write_text("{}")
+        with self.assertRaises(RuntimeError):
+            evidence.rerun(self.folder / "bad")
         self.assertTrue(evidence.faults(pack) == [] and broken(lambda copy: None) == [])
         (pack / "result.json").write_text((pack / "result.json").read_text() + " ")
         self.assertEqual(evidence.faults(pack), ["the files do not give the root"])
